@@ -1,0 +1,109 @@
+import { Link } from "@tanstack/react-router";
+import { CheckCircle2 } from "lucide-react";
+import { DownloaderForm } from "./DownloaderForm";
+import { PLATFORMS, type PlatformConfig } from "@/lib/platforms";
+
+interface Props {
+  platform: PlatformConfig;
+}
+
+export function PlatformPage({ platform }: Props) {
+  const others = PLATFORMS.filter((p) => p.slug !== platform.slug);
+  return (
+    <div className="bg-background">
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-border/60">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-32 left-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"
+        />
+        <div className="mx-auto max-w-4xl px-4 py-16 text-center md:py-24">
+          <p className="inline-flex items-center rounded-full border border-border/60 bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+            {platform.brand} downloader
+          </p>
+          <h1 className="mt-5 text-balance text-4xl font-bold tracking-tight md:text-6xl">
+            {platform.name}
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
+            {platform.tagline}
+          </p>
+          <div className="mt-8">
+            <DownloaderForm placeholder={`Paste ${platform.brand} link, e.g. ${platform.urlExample}`} />
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            By using this site you agree to our Terms and confirm you have the right to download the content.
+          </p>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-center text-3xl font-semibold tracking-tight">Why use our {platform.shortName} downloader</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {platform.features.map((f) => (
+            <div key={f.title} className="rounded-xl border border-border/60 bg-card p-6">
+              <CheckCircle2 className="h-5 w-5 text-primary" />
+              <h3 className="mt-3 font-semibold">{f.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{f.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="border-t border-border/60 bg-muted/30">
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <h2 className="text-center text-3xl font-semibold tracking-tight">
+            How to download from {platform.brand}
+          </h2>
+          <ol className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-3">
+            {platform.steps.map((s, i) => (
+              <li key={s.title} className="relative rounded-xl border border-border/60 bg-card p-6">
+                <div className="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                  {i + 1}
+                </div>
+                <h3 className="mt-4 font-semibold">{s.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-3xl px-4 py-16">
+        <h2 className="text-center text-3xl font-semibold tracking-tight">Frequently asked questions</h2>
+        <div className="mt-8 divide-y divide-border/60 rounded-xl border border-border/60 bg-card">
+          {platform.faqs.map((f) => (
+            <details key={f.q} className="group p-5 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                {f.q}
+                <span className="text-muted-foreground transition group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 text-sm text-muted-foreground">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* Other platforms */}
+      <section className="border-t border-border/60 bg-muted/30">
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <h2 className="text-center text-2xl font-semibold tracking-tight">Other downloaders</h2>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {others.map((p) => (
+              <Link
+                key={p.slug}
+                to={p.path}
+                className="rounded-xl border border-border/60 bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent"
+              >
+                <p className="font-medium">{p.shortName}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{p.tagline}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

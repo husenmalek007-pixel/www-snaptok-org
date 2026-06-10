@@ -1,0 +1,53 @@
+import { Link } from "@tanstack/react-router";
+import { PLATFORMS } from "@/lib/platforms";
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-24 border-t border-border/60 bg-muted/30">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
+        <div>
+          <p className="font-semibold">SnapTok</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Free social media downloader for TikTok, Instagram, Facebook, X and more.
+          </p>
+        </div>
+        <div>
+          <p className="text-sm font-medium">Downloaders</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {PLATFORMS.slice(0, 5).map((p) => (
+              <li key={p.slug}>
+                <Link to={p.path} className="text-muted-foreground hover:text-foreground">
+                  {p.shortName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-medium">More</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {PLATFORMS.slice(5).map((p) => (
+              <li key={p.slug}>
+                <Link to={p.path} className="text-muted-foreground hover:text-foreground">
+                  {p.shortName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-medium">Legal</p>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li>Privacy</li>
+            <li>Terms</li>
+            <li>DMCA</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} SnapTok. Not affiliated with TikTok, Meta, X or Pinterest.
+      </div>
+    </footer>
+  );
+}

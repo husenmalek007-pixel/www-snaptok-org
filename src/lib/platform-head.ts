@@ -1,15 +1,19 @@
 import type { PlatformConfig } from "./platforms";
 
 export function platformHead(p: PlatformConfig) {
+  const ogTitle = p.ogTitle ?? p.title;
+  const ogDescription = p.ogDescription ?? p.description;
   return {
     meta: [
       { title: p.title },
       { name: "description", content: p.description },
-      { property: "og:title", content: p.title },
-      { property: "og:description", content: p.description },
+      { property: "og:title", content: ogTitle },
+      { property: "og:description", content: ogDescription },
       { property: "og:url", content: p.path },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: ogTitle },
+      { name: "twitter:description", content: ogDescription },
     ],
     links: [{ rel: "canonical", href: p.path }],
     scripts: [

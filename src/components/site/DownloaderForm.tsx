@@ -79,7 +79,7 @@ function ResultCard({ media }: { media: MediaInfo }) {
       <div className="mt-4 rounded-xl border border-border/60 bg-card p-5 text-sm text-muted-foreground">
         <p className="font-medium text-foreground">Coming soon</p>
         <p className="mt-1">
-          The {media.platform} extractor is being connected. TikTok is live now — try a TikTok URL.
+          The {media.platform} extractor is being connected. Try a TikTok, Instagram, Facebook, X or Pinterest URL.
         </p>
       </div>
     );

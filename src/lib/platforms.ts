@@ -17,6 +17,8 @@ export interface PlatformConfig {
   tagline: string;
   title: string;
   description: string;
+  ogTitle?: string;
+  ogDescription?: string;
   urlExample: string;
   features: { title: string; body: string }[];
   steps: { title: string; body: string }[];
@@ -32,6 +34,7 @@ export const PLATFORMS: PlatformConfig[] = [
     shortName: "TikTok",
     tagline: "Download TikTok videos in HD — no watermark, no app, free.",
     title: "TikTok Downloader — HD, No Watermark | SnapTok",
+    ogTitle: "TikTok Downloader — HD, No Watermark",
     description:
       "Free online TikTok downloader. Paste any TikTok URL and save videos in HD MP4 or extract MP3 audio — fast, watermark-free, no signup.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
@@ -61,6 +64,7 @@ export const PLATFORMS: PlatformConfig[] = [
     shortName: "Instagram",
     tagline: "Download Instagram videos, Reels, photos and IGTV in HD.",
     title: "Instagram Downloader — Reels, Videos & Photos | SnapTok",
+    ogTitle: "Instagram Downloader — Reels & Photos",
     description:
       "Free Instagram downloader for videos, Reels, IGTV and photos. Paste any Instagram URL and save in original HD quality — no login required.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
@@ -148,6 +152,7 @@ export const PLATFORMS: PlatformConfig[] = [
     shortName: "Pinterest",
     tagline: "Download Pinterest videos, Idea Pins and images in full quality.",
     title: "Pinterest Downloader — Save Pins, Videos & Idea Pins | SnapTok",
+    ogTitle: "Pinterest Downloader — Pins & Idea Pins",
     description:
       "Save Pinterest videos, Idea Pins and pin images in original quality. Paste any Pinterest URL — no login, no Pinterest app needed.",
     urlExample: "https://www.pinterest.com/pin/1234567890/",
@@ -177,6 +182,7 @@ export const PLATFORMS: PlatformConfig[] = [
     shortName: "Reels",
     tagline: "Download Instagram & Facebook Reels in HD MP4.",
     title: "Reels Downloader — Instagram & Facebook Reels | SnapTok",
+    ogTitle: "Reels Downloader — Instagram & Facebook",
     description:
       "Free Reels downloader for Instagram and Facebook. Paste any public Reel URL to save it as HD MP4 — no signup, works on any device.",
     urlExample: "https://www.instagram.com/reel/AbCdEfGhIj/",
@@ -235,6 +241,7 @@ export const PLATFORMS: PlatformConfig[] = [
     shortName: "Photos",
     tagline: "Download photos from Instagram, Pinterest, Facebook and X.",
     title: "Photo Downloader — Instagram, Pinterest & More | SnapTok",
+    ogTitle: "Photo Downloader — IG, Pinterest, FB & X",
     description:
       "Universal photo downloader for Instagram, Pinterest, Facebook and X. Paste any public post URL and save images at full resolution.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",

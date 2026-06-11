@@ -1,0 +1,15 @@
+# SnapTok
+
+> SnapTok is a free social media downloader for TikTok, Instagram, Facebook, X (Twitter), Pinterest, Reels, Stories and photos — HD downloads with no signup.
+
+## Pages
+
+- [Home](/): Paste a link from any supported platform to download in HD.
+- [TikTok Downloader](/tiktok-downloader): Save TikTok videos in HD without watermark.
+- [Instagram Downloader](/instagram-downloader): Download Instagram videos, Reels, IGTV and photos.
+- [Facebook Video Downloader](/facebook-video-downloader): Save Facebook videos and Reels in HD.
+- [X (Twitter) Video Downloader](/twitter-video-downloader): Download videos and GIFs from X/Twitter.
+- [Pinterest Downloader](/pinterest-downloader): Save Pinterest Pins, videos and Idea Pins.
+- [Reels Downloader](/reels-downloader): Download Instagram and Facebook Reels in HD.
+- [Story Downloader](/story-downloader): Save Instagram and Facebook Stories.
+- [Photo Downloader](/photo-downloader): Save photos from Instagram, Pinterest, Facebook and X.

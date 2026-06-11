@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TwitterVideoDownloaderRouteImport } from './routes/twitter-video-downloader'
 import { Route as TiktokDownloaderRouteImport } from './routes/tiktok-downloader'
 import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ReelsDownloaderRouteImport } from './routes/reels-downloader'
 import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-downloader'
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
@@ -32,6 +33,11 @@ const TiktokDownloaderRoute = TiktokDownloaderRouteImport.update({
 const StoryDownloaderRoute = StoryDownloaderRouteImport.update({
   id: '/story-downloader',
   path: '/story-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReelsDownloaderRoute = ReelsDownloaderRouteImport.update({
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/reels-downloader'
+    | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
     | '/twitter-video-downloader'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/reels-downloader'
+    | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
     | '/twitter-video-downloader'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/reels-downloader'
+    | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
     | '/twitter-video-downloader'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
   PinterestDownloaderRoute: typeof PinterestDownloaderRoute
   ReelsDownloaderRoute: typeof ReelsDownloaderRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TiktokDownloaderRoute: typeof TiktokDownloaderRoute
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
@@ -168,6 +181,13 @@ declare module '@tanstack/react-router' {
       path: '/story-downloader'
       fullPath: '/story-downloader'
       preLoaderRoute: typeof StoryDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reels-downloader': {
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   PhotoDownloaderRoute: PhotoDownloaderRoute,
   PinterestDownloaderRoute: PinterestDownloaderRoute,
   ReelsDownloaderRoute: ReelsDownloaderRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryDownloaderRoute: StoryDownloaderRoute,
   TiktokDownloaderRoute: TiktokDownloaderRoute,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
@@ -229,3 +250,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

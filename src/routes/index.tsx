@@ -6,13 +6,13 @@ import { PLATFORMS } from "@/lib/platforms";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SnapTok — Free Social Media Downloader for TikTok, Instagram & More" },
+      { title: "SnapTok — Free Social Media & Video Downloader" },
       {
         name: "description",
         content:
           "Download videos, Reels, Stories and photos from TikTok, Instagram, Facebook, X and Pinterest in HD — free, fast, no signup.",
       },
-      { property: "og:title", content: "SnapTok — Free Social Media Downloader" },
+      { property: "og:title", content: "SnapTok — Free Social Media & Video Downloader" },
       {
         property: "og:description",
         content:

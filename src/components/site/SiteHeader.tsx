@@ -16,7 +16,7 @@ export function SiteHeader() {
         <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <img
             src={logoUrl}
-            alt="SnapTok logo"
+            alt="SnapTok social media downloader logo"
             width={32}
             height={32}
             className="h-8 w-8 rounded-lg shadow-sm"

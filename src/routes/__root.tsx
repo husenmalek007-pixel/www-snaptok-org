@@ -82,14 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "SnapTok — Free Video Downloader for TikTok, Instagram & More" },
+      { name: "description", content: "Download videos, Reels, Stories and photos from TikTok, Instagram, Facebook, X and Pinterest in HD — free, fast, no signup." },
+      { name: "author", content: "SnapTok" },
+      { property: "og:title", content: "SnapTok — Free Video Downloader for TikTok, Instagram & More" },
+      { property: "og:description", content: "Download videos, Reels, Stories and photos from TikTok, Instagram, Facebook, X and Pinterest in HD — free, fast, no signup." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@SnapTok" },
     ],
     links: [
       {

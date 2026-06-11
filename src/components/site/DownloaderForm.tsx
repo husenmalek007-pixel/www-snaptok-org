@@ -90,7 +90,7 @@ function ResultCard({ media }: { media: MediaInfo }) {
         {media.thumbnail && (
           <img
             src={media.thumbnail}
-            alt={media.title ?? "thumbnail"}
+            alt={media.title ?? "social media post thumbnail"}
             loading="lazy"
             className="h-40 w-full rounded-lg object-cover sm:h-32 sm:w-32"
           />

@@ -1,9 +1,9 @@
 import type { Extractor, MediaInfo } from "./types";
 import { ExtractorError } from "./types";
-import { tiktokExtractor } from "./tiktok.server";
+import { allInOneExtractor } from "./all-in-one.server";
 import type { PlatformSlug } from "@/lib/platforms";
 
-const EXTRACTORS: Extractor[] = [tiktokExtractor];
+const EXTRACTORS: Extractor[] = [allInOneExtractor];
 
 const PATTERNS: { slug: PlatformSlug; re: RegExp }[] = [
   { slug: "tiktok", re: /(?:tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com)/i },

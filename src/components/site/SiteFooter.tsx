@@ -38,6 +38,9 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-medium">Legal</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li>
+              <Link to="/blog" className="hover:text-foreground">Blog</Link>
+            </li>
             <li>Privacy</li>
             <li>Terms</li>
             <li>DMCA</li>

@@ -29,8 +29,8 @@ function getClientIp(req: Request): string {
 export const submitDownload = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => InputSchema.parse(data))
   .handler(async ({ data }) => {
-    const { getWebRequest } = await import("@tanstack/react-start/server");
-    const req = getWebRequest();
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const req = getRequest();
     const ip = req ? getClientIp(req) : "0.0.0.0";
     const ipHash = await hashIp(ip);
 

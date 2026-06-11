@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Download } from "lucide-react";
+import logoUrl from "@/assets/snaptok-logo.png";
 
 const NAV = [
   { to: "/tiktok-downloader", label: "TikTok" },
@@ -14,10 +14,16 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <Download className="h-4 w-4" />
+          <img
+            src={logoUrl}
+            alt="SnapTok logo"
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-lg shadow-sm"
+          />
+          <span className="bg-gradient-to-r from-violet-600 via-pink-500 to-orange-500 bg-clip-text text-transparent">
+            SnapTok
           </span>
-          <span>SnapTok</span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm md:flex">
           {NAV.map((item) => (

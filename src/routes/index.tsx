@@ -18,10 +18,31 @@ export const Route = createFileRoute("/")({
         content:
           "Paste any link from TikTok, Instagram, Facebook, X or Pinterest and save the media in HD.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://snaptok.org/" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://snaptok.org/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "SnapTok",
+          url: "https://snaptok.org/",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "SnapTok",
+          url: "https://snaptok.org/",
+          logo: "https://snaptok.org/assets/snaptok-logo.png",
+        }),
+      },
+    ],
   }),
   component: Index,
 });

@@ -18,6 +18,7 @@ import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-down
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
 
 const TwitterVideoDownloaderRoute = TwitterVideoDownloaderRouteImport.update({
@@ -65,6 +66,11 @@ const FacebookVideoDownloaderRoute = FacebookVideoDownloaderRouteImport.update({
   path: '/facebook-video-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -73,6 +79,7 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/blog'
     | '/facebook-video-downloader'
     | '/instagram-downloader'
     | '/photo-downloader'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/blog'
     | '/facebook-video-downloader'
     | '/instagram-downloader'
     | '/photo-downloader'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/blog'
     | '/facebook-video-downloader'
     | '/instagram-downloader'
     | '/photo-downloader'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlogRoute: typeof BlogRoute
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FacebookVideoDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlogRoute: BlogRoute,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
   InstagramDownloaderRoute: InstagramDownloaderRoute,
   PhotoDownloaderRoute: PhotoDownloaderRoute,
@@ -250,3 +271,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

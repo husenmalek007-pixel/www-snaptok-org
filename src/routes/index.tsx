@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
-import { ApiStatusBanner } from "@/components/site/ApiStatusBanner";
 import { PLATFORMS } from "@/lib/platforms";
 
 export const Route = createFileRoute("/")({
@@ -48,7 +47,6 @@ function Index() {
           </p>
           <div className="mt-8">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
-            <ApiStatusBanner />
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ import type { Extractor, MediaInfo, DownloadLink } from "./types";
 import { ExtractorError } from "./types";
 import type { PlatformSlug } from "@/lib/platforms";
 
-const HOST = "auto-download-all-in-one-big.p.rapidapi.com";
+const ENDPOINT = "https://api.zm.io.vn/v1/social/autolink";
 const SUPPORTED_RE =
   /(tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com|instagram\.com|facebook\.com|fb\.watch|fb\.com|twitter\.com|x\.com|pinterest\.[a-z.]+|pin\.it)/i;
 
@@ -34,11 +34,10 @@ export const allInOneExtractor: Extractor = {
 
     let res: Response;
     try {
-      res = await fetch(`https://${HOST}/v1/social/autolink`, {
+      res = await fetch(ENDPOINT, {
         method: "POST",
         headers: {
-          "x-rapidapi-key": key,
-          "x-rapidapi-host": HOST,
+          apikey: key,
           "content-type": "application/json",
         },
         body: JSON.stringify({ url }),
@@ -46,7 +45,10 @@ export const allInOneExtractor: Extractor = {
     } catch {
       throw new ExtractorError("Could not reach extractor service.", 502);
     }
-    if (!res.ok) throw new ExtractorError(`Extractor returned ${res.status}.`, 502);
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      throw new ExtractorError(`Extractor returned ${res.status}. ${text.slice(0, 200)}`, 502);
+    }
     const json: any = await res.json();
     if (json?.error) throw new ExtractorError(String(json.message ?? "Could not process this URL."), 422);
 

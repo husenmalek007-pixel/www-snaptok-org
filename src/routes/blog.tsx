@@ -1,5 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { listPublishedPosts } from "@/lib/blog.functions";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { listPublishedPosts, type BlogPostSummary } from "@/lib/blog.functions";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/blog")({
 });
 
 function BlogIndex() {
-  const posts = Route.useLoaderData();
+  const posts = Route.useLoaderData() as BlogPostSummary[];
   return (
     <div className="mx-auto max-w-5xl px-4 py-16">
       <header className="mb-12 text-center">
@@ -84,6 +84,3 @@ function BlogIndex() {
     </div>
   );
 }
-
-// silence unused import warning for notFound in case future use
-void notFound;

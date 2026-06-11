@@ -23,7 +23,23 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/reels-downloader", changefreq: "weekly", priority: "0.9" },
           { path: "/story-downloader", changefreq: "weekly", priority: "0.9" },
           { path: "/photo-downloader", changefreq: "weekly", priority: "0.9" },
+          { path: "/blog", changefreq: "daily", priority: "0.8" },
         ];
+
+        try {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { data } = await supabaseAdmin
+            .from("blog_posts")
+            .select("slug")
+            .eq("status", "published")
+            .order("published_at", { ascending: false })
+            .limit(500);
+          for (const row of data ?? []) {
+            entries.push({ path: `/blog/${row.slug}`, changefreq: "monthly", priority: "0.7" });
+          }
+        } catch {
+          // sitemap stays valid even if DB read fails
+        }
 
         const urls = entries.map((e) =>
           [

@@ -31,7 +31,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "TikTok Downloader",
     shortName: "TikTok",
     tagline: "Download TikTok videos in HD — no watermark, no app, free.",
-    title: "TikTok Downloader — Save TikTok Videos in HD without Watermark | SnapTok",
+    title: "TikTok Downloader — HD, No Watermark | SnapTok",
     description:
       "Free online TikTok downloader. Paste any TikTok URL and save videos in HD MP4 or extract MP3 audio — fast, watermark-free, no signup.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
@@ -60,7 +60,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Instagram Downloader",
     shortName: "Instagram",
     tagline: "Download Instagram videos, Reels, photos and IGTV in HD.",
-    title: "Instagram Downloader — Save Reels, Videos & Photos in HD | SnapTok",
+    title: "Instagram Downloader — Reels, Videos & Photos | SnapTok",
     description:
       "Free Instagram downloader for videos, Reels, IGTV and photos. Paste any Instagram URL and save in original HD quality — no login required.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
@@ -118,7 +118,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "X (Twitter) Video Downloader",
     shortName: "X / Twitter",
     tagline: "Download videos and GIFs from X (formerly Twitter) in seconds.",
-    title: "X (Twitter) Video Downloader — Save Tweets in HD MP4 | SnapTok",
+    title: "X (Twitter) Video Downloader — HD MP4 | SnapTok",
     description:
       "Free X / Twitter video downloader. Paste any tweet URL to save videos and GIFs as HD MP4 — no signup, works on any device.",
     urlExample: "https://x.com/username/status/1234567890",
@@ -176,7 +176,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Reels Downloader",
     shortName: "Reels",
     tagline: "Download Instagram & Facebook Reels in HD MP4.",
-    title: "Reels Downloader — Save Instagram & Facebook Reels in HD | SnapTok",
+    title: "Reels Downloader — Instagram & Facebook Reels | SnapTok",
     description:
       "Free Reels downloader for Instagram and Facebook. Paste any public Reel URL to save it as HD MP4 — no signup, works on any device.",
     urlExample: "https://www.instagram.com/reel/AbCdEfGhIj/",
@@ -205,7 +205,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Story Downloader",
     shortName: "Stories",
     tagline: "Download Instagram and Facebook Stories anonymously.",
-    title: "Story Downloader — Save Instagram & Facebook Stories | SnapTok",
+    title: "Story Downloader — Instagram & FB Stories | SnapTok",
     description:
       "Anonymous Story downloader for Instagram and Facebook. Paste a public profile or Story URL to save Stories and Highlights as MP4 or JPG.",
     urlExample: "https://www.instagram.com/stories/username/",
@@ -234,7 +234,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Photo Downloader",
     shortName: "Photos",
     tagline: "Download photos from Instagram, Pinterest, Facebook and X.",
-    title: "Photo Downloader — Save Photos from Instagram, Pinterest & More | SnapTok",
+    title: "Photo Downloader — Instagram, Pinterest & More | SnapTok",
     description:
       "Universal photo downloader for Instagram, Pinterest, Facebook and X. Paste any public post URL and save images at full resolution.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",

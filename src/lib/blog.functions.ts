@@ -84,3 +84,63 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
     if (error) throw new Error(error.message);
     return (rows ?? []) as BlogPostSummary[];
   });
+
+export type CategoryListResult = {
+  posts: BlogPostSummary[];
+  total: number;
+  page: number;
+  pageSize: number;
+  category: string;
+};
+
+export const listPostsByCategory = createServerFn({ method: "GET" })
+  .inputValidator((input: { category: string; page?: number; pageSize?: number }) =>
+    z
+      .object({
+        category: z.string().min(1).max(100),
+        page: z.number().int().min(1).max(1000).default(1),
+        pageSize: z.number().int().min(1).max(50).default(12),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data }): Promise<CategoryListResult> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const from = (data.page - 1) * data.pageSize;
+    const to = from + data.pageSize - 1;
+    const { data: rows, count, error } = await supabaseAdmin
+      .from("blog_posts")
+      .select("slug,title,excerpt,cover_url,category,published_at", { count: "exact" })
+      .eq("status", "published")
+      .ilike("category", data.category)
+      .order("published_at", { ascending: false })
+      .range(from, to);
+    if (error) throw new Error(error.message);
+    return {
+      posts: (rows ?? []) as BlogPostSummary[],
+      total: count ?? 0,
+      page: data.page,
+      pageSize: data.pageSize,
+      category: data.category,
+    };
+  });
+
+export const listCategories = createServerFn({ method: "GET" }).handler(
+  async (): Promise<{ category: string; count: number }[]> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
+      .from("blog_posts")
+      .select("category")
+      .eq("status", "published")
+      .not("category", "is", null);
+    if (error) throw new Error(error.message);
+    const counts = new Map<string, number>();
+    for (const row of data ?? []) {
+      const c = (row as { category: string | null }).category;
+      if (!c) continue;
+      counts.set(c, (counts.get(c) ?? 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .map(([category, count]) => ({ category, count }))
+      .sort((a, b) => b.count - a.count);
+  },
+);

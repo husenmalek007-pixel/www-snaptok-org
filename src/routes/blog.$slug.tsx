@@ -99,9 +99,19 @@ function BlogPost() {
       </Link>
       <header className="mt-6">
         {post.category && (
-          <p className="text-xs font-medium uppercase tracking-wider text-primary">
+          <Link
+            to="/blog/category/$slug"
+            params={{
+              slug: post.category
+                .toLowerCase()
+                .replace(/&/g, "and")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/(^-|-$)/g, ""),
+            }}
+            className="text-xs font-medium uppercase tracking-wider text-primary hover:underline"
+          >
             {post.category}
-          </p>
+          </Link>
         )}
         <h1 className="mt-2 text-balance text-4xl font-bold tracking-tight md:text-5xl">
           {post.title}

@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useState, useRef, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader2, Download, AlertCircle, Music, Image as ImageIcon, Video, ClipboardPaste } from "lucide-react";
+import { Loader2, Download, AlertCircle, Music, Image as ImageIcon, Video, ClipboardPaste, X } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitDownload } from "@/lib/downloads.functions";
 import type { MediaInfo, DownloadLink } from "@/lib/extractors/types";
@@ -19,16 +19,27 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
   const [result, setResult] = useState<MediaInfo | null>(null);
   const [showAd, setShowAd] = useState(false);
   const call = useServerFn(submitDownload);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   async function onPaste() {
+    setError(null);
+    if (url) {
+      setUrl("");
+      inputRef.current?.focus();
+      return;
+    }
     try {
-      const text = await navigator.clipboard.readText();
-      if (text) {
-        setUrl(text.trim());
-        setError(null);
+      if (navigator.clipboard?.readText) {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          setUrl(text.trim());
+          return;
+        }
       }
+      throw new Error("no clipboard");
     } catch {
-      setError("Clipboard access blocked. Paste the link manually.");
+      // Fallback: focus the input so the user can press Ctrl/Cmd+V
+      inputRef.current?.focus();
     }
   }
 
@@ -58,6 +69,7 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
       >
         <div className="flex flex-col gap-2 sm:flex-row">
           <Input
+            ref={inputRef}
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder={placeholder}
@@ -71,10 +83,10 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
             variant="secondary"
             className="h-12 px-4"
             onClick={onPaste}
-            aria-label="Paste from clipboard"
+            aria-label={url ? "Clear input" : "Paste from clipboard"}
           >
-            <ClipboardPaste className="h-4 w-4" />
-            Paste
+            {url ? <X className="h-4 w-4" /> : <ClipboardPaste className="h-4 w-4" />}
+            {url ? "Clear" : "Paste"}
           </Button>
           <Button type="submit" size="lg" className="h-12 px-6" disabled={status === "loading"}>
             {status === "loading" ? (

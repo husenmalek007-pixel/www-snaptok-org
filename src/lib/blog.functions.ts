@@ -43,3 +43,44 @@ export const getPostBySlug = createServerFn({ method: "GET" })
     if (error) throw new Error(error.message);
     return (row as BlogPostFull) ?? null;
   });
+
+export const getRelatedPosts = createServerFn({ method: "GET" })
+  .inputValidator((input: { slug: string; category?: string | null }) =>
+    z
+      .object({
+        slug: z.string().min(1).max(200).regex(/^[a-z0-9-]+$/),
+        category: z.string().min(1).max(100).nullish(),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data }): Promise<BlogPostSummary[]> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const base = supabaseAdmin
+      .from("blog_posts")
+      .select("slug,title,excerpt,cover_url,category,published_at")
+      .eq("status", "published")
+      .neq("slug", data.slug)
+      .order("published_at", { ascending: false });
+
+    if (data.category) {
+      const { data: same, error } = await base.eq("category", data.category).limit(3);
+      if (error) throw new Error(error.message);
+      if (same && same.length >= 3) return same as BlogPostSummary[];
+      const need = 3 - (same?.length ?? 0);
+      const excludeSlugs = [data.slug, ...(same ?? []).map((p) => p.slug)];
+      const { supabaseAdmin: admin2 } = await import("@/integrations/supabase/client.server");
+      const { data: fill, error: e2 } = await admin2
+        .from("blog_posts")
+        .select("slug,title,excerpt,cover_url,category,published_at")
+        .eq("status", "published")
+        .not("slug", "in", `(${excludeSlugs.map((s) => `"${s}"`).join(",")})`)
+        .order("published_at", { ascending: false })
+        .limit(need);
+      if (e2) throw new Error(e2.message);
+      return [...(same ?? []), ...(fill ?? [])] as BlogPostSummary[];
+    }
+
+    const { data: rows, error } = await base.limit(3);
+    if (error) throw new Error(error.message);
+    return (rows ?? []) as BlogPostSummary[];
+  });

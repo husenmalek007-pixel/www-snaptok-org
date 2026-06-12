@@ -77,6 +77,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 const ADSENSE_CLIENT = "ca-pub-6690601935118649";
 const GA_MEASUREMENT_ID = "G-RBZTR9L91Z";
+const GOOGLE_ADS_ID = "AW-16884727081";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -116,6 +117,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         children: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${GA_MEASUREMENT_ID}');`,
+      },
+      {
+        src: `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`,
+        async: true,
+      },
+      {
+        children: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('config', '${GOOGLE_ADS_ID}');`,
       },
     ],
   }),

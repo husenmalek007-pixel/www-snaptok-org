@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader2, Download, AlertCircle, Music, Image as ImageIcon, Video } from "lucide-react";
+import { Loader2, Download, AlertCircle, Music, Image as ImageIcon, Video, ClipboardPaste } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitDownload } from "@/lib/downloads.functions";
 import type { MediaInfo, DownloadLink } from "@/lib/extractors/types";
@@ -19,6 +19,18 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
   const [result, setResult] = useState<MediaInfo | null>(null);
   const [showAd, setShowAd] = useState(false);
   const call = useServerFn(submitDownload);
+
+  async function onPaste() {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        setUrl(text.trim());
+        setError(null);
+      }
+    } catch {
+      setError("Clipboard access blocked. Paste the link manually.");
+    }
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -53,6 +65,17 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
             inputMode="url"
             aria-label="Paste link to download"
           />
+          <Button
+            type="button"
+            size="lg"
+            variant="secondary"
+            className="h-12 px-4"
+            onClick={onPaste}
+            aria-label="Paste from clipboard"
+          >
+            <ClipboardPaste className="h-4 w-4" />
+            Paste
+          </Button>
           <Button type="submit" size="lg" className="h-12 px-6" disabled={status === "loading"}>
             {status === "loading" ? (
               <Loader2 className="h-4 w-4 animate-spin" />

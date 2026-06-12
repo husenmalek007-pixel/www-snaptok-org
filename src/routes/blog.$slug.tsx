@@ -1,15 +1,23 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
-import { getPostBySlug, type BlogPostFull } from "@/lib/blog.functions";
+import {
+  getPostBySlug,
+  getRelatedPosts,
+  type BlogPostFull,
+  type BlogPostSummary,
+} from "@/lib/blog.functions";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
     const post = await getPostBySlug({ data: { slug: params.slug } });
     if (!post) throw notFound();
-    return post;
+    const related = await getRelatedPosts({
+      data: { slug: post.slug, category: post.category },
+    });
+    return { post, related };
   },
   head: ({ loaderData }) => {
-    const post = loaderData as BlogPostFull | undefined;
+    const post = (loaderData as { post: BlogPostFull } | undefined)?.post;
     if (!post) {
       return { meta: [{ title: "Post not found — SnapTok" }] };
     }
@@ -80,7 +88,10 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPost() {
-  const post = Route.useLoaderData() as BlogPostFull;
+  const { post, related } = Route.useLoaderData() as {
+    post: BlogPostFull;
+    related: BlogPostSummary[];
+  };
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
       <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground">
@@ -108,6 +119,37 @@ function BlogPost() {
       <div className="prose prose-neutral dark:prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-a:text-primary">
         <ReactMarkdown>{post.content_md}</ReactMarkdown>
       </div>
+
+      {related.length > 0 && (
+        <section className="mt-16 border-t border-border/60 pt-10">
+          <h2 className="text-2xl font-bold tracking-tight">Related guides</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            More tutorials for downloading football content and social videos.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((p) => (
+              <Link
+                key={p.slug}
+                to="/blog/$slug"
+                params={{ slug: p.slug }}
+                className="group rounded-xl border border-border/60 bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent"
+              >
+                {p.category && (
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-primary">
+                    {p.category}
+                  </p>
+                )}
+                <h3 className="mt-2 text-base font-semibold leading-snug tracking-tight group-hover:text-primary">
+                  {p.title}
+                </h3>
+                {p.excerpt && (
+                  <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{p.excerpt}</p>
+                )}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </article>
   );
 }

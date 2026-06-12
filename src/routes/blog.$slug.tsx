@@ -6,6 +6,7 @@ import {
   type BlogPostFull,
   type BlogPostSummary,
 } from "@/lib/blog.functions";
+import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -130,6 +131,10 @@ function BlogPost() {
         <ReactMarkdown>{post.content_md}</ReactMarkdown>
       </div>
 
+      <div className="mt-10">
+        <AdSlot slot={AD_SLOTS.blogInArticle} />
+      </div>
+
       {related.length > 0 && (
         <section className="mt-16 border-t border-border/60 pt-10">
           <h2 className="text-2xl font-bold tracking-tight">Related guides</h2>
@@ -160,6 +165,10 @@ function BlogPost() {
           </div>
         </section>
       )}
+
+      <div className="mt-12">
+        <AdSlot slot={AD_SLOTS.blogBottom} />
+      </div>
     </article>
   );
 }

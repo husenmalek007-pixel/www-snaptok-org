@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { listPublishedPosts, type BlogPostSummary } from "@/lib/blog.functions";
+import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -45,6 +46,10 @@ function BlogIndex() {
           Step-by-step tutorials for saving TikToks, Reels, Stories, football highlights and more.
         </p>
       </header>
+
+      <div className="mb-10">
+        <AdSlot slot={AD_SLOTS.blogTop} />
+      </div>
 
       {posts.length === 0 ? (
         <p className="text-center text-muted-foreground">No posts published yet.</p>

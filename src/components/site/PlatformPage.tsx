@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { DownloaderForm } from "./DownloaderForm";
 import { PLATFORMS, type PlatformConfig } from "@/lib/platforms";
+import { AdSlot, AD_SLOTS } from "./AdSlot";
 
 interface Props {
   platform: PlatformConfig;
@@ -48,6 +49,9 @@ export function PlatformPage({ platform }: Props) {
             </div>
           ))}
         </div>
+        <div className="mt-12">
+          <AdSlot slot={AD_SLOTS.inContent} />
+        </div>
       </section>
 
       {/* How it works */}
@@ -83,6 +87,9 @@ export function PlatformPage({ platform }: Props) {
               <p className="mt-3 text-sm text-muted-foreground">{f.a}</p>
             </details>
           ))}
+        </div>
+        <div className="mt-12">
+          <AdSlot slot={AD_SLOTS.sidebar} />
         </div>
       </section>
 

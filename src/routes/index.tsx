@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
 import { PLATFORMS } from "@/lib/platforms";
+import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -87,6 +88,9 @@ function Index() {
               <p className="mt-1 text-xs text-muted-foreground">{p.tagline}</p>
             </Link>
           ))}
+        </div>
+        <div className="mt-12">
+          <AdSlot slot={AD_SLOTS.inContent} />
         </div>
       </section>
     </div>

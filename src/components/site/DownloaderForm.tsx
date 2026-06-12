@@ -5,6 +5,7 @@ import { Loader2, Download, AlertCircle, Music, Image as ImageIcon, Video } from
 import { useServerFn } from "@tanstack/react-start";
 import { submitDownload } from "@/lib/downloads.functions";
 import type { MediaInfo, DownloadLink } from "@/lib/extractors/types";
+import { AdSlot, AD_SLOTS } from "./AdSlot";
 
 interface Props {
   placeholder: string;
@@ -16,6 +17,7 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
   const [status, setStatus] = useState<"idle" | "loading">("idle");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MediaInfo | null>(null);
+  const [showAd, setShowAd] = useState(false);
   const call = useServerFn(submitDownload);
 
   async function onSubmit(e: FormEvent) {
@@ -25,6 +27,7 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
     setStatus("loading");
     setError(null);
     setResult(null);
+    setShowAd(true);
     try {
       const res = await call({ data: { url: trimmed } });
       setResult(res.media);
@@ -69,6 +72,15 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
       )}
 
       {result && <ResultCard media={result} />}
+
+      {showAd && (
+        <div className="mt-6">
+          <p className="mb-2 text-center text-[10px] uppercase tracking-wider text-muted-foreground">
+            Advertisement
+          </p>
+          <AdSlot slot={AD_SLOTS.belowDownload} />
+        </div>
+      )}
     </div>
   );
 }

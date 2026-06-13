@@ -8,7 +8,7 @@ type Partner = {
 
 const PARTNERS: Partner[] = [
   {
-    name: "1Directory",
+    name: "1Directory.org",
     url: "https://www.1directory.org/",
     description: "General web directory listing useful websites and tools.",
   },

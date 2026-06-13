@@ -1,6 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { PLATFORMS } from "@/lib/platforms";
 
+const LANGUAGES = [
+  { label: "English", to: "/" },
+  { label: "Español", to: "/es" },
+  { label: "Bahasa Indonesia", to: "/id" },
+  { label: "Português", to: "/pt" },
+] as const;
+
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border/60 bg-muted/30">
@@ -47,6 +54,18 @@ export function SiteFooter() {
             <li>Contact</li>
           </ul>
         </div>
+      </div>
+      <div className="mx-auto max-w-6xl px-4 pb-6">
+        <p className="text-sm font-medium">Languages</p>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          {LANGUAGES.map((l) => (
+            <li key={l.to}>
+              <Link to={l.to} className="text-muted-foreground hover:text-foreground">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground">
         © {new Date().getFullYear()} SnapTok. Not affiliated with TikTok, Meta, X or Pinterest.

@@ -10,14 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TwitterVideoDownloaderRouteImport } from './routes/twitter-video-downloader'
+import { Route as TiktokToMp3RouteImport } from './routes/tiktok-to-mp3'
+import { Route as TiktokStoryDownloaderRouteImport } from './routes/tiktok-story-downloader'
 import { Route as TiktokDownloaderRouteImport } from './routes/tiktok-downloader'
 import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ReelsDownloaderRouteImport } from './routes/reels-downloader'
+import { Route as PtRouteImport } from './routes/pt'
 import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-downloader'
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
+import { Route as IdRouteImport } from './routes/id'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
+import { Route as EsRouteImport } from './routes/es'
+import { Route as BulkVideoDownloaderRouteImport } from './routes/bulk-video-downloader'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -26,6 +32,16 @@ import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$sl
 const TwitterVideoDownloaderRoute = TwitterVideoDownloaderRouteImport.update({
   id: '/twitter-video-downloader',
   path: '/twitter-video-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiktokToMp3Route = TiktokToMp3RouteImport.update({
+  id: '/tiktok-to-mp3',
+  path: '/tiktok-to-mp3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiktokStoryDownloaderRoute = TiktokStoryDownloaderRouteImport.update({
+  id: '/tiktok-story-downloader',
+  path: '/tiktok-story-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TiktokDownloaderRoute = TiktokDownloaderRouteImport.update({
@@ -48,6 +64,11 @@ const ReelsDownloaderRoute = ReelsDownloaderRouteImport.update({
   path: '/reels-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PtRoute = PtRouteImport.update({
+  id: '/pt',
+  path: '/pt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PinterestDownloaderRoute = PinterestDownloaderRouteImport.update({
   id: '/pinterest-downloader',
   path: '/pinterest-downloader',
@@ -63,9 +84,24 @@ const InstagramDownloaderRoute = InstagramDownloaderRouteImport.update({
   path: '/instagram-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IdRoute = IdRouteImport.update({
+  id: '/id',
+  path: '/id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FacebookVideoDownloaderRoute = FacebookVideoDownloaderRouteImport.update({
   id: '/facebook-video-downloader',
   path: '/facebook-video-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsRoute = EsRouteImport.update({
+  id: '/es',
+  path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BulkVideoDownloaderRoute = BulkVideoDownloaderRouteImport.update({
+  id: '/bulk-video-downloader',
+  path: '/bulk-video-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -92,14 +128,20 @@ const BlogCategorySlugRoute = BlogCategorySlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
+  '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
+  '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
+  '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
+  '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
+  '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -107,14 +149,20 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
+  '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
+  '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
+  '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
+  '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
+  '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -123,14 +171,20 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
+  '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
+  '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
+  '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
+  '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
+  '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -140,14 +194,20 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/blog'
+    | '/bulk-video-downloader'
+    | '/es'
     | '/facebook-video-downloader'
+    | '/id'
     | '/instagram-downloader'
     | '/photo-downloader'
     | '/pinterest-downloader'
+    | '/pt'
     | '/reels-downloader'
     | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
+    | '/tiktok-story-downloader'
+    | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
     | '/blog/$slug'
     | '/blog/category/$slug'
@@ -155,14 +215,20 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/blog'
+    | '/bulk-video-downloader'
+    | '/es'
     | '/facebook-video-downloader'
+    | '/id'
     | '/instagram-downloader'
     | '/photo-downloader'
     | '/pinterest-downloader'
+    | '/pt'
     | '/reels-downloader'
     | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
+    | '/tiktok-story-downloader'
+    | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
     | '/blog/$slug'
     | '/blog/category/$slug'
@@ -170,14 +236,20 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/blog'
+    | '/bulk-video-downloader'
+    | '/es'
     | '/facebook-video-downloader'
+    | '/id'
     | '/instagram-downloader'
     | '/photo-downloader'
     | '/pinterest-downloader'
+    | '/pt'
     | '/reels-downloader'
     | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
+    | '/tiktok-story-downloader'
+    | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
     | '/blog/$slug'
     | '/blog/category/$slug'
@@ -186,14 +258,20 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRoute: typeof BlogRouteWithChildren
+  BulkVideoDownloaderRoute: typeof BulkVideoDownloaderRoute
+  EsRoute: typeof EsRoute
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
+  IdRoute: typeof IdRoute
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
   PinterestDownloaderRoute: typeof PinterestDownloaderRoute
+  PtRoute: typeof PtRoute
   ReelsDownloaderRoute: typeof ReelsDownloaderRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TiktokDownloaderRoute: typeof TiktokDownloaderRoute
+  TiktokStoryDownloaderRoute: typeof TiktokStoryDownloaderRoute
+  TiktokToMp3Route: typeof TiktokToMp3Route
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
 }
 
@@ -204,6 +282,20 @@ declare module '@tanstack/react-router' {
       path: '/twitter-video-downloader'
       fullPath: '/twitter-video-downloader'
       preLoaderRoute: typeof TwitterVideoDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiktok-to-mp3': {
+      id: '/tiktok-to-mp3'
+      path: '/tiktok-to-mp3'
+      fullPath: '/tiktok-to-mp3'
+      preLoaderRoute: typeof TiktokToMp3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiktok-story-downloader': {
+      id: '/tiktok-story-downloader'
+      path: '/tiktok-story-downloader'
+      fullPath: '/tiktok-story-downloader'
+      preLoaderRoute: typeof TiktokStoryDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tiktok-downloader': {
@@ -234,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReelsDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pt': {
+      id: '/pt'
+      path: '/pt'
+      fullPath: '/pt'
+      preLoaderRoute: typeof PtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pinterest-downloader': {
       id: '/pinterest-downloader'
       path: '/pinterest-downloader'
@@ -255,11 +354,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstagramDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/id': {
+      id: '/id'
+      path: '/id'
+      fullPath: '/id'
+      preLoaderRoute: typeof IdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/facebook-video-downloader': {
       id: '/facebook-video-downloader'
       path: '/facebook-video-downloader'
       fullPath: '/facebook-video-downloader'
       preLoaderRoute: typeof FacebookVideoDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es': {
+      id: '/es'
+      path: '/es'
+      fullPath: '/es'
+      preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bulk-video-downloader': {
+      id: '/bulk-video-downloader'
+      path: '/bulk-video-downloader'
+      fullPath: '/bulk-video-downloader'
+      preLoaderRoute: typeof BulkVideoDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -308,14 +428,20 @@ const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRoute: BlogRouteWithChildren,
+  BulkVideoDownloaderRoute: BulkVideoDownloaderRoute,
+  EsRoute: EsRoute,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
+  IdRoute: IdRoute,
   InstagramDownloaderRoute: InstagramDownloaderRoute,
   PhotoDownloaderRoute: PhotoDownloaderRoute,
   PinterestDownloaderRoute: PinterestDownloaderRoute,
+  PtRoute: PtRoute,
   ReelsDownloaderRoute: ReelsDownloaderRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryDownloaderRoute: StoryDownloaderRoute,
   TiktokDownloaderRoute: TiktokDownloaderRoute,
+  TiktokStoryDownloaderRoute: TiktokStoryDownloaderRoute,
+  TiktokToMp3Route: TiktokToMp3Route,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
 }
 export const routeTree = rootRouteImport

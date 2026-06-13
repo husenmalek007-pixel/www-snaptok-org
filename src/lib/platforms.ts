@@ -6,7 +6,10 @@ export type PlatformSlug =
   | "pinterest"
   | "reels"
   | "story"
-  | "photo";
+  | "photo"
+  | "tiktok-mp3"
+  | "tiktok-story"
+  | "bulk";
 
 export interface PlatformConfig {
   slug: PlatformSlug;
@@ -261,6 +264,96 @@ export const PLATFORMS: PlatformConfig[] = [
       { q: "Are carousel posts supported?", a: "Yes — every image in a multi-photo post is extracted." },
       { q: "Does it work with private accounts?", a: "No. Only photos from public posts can be downloaded." },
       { q: "Is there a daily limit?", a: "No. The photo downloader is free and unlimited." },
+    ],
+  },
+  {
+    slug: "tiktok-mp3",
+    path: "/tiktok-to-mp3",
+    brand: "TikTok MP3",
+    name: "TikTok to MP3 Converter",
+    shortName: "TikTok MP3",
+    tagline: "Convert TikTok videos to MP3 audio — free, fast, no signup.",
+    title: "TikTok to MP3 — Download TikTok Audio MP3 Free | SnapTok",
+    ogTitle: "TikTok to MP3 — Free Audio Downloader",
+    description:
+      "Free TikTok to MP3 converter. Extract audio from any TikTok video and save it as high-quality MP3 — no app, no signup, works on iPhone, Android and PC.",
+    urlExample: "https://www.tiktok.com/@username/video/1234567890",
+    features: [
+      { title: "High-quality MP3", body: "Audio is extracted at the highest bitrate the original TikTok exposes." },
+      { title: "Just the sound", body: "Perfect for saving TikTok songs, voiceovers and viral audio clips." },
+      { title: "No watermark", body: "Pure audio file — nothing added, nothing missing." },
+      { title: "Any device", body: "Works in any browser on iPhone, Android, Mac or Windows." },
+    ],
+    steps: [
+      { title: "Copy the TikTok link", body: "Open TikTok, tap Share on any video and choose Copy Link." },
+      { title: "Paste the URL", body: "Drop the link into the input at the top of this page." },
+      { title: "Download MP3", body: "Choose the MP3 option and save the audio file to your device." },
+    ],
+    faqs: [
+      { q: "Is TikTok to MP3 free?", a: "Yes — unlimited free conversions with no signup or watermark." },
+      { q: "What quality is the MP3?", a: "We extract audio at the highest bitrate TikTok serves for that video." },
+      { q: "Can I use it on iPhone?", a: "Yes. Use Safari, paste the link and save the MP3 to Files." },
+      { q: "Is it legal to convert TikTok to MP3?", a: "Only convert audio you have the right to use. Respect the creator's copyright." },
+    ],
+  },
+  {
+    slug: "tiktok-story",
+    path: "/tiktok-story-downloader",
+    brand: "TikTok Story",
+    name: "TikTok Story Downloader",
+    shortName: "TikTok Stories",
+    tagline: "Download TikTok Stories anonymously — no login, no trace.",
+    title: "TikTok Story Downloader — Save TikTok Stories Anonymously | SnapTok",
+    ogTitle: "TikTok Story Downloader — Anonymous & Free",
+    description:
+      "Free TikTok Story downloader. Save TikTok Stories as MP4 or JPG anonymously — the creator never knows you viewed. No login, no app required.",
+    urlExample: "https://www.tiktok.com/@username",
+    features: [
+      { title: "Anonymous viewing", body: "Save TikTok Stories without appearing in the creator's viewer list." },
+      { title: "Video & image", body: "Picks the correct format automatically — MP4 for video, JPG for photos." },
+      { title: "HD quality", body: "Files are saved at the highest resolution TikTok serves." },
+      { title: "No login", body: "We never ask for your TikTok account or password." },
+    ],
+    steps: [
+      { title: "Copy the TikTok profile link", body: "Open the public profile whose Story you want to save." },
+      { title: "Paste it above", body: "Drop the profile URL into the input on this page." },
+      { title: "Download the Story", body: "Pick the Story you want and save it to your device." },
+    ],
+    faqs: [
+      { q: "Will the creator know I viewed?", a: "No. Downloads are anonymous — your view is not registered." },
+      { q: "Do private TikTok accounts work?", a: "No. Only Stories from public accounts can be downloaded." },
+      { q: "Are old Stories supported?", a: "TikTok Stories expire after 24 hours — only currently active Stories can be saved." },
+      { q: "Is signup required?", a: "No login, no signup, no email — ever." },
+    ],
+  },
+  {
+    slug: "bulk",
+    path: "/bulk-video-downloader",
+    brand: "Bulk",
+    name: "Bulk Video Downloader",
+    shortName: "Bulk Download",
+    tagline: "Download multiple TikTok, Instagram and Facebook videos at once.",
+    title: "Bulk Video Downloader — Download Multiple Videos at Once | SnapTok",
+    ogTitle: "Bulk Video Downloader — Multi-Link, HD MP4",
+    description:
+      "Free bulk video downloader for TikTok, Instagram, Facebook, X and Pinterest. Paste multiple URLs, one per line, and save them all in HD MP4 — no app, no signup.",
+    urlExample: "https://www.tiktok.com/@user/video/123",
+    features: [
+      { title: "Multiple links at once", body: "Paste one URL per line and process them in a single batch." },
+      { title: "Cross-platform", body: "TikTok, Instagram, Facebook, X and Pinterest in the same queue." },
+      { title: "HD MP4", body: "Every video is saved at the highest quality the platform exposes." },
+      { title: "No watermark", body: "Clean files with no overlay added by SnapTok." },
+    ],
+    steps: [
+      { title: "Collect your links", body: "Copy each video URL from TikTok, Instagram, Facebook, X or Pinterest." },
+      { title: "Paste them in", body: "Drop one URL per line into the bulk input area." },
+      { title: "Download all", body: "Click Download and save each MP4 to your device." },
+    ],
+    faqs: [
+      { q: "How many videos can I download at once?", a: "Up to 20 URLs per batch for stable performance — repeat as needed." },
+      { q: "Which platforms work in bulk?", a: "TikTok, Instagram, Facebook, X (Twitter) and Pinterest public videos." },
+      { q: "Is there a fee for bulk?", a: "No. Bulk downloads are completely free with no daily limit." },
+      { q: "Will the files be HD?", a: "Yes — every video is saved at the highest available quality." },
     ],
   },
 ];

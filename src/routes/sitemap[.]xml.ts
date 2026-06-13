@@ -23,6 +23,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/reels-downloader", changefreq: "weekly", priority: "0.9" },
           { path: "/story-downloader", changefreq: "weekly", priority: "0.9" },
           { path: "/photo-downloader", changefreq: "weekly", priority: "0.9" },
+          { path: "/tiktok-to-mp3", changefreq: "weekly", priority: "0.9" },
+          { path: "/tiktok-story-downloader", changefreq: "weekly", priority: "0.9" },
+          { path: "/bulk-video-downloader", changefreq: "weekly", priority: "0.9" },
+          { path: "/es", changefreq: "weekly", priority: "0.8" },
+          { path: "/id", changefreq: "weekly", priority: "0.8" },
+          { path: "/pt", changefreq: "weekly", priority: "0.8" },
           { path: "/blog", changefreq: "daily", priority: "0.8" },
         ];
 

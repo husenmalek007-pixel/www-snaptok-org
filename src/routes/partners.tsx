@@ -7,8 +7,36 @@ type Partner = {
 };
 
 const PARTNERS: Partner[] = [
-  // Add your reciprocal link partners here
-  // { name: "Example Tool", url: "https://example.com", description: "Free online tool" },
+  {
+    name: "1Directory",
+    url: "https://www.1directory.org/",
+    description: "General web directory listing useful websites and tools.",
+  },
+  {
+    name: "Johnny List",
+    url: "https://www.johnnylist.org/",
+    description: "Free web directory for quality websites.",
+  },
+  {
+    name: "GoWWWList",
+    url: "https://www.gowwwlist.com/",
+    description: "Human-edited web directory of useful sites.",
+  },
+  {
+    name: "Web Guiding",
+    url: "https://www.webguiding.net/",
+    description: "Curated directory of internet resources and tools.",
+  },
+  {
+    name: "One Cool Dir",
+    url: "https://www.onecooldir.com/",
+    description: "Free general web directory.",
+  },
+  {
+    name: "Royal Directory",
+    url: "https://www.royaldirectory.biz/",
+    description: "Quality business and tools web directory.",
+  },
 ];
 
 export const Route = createFileRoute("/partners")({

@@ -19,6 +19,7 @@ import { Route as ReelsDownloaderRouteImport } from './routes/reels-downloader'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-downloader'
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
 import { Route as IdRouteImport } from './routes/id'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
@@ -79,6 +80,11 @@ const PhotoDownloaderRoute = PhotoDownloaderRouteImport.update({
   path: '/photo-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstagramDownloaderRoute = InstagramDownloaderRouteImport.update({
   id: '/instagram-downloader',
   path: '/instagram-downloader',
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
+  '/partners': typeof PartnersRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pt': typeof PtRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
+  '/partners': typeof PartnersRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pt': typeof PtRoute
@@ -176,6 +184,7 @@ export interface FileRoutesById {
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
+  '/partners': typeof PartnersRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pt': typeof PtRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/facebook-video-downloader'
     | '/id'
     | '/instagram-downloader'
+    | '/partners'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pt'
@@ -220,6 +230,7 @@ export interface FileRouteTypes {
     | '/facebook-video-downloader'
     | '/id'
     | '/instagram-downloader'
+    | '/partners'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pt'
@@ -241,6 +252,7 @@ export interface FileRouteTypes {
     | '/facebook-video-downloader'
     | '/id'
     | '/instagram-downloader'
+    | '/partners'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pt'
@@ -263,6 +275,7 @@ export interface RootRouteChildren {
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
   IdRoute: typeof IdRoute
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
+  PartnersRoute: typeof PartnersRoute
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
   PinterestDownloaderRoute: typeof PinterestDownloaderRoute
   PtRoute: typeof PtRoute
@@ -345,6 +358,13 @@ declare module '@tanstack/react-router' {
       path: '/photo-downloader'
       fullPath: '/photo-downloader'
       preLoaderRoute: typeof PhotoDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/instagram-downloader': {
@@ -433,6 +453,7 @@ const rootRouteChildren: RootRouteChildren = {
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
   IdRoute: IdRoute,
   InstagramDownloaderRoute: InstagramDownloaderRoute,
+  PartnersRoute: PartnersRoute,
   PhotoDownloaderRoute: PhotoDownloaderRoute,
   PinterestDownloaderRoute: PinterestDownloaderRoute,
   PtRoute: PtRoute,

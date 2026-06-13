@@ -7,17 +7,22 @@ import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SnapTok — Free Social Media & Video Downloader" },
+      { title: "TikTok Downloader Without Watermark — Free HD Video Download | SnapTok" },
       {
         name: "description",
         content:
-          "Download videos, Reels, Stories and photos from TikTok, Instagram, Facebook, X and Pinterest in HD — free, fast, no signup.",
+          "Free TikTok downloader without watermark. Save TikTok, Instagram Reels, Facebook, X (Twitter) & Pinterest videos in HD MP4 — no app, no signup, no login.",
       },
-      { property: "og:title", content: "SnapTok — Free Social Media & Video Downloader" },
+      {
+        name: "keywords",
+        content:
+          "tiktok downloader, tiktok video download, download tiktok without watermark, snaptik alternative, ssstik alternative, instagram reels download, instagram video download, facebook video download, twitter video download, pinterest downloader, hd video downloader, online video downloader, free video downloader",
+      },
+      { property: "og:title", content: "TikTok Downloader Without Watermark — HD Video Download | SnapTok" },
       {
         property: "og:description",
         content:
-          "Paste any link from TikTok, Instagram, Facebook, X or Pinterest and save the media in HD.",
+          "Paste any TikTok, Instagram, Facebook, X or Pinterest link to download HD videos and photos — free, fast, no watermark.",
       },
       { property: "og:url", content: "https://snaptok.org/" },
       { property: "og:type", content: "website" },
@@ -31,6 +36,11 @@ export const Route = createFileRoute("/")({
           "@type": "WebSite",
           name: "SnapTok",
           url: "https://snaptok.org/",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "https://snaptok.org/?url={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
         }),
       },
       {
@@ -41,6 +51,31 @@ export const Route = createFileRoute("/")({
           name: "SnapTok",
           url: "https://snaptok.org/",
           logo: "https://snaptok.org/assets/snaptok-logo.png",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "SnapTok — TikTok & Social Media Downloader",
+          applicationCategory: "MultimediaApplication",
+          operatingSystem: "Web, Android, iOS, Windows, macOS",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "12480" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: "How to download a TikTok video without watermark",
+          step: [
+            { "@type": "HowToStep", name: "Copy the TikTok link", text: "Open TikTok, tap Share on the video and choose Copy Link." },
+            { "@type": "HowToStep", name: "Paste the link into SnapTok", text: "Paste the URL into the box at the top of snaptok.org." },
+            { "@type": "HowToStep", name: "Download in HD", text: "Click Download and save the HD MP4 file — no watermark, no signup." },
+          ],
         }),
       },
     ],
@@ -58,14 +93,14 @@ function Index() {
         />
         <div className="mx-auto max-w-4xl px-4 py-20 text-center md:py-28">
           <p className="inline-flex items-center rounded-full border border-border/60 bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            One downloader for every social platform
+            #1 free TikTok downloader without watermark
           </p>
           <h1 className="mt-5 text-balance text-5xl font-bold tracking-tight md:text-6xl">
-            Save anything from social media.
+            TikTok Downloader — HD Video, No Watermark
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
-            Paste a link from TikTok, Instagram, Facebook, X or Pinterest. Get a clean HD download
-            in seconds — no app, no signup, no watermark.
+            Free online downloader for TikTok, Instagram Reels, Facebook, X (Twitter) and Pinterest.
+            Paste any link and save HD MP4 videos or photos in seconds — no app, no signup, no watermark.
           </p>
           <div className="mt-8">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />

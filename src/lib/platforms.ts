@@ -33,10 +33,10 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "TikTok Downloader",
     shortName: "TikTok",
     tagline: "Download TikTok videos in HD — no watermark, no app, free.",
-    title: "TikTok Downloader — HD, No Watermark | SnapTok",
-    ogTitle: "TikTok Downloader — HD, No Watermark",
+    title: "TikTok Downloader Without Watermark — Download TikTok Video HD MP4 | SnapTok",
+    ogTitle: "TikTok Downloader Without Watermark — HD MP4 Free",
     description:
-      "Free online TikTok downloader. Paste any TikTok URL and save videos in HD MP4 or extract MP3 audio — fast, watermark-free, no signup.",
+      "Free TikTok downloader without watermark. Download TikTok videos in HD MP4 or convert to MP3. Best snaptik & ssstik alternative — no app, no signup, no login.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
     features: [
       { title: "HD, no watermark", body: "Save TikTok videos in original HD MP4 quality without the TikTok logo." },
@@ -63,10 +63,10 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Instagram Downloader",
     shortName: "Instagram",
     tagline: "Download Instagram videos, Reels, photos and IGTV in HD.",
-    title: "Instagram Downloader — Reels, Videos & Photos | SnapTok",
-    ogTitle: "Instagram Downloader — Reels & Photos",
+    title: "Instagram Video Downloader — Download Reels, IGTV & Photos HD | SnapTok",
+    ogTitle: "Instagram Video Downloader — Reels, IGTV & Photos",
     description:
-      "Free Instagram downloader for videos, Reels, IGTV and photos. Paste any Instagram URL and save in original HD quality — no login required.",
+      "Free Instagram video download — save Reels, IGTV, posts and photos in HD. Paste any Instagram URL, no login, no app — works on iPhone, Android & PC.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
     features: [
       { title: "Reels, posts & IGTV", body: "Save any public Instagram video — Reels, feed posts or IGTV — in HD." },
@@ -93,9 +93,9 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Facebook Video Downloader",
     shortName: "Facebook",
     tagline: "Download Facebook videos and Reels in HD or SD quality.",
-    title: "Facebook Video Downloader — Save FB Videos in HD | SnapTok",
+    title: "Facebook Video Downloader — Download FB Videos & Reels HD MP4 | SnapTok",
     description:
-      "Download Facebook videos, Reels and watch clips in HD or SD. Paste any public Facebook video URL and save the MP4 to your device.",
+      "Free Facebook video downloader. Save Facebook videos, Reels and Watch clips as HD or SD MP4 — paste any public FB video URL, no login, works on mobile & PC.",
     urlExample: "https://www.facebook.com/watch/?v=1234567890",
     features: [
       { title: "HD & SD options", body: "Choose between HD MP4 and a smaller SD file depending on your connection." },
@@ -122,9 +122,9 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "X (Twitter) Video Downloader",
     shortName: "X / Twitter",
     tagline: "Download videos and GIFs from X (formerly Twitter) in seconds.",
-    title: "X (Twitter) Video Downloader — HD MP4 | SnapTok",
+    title: "Twitter Video Downloader — Download X (Twitter) Videos & GIFs HD MP4 | SnapTok",
     description:
-      "Free X / Twitter video downloader. Paste any tweet URL to save videos and GIFs as HD MP4 — no signup, works on any device.",
+      "Free Twitter video download — save X (Twitter) videos and GIFs in HD MP4. Paste any tweet URL, no signup, works on iPhone, Android, Mac & Windows.",
     urlExample: "https://x.com/username/status/1234567890",
     features: [
       { title: "Videos & GIFs", body: "Save both native tweet videos and GIFs as MP4 files." },
@@ -151,10 +151,10 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Pinterest Downloader",
     shortName: "Pinterest",
     tagline: "Download Pinterest videos, Idea Pins and images in full quality.",
-    title: "Pinterest Downloader — Save Pins, Videos & Idea Pins | SnapTok",
-    ogTitle: "Pinterest Downloader — Pins & Idea Pins",
+    title: "Pinterest Video Downloader — Save Pins, Idea Pins & Images HD | SnapTok",
+    ogTitle: "Pinterest Downloader — Videos, Pins & Images",
     description:
-      "Save Pinterest videos, Idea Pins and pin images in original quality. Paste any Pinterest URL — no login, no Pinterest app needed.",
+      "Free Pinterest video downloader and image saver. Download Pinterest videos, Idea Pins and full-resolution photos — no login, no app, works in any browser.",
     urlExample: "https://www.pinterest.com/pin/1234567890/",
     features: [
       { title: "Pins & Idea Pins", body: "Download both classic video pins and multi-page Idea Pins." },
@@ -181,10 +181,10 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Reels Downloader",
     shortName: "Reels",
     tagline: "Download Instagram & Facebook Reels in HD MP4.",
-    title: "Reels Downloader — Instagram & Facebook Reels | SnapTok",
-    ogTitle: "Reels Downloader — Instagram & Facebook",
+    title: "Reels Downloader — Download Instagram & Facebook Reels Video HD MP4 | SnapTok",
+    ogTitle: "Reels Downloader — Instagram & Facebook Reels HD",
     description:
-      "Free Reels downloader for Instagram and Facebook. Paste any public Reel URL to save it as HD MP4 — no signup, works on any device.",
+      "Free Reels downloader — download Instagram Reels and Facebook Reels in HD MP4. Paste any Reel URL, save video or MP3 audio. No signup, no watermark.",
     urlExample: "https://www.instagram.com/reel/AbCdEfGhIj/",
     features: [
       { title: "Instagram & Facebook", body: "One tool for both Instagram Reels and Facebook Reels." },
@@ -211,9 +211,9 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Story Downloader",
     shortName: "Stories",
     tagline: "Download Instagram and Facebook Stories anonymously.",
-    title: "Story Downloader — Instagram & FB Stories | SnapTok",
+    title: "Story Downloader — Download Instagram & Facebook Stories Anonymously | SnapTok",
     description:
-      "Anonymous Story downloader for Instagram and Facebook. Paste a public profile or Story URL to save Stories and Highlights as MP4 or JPG.",
+      "Anonymous Instagram Story downloader and Facebook Story saver. Download Stories and Highlights as MP4 or JPG — no login, the owner never sees you viewed.",
     urlExample: "https://www.instagram.com/stories/username/",
     features: [
       { title: "Anonymous viewing", body: "Save Stories without the account owner seeing you in the viewer list." },
@@ -240,10 +240,10 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Photo Downloader",
     shortName: "Photos",
     tagline: "Download photos from Instagram, Pinterest, Facebook and X.",
-    title: "Photo Downloader — Instagram, Pinterest & More | SnapTok",
-    ogTitle: "Photo Downloader — IG, Pinterest, FB & X",
+    title: "Photo Downloader — Save Instagram, Pinterest, Facebook & Twitter Images HD | SnapTok",
+    ogTitle: "Photo Downloader — Instagram, Pinterest, FB & X",
     description:
-      "Universal photo downloader for Instagram, Pinterest, Facebook and X. Paste any public post URL and save images at full resolution.",
+      "Free photo downloader for Instagram, Pinterest, Facebook and X (Twitter). Save full-resolution images and carousels in JPG or PNG — no login, no app.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
     features: [
       { title: "Multi-platform", body: "One tool for Instagram, Pinterest, Facebook and X / Twitter photos." },

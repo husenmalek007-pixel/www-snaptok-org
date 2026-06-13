@@ -112,6 +112,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         defer: true,
       },
       {
+        children: `(adsbygoogle = window.adsbygoogle || []).push({ google_ad_client: "${ADSENSE_CLIENT}", enable_page_level_ads: true, overlays: { bottom: true } });
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'visible') {
+    try { (adsbygoogle = window.adsbygoogle || []).push({ google_ad_client: "${ADSENSE_CLIENT}", enable_page_level_ads: true }); } catch(e){}
+  }
+});`,
+      },
+      {
         src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
         async: true,
       },

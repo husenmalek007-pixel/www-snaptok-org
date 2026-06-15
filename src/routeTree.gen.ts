@@ -24,6 +24,7 @@ import { Route as IdRouteImport } from './routes/id'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
 import { Route as EsRouteImport } from './routes/es'
 import { Route as BulkVideoDownloaderRouteImport } from './routes/bulk-video-downloader'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -104,29 +105,35 @@ const BulkVideoDownloaderRoute = BulkVideoDownloaderRouteImport.update({
   path: '/bulk-video-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => BlogRoute,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
 } as any)
 const BlogCategorySlugRoute = BlogCategorySlugRouteImport.update({
-  id: '/blog/category/$slug',
-  path: '/blog/category/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => BlogRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRouteWithChildren
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -170,6 +177,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blog': typeof BlogRouteWithChildren
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -193,6 +201,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/blog'
     | '/bulk-video-downloader'
     | '/es'
     | '/facebook-video-downloader'
@@ -235,6 +244,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/blog'
     | '/bulk-video-downloader'
     | '/es'
     | '/facebook-video-downloader'
@@ -257,6 +267,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlogRoute: typeof BlogRouteWithChildren
   BulkVideoDownloaderRoute: typeof BulkVideoDownloaderRoute
   EsRoute: typeof EsRoute
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
@@ -272,9 +283,6 @@ export interface RootRouteChildren {
   TiktokStoryDownloaderRoute: typeof TiktokStoryDownloaderRoute
   TiktokToMp3Route: typeof TiktokToMp3Route
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
-  BlogSlugRoute: typeof BlogSlugRoute
-  BlogIndexRoute: typeof BlogIndexRoute
-  BlogCategorySlugRoute: typeof BlogCategorySlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -384,6 +392,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BulkVideoDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -393,30 +408,45 @@ declare module '@tanstack/react-router' {
     }
     '/blog/': {
       id: '/blog/'
-      path: '/blog'
+      path: '/'
       fullPath: '/blog/'
       preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof BlogRoute
     }
     '/blog/$slug': {
       id: '/blog/$slug'
-      path: '/blog/$slug'
+      path: '/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof BlogRoute
     }
     '/blog/category/$slug': {
       id: '/blog/category/$slug'
-      path: '/blog/category/$slug'
+      path: '/category/$slug'
       fullPath: '/blog/category/$slug'
       preLoaderRoute: typeof BlogCategorySlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof BlogRoute
     }
   }
 }
 
+interface BlogRouteChildren {
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  BlogCategorySlugRoute: typeof BlogCategorySlugRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  BlogCategorySlugRoute: BlogCategorySlugRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlogRoute: BlogRouteWithChildren,
   BulkVideoDownloaderRoute: BulkVideoDownloaderRoute,
   EsRoute: EsRoute,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
@@ -432,9 +462,6 @@ const rootRouteChildren: RootRouteChildren = {
   TiktokStoryDownloaderRoute: TiktokStoryDownloaderRoute,
   TiktokToMp3Route: TiktokToMp3Route,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
-  BlogSlugRoute: BlogSlugRoute,
-  BlogIndexRoute: BlogIndexRoute,
-  BlogCategorySlugRoute: BlogCategorySlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

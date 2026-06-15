@@ -112,10 +112,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         defer: true,
       },
       {
-        children: `(adsbygoogle = window.adsbygoogle || []).push({ google_ad_client: "${ADSENSE_CLIENT}", enable_page_level_ads: true, overlays: { bottom: true } });
-`,
-      },
-      {
         src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
         async: true,
       },

@@ -2,9 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 const BASE_URL = "https://snaptok.org";
+const STATIC_LASTMOD = "2026-06-15";
 
 interface SitemapEntry {
   path: string;
+  lastmod?: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
 }
@@ -14,34 +16,34 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/tiktok-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/instagram-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/facebook-video-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/twitter-video-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/pinterest-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/reels-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/story-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/photo-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/tiktok-to-mp3", changefreq: "weekly", priority: "0.9" },
-          { path: "/tiktok-story-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/bulk-video-downloader", changefreq: "weekly", priority: "0.9" },
-          { path: "/es", changefreq: "weekly", priority: "0.8" },
-          { path: "/id", changefreq: "weekly", priority: "0.8" },
-          { path: "/pt", changefreq: "weekly", priority: "0.8" },
-          { path: "/blog", changefreq: "daily", priority: "0.8" },
+          { path: "/", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "1.0" },
+          { path: "/tiktok-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/instagram-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/facebook-video-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/twitter-video-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/pinterest-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/reels-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/story-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/photo-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/tiktok-to-mp3", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/tiktok-story-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/bulk-video-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/es", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
+          { path: "/id", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
+          { path: "/pt", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
+          { path: "/blog", lastmod: STATIC_LASTMOD, changefreq: "daily", priority: "0.8" },
         ];
 
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { data } = await supabaseAdmin
             .from("blog_posts")
-            .select("slug")
+            .select("slug,published_at")
             .eq("status", "published")
             .order("published_at", { ascending: false })
             .limit(500);
           for (const row of data ?? []) {
-            entries.push({ path: `/blog/${row.slug}`, changefreq: "monthly", priority: "0.7" });
+            entries.push({ path: `/blog/${row.slug}`, lastmod: row.published_at?.slice(0, 10), changefreq: "monthly", priority: "0.7" });
           }
         } catch {
           // sitemap stays valid even if DB read fails
@@ -51,6 +53,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
+            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,

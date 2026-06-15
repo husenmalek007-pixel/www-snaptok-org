@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { listPublishedPosts, type BlogPostSummary } from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 
-export const Route = createFileRoute("/blog")({
+export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
       { title: "Blog — SnapTok | Guides for downloading TikTok, Reels & more" },

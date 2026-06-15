@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         defer: true,
       },
       {
-        children: `(adsbygoogle = window.adsbygoogle || []).push({ google_ad_client: "${ADSENSE_CLIENT}", enable_page_level_ads: true, overlays: { bottom: true } });
+        children: `if (!window.__SNAPTOK_ADSENSE_PAGE_LEVEL__) { window.__SNAPTOK_ADSENSE_PAGE_LEVEL__ = true; (adsbygoogle = window.adsbygoogle || []).push({ google_ad_client: "${ADSENSE_CLIENT}", enable_page_level_ads: true, overlays: { bottom: true } }); }
 `,
       },
       {

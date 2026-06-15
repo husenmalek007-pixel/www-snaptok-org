@@ -23,9 +23,16 @@ export const Route = createFileRoute("/blog/$slug")({
       return { meta: [{ title: "Post not found — SnapTok" }] };
     }
     const url = `https://snaptok.org/blog/${post.slug}`;
+    const SUFFIX = " — SnapTok";
+    const metaTitle =
+      post.title.length + SUFFIX.length <= 70
+        ? `${post.title}${SUFFIX}`
+        : post.title.length <= 70
+          ? post.title
+          : `${post.title.slice(0, 67).trimEnd()}…`;
     return {
       meta: [
-        { title: `${post.title} — SnapTok` },
+        { title: metaTitle },
         { name: "description", content: post.excerpt ?? post.title },
         { property: "og:title", content: post.title },
         { property: "og:description", content: post.excerpt ?? post.title },

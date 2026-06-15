@@ -96,7 +96,7 @@ function Index() {
             #1 free TikTok downloader without watermark
           </p>
           <h1 className="mt-5 text-balance text-5xl font-bold tracking-tight md:text-6xl">
-            TikTok Downloader — HD Video, No Watermark
+            Instagram & TikTok Downloader — HD Video, No Watermark
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
             Free online downloader for TikTok, Instagram Reels, Facebook, X (Twitter) and Pinterest.

@@ -7,7 +7,7 @@ import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TikTok Downloader Without Watermark — Free HD Video Download | SnapTok" },
+      { title: "TikTok Downloader Without Watermark | SnapTok" },
       {
         name: "description",
         content:

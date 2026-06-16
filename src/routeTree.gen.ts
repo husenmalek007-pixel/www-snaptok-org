@@ -19,6 +19,7 @@ import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ReelsDownloaderRouteImport } from './routes/reels-downloader'
 import { Route as PtRouteImport } from './routes/pt'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-downloader'
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
@@ -84,6 +85,11 @@ const ReelsDownloaderRoute = ReelsDownloaderRouteImport.update({
 const PtRoute = PtRouteImport.update({
   id: '/pt',
   path: '/pt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PinterestDownloaderRoute = PinterestDownloaderRouteImport.update({
@@ -175,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
+  '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
+  '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
+  '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
     | '/instagram-downloader'
     | '/photo-downloader'
     | '/pinterest-downloader'
+    | '/privacy'
     | '/pt'
     | '/reels-downloader'
     | '/sitemap.xml'
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/instagram-downloader'
     | '/photo-downloader'
     | '/pinterest-downloader'
+    | '/privacy'
     | '/pt'
     | '/reels-downloader'
     | '/sitemap.xml'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/instagram-downloader'
     | '/photo-downloader'
     | '/pinterest-downloader'
+    | '/privacy'
     | '/pt'
     | '/reels-downloader'
     | '/sitemap.xml'
@@ -339,6 +351,7 @@ export interface RootRouteChildren {
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
   PinterestDownloaderRoute: typeof PinterestDownloaderRoute
+  PrivacyRoute: typeof PrivacyRoute
   PtRoute: typeof PtRoute
   ReelsDownloaderRoute: typeof ReelsDownloaderRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -421,6 +434,13 @@ declare module '@tanstack/react-router' {
       path: '/pt'
       fullPath: '/pt'
       preLoaderRoute: typeof PtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pinterest-downloader': {
@@ -558,6 +578,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstagramDownloaderRoute: InstagramDownloaderRoute,
   PhotoDownloaderRoute: PhotoDownloaderRoute,
   PinterestDownloaderRoute: PinterestDownloaderRoute,
+  PrivacyRoute: PrivacyRoute,
   PtRoute: PtRoute,
   ReelsDownloaderRoute: ReelsDownloaderRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

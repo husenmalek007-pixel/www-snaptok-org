@@ -49,7 +49,7 @@ export function SiteFooter() {
               <Link to="/blog" className="hover:text-foreground">Blog</Link>
             </li>
             <li>
-              <a href="/privacy.html" className="hover:text-foreground">Privacy</a>
+              <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
             </li>
             <li>
               <Link to="/terms" className="hover:text-foreground">Terms</Link>

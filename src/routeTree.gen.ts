@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TwitterVideoDownloaderRouteImport } from './routes/twitter-video-downloader'
 import { Route as TiktokToMp3RouteImport } from './routes/tiktok-to-mp3'
 import { Route as TiktokStoryDownloaderRouteImport } from './routes/tiktok-story-downloader'
+import { Route as TiktokDownloaderChromeExtensionRouteImport } from './routes/tiktok-downloader-chrome-extension'
 import { Route as TiktokDownloaderRouteImport } from './routes/tiktok-downloader'
 import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -21,8 +22,10 @@ import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-down
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
 import { Route as IdRouteImport } from './routes/id'
+import { Route as FreeTiktokDownloaderMp4RouteImport } from './routes/free-tiktok-downloader-mp4'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
 import { Route as EsRouteImport } from './routes/es'
+import { Route as DmcaRouteImport } from './routes/dmca'
 import { Route as BulkVideoDownloaderRouteImport } from './routes/bulk-video-downloader'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
@@ -45,6 +48,12 @@ const TiktokStoryDownloaderRoute = TiktokStoryDownloaderRouteImport.update({
   path: '/tiktok-story-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TiktokDownloaderChromeExtensionRoute =
+  TiktokDownloaderChromeExtensionRouteImport.update({
+    id: '/tiktok-downloader-chrome-extension',
+    path: '/tiktok-downloader-chrome-extension',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TiktokDownloaderRoute = TiktokDownloaderRouteImport.update({
   id: '/tiktok-downloader',
   path: '/tiktok-downloader',
@@ -90,6 +99,11 @@ const IdRoute = IdRouteImport.update({
   path: '/id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FreeTiktokDownloaderMp4Route = FreeTiktokDownloaderMp4RouteImport.update({
+  id: '/free-tiktok-downloader-mp4',
+  path: '/free-tiktok-downloader-mp4',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FacebookVideoDownloaderRoute = FacebookVideoDownloaderRouteImport.update({
   id: '/facebook-video-downloader',
   path: '/facebook-video-downloader',
@@ -98,6 +112,11 @@ const FacebookVideoDownloaderRoute = FacebookVideoDownloaderRouteImport.update({
 const EsRoute = EsRouteImport.update({
   id: '/es',
   path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DmcaRoute = DmcaRouteImport.update({
+  id: '/dmca',
+  path: '/dmca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BulkVideoDownloaderRoute = BulkVideoDownloaderRouteImport.update({
@@ -135,8 +154,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
+  '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
+  '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
@@ -146,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
+  '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
@@ -156,8 +178,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
+  '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
+  '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
@@ -167,6 +191,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
+  '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
@@ -179,8 +204,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
+  '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
+  '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
@@ -190,6 +217,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
+  '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
@@ -203,8 +231,10 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/bulk-video-downloader'
+    | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
+    | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
     | '/photo-downloader'
@@ -214,6 +244,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
+    | '/tiktok-downloader-chrome-extension'
     | '/tiktok-story-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
@@ -224,8 +255,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bulk-video-downloader'
+    | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
+    | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
     | '/photo-downloader'
@@ -235,6 +268,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
+    | '/tiktok-downloader-chrome-extension'
     | '/tiktok-story-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
@@ -246,8 +280,10 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/bulk-video-downloader'
+    | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
+    | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
     | '/photo-downloader'
@@ -257,6 +293,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story-downloader'
     | '/tiktok-downloader'
+    | '/tiktok-downloader-chrome-extension'
     | '/tiktok-story-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
@@ -269,8 +306,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRoute: typeof BlogRouteWithChildren
   BulkVideoDownloaderRoute: typeof BulkVideoDownloaderRoute
+  DmcaRoute: typeof DmcaRoute
   EsRoute: typeof EsRoute
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
+  FreeTiktokDownloaderMp4Route: typeof FreeTiktokDownloaderMp4Route
   IdRoute: typeof IdRoute
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
@@ -280,6 +319,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TiktokDownloaderRoute: typeof TiktokDownloaderRoute
+  TiktokDownloaderChromeExtensionRoute: typeof TiktokDownloaderChromeExtensionRoute
   TiktokStoryDownloaderRoute: typeof TiktokStoryDownloaderRoute
   TiktokToMp3Route: typeof TiktokToMp3Route
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
@@ -306,6 +346,13 @@ declare module '@tanstack/react-router' {
       path: '/tiktok-story-downloader'
       fullPath: '/tiktok-story-downloader'
       preLoaderRoute: typeof TiktokStoryDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiktok-downloader-chrome-extension': {
+      id: '/tiktok-downloader-chrome-extension'
+      path: '/tiktok-downloader-chrome-extension'
+      fullPath: '/tiktok-downloader-chrome-extension'
+      preLoaderRoute: typeof TiktokDownloaderChromeExtensionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tiktok-downloader': {
@@ -371,6 +418,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/free-tiktok-downloader-mp4': {
+      id: '/free-tiktok-downloader-mp4'
+      path: '/free-tiktok-downloader-mp4'
+      fullPath: '/free-tiktok-downloader-mp4'
+      preLoaderRoute: typeof FreeTiktokDownloaderMp4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/facebook-video-downloader': {
       id: '/facebook-video-downloader'
       path: '/facebook-video-downloader'
@@ -383,6 +437,13 @@ declare module '@tanstack/react-router' {
       path: '/es'
       fullPath: '/es'
       preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dmca': {
+      id: '/dmca'
+      path: '/dmca'
+      fullPath: '/dmca'
+      preLoaderRoute: typeof DmcaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bulk-video-downloader': {
@@ -448,8 +509,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRoute: BlogRouteWithChildren,
   BulkVideoDownloaderRoute: BulkVideoDownloaderRoute,
+  DmcaRoute: DmcaRoute,
   EsRoute: EsRoute,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
+  FreeTiktokDownloaderMp4Route: FreeTiktokDownloaderMp4Route,
   IdRoute: IdRoute,
   InstagramDownloaderRoute: InstagramDownloaderRoute,
   PhotoDownloaderRoute: PhotoDownloaderRoute,
@@ -459,6 +522,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryDownloaderRoute: StoryDownloaderRoute,
   TiktokDownloaderRoute: TiktokDownloaderRoute,
+  TiktokDownloaderChromeExtensionRoute: TiktokDownloaderChromeExtensionRoute,
   TiktokStoryDownloaderRoute: TiktokStoryDownloaderRoute,
   TiktokToMp3Route: TiktokToMp3Route,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
@@ -466,13 +530,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

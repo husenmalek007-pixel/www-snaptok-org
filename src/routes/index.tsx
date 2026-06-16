@@ -142,6 +142,13 @@ export const Route = createFileRoute("/")({
           description: "Free online downloader for TikTok, Instagram, Facebook, X and Pinterest in HD MP4 without watermark.",
           brand: { "@type": "Brand", name: "SnapTok" },
           image: "https://snaptok.org/assets/snaptok-logo.png",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url: "https://snaptok.org/",
+          },
         }),
       },
       {

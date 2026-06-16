@@ -48,10 +48,18 @@ export function SiteFooter() {
             <li>
               <Link to="/blog" className="hover:text-foreground">Blog</Link>
             </li>
-            <li>Privacy</li>
-            <li>Terms</li>
-            <li>DMCA</li>
-            <li>Contact</li>
+            <li>
+              <a href="/privacy.html" className="hover:text-foreground">Privacy</a>
+            </li>
+            <li>
+              <Link to="/terms" className="hover:text-foreground">Terms</Link>
+            </li>
+            <li>
+              <Link to="/dmca" className="hover:text-foreground">DMCA</Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-foreground">Contact</Link>
+            </li>
           </ul>
         </div>
       </div>

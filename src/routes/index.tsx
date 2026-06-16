@@ -62,24 +62,6 @@ export const Route = createFileRoute("/")({
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Web, Android, iOS, Windows, macOS",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "12480" },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "HowTo",
-          name: "How to download a TikTok video without watermark",
-          description: "Step-by-step guide to save any TikTok video as an HD MP4 file without the watermark using SnapTok — free and online.",
-          totalTime: "PT30S",
-          tool: [{ "@type": "HowToTool", name: "Any web browser" }],
-          supply: [{ "@type": "HowToSupply", name: "TikTok video URL" }],
-          step: [
-            { "@type": "HowToStep", position: 1, name: "Copy the TikTok link", text: "Open TikTok, tap Share on the video and choose Copy Link.", url: "https://snaptok.org/#step1" },
-            { "@type": "HowToStep", position: 2, name: "Paste the link into SnapTok", text: "Paste the URL into the box at the top of snaptok.org.", url: "https://snaptok.org/#step2" },
-            { "@type": "HowToStep", position: 3, name: "Download in HD", text: "Click Download and save the HD MP4 file — no watermark, no signup.", url: "https://snaptok.org/#step3" },
-          ],
         }),
       },
       {

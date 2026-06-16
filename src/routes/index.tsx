@@ -142,27 +142,6 @@ export const Route = createFileRoute("/")({
           description: "Free online downloader for TikTok, Instagram, Facebook, X and Pinterest in HD MP4 without watermark.",
           brand: { "@type": "Brand", name: "SnapTok" },
           image: "https://snaptok.org/assets/snaptok-logo.png",
-          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: "12480", bestRating: "5", worstRating: "1" },
-          review: [
-            {
-              "@type": "Review",
-              reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-              author: { "@type": "Person", name: "Ayesha K." },
-              reviewBody: "Best TikTok downloader I've used — clean MP4, no watermark, works on my phone.",
-            },
-            {
-              "@type": "Review",
-              reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-              author: { "@type": "Person", name: "Daniel M." },
-              reviewBody: "Fast and free. Paste the link, download HD — exactly what I wanted.",
-            },
-            {
-              "@type": "Review",
-              reviewRating: { "@type": "Rating", ratingValue: "4", bestRating: "5" },
-              author: { "@type": "Person", name: "Priya S." },
-              reviewBody: "Works for Instagram Reels and Facebook too. No signup needed.",
-            },
-          ],
         }),
       },
       {

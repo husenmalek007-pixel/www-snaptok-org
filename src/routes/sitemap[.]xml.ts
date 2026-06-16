@@ -38,6 +38,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/terms", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
           { path: "/contact", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.4" },
           { path: "/privacy", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
+          { path: "/about", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
         ];
 
         try {

@@ -7,11 +7,11 @@ import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TikTok Downloader Without Watermark | SnapTok" },
+      { title: "SnapTok — Free HD Video Downloader for TikTok, Reels & More" },
       {
         name: "description",
         content:
-          "Free TikTok downloader without watermark. Save TikTok, Instagram Reels, Facebook, X (Twitter) & Pinterest videos in HD MP4 — no app, no signup, no login.",
+          "Free HD video downloader for TikTok, Instagram Reels, Facebook, X & Pinterest. No watermark, no app, no signup — paste a link and save in MP4.",
       },
       {
         name: "keywords",

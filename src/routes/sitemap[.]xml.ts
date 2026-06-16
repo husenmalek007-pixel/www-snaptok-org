@@ -35,6 +35,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/free-tiktok-downloader-mp4", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-downloader-chrome-extension", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
           { path: "/dmca", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
+          { path: "/terms", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
+          { path: "/contact", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.4" },
         ];
 
         try {

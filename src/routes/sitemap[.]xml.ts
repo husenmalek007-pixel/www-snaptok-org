@@ -51,6 +51,29 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (const row of data ?? []) {
             entries.push({ path: `/blog/${row.slug}`, lastmod: row.published_at?.slice(0, 10), changefreq: "monthly", priority: "0.7" });
           }
+
+          const { data: catRows } = await supabaseAdmin
+            .from("blog_posts")
+            .select("category,published_at")
+            .eq("status", "published")
+            .not("category", "is", null);
+          const catMap = new Map<string, string>();
+          for (const row of catRows ?? []) {
+            const name = (row as { category: string | null }).category;
+            if (!name) continue;
+            const slug = name
+              .toLowerCase()
+              .replace(/&/g, "and")
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/(^-|-$)/g, "");
+            if (!slug) continue;
+            const lastmod = (row as { published_at: string | null }).published_at?.slice(0, 10) ?? STATIC_LASTMOD;
+            const prev = catMap.get(slug);
+            if (!prev || lastmod > prev) catMap.set(slug, lastmod);
+          }
+          for (const [slug, lastmod] of catMap) {
+            entries.push({ path: `/blog/category/${slug}`, lastmod, changefreq: "weekly", priority: "0.6" });
+          }
         } catch {
           // sitemap stays valid even if DB read fails
         }

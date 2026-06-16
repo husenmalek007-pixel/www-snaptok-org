@@ -58,26 +58,11 @@ export function platformHead(p: PlatformConfig) {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "HowTo",
-          name: `How to download ${p.brand} videos with SnapTok`,
-          step: p.steps.map((s, i) => ({
-            "@type": "HowToStep",
-            position: i + 1,
-            name: s.title,
-            text: s.body,
-          })),
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           name: p.name,
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Web, Android, iOS, Windows, macOS",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "5240" },
         }),
       },
     ],

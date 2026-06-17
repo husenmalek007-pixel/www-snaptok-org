@@ -17,6 +17,7 @@ import { Route as TiktokDownloaderRouteImport } from './routes/tiktok-downloader
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SeoToolsRouteImport } from './routes/seo-tools'
 import { Route as ReelsDownloaderRouteImport } from './routes/reels-downloader'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -76,6 +77,11 @@ const StoryDownloaderRoute = StoryDownloaderRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoToolsRoute = SeoToolsRouteImport.update({
+  id: '/seo-tools',
+  path: '/seo-tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReelsDownloaderRoute = ReelsDownloaderRouteImport.update({
@@ -191,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
@@ -219,6 +226,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
@@ -249,6 +257,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
@@ -280,6 +289,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/pt'
     | '/reels-downloader'
+    | '/seo-tools'
     | '/sitemap.xml'
     | '/story-downloader'
     | '/terms'
@@ -308,6 +318,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/pt'
     | '/reels-downloader'
+    | '/seo-tools'
     | '/sitemap.xml'
     | '/story-downloader'
     | '/terms'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/pt'
     | '/reels-downloader'
+    | '/seo-tools'
     | '/sitemap.xml'
     | '/story-downloader'
     | '/terms'
@@ -367,6 +379,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   PtRoute: typeof PtRoute
   ReelsDownloaderRoute: typeof ReelsDownloaderRoute
+  SeoToolsRoute: typeof SeoToolsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TermsRoute: typeof TermsRoute
@@ -433,6 +446,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-tools': {
+      id: '/seo-tools'
+      path: '/seo-tools'
+      fullPath: '/seo-tools'
+      preLoaderRoute: typeof SeoToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reels-downloader': {
@@ -602,6 +622,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   PtRoute: PtRoute,
   ReelsDownloaderRoute: ReelsDownloaderRoute,
+  SeoToolsRoute: SeoToolsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryDownloaderRoute: StoryDownloaderRoute,
   TermsRoute: TermsRoute,
@@ -614,13 +635,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -17,6 +17,25 @@ export function SiteFooter() {
           <p className="mt-2 text-sm text-muted-foreground">
             Free social media downloader for TikTok, Instagram, Facebook, X and more.
           </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Powered by{" "}
+            <a
+              href="https://snaptok.org"
+              rel="dofollow"
+              className="font-medium text-foreground hover:text-primary"
+            >
+              Snaptok
+            </a>
+            {" "}— the{" "}
+            <a
+              href="https://snaptok.org"
+              rel="dofollow"
+              className="hover:text-foreground"
+            >
+              Snaptok Tech Platform
+            </a>
+            .
+          </p>
         </div>
         <div>
           <p className="text-sm font-medium">Downloaders</p>
@@ -79,7 +98,15 @@ export function SiteFooter() {
         </ul>
       </div>
       <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} SnapTok. Not affiliated with TikTok, Meta, X or Pinterest.
+        © {new Date().getFullYear()} SnapTok. Not affiliated with TikTok, Meta, X or Pinterest.{" "}
+        <a
+          href="https://snaptok.org"
+          rel="dofollow"
+          className="underline-offset-4 hover:text-foreground hover:underline"
+        >
+          Visit Snaptok
+        </a>
+        .
       </div>
     </footer>
   );

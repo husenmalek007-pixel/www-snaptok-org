@@ -7,6 +7,7 @@ import {
   type BlogPostSummary,
 } from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
+import { linkifySnaptok } from "@/lib/linkify-snaptok";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -135,7 +136,25 @@ function BlogPost() {
         )}
       </header>
       <div className="prose prose-neutral dark:prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-a:text-primary">
-        <ReactMarkdown>{post.content_md}</ReactMarkdown>
+        <ReactMarkdown
+          components={{
+            a: ({ href, children, ...rest }) => {
+              const isSnaptok =
+                typeof href === "string" && /(^|\/\/)snaptok\.org/i.test(href);
+              return (
+                <a
+                  href={href}
+                  {...rest}
+                  {...(isSnaptok ? { rel: "dofollow" } : {})}
+                >
+                  {children}
+                </a>
+              );
+            },
+          }}
+        >
+          {linkifySnaptok(post.content_md)}
+        </ReactMarkdown>
       </div>
 
       <div className="mt-10">

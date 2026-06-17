@@ -37,6 +37,14 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <a
+            href="https://snaptok.org"
+            rel="dofollow"
+            className="ml-2 rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            title="Snaptok Tech Platform"
+          >
+            Visit Snaptok
+          </a>
         </nav>
       </div>
     </header>

@@ -135,6 +135,16 @@ function BlogPost() {
           </p>
         )}
       </header>
+      {post.cover_url && (
+        <img
+          src={post.cover_url}
+          alt={post.title}
+          width={1536}
+          height={896}
+          loading="eager"
+          className="mt-8 aspect-[16/9] w-full rounded-xl border border-border/60 object-cover"
+        />
+      )}
       <div className="prose prose-neutral dark:prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-a:text-primary">
         <ReactMarkdown
           components={{

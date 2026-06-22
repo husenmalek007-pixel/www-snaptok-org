@@ -120,6 +120,13 @@ export const PLATFORMS: PlatformConfig[] = [
       "fastdl.app",
       "fastdl alternative",
       "instagram to mp4",
+      "instagram story viewer",
+      "anonymous instagram story viewer",
+      "ig story viewer",
+      "instagram reels",
+      "reels downloader",
+      "download reels",
+      "instagram photos and igtv in hd",
     ],
     features: [
       { title: "Reels, posts & IGTV", body: "Save any public Instagram video — Reels, feed posts or IGTV — in HD." },

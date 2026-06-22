@@ -35,6 +35,7 @@ export function platformHead(p: PlatformConfig) {
     `${p.brand.toLowerCase()} video download hd`,
     `${p.brand.toLowerCase()} downloader without watermark`,
     `${p.brand.toLowerCase()} mp4 download`,
+    ...(p.extraKeywords ?? []),
   ].join(", ");
   return {
     meta: [

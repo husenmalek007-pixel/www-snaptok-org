@@ -26,22 +26,10 @@ export function platformHead(p: PlatformConfig) {
   const ogDescription = p.ogDescription ?? p.description;
   const url = `${BASE}${p.path}`;
   const answer = PLATFORM_ANSWERS[p.slug];
-  const keywords = [
-    `${p.brand.toLowerCase()} downloader`,
-    `${p.brand.toLowerCase()} video download`,
-    `download ${p.brand.toLowerCase()} video`,
-    `${p.brand.toLowerCase()} downloader online`,
-    `free ${p.brand.toLowerCase()} downloader`,
-    `${p.brand.toLowerCase()} video download hd`,
-    `${p.brand.toLowerCase()} downloader without watermark`,
-    `${p.brand.toLowerCase()} mp4 download`,
-    ...(p.extraKeywords ?? []),
-  ].join(", ");
   return {
     meta: [
       { title: p.title },
       { name: "description", content: p.description },
-      { name: "keywords", content: keywords },
       { property: "og:title", content: ogTitle },
       { property: "og:description", content: ogDescription },
       { property: "og:url", content: url },

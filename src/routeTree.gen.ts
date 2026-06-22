@@ -29,6 +29,7 @@ import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-downloader'
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
+import { Route as IsSnaptokSafeRouteImport } from './routes/is-snaptok-safe'
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
 import { Route as IdRouteImport } from './routes/id'
 import { Route as FreeTiktokDownloaderMp4RouteImport } from './routes/free-tiktok-downloader-mp4'
@@ -41,6 +42,11 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as FaqTiktokDownloaderWithoutWatermarkRouteImport } from './routes/faq.tiktok-downloader-without-watermark'
+import { Route as FaqIsItLegalToDownloadTiktokRouteImport } from './routes/faq.is-it-legal-to-download-tiktok'
+import { Route as FaqHowToSaveTiktokVideoRouteImport } from './routes/faq.how-to-save-tiktok-video'
+import { Route as FaqHowToDownloadInstagramReelsRouteImport } from './routes/faq.how-to-download-instagram-reels'
+import { Route as FaqBestFreeVideoDownloaderRouteImport } from './routes/faq.best-free-video-downloader'
 import { Route as BlogSsstikAlternativeRouteImport } from './routes/blog.ssstik-alternative'
 import { Route as BlogSnaptokVsSsstikRouteImport } from './routes/blog.snaptok-vs-ssstik'
 import { Route as BlogSnaptokVsSnaptikRouteImport } from './routes/blog.snaptok-vs-snaptik'
@@ -153,6 +159,11 @@ const PhotoDownloaderRoute = PhotoDownloaderRouteImport.update({
   path: '/photo-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IsSnaptokSafeRoute = IsSnaptokSafeRouteImport.update({
+  id: '/is-snaptok-safe',
+  path: '/is-snaptok-safe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstagramDownloaderRoute = InstagramDownloaderRouteImport.update({
   id: '/instagram-downloader',
   path: '/instagram-downloader',
@@ -213,6 +224,35 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/',
   getParentRoute: () => BlogRoute,
 } as any)
+const FaqTiktokDownloaderWithoutWatermarkRoute =
+  FaqTiktokDownloaderWithoutWatermarkRouteImport.update({
+    id: '/faq/tiktok-downloader-without-watermark',
+    path: '/faq/tiktok-downloader-without-watermark',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FaqIsItLegalToDownloadTiktokRoute =
+  FaqIsItLegalToDownloadTiktokRouteImport.update({
+    id: '/faq/is-it-legal-to-download-tiktok',
+    path: '/faq/is-it-legal-to-download-tiktok',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FaqHowToSaveTiktokVideoRoute = FaqHowToSaveTiktokVideoRouteImport.update({
+  id: '/faq/how-to-save-tiktok-video',
+  path: '/faq/how-to-save-tiktok-video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqHowToDownloadInstagramReelsRoute =
+  FaqHowToDownloadInstagramReelsRouteImport.update({
+    id: '/faq/how-to-download-instagram-reels',
+    path: '/faq/how-to-download-instagram-reels',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FaqBestFreeVideoDownloaderRoute =
+  FaqBestFreeVideoDownloaderRouteImport.update({
+    id: '/faq/best-free-video-downloader',
+    path: '/faq/best-free-video-downloader',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogSsstikAlternativeRoute = BlogSsstikAlternativeRouteImport.update({
   id: '/ssstik-alternative',
   path: '/ssstik-alternative',
@@ -261,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
+  '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/privacy': typeof PrivacyRoute
@@ -287,6 +328,11 @@ export interface FileRoutesByFullPath {
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
+  '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
+  '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
+  '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
+  '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
+  '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/blog/': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -301,6 +347,7 @@ export interface FileRoutesByTo {
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
+  '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/privacy': typeof PrivacyRoute
@@ -327,6 +374,11 @@ export interface FileRoutesByTo {
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
+  '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
+  '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
+  '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
+  '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
+  '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/blog': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -343,6 +395,7 @@ export interface FileRoutesById {
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
+  '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/privacy': typeof PrivacyRoute
@@ -369,6 +422,11 @@ export interface FileRoutesById {
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
+  '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
+  '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
+  '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
+  '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
+  '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/blog/': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -386,6 +444,7 @@ export interface FileRouteTypes {
     | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
+    | '/is-snaptok-safe'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/privacy'
@@ -412,6 +471,11 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
+    | '/faq/best-free-video-downloader'
+    | '/faq/how-to-download-instagram-reels'
+    | '/faq/how-to-save-tiktok-video'
+    | '/faq/is-it-legal-to-download-tiktok'
+    | '/faq/tiktok-downloader-without-watermark'
     | '/blog/'
     | '/blog/category/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -426,6 +490,7 @@ export interface FileRouteTypes {
     | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
+    | '/is-snaptok-safe'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/privacy'
@@ -452,6 +517,11 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
+    | '/faq/best-free-video-downloader'
+    | '/faq/how-to-download-instagram-reels'
+    | '/faq/how-to-save-tiktok-video'
+    | '/faq/is-it-legal-to-download-tiktok'
+    | '/faq/tiktok-downloader-without-watermark'
     | '/blog'
     | '/blog/category/$slug'
   id:
@@ -467,6 +537,7 @@ export interface FileRouteTypes {
     | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
+    | '/is-snaptok-safe'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/privacy'
@@ -493,6 +564,11 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
+    | '/faq/best-free-video-downloader'
+    | '/faq/how-to-download-instagram-reels'
+    | '/faq/how-to-save-tiktok-video'
+    | '/faq/is-it-legal-to-download-tiktok'
+    | '/faq/tiktok-downloader-without-watermark'
     | '/blog/'
     | '/blog/category/$slug'
   fileRoutesById: FileRoutesById
@@ -509,6 +585,7 @@ export interface RootRouteChildren {
   FreeTiktokDownloaderMp4Route: typeof FreeTiktokDownloaderMp4Route
   IdRoute: typeof IdRoute
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
+  IsSnaptokSafeRoute: typeof IsSnaptokSafeRoute
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
   PinterestDownloaderRoute: typeof PinterestDownloaderRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -529,6 +606,11 @@ export interface RootRouteChildren {
   TiktokToMp3Route: typeof TiktokToMp3Route
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
   YoutubeShortsDownloaderRoute: typeof YoutubeShortsDownloaderRoute
+  FaqBestFreeVideoDownloaderRoute: typeof FaqBestFreeVideoDownloaderRoute
+  FaqHowToDownloadInstagramReelsRoute: typeof FaqHowToDownloadInstagramReelsRoute
+  FaqHowToSaveTiktokVideoRoute: typeof FaqHowToSaveTiktokVideoRoute
+  FaqIsItLegalToDownloadTiktokRoute: typeof FaqIsItLegalToDownloadTiktokRoute
+  FaqTiktokDownloaderWithoutWatermarkRoute: typeof FaqTiktokDownloaderWithoutWatermarkRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -673,6 +755,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhotoDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/is-snaptok-safe': {
+      id: '/is-snaptok-safe'
+      path: '/is-snaptok-safe'
+      fullPath: '/is-snaptok-safe'
+      preLoaderRoute: typeof IsSnaptokSafeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/instagram-downloader': {
       id: '/instagram-downloader'
       path: '/instagram-downloader'
@@ -756,6 +845,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/blog/'
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof BlogRoute
+    }
+    '/faq/tiktok-downloader-without-watermark': {
+      id: '/faq/tiktok-downloader-without-watermark'
+      path: '/faq/tiktok-downloader-without-watermark'
+      fullPath: '/faq/tiktok-downloader-without-watermark'
+      preLoaderRoute: typeof FaqTiktokDownloaderWithoutWatermarkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq/is-it-legal-to-download-tiktok': {
+      id: '/faq/is-it-legal-to-download-tiktok'
+      path: '/faq/is-it-legal-to-download-tiktok'
+      fullPath: '/faq/is-it-legal-to-download-tiktok'
+      preLoaderRoute: typeof FaqIsItLegalToDownloadTiktokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq/how-to-save-tiktok-video': {
+      id: '/faq/how-to-save-tiktok-video'
+      path: '/faq/how-to-save-tiktok-video'
+      fullPath: '/faq/how-to-save-tiktok-video'
+      preLoaderRoute: typeof FaqHowToSaveTiktokVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq/how-to-download-instagram-reels': {
+      id: '/faq/how-to-download-instagram-reels'
+      path: '/faq/how-to-download-instagram-reels'
+      fullPath: '/faq/how-to-download-instagram-reels'
+      preLoaderRoute: typeof FaqHowToDownloadInstagramReelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq/best-free-video-downloader': {
+      id: '/faq/best-free-video-downloader'
+      path: '/faq/best-free-video-downloader'
+      fullPath: '/faq/best-free-video-downloader'
+      preLoaderRoute: typeof FaqBestFreeVideoDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/ssstik-alternative': {
       id: '/blog/ssstik-alternative'
@@ -845,6 +969,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreeTiktokDownloaderMp4Route: FreeTiktokDownloaderMp4Route,
   IdRoute: IdRoute,
   InstagramDownloaderRoute: InstagramDownloaderRoute,
+  IsSnaptokSafeRoute: IsSnaptokSafeRoute,
   PhotoDownloaderRoute: PhotoDownloaderRoute,
   PinterestDownloaderRoute: PinterestDownloaderRoute,
   PrivacyRoute: PrivacyRoute,
@@ -865,6 +990,12 @@ const rootRouteChildren: RootRouteChildren = {
   TiktokToMp3Route: TiktokToMp3Route,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
   YoutubeShortsDownloaderRoute: YoutubeShortsDownloaderRoute,
+  FaqBestFreeVideoDownloaderRoute: FaqBestFreeVideoDownloaderRoute,
+  FaqHowToDownloadInstagramReelsRoute: FaqHowToDownloadInstagramReelsRoute,
+  FaqHowToSaveTiktokVideoRoute: FaqHowToSaveTiktokVideoRoute,
+  FaqIsItLegalToDownloadTiktokRoute: FaqIsItLegalToDownloadTiktokRoute,
+  FaqTiktokDownloaderWithoutWatermarkRoute:
+    FaqTiktokDownloaderWithoutWatermarkRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

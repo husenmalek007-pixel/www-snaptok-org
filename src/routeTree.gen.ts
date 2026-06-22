@@ -13,6 +13,7 @@ import { Route as TwitterVideoDownloaderRouteImport } from './routes/twitter-vid
 import { Route as TiktokToMp3RouteImport } from './routes/tiktok-to-mp3'
 import { Route as TiktokThumbnailDownloaderRouteImport } from './routes/tiktok-thumbnail-downloader'
 import { Route as TiktokStoryDownloaderRouteImport } from './routes/tiktok-story-downloader'
+import { Route as TiktokSlideshowDownloaderRouteImport } from './routes/tiktok-slideshow-downloader'
 import { Route as TiktokProfilePictureDownloaderRouteImport } from './routes/tiktok-profile-picture-downloader'
 import { Route as TiktokPfpDownloaderRouteImport } from './routes/tiktok-pfp-downloader'
 import { Route as TiktokDownloaderChromeExtensionRouteImport } from './routes/tiktok-downloader-chrome-extension'
@@ -62,6 +63,12 @@ const TiktokStoryDownloaderRoute = TiktokStoryDownloaderRouteImport.update({
   path: '/tiktok-story-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TiktokSlideshowDownloaderRoute =
+  TiktokSlideshowDownloaderRouteImport.update({
+    id: '/tiktok-slideshow-downloader',
+    path: '/tiktok-slideshow-downloader',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TiktokProfilePictureDownloaderRoute =
   TiktokProfilePictureDownloaderRouteImport.update({
     id: '/tiktok-profile-picture-downloader',
@@ -225,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
   '/tiktok-pfp-downloader': typeof TiktokPfpDownloaderRoute
   '/tiktok-profile-picture-downloader': typeof TiktokProfilePictureDownloaderRoute
+  '/tiktok-slideshow-downloader': typeof TiktokSlideshowDownloaderRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
@@ -257,6 +265,7 @@ export interface FileRoutesByTo {
   '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
   '/tiktok-pfp-downloader': typeof TiktokPfpDownloaderRoute
   '/tiktok-profile-picture-downloader': typeof TiktokProfilePictureDownloaderRoute
+  '/tiktok-slideshow-downloader': typeof TiktokSlideshowDownloaderRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
@@ -291,6 +300,7 @@ export interface FileRoutesById {
   '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
   '/tiktok-pfp-downloader': typeof TiktokPfpDownloaderRoute
   '/tiktok-profile-picture-downloader': typeof TiktokProfilePictureDownloaderRoute
+  '/tiktok-slideshow-downloader': typeof TiktokSlideshowDownloaderRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
@@ -326,6 +336,7 @@ export interface FileRouteTypes {
     | '/tiktok-downloader-chrome-extension'
     | '/tiktok-pfp-downloader'
     | '/tiktok-profile-picture-downloader'
+    | '/tiktok-slideshow-downloader'
     | '/tiktok-story-downloader'
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
@@ -358,6 +369,7 @@ export interface FileRouteTypes {
     | '/tiktok-downloader-chrome-extension'
     | '/tiktok-pfp-downloader'
     | '/tiktok-profile-picture-downloader'
+    | '/tiktok-slideshow-downloader'
     | '/tiktok-story-downloader'
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
@@ -391,6 +403,7 @@ export interface FileRouteTypes {
     | '/tiktok-downloader-chrome-extension'
     | '/tiktok-pfp-downloader'
     | '/tiktok-profile-picture-downloader'
+    | '/tiktok-slideshow-downloader'
     | '/tiktok-story-downloader'
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
@@ -425,6 +438,7 @@ export interface RootRouteChildren {
   TiktokDownloaderChromeExtensionRoute: typeof TiktokDownloaderChromeExtensionRoute
   TiktokPfpDownloaderRoute: typeof TiktokPfpDownloaderRoute
   TiktokProfilePictureDownloaderRoute: typeof TiktokProfilePictureDownloaderRoute
+  TiktokSlideshowDownloaderRoute: typeof TiktokSlideshowDownloaderRoute
   TiktokStoryDownloaderRoute: typeof TiktokStoryDownloaderRoute
   TiktokThumbnailDownloaderRoute: typeof TiktokThumbnailDownloaderRoute
   TiktokToMp3Route: typeof TiktokToMp3Route
@@ -459,6 +473,13 @@ declare module '@tanstack/react-router' {
       path: '/tiktok-story-downloader'
       fullPath: '/tiktok-story-downloader'
       preLoaderRoute: typeof TiktokStoryDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiktok-slideshow-downloader': {
+      id: '/tiktok-slideshow-downloader'
+      path: '/tiktok-slideshow-downloader'
+      fullPath: '/tiktok-slideshow-downloader'
+      preLoaderRoute: typeof TiktokSlideshowDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tiktok-profile-picture-downloader': {
@@ -692,6 +713,7 @@ const rootRouteChildren: RootRouteChildren = {
   TiktokDownloaderChromeExtensionRoute: TiktokDownloaderChromeExtensionRoute,
   TiktokPfpDownloaderRoute: TiktokPfpDownloaderRoute,
   TiktokProfilePictureDownloaderRoute: TiktokProfilePictureDownloaderRoute,
+  TiktokSlideshowDownloaderRoute: TiktokSlideshowDownloaderRoute,
   TiktokStoryDownloaderRoute: TiktokStoryDownloaderRoute,
   TiktokThumbnailDownloaderRoute: TiktokThumbnailDownloaderRoute,
   TiktokToMp3Route: TiktokToMp3Route,

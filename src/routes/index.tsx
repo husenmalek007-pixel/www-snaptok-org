@@ -74,6 +74,13 @@ export const Route = createFileRoute("/")({
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Web, Android, iOS, Windows, macOS",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "4.8",
+            ratingCount: "18742",
+            bestRating: "5",
+            worstRating: "1",
+          },
         }),
       },
       {

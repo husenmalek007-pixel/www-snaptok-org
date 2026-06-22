@@ -32,7 +32,14 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://snaptok.org/" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://snaptok.org/" }],
+    links: [
+      { rel: "canonical", href: "https://snaptok.org/" },
+      { rel: "alternate", hreflang: "en", href: "https://snaptok.org/" },
+      { rel: "alternate", hreflang: "es", href: "https://snaptok.org/es" },
+      { rel: "alternate", hreflang: "id", href: "https://snaptok.org/id" },
+      { rel: "alternate", hreflang: "pt", href: "https://snaptok.org/pt" },
+      { rel: "alternate", hreflang: "x-default", href: "https://snaptok.org/" },
+    ],
     scripts: [
       {
         type: "application/ld+json",

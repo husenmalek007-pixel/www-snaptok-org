@@ -15,6 +15,40 @@ function slugify(s: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+function getCategoryIntro(category: string): string[] {
+  const name = category.trim();
+  const lower = name.toLowerCase();
+  const map: Record<string, string[]> = {
+    tutorials: [
+      `Step-by-step ${name.toLowerCase()} for saving high-quality video from TikTok, Instagram Reels, YouTube Shorts, Facebook, Twitter / X and Pinterest. Every guide is written and screenshot-tested on the current version of each app so the steps you see actually match what's on your screen.`,
+      `If you're new to SnapTok, these tutorials are the fastest way in: how to grab a TikTok without the watermark, how to pull MP3 audio from a video, how to keep original HD quality when reposting between platforms, and how to do it all from an iPhone, Android phone or desktop browser without installing anything.`,
+      `Browse the posts below or jump straight to the tool you need from the homepage — every tutorial links back to the matching downloader so you can read, then immediately try.`,
+    ],
+    facebook: [
+      `Everything you need to download Facebook videos, Reels and Watch clips in HD — public posts, group videos, page uploads and live replays. Each guide walks through the exact steps for desktop and mobile, including how to grab the share link from inside the Facebook app when the URL bar is hidden.`,
+      `These ${name} posts also cover the edge cases people actually hit: private videos you can't download (and the legal alternatives), audio-only MP3 extraction, and how to fix the "this video is unavailable" message when a share link expires.`,
+      `Pair these tutorials with the SnapTok Facebook downloader for the fastest path from share link to saved file.`,
+    ],
+    edits: [
+      `Short, opinionated breakdowns of viral football edits, transitions and aesthetic clips — what makes them work, how creators source the footage, and how to repost them without losing quality. Useful whether you make edits yourself or just want to understand why certain styles blow up on TikTok and Reels.`,
+      `Expect commentary on nostalgia edits, hype edits, slow-mo aesthetic montages, audio-led cuts and meme formats, plus practical notes on resolution, frame rate and watermark removal so the version you save looks as clean as the original.`,
+      `New ${lower} drop most weeks during the European football season.`,
+    ],
+    "hot takes": [
+      `Opinion posts on football, creator culture and the platforms creators live on. Hot takes are deliberately argumentative — we pick a side, defend it with evidence, and leave the comments open for you to disagree.`,
+      `Topics range from tactical re-evaluations of legendary players, to controversial calls about leagues, managers and rule changes, to predictions about transfers, kit reveals and end-of-season tables. Every post is written by someone who actually watches the games, not aggregated from Twitter threads.`,
+      `If you came here from a SnapTok download page looking for something to read while a video saves — this is the section to bookmark.`,
+    ],
+  };
+  return (
+    map[lower] ?? [
+      `Curated ${name.toLowerCase()} posts from the SnapTok blog covering downloads, edits, creator workflows and the social platforms creators publish on. Every post is written or reviewed by someone who uses these tools daily.`,
+      `Use this page as a jumping-off point: skim the post titles below, open the ones that match what you're trying to do, and follow the in-post links back to the matching SnapTok downloader when a guide references one.`,
+      `New ${name.toLowerCase()} content is published regularly — bookmark this page or check back from the main blog index.`,
+    ]
+  );
+}
+
 const searchSchema = z.object({
   page: fallback(z.number().int().min(1).max(1000).optional(), undefined),
 });
@@ -81,6 +115,8 @@ function CategoryPage() {
   const page = pageRaw ?? 1;
   const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));
 
+  const intro = getCategoryIntro(result.category);
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-16">
       <header className="mb-10">
@@ -92,6 +128,11 @@ function CategoryPage() {
         <p className="mt-3 text-muted-foreground">
           {result.total} {result.total === 1 ? "post" : "posts"} in this category.
         </p>
+        <div className="mt-6 space-y-3 text-sm text-muted-foreground leading-relaxed max-w-3xl">
+          {intro.map((p: string, i: number) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
       </header>
 
       {categories.length > 1 && (

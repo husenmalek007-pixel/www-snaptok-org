@@ -1,4 +1,5 @@
 import type { LocaleContent } from "./locales";
+import { hreflangLinks } from "./hreflang";
 
 const BASE = "https://snaptok.org";
 
@@ -17,7 +18,10 @@ export function localeHead(c: LocaleContent) {
       { name: "twitter:title", content: c.title },
       { name: "twitter:description", content: c.description },
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [
+      { rel: "canonical", href: url },
+      ...hreflangLinks(),
+    ],
     scripts: [
       {
         type: "application/ld+json",

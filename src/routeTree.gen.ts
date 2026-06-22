@@ -62,6 +62,14 @@ import { Route as BlogSnaptokVsSsstikRouteImport } from './routes/blog.snaptok-v
 import { Route as BlogSnaptokVsSnaptikRouteImport } from './routes/blog.snaptok-vs-snaptik'
 import { Route as BlogSnaptikAlternativeRouteImport } from './routes/blog.snaptik-alternative'
 import { Route as BlogSavettAlternativeRouteImport } from './routes/blog.savett-alternative'
+import { Route as BlogHowToSaveTiktokToCameraRollRouteImport } from './routes/blog.how-to-save-tiktok-to-camera-roll'
+import { Route as BlogHowToDownloadTwitterVideosRouteImport } from './routes/blog.how-to-download-twitter-videos'
+import { Route as BlogHowToDownloadTiktokWithoutWatermarkRouteImport } from './routes/blog.how-to-download-tiktok-without-watermark'
+import { Route as BlogHowToDownloadPrivateInstagramVideosRouteImport } from './routes/blog.how-to-download-private-instagram-videos'
+import { Route as BlogHowToDownloadPinterestVideosRouteImport } from './routes/blog.how-to-download-pinterest-videos'
+import { Route as BlogHowToDownloadInstagramReelsOnPcRouteImport } from './routes/blog.how-to-download-instagram-reels-on-pc'
+import { Route as BlogHowToDownloadFacebookVideosHdRouteImport } from './routes/blog.how-to-download-facebook-videos-hd'
+import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.download-tiktok-sound-as-mp3'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 
@@ -346,6 +354,54 @@ const BlogSavettAlternativeRoute = BlogSavettAlternativeRouteImport.update({
   path: '/savett-alternative',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogHowToSaveTiktokToCameraRollRoute =
+  BlogHowToSaveTiktokToCameraRollRouteImport.update({
+    id: '/how-to-save-tiktok-to-camera-roll',
+    path: '/how-to-save-tiktok-to-camera-roll',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogHowToDownloadTwitterVideosRoute =
+  BlogHowToDownloadTwitterVideosRouteImport.update({
+    id: '/how-to-download-twitter-videos',
+    path: '/how-to-download-twitter-videos',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogHowToDownloadTiktokWithoutWatermarkRoute =
+  BlogHowToDownloadTiktokWithoutWatermarkRouteImport.update({
+    id: '/how-to-download-tiktok-without-watermark',
+    path: '/how-to-download-tiktok-without-watermark',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogHowToDownloadPrivateInstagramVideosRoute =
+  BlogHowToDownloadPrivateInstagramVideosRouteImport.update({
+    id: '/how-to-download-private-instagram-videos',
+    path: '/how-to-download-private-instagram-videos',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogHowToDownloadPinterestVideosRoute =
+  BlogHowToDownloadPinterestVideosRouteImport.update({
+    id: '/how-to-download-pinterest-videos',
+    path: '/how-to-download-pinterest-videos',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogHowToDownloadInstagramReelsOnPcRoute =
+  BlogHowToDownloadInstagramReelsOnPcRouteImport.update({
+    id: '/how-to-download-instagram-reels-on-pc',
+    path: '/how-to-download-instagram-reels-on-pc',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogHowToDownloadFacebookVideosHdRoute =
+  BlogHowToDownloadFacebookVideosHdRouteImport.update({
+    id: '/how-to-download-facebook-videos-hd',
+    path: '/how-to-download-facebook-videos-hd',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogDownloadTiktokSoundAsMp3Route =
+  BlogDownloadTiktokSoundAsMp3RouteImport.update({
+    id: '/download-tiktok-sound-as-mp3',
+    path: '/download-tiktok-sound-as-mp3',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -401,6 +457,14 @@ export interface FileRoutesByFullPath {
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
+  '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
+  '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
+  '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
+  '/blog/how-to-download-private-instagram-videos': typeof BlogHowToDownloadPrivateInstagramVideosRoute
+  '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
+  '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
+  '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
@@ -457,6 +521,14 @@ export interface FileRoutesByTo {
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
+  '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
+  '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
+  '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
+  '/blog/how-to-download-private-instagram-videos': typeof BlogHowToDownloadPrivateInstagramVideosRoute
+  '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
+  '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
+  '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
@@ -515,6 +587,14 @@ export interface FileRoutesById {
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
+  '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
+  '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
+  '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
+  '/blog/how-to-download-private-instagram-videos': typeof BlogHowToDownloadPrivateInstagramVideosRoute
+  '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
+  '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
+  '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
@@ -574,6 +654,14 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-iphone'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/download-tiktok-sound-as-mp3'
+    | '/blog/how-to-download-facebook-videos-hd'
+    | '/blog/how-to-download-instagram-reels-on-pc'
+    | '/blog/how-to-download-pinterest-videos'
+    | '/blog/how-to-download-private-instagram-videos'
+    | '/blog/how-to-download-tiktok-without-watermark'
+    | '/blog/how-to-download-twitter-videos'
+    | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
     | '/blog/snaptok-vs-snaptik'
@@ -630,6 +718,14 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-iphone'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/download-tiktok-sound-as-mp3'
+    | '/blog/how-to-download-facebook-videos-hd'
+    | '/blog/how-to-download-instagram-reels-on-pc'
+    | '/blog/how-to-download-pinterest-videos'
+    | '/blog/how-to-download-private-instagram-videos'
+    | '/blog/how-to-download-tiktok-without-watermark'
+    | '/blog/how-to-download-twitter-videos'
+    | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
     | '/blog/snaptok-vs-snaptik'
@@ -687,6 +783,14 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-iphone'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/download-tiktok-sound-as-mp3'
+    | '/blog/how-to-download-facebook-videos-hd'
+    | '/blog/how-to-download-instagram-reels-on-pc'
+    | '/blog/how-to-download-pinterest-videos'
+    | '/blog/how-to-download-private-instagram-videos'
+    | '/blog/how-to-download-tiktok-without-watermark'
+    | '/blog/how-to-download-twitter-videos'
+    | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
     | '/blog/snaptok-vs-snaptik'
@@ -1124,6 +1228,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSavettAlternativeRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/how-to-save-tiktok-to-camera-roll': {
+      id: '/blog/how-to-save-tiktok-to-camera-roll'
+      path: '/how-to-save-tiktok-to-camera-roll'
+      fullPath: '/blog/how-to-save-tiktok-to-camera-roll'
+      preLoaderRoute: typeof BlogHowToSaveTiktokToCameraRollRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/how-to-download-twitter-videos': {
+      id: '/blog/how-to-download-twitter-videos'
+      path: '/how-to-download-twitter-videos'
+      fullPath: '/blog/how-to-download-twitter-videos'
+      preLoaderRoute: typeof BlogHowToDownloadTwitterVideosRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/how-to-download-tiktok-without-watermark': {
+      id: '/blog/how-to-download-tiktok-without-watermark'
+      path: '/how-to-download-tiktok-without-watermark'
+      fullPath: '/blog/how-to-download-tiktok-without-watermark'
+      preLoaderRoute: typeof BlogHowToDownloadTiktokWithoutWatermarkRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/how-to-download-private-instagram-videos': {
+      id: '/blog/how-to-download-private-instagram-videos'
+      path: '/how-to-download-private-instagram-videos'
+      fullPath: '/blog/how-to-download-private-instagram-videos'
+      preLoaderRoute: typeof BlogHowToDownloadPrivateInstagramVideosRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/how-to-download-pinterest-videos': {
+      id: '/blog/how-to-download-pinterest-videos'
+      path: '/how-to-download-pinterest-videos'
+      fullPath: '/blog/how-to-download-pinterest-videos'
+      preLoaderRoute: typeof BlogHowToDownloadPinterestVideosRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/how-to-download-instagram-reels-on-pc': {
+      id: '/blog/how-to-download-instagram-reels-on-pc'
+      path: '/how-to-download-instagram-reels-on-pc'
+      fullPath: '/blog/how-to-download-instagram-reels-on-pc'
+      preLoaderRoute: typeof BlogHowToDownloadInstagramReelsOnPcRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/how-to-download-facebook-videos-hd': {
+      id: '/blog/how-to-download-facebook-videos-hd'
+      path: '/how-to-download-facebook-videos-hd'
+      fullPath: '/blog/how-to-download-facebook-videos-hd'
+      preLoaderRoute: typeof BlogHowToDownloadFacebookVideosHdRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/download-tiktok-sound-as-mp3': {
+      id: '/blog/download-tiktok-sound-as-mp3'
+      path: '/download-tiktok-sound-as-mp3'
+      fullPath: '/blog/download-tiktok-sound-as-mp3'
+      preLoaderRoute: typeof BlogDownloadTiktokSoundAsMp3RouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -1143,6 +1303,14 @@ declare module '@tanstack/react-router' {
 
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
+  BlogDownloadTiktokSoundAsMp3Route: typeof BlogDownloadTiktokSoundAsMp3Route
+  BlogHowToDownloadFacebookVideosHdRoute: typeof BlogHowToDownloadFacebookVideosHdRoute
+  BlogHowToDownloadInstagramReelsOnPcRoute: typeof BlogHowToDownloadInstagramReelsOnPcRoute
+  BlogHowToDownloadPinterestVideosRoute: typeof BlogHowToDownloadPinterestVideosRoute
+  BlogHowToDownloadPrivateInstagramVideosRoute: typeof BlogHowToDownloadPrivateInstagramVideosRoute
+  BlogHowToDownloadTiktokWithoutWatermarkRoute: typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
+  BlogHowToDownloadTwitterVideosRoute: typeof BlogHowToDownloadTwitterVideosRoute
+  BlogHowToSaveTiktokToCameraRollRoute: typeof BlogHowToSaveTiktokToCameraRollRoute
   BlogSavettAlternativeRoute: typeof BlogSavettAlternativeRoute
   BlogSnaptikAlternativeRoute: typeof BlogSnaptikAlternativeRoute
   BlogSnaptokVsSnaptikRoute: typeof BlogSnaptokVsSnaptikRoute
@@ -1154,6 +1322,18 @@ interface BlogRouteChildren {
 
 const BlogRouteChildren: BlogRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
+  BlogDownloadTiktokSoundAsMp3Route: BlogDownloadTiktokSoundAsMp3Route,
+  BlogHowToDownloadFacebookVideosHdRoute:
+    BlogHowToDownloadFacebookVideosHdRoute,
+  BlogHowToDownloadInstagramReelsOnPcRoute:
+    BlogHowToDownloadInstagramReelsOnPcRoute,
+  BlogHowToDownloadPinterestVideosRoute: BlogHowToDownloadPinterestVideosRoute,
+  BlogHowToDownloadPrivateInstagramVideosRoute:
+    BlogHowToDownloadPrivateInstagramVideosRoute,
+  BlogHowToDownloadTiktokWithoutWatermarkRoute:
+    BlogHowToDownloadTiktokWithoutWatermarkRoute,
+  BlogHowToDownloadTwitterVideosRoute: BlogHowToDownloadTwitterVideosRoute,
+  BlogHowToSaveTiktokToCameraRollRoute: BlogHowToSaveTiktokToCameraRollRoute,
   BlogSavettAlternativeRoute: BlogSavettAlternativeRoute,
   BlogSnaptikAlternativeRoute: BlogSnaptikAlternativeRoute,
   BlogSnaptokVsSnaptikRoute: BlogSnaptokVsSnaptikRoute,

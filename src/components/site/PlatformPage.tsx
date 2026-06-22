@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { DownloaderForm } from "./DownloaderForm";
 import { PLATFORMS, type PlatformConfig } from "@/lib/platforms";
+import { PLATFORM_ANSWERS } from "@/lib/platform-answers";
 import { AdSlot, AD_SLOTS } from "./AdSlot";
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 
 export function PlatformPage({ platform }: Props) {
   const others = PLATFORMS.filter((p) => p.slug !== platform.slug);
+  const answer = PLATFORM_ANSWERS[platform.slug];
   return (
     <div className="bg-background">
       {/* Hero */}
@@ -36,6 +38,20 @@ export function PlatformPage({ platform }: Props) {
           </p>
         </div>
       </section>
+
+      {/* AEO answer block — quotable, 134-167 words, marked .speakable for AI engines */}
+      {answer && (
+        <section className="mx-auto max-w-3xl px-4 pt-12">
+          <div className="rounded-xl border border-border/60 bg-card p-6">
+            <h2 className="text-xl font-semibold tracking-tight">
+              What is the {platform.name}?
+            </h2>
+            <p className="speakable mt-3 text-base leading-relaxed text-foreground/90">
+              {answer}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Features */}
       <section className="mx-auto max-w-6xl px-4 py-16">

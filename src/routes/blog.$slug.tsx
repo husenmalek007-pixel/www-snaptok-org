@@ -148,6 +148,7 @@ function BlogPost() {
       <div className="prose prose-neutral dark:prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-a:text-primary">
         <ReactMarkdown
           components={{
+            h1: ({ children, ...rest }) => <h2 {...rest}>{children}</h2>,
             a: ({ href, children, ...rest }) => {
               const isSnaptok =
                 typeof href === "string" && /(^|\/\/)snaptok\.org/i.test(href);

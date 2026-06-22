@@ -63,10 +63,10 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
       .order("published_at", { ascending: false });
 
     if (data.category) {
-      const { data: same, error } = await base.eq("category", data.category).limit(3);
+      const { data: same, error } = await base.eq("category", data.category).limit(6);
       if (error) throw new Error(error.message);
-      if (same && same.length >= 3) return same as BlogPostSummary[];
-      const need = 3 - (same?.length ?? 0);
+      if (same && same.length >= 6) return same as BlogPostSummary[];
+      const need = 6 - (same?.length ?? 0);
       const excludeSlugs = [data.slug, ...(same ?? []).map((p) => p.slug)];
       const { supabaseAdmin: admin2 } = await import("@/integrations/supabase/client.server");
       const { data: fill, error: e2 } = await admin2
@@ -80,7 +80,7 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
       return [...(same ?? []), ...(fill ?? [])] as BlogPostSummary[];
     }
 
-    const { data: rows, error } = await base.limit(3);
+    const { data: rows, error } = await base.limit(6);
     if (error) throw new Error(error.message);
     return (rows ?? []) as BlogPostSummary[];
   });

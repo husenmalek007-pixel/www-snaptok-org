@@ -81,6 +81,8 @@ function CategoryPage() {
   const page = pageRaw ?? 1;
   const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));
 
+  const intro = getCategoryIntro(result.category);
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-16">
       <header className="mb-10">
@@ -92,6 +94,11 @@ function CategoryPage() {
         <p className="mt-3 text-muted-foreground">
           {result.total} {result.total === 1 ? "post" : "posts"} in this category.
         </p>
+        <div className="mt-6 space-y-3 text-sm text-muted-foreground leading-relaxed max-w-3xl">
+          {intro.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
       </header>
 
       {categories.length > 1 && (

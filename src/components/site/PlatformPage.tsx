@@ -34,13 +34,6 @@ export function PlatformPage({ platform }: Props) {
           <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
             {platform.tagline}
           </p>
-          <p className="mx-auto mt-4 text-xs text-muted-foreground">
-            Written and tested by{" "}
-            <Link to="/about" className="font-medium text-foreground hover:underline">
-              {AUTHOR_NAME}
-            </Link>
-            , {AUTHOR_ROLE} · Last reviewed {LAST_REVIEWED} · Tested on iOS 18, Android 14, macOS Safari
-          </p>
           <div className="mt-8">
             <DownloaderForm placeholder={`Paste ${platform.brand} link, e.g. ${platform.urlExample}`} />
           </div>

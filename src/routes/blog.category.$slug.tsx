@@ -16,7 +16,7 @@ function slugify(s: string) {
 }
 
 const searchSchema = z.object({
-  page: fallback(z.number().int().min(1).max(1000), 1).default(1),
+  page: fallback(z.number().int().min(1).max(1000).optional(), undefined),
 });
 
 export const Route = createFileRoute("/blog/category/$slug")({
@@ -77,7 +77,8 @@ function CategoryPage() {
     categories: { category: string; count: number }[];
   };
   const { slug } = Route.useParams();
-  const { page } = Route.useSearch();
+  const { page: pageRaw } = Route.useSearch();
+  const page = pageRaw ?? 1;
   const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));
 
   return (

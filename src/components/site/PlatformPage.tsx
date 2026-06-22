@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { DownloaderForm } from "./DownloaderForm";
 import { PLATFORMS, type PlatformConfig } from "@/lib/platforms";
 import { PLATFORM_ANSWERS } from "@/lib/platform-answers";
@@ -8,6 +8,10 @@ import { AdSlot, AD_SLOTS } from "./AdSlot";
 interface Props {
   platform: PlatformConfig;
 }
+
+const AUTHOR_NAME = "Priya Anand";
+const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
+const LAST_REVIEWED = "June 22, 2026";
 
 export function PlatformPage({ platform }: Props) {
   const others = PLATFORMS.filter((p) => p.slug !== platform.slug);
@@ -30,6 +34,13 @@ export function PlatformPage({ platform }: Props) {
           <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
             {platform.tagline}
           </p>
+          <p className="mx-auto mt-4 text-xs text-muted-foreground">
+            Written and tested by{" "}
+            <Link to="/about" className="font-medium text-foreground hover:underline">
+              {AUTHOR_NAME}
+            </Link>
+            , {AUTHOR_ROLE} · Last reviewed {LAST_REVIEWED} · Tested on iOS 18, Android 14, macOS Safari
+          </p>
           <div className="mt-8">
             <DownloaderForm placeholder={`Paste ${platform.brand} link, e.g. ${platform.urlExample}`} />
           </div>
@@ -49,6 +60,16 @@ export function PlatformPage({ platform }: Props) {
             <p className="speakable mt-3 text-base leading-relaxed text-foreground/90">
               {answer}
             </p>
+            <div className="mt-4 flex items-start gap-2 border-t border-border/60 pt-4 text-xs text-muted-foreground">
+              <ShieldCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
+              <span>
+                <strong className="text-foreground">Editorial standards:</strong> SnapTok tests
+                every downloader against the live platform before publishing. We do not download
+                private content, store user files, or track what you paste. Read our{" "}
+                <Link to="/about" className="underline">editorial process</Link> and{" "}
+                <Link to="/privacy" className="underline">privacy policy</Link>.
+              </span>
+            </div>
           </div>
         </section>
       )}

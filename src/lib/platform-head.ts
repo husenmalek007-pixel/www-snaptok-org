@@ -3,6 +3,24 @@ import { PLATFORM_ANSWERS } from "./platform-answers";
 
 const BASE = "https://snaptok.org";
 
+const AUTHOR = {
+  "@type": "Person",
+  name: "Priya Anand",
+  jobTitle: "Head of Content & SEO",
+  url: `${BASE}/about`,
+  worksFor: { "@type": "Organization", name: "SnapTok", url: `${BASE}/` },
+  sameAs: [`${BASE}/about`],
+};
+
+const PUBLISHER = {
+  "@type": "Organization",
+  name: "SnapTok",
+  url: `${BASE}/`,
+  logo: { "@type": "ImageObject", url: `${BASE}/assets/snaptok-logo.png` },
+};
+
+const TODAY = "2026-06-22";
+
 export function platformHead(p: PlatformConfig) {
   const ogTitle = p.ogTitle ?? p.title;
   const ogDescription = p.ogDescription ?? p.description;
@@ -97,10 +115,29 @@ export function platformHead(p: PlatformConfig) {
           inLanguage: "en",
           isPartOf: { "@type": "WebSite", name: "SnapTok", url: `${BASE}/` },
           primaryImageOfPage: { "@type": "ImageObject", url: `${BASE}/assets/snaptok-logo.png` },
+          datePublished: "2024-02-10",
+          dateModified: TODAY,
+          reviewedBy: AUTHOR,
+          lastReviewed: TODAY,
           speakable: {
             "@type": "SpeakableSpecification",
             cssSelector: ["h1", "h2", ".speakable"],
           },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: p.title,
+          description: answer ?? p.description,
+          author: AUTHOR,
+          publisher: PUBLISHER,
+          datePublished: "2024-02-10",
+          dateModified: TODAY,
+          mainEntityOfPage: url,
+          image: `${BASE}/assets/snaptok-logo.png`,
         }),
       },
     ],

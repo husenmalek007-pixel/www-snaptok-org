@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TwitterVideoDownloaderRouteImport } from './routes/twitter-video-downloader'
 import { Route as TiktokToMp3RouteImport } from './routes/tiktok-to-mp3'
+import { Route as TiktokThumbnailDownloaderRouteImport } from './routes/tiktok-thumbnail-downloader'
 import { Route as TiktokStoryDownloaderRouteImport } from './routes/tiktok-story-downloader'
 import { Route as TiktokProfilePictureDownloaderRouteImport } from './routes/tiktok-profile-picture-downloader'
 import { Route as TiktokPfpDownloaderRouteImport } from './routes/tiktok-pfp-downloader'
@@ -50,6 +51,12 @@ const TiktokToMp3Route = TiktokToMp3RouteImport.update({
   path: '/tiktok-to-mp3',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TiktokThumbnailDownloaderRoute =
+  TiktokThumbnailDownloaderRouteImport.update({
+    id: '/tiktok-thumbnail-downloader',
+    path: '/tiktok-thumbnail-downloader',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TiktokStoryDownloaderRoute = TiktokStoryDownloaderRouteImport.update({
   id: '/tiktok-story-downloader',
   path: '/tiktok-story-downloader',
@@ -219,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/tiktok-pfp-downloader': typeof TiktokPfpDownloaderRoute
   '/tiktok-profile-picture-downloader': typeof TiktokProfilePictureDownloaderRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
+  '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -250,6 +258,7 @@ export interface FileRoutesByTo {
   '/tiktok-pfp-downloader': typeof TiktokPfpDownloaderRoute
   '/tiktok-profile-picture-downloader': typeof TiktokProfilePictureDownloaderRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
+  '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -283,6 +292,7 @@ export interface FileRoutesById {
   '/tiktok-pfp-downloader': typeof TiktokPfpDownloaderRoute
   '/tiktok-profile-picture-downloader': typeof TiktokProfilePictureDownloaderRoute
   '/tiktok-story-downloader': typeof TiktokStoryDownloaderRoute
+  '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -317,6 +327,7 @@ export interface FileRouteTypes {
     | '/tiktok-pfp-downloader'
     | '/tiktok-profile-picture-downloader'
     | '/tiktok-story-downloader'
+    | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
     | '/blog/$slug'
@@ -348,6 +359,7 @@ export interface FileRouteTypes {
     | '/tiktok-pfp-downloader'
     | '/tiktok-profile-picture-downloader'
     | '/tiktok-story-downloader'
+    | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
     | '/blog/$slug'
@@ -380,6 +392,7 @@ export interface FileRouteTypes {
     | '/tiktok-pfp-downloader'
     | '/tiktok-profile-picture-downloader'
     | '/tiktok-story-downloader'
+    | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
     | '/blog/$slug'
@@ -413,6 +426,7 @@ export interface RootRouteChildren {
   TiktokPfpDownloaderRoute: typeof TiktokPfpDownloaderRoute
   TiktokProfilePictureDownloaderRoute: typeof TiktokProfilePictureDownloaderRoute
   TiktokStoryDownloaderRoute: typeof TiktokStoryDownloaderRoute
+  TiktokThumbnailDownloaderRoute: typeof TiktokThumbnailDownloaderRoute
   TiktokToMp3Route: typeof TiktokToMp3Route
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
 }
@@ -431,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/tiktok-to-mp3'
       fullPath: '/tiktok-to-mp3'
       preLoaderRoute: typeof TiktokToMp3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiktok-thumbnail-downloader': {
+      id: '/tiktok-thumbnail-downloader'
+      path: '/tiktok-thumbnail-downloader'
+      fullPath: '/tiktok-thumbnail-downloader'
+      preLoaderRoute: typeof TiktokThumbnailDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tiktok-story-downloader': {
@@ -672,6 +693,7 @@ const rootRouteChildren: RootRouteChildren = {
   TiktokPfpDownloaderRoute: TiktokPfpDownloaderRoute,
   TiktokProfilePictureDownloaderRoute: TiktokProfilePictureDownloaderRoute,
   TiktokStoryDownloaderRoute: TiktokStoryDownloaderRoute,
+  TiktokThumbnailDownloaderRoute: TiktokThumbnailDownloaderRoute,
   TiktokToMp3Route: TiktokToMp3Route,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
 }

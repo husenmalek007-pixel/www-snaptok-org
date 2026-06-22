@@ -20,6 +20,8 @@ export function SiteHeader() {
             alt="SnapTok social media downloader logo"
             width={32}
             height={32}
+            fetchPriority="high"
+            decoding="async"
             className="h-8 w-8 rounded-lg shadow-sm"
           />
           <span className="bg-gradient-to-r from-violet-600 via-pink-500 to-orange-500 bg-clip-text text-transparent">

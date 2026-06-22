@@ -208,7 +208,7 @@ function CategoryPage() {
             <Link
               to="/blog/category/$slug"
               params={{ slug }}
-              search={{ page: page - 1 }}
+              search={page - 1 > 1 ? { page: page - 1 } : {}}
               className="text-sm font-medium text-primary hover:underline"
             >
               ← Previous

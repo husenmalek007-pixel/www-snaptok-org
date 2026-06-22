@@ -302,8 +302,20 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "TikTok to MP3 — Download TikTok Audio MP3 Free | SnapTok",
     ogTitle: "TikTok to MP3 — Free Audio Downloader",
     description:
-      "Free TikTok to MP3 converter. Extract audio from any TikTok video and save it as high-quality MP3 — no app, no signup, works on iPhone, Android and PC.",
+      "Free TikTok to MP3 converter & TikTok audio downloader. Extract TikTok sound to MP3 in HQ — best ssstiktok MP3 alternative. No app, no signup, works on iPhone, Android & PC.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
+    extraKeywords: [
+      "tiktok mp3",
+      "tiktok to mp3",
+      "tik tok to mp3",
+      "tiktok mp3 download",
+      "tiktok mp3 downloader",
+      "tiktok audio downloader",
+      "tiktok sound downloader",
+      "download tiktok audio",
+      "ssstiktok mp3",
+      "ssstiktok download mp3",
+    ],
     features: [
       { title: "High-quality MP3", body: "Audio is extracted at the highest bitrate the original TikTok exposes." },
       { title: "Just the sound", body: "Perfect for saving TikTok songs, voiceovers and viral audio clips." },

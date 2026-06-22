@@ -25,10 +25,10 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
     path: "/es",
     htmlLang: "es",
     badge: "Descargador gratis #1 sin marca de agua",
-    title: "Descargador de TikTok sin marca de agua | SnapTok",
+    title: "Descargar videos de TikTok sin marca de agua HD | SnapTok",
     description:
-      "Descargador gratuito de TikTok sin marca de agua. Descarga vídeos de TikTok, Instagram Reels, Facebook, X (Twitter) y Pinterest en HD MP4 — sin app, sin registro.",
-    h1: "Descargador de TikTok — Vídeo HD sin marca de agua",
+      "Descargar videos de TikTok sin marca de agua gratis. Bajar videos de TikTok en HD MP4, quitar marca de agua, convertidor de TikTok a MP3 — mejor alternativa a ssstiktok y snaptik. Sin app, sin registro.",
+    h1: "Descargar videos de TikTok sin marca de agua — HD MP4",
     subtitle:
       "Descargador online gratis para TikTok, Instagram Reels, Facebook, X (Twitter) y Pinterest. Pega cualquier enlace y guarda vídeos MP4 o fotos en segundos.",
     placeholder: "Pega el enlace de TikTok, Instagram, Facebook, X o Pinterest",

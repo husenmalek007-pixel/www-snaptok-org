@@ -477,21 +477,6 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-4 pb-20">
-        <div className="rounded-2xl border border-border/60 bg-card p-6 sm:p-8">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">About the author</p>
-          <p className="mt-2 text-base font-semibold">{AUTHOR_NAME}</p>
-          <p className="text-sm text-muted-foreground">{AUTHOR_ROLE}</p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Priya is a 9-year content strategist focused on creator-economy SaaS. She personally
-            tests every download flow on iPhone, Android and desktop before it ships, and writes
-            our editorial guidelines.{" "}
-            <Link to="/about" className="font-medium text-primary hover:underline">
-              Meet the rest of the team →
-            </Link>
-          </p>
-        </div>
-      </section>
     </div>
   );
 }

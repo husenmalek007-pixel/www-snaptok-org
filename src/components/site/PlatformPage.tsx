@@ -9,9 +9,6 @@ interface Props {
   platform: PlatformConfig;
 }
 
-const AUTHOR_NAME = "Priya Anand";
-const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
-const LAST_REVIEWED = "June 22, 2026";
 
 export function PlatformPage({ platform }: Props) {
   const others = PLATFORMS.filter((p) => p.slug !== platform.slug);

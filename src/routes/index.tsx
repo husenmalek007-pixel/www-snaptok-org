@@ -222,13 +222,6 @@ function Index() {
             Free online downloader for TikTok, Instagram Reels, Facebook, X (Twitter) and Pinterest.
             Paste any link and save HD MP4 videos or photos in seconds — no app, no signup, no watermark.
           </p>
-          <p className="mx-auto mt-3 text-xs text-muted-foreground">
-            By{" "}
-            <Link to="/about" className="font-medium text-foreground hover:underline">
-              {AUTHOR_NAME}
-            </Link>
-            , {AUTHOR_ROLE} · Last updated {LAST_UPDATED}
-          </p>
           <div className="mt-8">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
           </div>

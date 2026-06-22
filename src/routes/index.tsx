@@ -12,16 +12,11 @@ const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SnapTok — Free HD Video Downloader for TikTok, Reels & More" },
+      { title: "TikTok Downloader Without Watermark — Free HD MP4 | SnapTok" },
       {
         name: "description",
         content:
           "Free HD video downloader for TikTok, Instagram Reels, Facebook, X & Pinterest. No watermark, no app, no signup — paste a link and save in MP4.",
-      },
-      {
-        name: "keywords",
-        content:
-          "tiktok downloader, tiktok video download, download tiktok without watermark, snaptik alternative, ssstik alternative, instagram reels download, instagram video download, facebook video download, twitter video download, pinterest downloader, hd video downloader, online video downloader, free video downloader",
       },
       { property: "og:title", content: "TikTok Downloader Without Watermark — HD Video Download | SnapTok" },
       {

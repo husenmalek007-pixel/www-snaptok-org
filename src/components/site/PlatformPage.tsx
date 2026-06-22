@@ -22,9 +22,15 @@ export function PlatformPage({ platform }: Props) {
           className="pointer-events-none absolute -top-32 left-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"
         />
         <div className="mx-auto max-w-4xl px-4 py-16 text-center md:py-24">
-          <p className="inline-flex items-center rounded-full border border-border/60 bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            {platform.brand} downloader
-          </p>
+          <nav aria-label="Breadcrumb" className="mb-4 flex justify-center">
+            <ol className="flex items-center gap-2 text-xs text-muted-foreground">
+              <li>
+                <Link to="/" className="hover:text-foreground hover:underline">Home</Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="text-foreground">{platform.brand} downloader</li>
+            </ol>
+          </nav>
           <h1 className="mt-5 text-balance text-4xl font-bold tracking-tight md:text-6xl">
             {platform.name}
           </h1>

@@ -25,10 +25,10 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
     path: "/es",
     htmlLang: "es",
     badge: "Descargador gratis #1 sin marca de agua",
-    title: "Descargador de TikTok sin marca de agua | SnapTok",
+    title: "Descargar videos de TikTok sin marca de agua HD | SnapTok",
     description:
-      "Descargador gratuito de TikTok sin marca de agua. Descarga vídeos de TikTok, Instagram Reels, Facebook, X (Twitter) y Pinterest en HD MP4 — sin app, sin registro.",
-    h1: "Descargador de TikTok — Vídeo HD sin marca de agua",
+      "Descargar videos de TikTok sin marca de agua gratis. Bajar videos de TikTok en HD MP4, quitar marca de agua, convertidor de TikTok a MP3 — mejor alternativa a ssstiktok y snaptik. Sin app, sin registro.",
+    h1: "Descargar videos de TikTok sin marca de agua — HD MP4",
     subtitle:
       "Descargador online gratis para TikTok, Instagram Reels, Facebook, X (Twitter) y Pinterest. Pega cualquier enlace y guarda vídeos MP4 o fotos en segundos.",
     placeholder: "Pega el enlace de TikTok, Instagram, Facebook, X o Pinterest",
@@ -111,9 +111,9 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
     path: "/pt",
     htmlLang: "pt",
     badge: "Downloader TikTok grátis #1 sem marca d'água",
-    title: "Baixar TikTok sem marca d'água — Vídeo HD grátis | SnapTok",
+    title: "Baixar vídeo do TikTok sem marca d'água HD grátis | SnapTok",
     description:
-      "Baixar TikTok sem marca d'água grátis. Baixe vídeos do TikTok, Instagram Reels, Facebook, X (Twitter) e Pinterest em HD MP4 — sem app, sem cadastro.",
+      "Baixar vídeo do TikTok sem marca d'água grátis. Baixar vídeo tik tok em HD MP4, converter TikTok em MP3 — melhor alternativa a ssstiktok e snaptik. Sem app, sem cadastro.",
     h1: "Baixar TikTok — Vídeo HD sem marca d'água",
     subtitle:
       "Downloader online grátis para TikTok, Instagram Reels, Facebook, X (Twitter) e Pinterest. Cole qualquer link e salve vídeos MP4 ou fotos em segundos.",

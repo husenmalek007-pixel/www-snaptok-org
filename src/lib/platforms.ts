@@ -25,6 +25,8 @@ export interface PlatformConfig {
   urlExample: string;
   /** 134-167 word self-contained answer block optimized for AI citation. */
   answerBlock?: string;
+  /** Extra keyword phrases appended to the meta keywords tag. */
+  extraKeywords?: string[];
   features: { title: string; body: string }[];
   steps: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
@@ -41,8 +43,30 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "TikTok Downloader Without Watermark | SnapTok",
     ogTitle: "TikTok Downloader Without Watermark — HD MP4 Free",
     description:
-      "Free TikTok downloader without watermark. Download TikTok videos in HD MP4 or convert to MP3. Best snaptik & ssstik alternative — no app, no signup, no login.",
+      "Free TikTok downloader without watermark — save TikTok videos to MP4 HD or MP3. Best ssstiktok, sssTikTok, ssstik & snaptik alternative. TT downloader, TikTok saver & TikTok video downloader online — no app, no signup.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
+    extraKeywords: [
+      "ssstiktok",
+      "sssTikTok",
+      "ssstik",
+      "ssstik.io",
+      "sss tiktok",
+      "sstik",
+      "sstiktok",
+      "tt downloader",
+      "tik tok downloader",
+      "tiktok saver",
+      "tiktok converter",
+      "tiktok link downloader",
+      "online tiktok downloader",
+      "tiktok video downloader hd",
+      "tiktok downloader no watermark",
+      "tiktok to mp4",
+      "tiktok reel downloader",
+      "tiktokdownloader",
+      "tik sss",
+      "snaptik alternative",
+    ],
     features: [
       { title: "HD, no watermark", body: "Save TikTok videos in original HD MP4 quality without the TikTok logo." },
       { title: "MP3 audio", body: "Extract just the audio from any TikTok clip as a clean MP3 file." },
@@ -278,8 +302,20 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "TikTok to MP3 — Download TikTok Audio MP3 Free | SnapTok",
     ogTitle: "TikTok to MP3 — Free Audio Downloader",
     description:
-      "Free TikTok to MP3 converter. Extract audio from any TikTok video and save it as high-quality MP3 — no app, no signup, works on iPhone, Android and PC.",
+      "Free TikTok to MP3 converter & TikTok audio downloader. Extract TikTok sound to MP3 in HQ — best ssstiktok MP3 alternative. No app, no signup, works on iPhone, Android & PC.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
+    extraKeywords: [
+      "tiktok mp3",
+      "tiktok to mp3",
+      "tik tok to mp3",
+      "tiktok mp3 download",
+      "tiktok mp3 downloader",
+      "tiktok audio downloader",
+      "tiktok sound downloader",
+      "download tiktok audio",
+      "ssstiktok mp3",
+      "ssstiktok download mp3",
+    ],
     features: [
       { title: "High-quality MP3", body: "Audio is extracted at the highest bitrate the original TikTok exposes." },
       { title: "Just the sound", body: "Perfect for saving TikTok songs, voiceovers and viral audio clips." },

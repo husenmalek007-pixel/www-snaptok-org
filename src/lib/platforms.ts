@@ -25,6 +25,8 @@ export interface PlatformConfig {
   urlExample: string;
   /** 134-167 word self-contained answer block optimized for AI citation. */
   answerBlock?: string;
+  /** Extra keyword phrases appended to the meta keywords tag. */
+  extraKeywords?: string[];
   features: { title: string; body: string }[];
   steps: { title: string; body: string }[];
   faqs: { q: string; a: string }[];

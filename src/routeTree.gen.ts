@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YoutubeShortsDownloaderRouteImport } from './routes/youtube-shorts-downloader'
 import { Route as TwitterVideoDownloaderRouteImport } from './routes/twitter-video-downloader'
 import { Route as TiktokToMp3RouteImport } from './routes/tiktok-to-mp3'
 import { Route as TiktokThumbnailDownloaderRouteImport } from './routes/tiktok-thumbnail-downloader'
@@ -40,9 +41,19 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSsstikAlternativeRouteImport } from './routes/blog.ssstik-alternative'
+import { Route as BlogSnaptokVsSsstikRouteImport } from './routes/blog.snaptok-vs-ssstik'
+import { Route as BlogSnaptokVsSnaptikRouteImport } from './routes/blog.snaptok-vs-snaptik'
+import { Route as BlogSnaptikAlternativeRouteImport } from './routes/blog.snaptik-alternative'
+import { Route as BlogSavettAlternativeRouteImport } from './routes/blog.savett-alternative'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 
+const YoutubeShortsDownloaderRoute = YoutubeShortsDownloaderRouteImport.update({
+  id: '/youtube-shorts-downloader',
+  path: '/youtube-shorts-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TwitterVideoDownloaderRoute = TwitterVideoDownloaderRouteImport.update({
   id: '/twitter-video-downloader',
   path: '/twitter-video-downloader',
@@ -202,6 +213,31 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogSsstikAlternativeRoute = BlogSsstikAlternativeRouteImport.update({
+  id: '/ssstik-alternative',
+  path: '/ssstik-alternative',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogSnaptokVsSsstikRoute = BlogSnaptokVsSsstikRouteImport.update({
+  id: '/snaptok-vs-ssstik',
+  path: '/snaptok-vs-ssstik',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogSnaptokVsSnaptikRoute = BlogSnaptokVsSnaptikRouteImport.update({
+  id: '/snaptok-vs-snaptik',
+  path: '/snaptok-vs-snaptik',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogSnaptikAlternativeRoute = BlogSnaptikAlternativeRouteImport.update({
+  id: '/snaptik-alternative',
+  path: '/snaptik-alternative',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogSavettAlternativeRoute = BlogSavettAlternativeRouteImport.update({
+  id: '/savett-alternative',
+  path: '/savett-alternative',
+  getParentRoute: () => BlogRoute,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -244,7 +280,13 @@ export interface FileRoutesByFullPath {
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
+  '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
+  '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
+  '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
+  '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog/': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -278,7 +320,13 @@ export interface FileRoutesByTo {
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
+  '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
+  '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
+  '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
+  '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -314,7 +362,13 @@ export interface FileRoutesById {
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
+  '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
+  '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
+  '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
+  '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog/': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -351,7 +405,13 @@ export interface FileRouteTypes {
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
+    | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/savett-alternative'
+    | '/blog/snaptik-alternative'
+    | '/blog/snaptok-vs-snaptik'
+    | '/blog/snaptok-vs-ssstik'
+    | '/blog/ssstik-alternative'
     | '/blog/'
     | '/blog/category/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -385,7 +445,13 @@ export interface FileRouteTypes {
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
+    | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/savett-alternative'
+    | '/blog/snaptik-alternative'
+    | '/blog/snaptok-vs-snaptik'
+    | '/blog/snaptok-vs-ssstik'
+    | '/blog/ssstik-alternative'
     | '/blog'
     | '/blog/category/$slug'
   id:
@@ -420,7 +486,13 @@ export interface FileRouteTypes {
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/twitter-video-downloader'
+    | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/savett-alternative'
+    | '/blog/snaptik-alternative'
+    | '/blog/snaptok-vs-snaptik'
+    | '/blog/snaptok-vs-ssstik'
+    | '/blog/ssstik-alternative'
     | '/blog/'
     | '/blog/category/$slug'
   fileRoutesById: FileRoutesById
@@ -456,10 +528,18 @@ export interface RootRouteChildren {
   TiktokThumbnailDownloaderRoute: typeof TiktokThumbnailDownloaderRoute
   TiktokToMp3Route: typeof TiktokToMp3Route
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
+  YoutubeShortsDownloaderRoute: typeof YoutubeShortsDownloaderRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/youtube-shorts-downloader': {
+      id: '/youtube-shorts-downloader'
+      path: '/youtube-shorts-downloader'
+      fullPath: '/youtube-shorts-downloader'
+      preLoaderRoute: typeof YoutubeShortsDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/twitter-video-downloader': {
       id: '/twitter-video-downloader'
       path: '/twitter-video-downloader'
@@ -677,6 +757,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/ssstik-alternative': {
+      id: '/blog/ssstik-alternative'
+      path: '/ssstik-alternative'
+      fullPath: '/blog/ssstik-alternative'
+      preLoaderRoute: typeof BlogSsstikAlternativeRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/snaptok-vs-ssstik': {
+      id: '/blog/snaptok-vs-ssstik'
+      path: '/snaptok-vs-ssstik'
+      fullPath: '/blog/snaptok-vs-ssstik'
+      preLoaderRoute: typeof BlogSnaptokVsSsstikRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/snaptok-vs-snaptik': {
+      id: '/blog/snaptok-vs-snaptik'
+      path: '/snaptok-vs-snaptik'
+      fullPath: '/blog/snaptok-vs-snaptik'
+      preLoaderRoute: typeof BlogSnaptokVsSnaptikRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/snaptik-alternative': {
+      id: '/blog/snaptik-alternative'
+      path: '/snaptik-alternative'
+      fullPath: '/blog/snaptik-alternative'
+      preLoaderRoute: typeof BlogSnaptikAlternativeRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/savett-alternative': {
+      id: '/blog/savett-alternative'
+      path: '/savett-alternative'
+      fullPath: '/blog/savett-alternative'
+      preLoaderRoute: typeof BlogSavettAlternativeRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -696,12 +811,22 @@ declare module '@tanstack/react-router' {
 
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
+  BlogSavettAlternativeRoute: typeof BlogSavettAlternativeRoute
+  BlogSnaptikAlternativeRoute: typeof BlogSnaptikAlternativeRoute
+  BlogSnaptokVsSnaptikRoute: typeof BlogSnaptokVsSnaptikRoute
+  BlogSnaptokVsSsstikRoute: typeof BlogSnaptokVsSsstikRoute
+  BlogSsstikAlternativeRoute: typeof BlogSsstikAlternativeRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
 }
 
 const BlogRouteChildren: BlogRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
+  BlogSavettAlternativeRoute: BlogSavettAlternativeRoute,
+  BlogSnaptikAlternativeRoute: BlogSnaptikAlternativeRoute,
+  BlogSnaptokVsSnaptikRoute: BlogSnaptokVsSnaptikRoute,
+  BlogSnaptokVsSsstikRoute: BlogSnaptokVsSsstikRoute,
+  BlogSsstikAlternativeRoute: BlogSsstikAlternativeRoute,
   BlogIndexRoute: BlogIndexRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
 }
@@ -739,6 +864,7 @@ const rootRouteChildren: RootRouteChildren = {
   TiktokThumbnailDownloaderRoute: TiktokThumbnailDownloaderRoute,
   TiktokToMp3Route: TiktokToMp3Route,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
+  YoutubeShortsDownloaderRoute: YoutubeShortsDownloaderRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

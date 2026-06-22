@@ -8,6 +8,7 @@ import {
 } from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 import { linkifySnaptok } from "@/lib/linkify-snaptok";
+import { BlogToolCTA } from "@/components/site/BlogToolCTA";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -142,9 +143,12 @@ function BlogPost() {
           width={1536}
           height={896}
           loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="mt-8 aspect-[16/9] w-full rounded-xl border border-border/60 object-cover"
         />
       )}
+      <BlogToolCTA category={post.category} title={post.title} />
       <div className="prose prose-neutral dark:prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-a:text-primary">
         <ReactMarkdown
           components={{

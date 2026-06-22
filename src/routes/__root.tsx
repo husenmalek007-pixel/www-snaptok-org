@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { ThirdPartyScripts } from "@/components/site/ThirdPartyScripts";
 
 function NotFoundComponent() {
   return (
@@ -74,10 +75,6 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const ADSENSE_CLIENT = "ca-pub-6690601935118649";
-const GA_MEASUREMENT_ID = "G-RBZTR9L91Z";
-const GOOGLE_ADS_ID = "AW-16884727081";
-
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -104,28 +101,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://pagead2.googlesyndication.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://googleads.g.doubleclick.net", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://pagead2.googlesyndication.com" },
-    ],
-    scripts: [
-      {
-        src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
-        async: true,
-        crossOrigin: "anonymous",
-        defer: true,
-      },
-      {
-        src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
-        async: true,
-      },
-      {
-        children: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${GA_MEASUREMENT_ID}');`,
-      },
-      {
-        src: `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`,
-        async: true,
-      },
-      {
-        children: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('config', '${GOOGLE_ADS_ID}');`,
-      },
+      { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
+      { rel: "dns-prefetch", href: "https://www.google-analytics.com" },
     ],
   }),
   shellComponent: RootShell,
@@ -160,6 +137,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+          <ThirdPartyScripts />
       </div>
     </QueryClientProvider>
   );

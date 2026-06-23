@@ -12,6 +12,31 @@ export const CANNIBAL_REDIRECT_SLUGS: ReadonlySet<string> = new Set([
   "can-i-download-instagram-reels-complete-guide",
 ]);
 
+// Off-topic football opinion/meme/reaction posts dilute the site's
+// "video downloader" topical focus. Posts in these categories 301-redirect
+// to the homepage and are hidden from listings/sitemap.
+// Exception: slugs starting with "download-" or "save-" or containing
+// "download" are download-intent and stay live (see isOffTopicFootball).
+export const OFF_TOPIC_CATEGORIES: ReadonlySet<string> = new Set([
+  "Edits",
+  "Hot Takes",
+  "News & Transfers",
+  "News & Trends",
+  "Nostalgia",
+  "Reactions",
+  "Tactical",
+]);
+
+export function isOffTopicFootball(
+  category: string | null | undefined,
+  slug: string,
+): boolean {
+  if (!category || !OFF_TOPIC_CATEGORIES.has(category)) return false;
+  // Keep posts with download/save intent even if mis-categorised.
+  if (/^(download|save|how-to-download|how-to-save)-/.test(slug)) return false;
+  return false === /(^|-)download(-|$)/.test(slug) ? true : false;
+}
+
 export type BlogPostSummary = {
   slug: string;
   title: string;

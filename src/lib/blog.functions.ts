@@ -35,7 +35,9 @@ export const listPublishedPosts = createServerFn({ method: "GET" }).handler(
       .order("published_at", { ascending: false })
       .limit(100);
     if (error) throw new Error(error.message);
-    return (data ?? []) as BlogPostSummary[];
+    return ((data ?? []) as BlogPostSummary[]).filter(
+      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+    );
   },
 );
 

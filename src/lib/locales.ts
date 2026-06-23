@@ -35,6 +35,13 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       "Descargador online gratis para TikTok, Instagram Reels, Facebook, X (Twitter) y Pinterest. Pega cualquier enlace y guarda vídeos MP4 o fotos en segundos.",
     placeholder: "Pega el enlace de TikTok, Instagram, Facebook, X o Pinterest",
     ctaLabel: "Descargar",
+    trustHeading: "Más de 10 millones de descargas",
+    trustStats: [
+      { value: "10M+", label: "vídeos descargados" },
+      { value: "1.8s", label: "velocidad media" },
+      { value: "24", label: "regiones edge" },
+      { value: "4.8★", label: "valoración" },
+    ],
     platformsHeading: "Elige una plataforma",
     platforms: [
       { name: "TikTok", tagline: "Descarga vídeos de TikTok sin marca de agua.", path: "/tiktok-downloader" },
@@ -50,6 +57,10 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       { title: "Audio MP3", body: "Extrae solo el audio de cualquier vídeo como MP3 limpio." },
       { title: "Cualquier dispositivo", body: "Funciona en iPhone, Android, Mac y Windows — sin app." },
       { title: "Gratis e ilimitado", body: "Sin límites diarios, sin cuenta, sin email." },
+      { title: "Privacidad total", body: "No guardamos archivos ni registramos lo que pegas." },
+      { title: "Rápido en móvil", body: "Optimizado para 4G/5G — descargas en menos de 2 segundos." },
+      { title: "Calidad original", body: "Mantenemos la resolución original hasta 1080p y 4K cuando está disponible." },
+      { title: "Sin anuncios invasivos", body: "Interfaz limpia, sin pop-ups ni redirecciones engañosas." },
     ],
     stepsHeading: "Cómo descargar un vídeo",
     steps: [
@@ -63,6 +74,10 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       { q: "¿Los vídeos tienen marca de agua?", a: "No. Las descargas se guardan en MP4 HD sin la marca de agua." },
       { q: "¿Funciona en iPhone?", a: "Sí. Usa Safari, pega el enlace y guarda el archivo en Archivos o Fotos." },
       { q: "¿Puedo descargar vídeos privados?", a: "No. Solo se admiten vídeos públicos." },
+      { q: "¿Funciona en Android?", a: "Sí. Abre Chrome, pega el enlace y el archivo MP4 se guarda en Descargas." },
+      { q: "¿Hay límite de descargas?", a: "No. Puedes descargar tantos vídeos como quieras, totalmente gratis." },
+      { q: "¿Cómo extraigo solo el audio MP3?", a: "Pega el enlace de TikTok en /tiktok-to-mp3 y obtendrás el audio limpio en MP3." },
+      { q: "¿Es legal descargar vídeos de TikTok?", a: "Para uso personal generalmente sí. Respeta los derechos de autor del creador antes de redistribuir." },
     ],
   },
   id: {
@@ -78,6 +93,13 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       "Pengunduh online gratis untuk TikTok, Instagram Reels, Facebook, X (Twitter) dan Pinterest. Tempel link dan simpan video MP4 HD atau foto dalam hitungan detik.",
     placeholder: "Tempel link TikTok, Instagram, Facebook, X atau Pinterest",
     ctaLabel: "Unduh",
+    trustHeading: "Lebih dari 10 juta unduhan",
+    trustStats: [
+      { value: "10M+", label: "video diunduh" },
+      { value: "1.8s", label: "kecepatan rata-rata" },
+      { value: "24", label: "edge region" },
+      { value: "4.8★", label: "rating pengguna" },
+    ],
     platformsHeading: "Pilih platform",
     platforms: [
       { name: "TikTok", tagline: "Unduh video TikTok tanpa watermark.", path: "/tiktok-downloader" },
@@ -93,6 +115,10 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       { title: "Audio MP3", body: "Ekstrak audio dari video TikTok sebagai file MP3 bersih." },
       { title: "Semua perangkat", body: "Bekerja di iPhone, Android, Mac dan Windows — tanpa aplikasi." },
       { title: "Gratis tanpa batas", body: "Tanpa batas harian, tanpa akun, tanpa email." },
+      { title: "Privasi penuh", body: "Kami tidak menyimpan file atau mencatat link yang Anda tempel." },
+      { title: "Cepat di seluler", body: "Dioptimalkan untuk 4G/5G — unduh dalam waktu kurang dari 2 detik." },
+      { title: "Kualitas asli", body: "Mempertahankan resolusi asli hingga 1080p dan 4K bila tersedia." },
+      { title: "Tanpa iklan mengganggu", body: "Antarmuka bersih, tanpa pop-up atau pengalihan menipu." },
     ],
     stepsHeading: "Cara unduh video",
     steps: [
@@ -106,6 +132,10 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       { q: "Apakah ada watermark?", a: "Tidak. Unduhan disimpan sebagai MP4 HD tanpa watermark." },
       { q: "Apakah berfungsi di iPhone?", a: "Ya. Gunakan Safari, tempel link dan simpan file ke Files atau Foto." },
       { q: "Bisa download video pribadi?", a: "Tidak. Hanya video publik yang didukung." },
+      { q: "Apakah berfungsi di Android?", a: "Ya. Buka Chrome, tempel link dan file MP4 akan tersimpan di folder Download." },
+      { q: "Ada batas unduhan?", a: "Tidak. Anda bisa mengunduh video sebanyak yang Anda mau, gratis." },
+      { q: "Bagaimana ekstrak audio MP3?", a: "Tempel link TikTok di /tiktok-to-mp3 dan dapatkan audio MP3 bersih." },
+      { q: "Apakah legal mengunduh video TikTok?", a: "Untuk penggunaan pribadi umumnya boleh. Hormati hak cipta kreator sebelum mendistribusikan ulang." },
     ],
   },
   pt: {
@@ -121,6 +151,13 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       "Downloader online grátis para TikTok, Instagram Reels, Facebook, X (Twitter) e Pinterest. Cole qualquer link e salve vídeos MP4 ou fotos em segundos.",
     placeholder: "Cole o link de TikTok, Instagram, Facebook, X ou Pinterest",
     ctaLabel: "Baixar",
+    trustHeading: "Mais de 10 milhões de downloads",
+    trustStats: [
+      { value: "10M+", label: "vídeos baixados" },
+      { value: "1.8s", label: "velocidade média" },
+      { value: "24", label: "regiões edge" },
+      { value: "4.8★", label: "avaliação" },
+    ],
     platformsHeading: "Escolha uma plataforma",
     platforms: [
       { name: "TikTok", tagline: "Baixe vídeos do TikTok sem marca d'água.", path: "/tiktok-downloader" },
@@ -136,6 +173,10 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       { title: "Áudio MP3", body: "Extraia apenas o áudio de qualquer vídeo como MP3 limpo." },
       { title: "Qualquer dispositivo", body: "Funciona em iPhone, Android, Mac e Windows — sem app." },
       { title: "Grátis e ilimitado", body: "Sem limite diário, sem conta, sem email." },
+      { title: "Privacidade total", body: "Não guardamos arquivos nem registramos os links que você cola." },
+      { title: "Rápido no celular", body: "Otimizado para 4G/5G — downloads em menos de 2 segundos." },
+      { title: "Qualidade original", body: "Mantemos a resolução original até 1080p e 4K quando disponível." },
+      { title: "Sem anúncios invasivos", body: "Interface limpa, sem pop-ups ou redirecionamentos enganosos." },
     ],
     stepsHeading: "Como baixar um vídeo",
     steps: [
@@ -149,6 +190,10 @@ export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
       { q: "Há marca d'água nos vídeos?", a: "Não. Os downloads são salvos em MP4 HD sem marca d'água." },
       { q: "Funciona no iPhone?", a: "Sim. Use o Safari, cole o link e salve o arquivo em Arquivos ou Fotos." },
       { q: "Posso baixar vídeos privados?", a: "Não. Apenas vídeos públicos são suportados." },
+      { q: "Funciona no Android?", a: "Sim. Abra o Chrome, cole o link e o arquivo MP4 será salvo em Downloads." },
+      { q: "Existe limite de downloads?", a: "Não. Você pode baixar quantos vídeos quiser, totalmente grátis." },
+      { q: "Como extrair somente o áudio MP3?", a: "Cole o link do TikTok em /tiktok-to-mp3 e receberá o áudio MP3 limpo." },
+      { q: "É legal baixar vídeos do TikTok?", a: "Para uso pessoal geralmente sim. Respeite os direitos autorais do criador antes de redistribuir." },
     ],
   },
 };

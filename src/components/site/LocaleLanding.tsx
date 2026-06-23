@@ -25,6 +25,27 @@ export function LocaleLanding({ content }: { content: LocaleContent }) {
           <div className="mt-8">
             <DownloaderForm placeholder={content.placeholder} ctaLabel={content.ctaLabel} />
           </div>
+          <p className="mt-4 text-xs font-medium text-muted-foreground">
+            {content.trustHeading}
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 pb-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {content.trustStats.map((s) => (
+            <div
+              key={s.label}
+              className="rounded-xl border border-border/60 bg-card p-4 text-center"
+            >
+              <strong className="block text-2xl font-bold tracking-tight text-foreground">
+                {s.value}
+              </strong>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                {s.label}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 

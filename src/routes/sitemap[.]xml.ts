@@ -79,15 +79,16 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-          const { CANNIBAL_REDIRECT_SLUGS } = await import("@/lib/blog.functions");
+          const { CANNIBAL_REDIRECT_SLUGS, isOffTopicFootball, OFF_TOPIC_CATEGORIES } = await import("@/lib/blog.functions");
           const { data } = await supabaseAdmin
             .from("blog_posts")
-            .select("slug,published_at")
+            .select("slug,category,published_at")
             .eq("status", "published")
             .order("published_at", { ascending: false })
             .limit(500);
           for (const row of data ?? []) {
             if (CANNIBAL_REDIRECT_SLUGS.has(row.slug)) continue;
+            if (isOffTopicFootball(row.category, row.slug)) continue;
             entries.push({ path: `/blog/${row.slug}`, lastmod: row.published_at?.slice(0, 10), changefreq: "monthly", priority: "0.7" });
           }
 
@@ -100,6 +101,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (const row of catRows ?? []) {
             const name = (row as { category: string | null }).category;
             if (!name) continue;
+            if (OFF_TOPIC_CATEGORIES.has(name)) continue;
             const slug = name
               .toLowerCase()
               .replace(/&/g, "and")

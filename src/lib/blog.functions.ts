@@ -12,6 +12,31 @@ export const CANNIBAL_REDIRECT_SLUGS: ReadonlySet<string> = new Set([
   "can-i-download-instagram-reels-complete-guide",
 ]);
 
+// Off-topic football opinion/meme/reaction posts dilute the site's
+// "video downloader" topical focus. Posts in these categories 301-redirect
+// to the homepage and are hidden from listings/sitemap.
+// Exception: slugs starting with "download-" or "save-" or containing
+// "download" are download-intent and stay live (see isOffTopicFootball).
+export const OFF_TOPIC_CATEGORIES: ReadonlySet<string> = new Set([
+  "Edits",
+  "Hot Takes",
+  "News & Transfers",
+  "News & Trends",
+  "Nostalgia",
+  "Reactions",
+  "Tactical",
+]);
+
+export function isOffTopicFootball(
+  category: string | null | undefined,
+  slug: string,
+): boolean {
+  if (!category || !OFF_TOPIC_CATEGORIES.has(category)) return false;
+  // Keep posts with download/save intent even if mis-categorised.
+  if (/(^|-)(download|save)(-|$)/.test(slug)) return false;
+  return true;
+}
+
 export type BlogPostSummary = {
   slug: string;
   title: string;
@@ -36,7 +61,9 @@ export const listPublishedPosts = createServerFn({ method: "GET" }).handler(
       .limit(100);
     if (error) throw new Error(error.message);
     return ((data ?? []) as BlogPostSummary[]).filter(
-      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+      (p) =>
+        !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+        !isOffTopicFootball(p.category, p.slug),
     );
   },
 );
@@ -79,7 +106,9 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
       const { data: same, error } = await base.eq("category", data.category).limit(6);
       if (error) throw new Error(error.message);
       const sameFiltered = (same ?? []).filter(
-        (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+        (p) =>
+          !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+          !isOffTopicFootball(p.category, p.slug),
       );
       if (sameFiltered.length >= 6) return sameFiltered as BlogPostSummary[];
       const need = 6 - sameFiltered.length;
@@ -96,7 +125,9 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
       return [
         ...sameFiltered,
         ...((fill ?? []) as BlogPostSummary[]).filter(
-          (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+          (p) =>
+            !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+            !isOffTopicFootball(p.category, p.slug),
         ),
       ] as BlogPostSummary[];
     }
@@ -104,7 +135,9 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
     const { data: rows, error } = await base.limit(6);
     if (error) throw new Error(error.message);
     return ((rows ?? []) as BlogPostSummary[]).filter(
-      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+      (p) =>
+        !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+        !isOffTopicFootball(p.category, p.slug),
     );
   });
 
@@ -139,7 +172,9 @@ export const listPostsByCategory = createServerFn({ method: "GET" })
       .range(from, to);
     if (error) throw new Error(error.message);
     const filtered = ((rows ?? []) as BlogPostSummary[]).filter(
-      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+      (p) =>
+        !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+        !isOffTopicFootball(p.category, p.slug),
     );
     return {
       posts: filtered,
@@ -163,6 +198,7 @@ export const listCategories = createServerFn({ method: "GET" }).handler(
     for (const row of data ?? []) {
       const c = (row as { category: string | null }).category;
       if (!c) continue;
+      if (OFF_TOPIC_CATEGORIES.has(c)) continue;
       counts.set(c, (counts.get(c) ?? 0) + 1);
     }
     return Array.from(counts.entries())

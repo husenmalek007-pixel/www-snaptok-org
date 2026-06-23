@@ -1,6 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+// Slugs that 301-redirect to a tool page (see src/routes/blog.$slug.tsx).
+// Exclude from any public listing so we don't surface dead links.
+export const CANNIBAL_REDIRECT_SLUGS: ReadonlySet<string> = new Set([
+  "how-to-download-tiktok-videos-without-watermark",
+  "how-to-download-trending-tiktok-videos-without-watermark-2026",
+  "download-instagram-reels-without-watermark",
+  "how-to-download-instagram-videos-without-watermark",
+  "instagram-downloader-hd-no-watermark-guide",
+  "can-i-download-instagram-reels-complete-guide",
+]);
+
 export type BlogPostSummary = {
   slug: string;
   title: string;

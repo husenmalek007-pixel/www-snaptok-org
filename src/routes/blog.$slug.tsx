@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import {
   getPostBySlug,
@@ -10,8 +10,24 @@ import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 import { linkifySnaptok } from "@/lib/linkify-snaptok";
 import { BlogToolCTA } from "@/components/site/BlogToolCTA";
 
+// Cannibalisation consolidation: blog posts whose intent overlaps a tool/money
+// page get 301-redirected to that page. Keeps one canonical target per intent
+// and avoids Google ranking blog posts over tool pages for converting queries.
+const CANNIBAL_REDIRECTS: Record<string, string> = {
+  "how-to-download-tiktok-videos-without-watermark": "/tiktok-downloader",
+  "how-to-download-trending-tiktok-videos-without-watermark-2026": "/tiktok-downloader",
+  "download-instagram-reels-without-watermark": "/instagram-downloader",
+  "how-to-download-instagram-videos-without-watermark": "/instagram-downloader",
+  "instagram-downloader-hd-no-watermark-guide": "/instagram-downloader",
+  "can-i-download-instagram-reels-complete-guide": "/instagram-downloader",
+};
+
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
+    const redirectTo = CANNIBAL_REDIRECTS[params.slug];
+    if (redirectTo) {
+      throw redirect({ to: redirectTo, statusCode: 301 });
+    }
     const post = await getPostBySlug({ data: { slug: params.slug } });
     if (!post) throw notFound();
     const related = await getRelatedPosts({

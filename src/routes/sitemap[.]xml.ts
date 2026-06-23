@@ -79,6 +79,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { CANNIBAL_REDIRECT_SLUGS } = await import("@/lib/blog.functions");
           const { data } = await supabaseAdmin
             .from("blog_posts")
             .select("slug,published_at")
@@ -86,6 +87,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             .order("published_at", { ascending: false })
             .limit(500);
           for (const row of data ?? []) {
+            if (CANNIBAL_REDIRECT_SLUGS.has(row.slug)) continue;
             entries.push({ path: `/blog/${row.slug}`, lastmod: row.published_at?.slice(0, 10), changefreq: "monthly", priority: "0.7" });
           }
 

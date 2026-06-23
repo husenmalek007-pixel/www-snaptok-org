@@ -1,6 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+// Slugs that 301-redirect to a tool page (see src/routes/blog.$slug.tsx).
+// Exclude from any public listing so we don't surface dead links.
+export const CANNIBAL_REDIRECT_SLUGS: ReadonlySet<string> = new Set([
+  "how-to-download-tiktok-videos-without-watermark",
+  "how-to-download-trending-tiktok-videos-without-watermark-2026",
+  "download-instagram-reels-without-watermark",
+  "how-to-download-instagram-videos-without-watermark",
+  "instagram-downloader-hd-no-watermark-guide",
+  "can-i-download-instagram-reels-complete-guide",
+]);
+
 export type BlogPostSummary = {
   slug: string;
   title: string;
@@ -24,7 +35,9 @@ export const listPublishedPosts = createServerFn({ method: "GET" }).handler(
       .order("published_at", { ascending: false })
       .limit(100);
     if (error) throw new Error(error.message);
-    return (data ?? []) as BlogPostSummary[];
+    return ((data ?? []) as BlogPostSummary[]).filter(
+      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+    );
   },
 );
 
@@ -65,9 +78,12 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
     if (data.category) {
       const { data: same, error } = await base.eq("category", data.category).limit(6);
       if (error) throw new Error(error.message);
-      if (same && same.length >= 6) return same as BlogPostSummary[];
-      const need = 6 - (same?.length ?? 0);
-      const excludeSlugs = [data.slug, ...(same ?? []).map((p) => p.slug)];
+      const sameFiltered = (same ?? []).filter(
+        (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+      );
+      if (sameFiltered.length >= 6) return sameFiltered as BlogPostSummary[];
+      const need = 6 - sameFiltered.length;
+      const excludeSlugs = [data.slug, ...sameFiltered.map((p) => p.slug)];
       const { supabaseAdmin: admin2 } = await import("@/integrations/supabase/client.server");
       const { data: fill, error: e2 } = await admin2
         .from("blog_posts")
@@ -77,12 +93,19 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
         .order("published_at", { ascending: false })
         .limit(need);
       if (e2) throw new Error(e2.message);
-      return [...(same ?? []), ...(fill ?? [])] as BlogPostSummary[];
+      return [
+        ...sameFiltered,
+        ...((fill ?? []) as BlogPostSummary[]).filter(
+          (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+        ),
+      ] as BlogPostSummary[];
     }
 
     const { data: rows, error } = await base.limit(6);
     if (error) throw new Error(error.message);
-    return (rows ?? []) as BlogPostSummary[];
+    return ((rows ?? []) as BlogPostSummary[]).filter(
+      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+    );
   });
 
 export type CategoryListResult = {
@@ -115,9 +138,12 @@ export const listPostsByCategory = createServerFn({ method: "GET" })
       .order("published_at", { ascending: false })
       .range(from, to);
     if (error) throw new Error(error.message);
+    const filtered = ((rows ?? []) as BlogPostSummary[]).filter(
+      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+    );
     return {
-      posts: (rows ?? []) as BlogPostSummary[],
-      total: count ?? 0,
+      posts: filtered,
+      total: Math.max(0, (count ?? 0) - ((rows?.length ?? 0) - filtered.length)),
       page: data.page,
       pageSize: data.pageSize,
       category: data.category,

@@ -83,8 +83,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "iPhone",
     toolPath: "/instagram-downloader",
     title: "Instagram Reels Downloader for iPhone — HD No Watermark | SnapTok",
-    description: "Save Instagram Reels, Stories and photos to your iPhone in HD — no app, no signup. Works in Safari on iOS 16, 17 and 18.",
-    intro: "SnapTok is a free Instagram downloader for iPhone that works in Safari — no app needed. Save Reels, Stories and photos in HD straight to your Files app or Camera Roll.",
+    description: "Save Instagram Reels, Stories, posts and carousels to your iPhone in HD — no app, no signup. Works in Safari on iOS 16, 17 and 18.",
+    intro:
+      "Instagram for iPhone deliberately removes a Save button on most public content. The paper-plane share menu only exposes Copy Link, and even that is missing on some Stories and on accounts that opted out of public sharing. SnapTok takes the link you can copy and downloads the underlying HD MP4 or full-resolution JPEG straight into Safari — no app install, no Instagram login, no Camera Roll permission prompt.",
+    quirks:
+      "Reels, posts and Stories each behave differently on iOS. A Reel exposes Copy Link inside its three-dot menu; a regular post hides Copy Link inside the same menu but only when the account is public; a Story exposes Copy Link only when the poster has enabled link sharing. Multi-image carousels are a special case — Instagram serves them as separate CDN URLs, so SnapTok unpacks them and offers each slide as its own download instead of a zip you'd have to extract in Files. For video posts, iOS 17 and 18 will try to AirPlay the file when you tap it from the Downloads list; long-press the file and choose Save Video to push it into the Camera Roll instead. If you're saving a 4:5 portrait post intended for re-upload, keep the original aspect ratio: Photos auto-rotates 9:16 Reels but leaves 4:5 untouched.",
+    troubleshooting: [
+      { issue: "Copy Link is missing on the Reel", fix: "The account is private or the creator disabled sharing. SnapTok cannot bypass this — only public content is supported." },
+      { issue: "Carousel only saves the first image", fix: "SnapTok lists every slide as a separate download. Scroll the SnapTok result list and tap Download on each." },
+      { issue: "Reel saves as .mov instead of .mp4 on iPhone", fix: "Instagram occasionally returns QuickTime-flagged streams. Use Save to Files instead of Save to Photos — iOS will keep the original extension and play it natively." },
+      { issue: "Story link 404s a few hours later", fix: "Instagram Stories expire in 24h and the underlying CDN URL dies with them. Download as soon as you copy the link." },
+    ],
     steps: [
       { title: "Copy the Instagram link", body: "In the Instagram app, tap the three-dot menu or paper-plane icon on a Reel, post or Story and choose Copy Link." },
       { title: "Open snaptok.org/instagram-downloader in Safari", body: "Switch to Safari and open the SnapTok Instagram downloader." },
@@ -95,6 +104,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Does it work for Instagram Stories on iPhone?", a: "Yes — public Stories only. Open snaptok.org/story-downloader for the Stories-specific flow." },
       { q: "Can I download Instagram photos and carousels?", a: "Yes. Single photos and multi-image carousels both download at full resolution." },
       { q: "Do I need to be logged into Instagram on iPhone?", a: "No. SnapTok only works on public Instagram content and does not need your Instagram login." },
+      { q: "Does it preserve the original Reel quality?", a: "Yes. SnapTok returns the same HD MP4 Instagram serves to its app — typically 1080p H.264 with original audio." },
+      { q: "Can I download an Instagram carousel as a ZIP?", a: "Not directly on iPhone — iOS does not extract zips inline. SnapTok lists each slide as its own download so you can tap-save each into Photos." },
     ],
   },
   "instagram-android": {
@@ -103,8 +114,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "Android",
     toolPath: "/instagram-downloader",
     title: "Instagram Reels Downloader for Android — HD No Watermark | SnapTok",
-    description: "Download Instagram Reels, Stories and photos on Android in HD using Chrome — no app, no signup, no watermark.",
-    intro: "SnapTok is a free Instagram downloader for Android — works in Chrome and any modern Android browser. Save Reels, Stories and photos in HD straight to your Gallery.",
+    description: "Download Instagram Reels, Stories, posts and carousels on Android in HD using Chrome — no app, no signup, no watermark.",
+    intro:
+      "On Android, Instagram links open the Instagram app by default thanks to Intent filters — even when you paste them into another app. SnapTok works around that with a browser-resident downloader: paste the URL into Chrome and the underlying HD MP4 or JPEG comes down through the Android Download Manager, then your Gallery picks it up automatically via the MediaStore index.",
+    quirks:
+      "Android's Scoped Storage (Android 11+) means SnapTok never touches your filesystem directly — Chrome writes to its sandboxed Downloads folder and the system MediaStore exposes the new file to the Gallery and Photos apps. For multi-image carousels, SnapTok returns each slide separately because there's no native multi-MP4 packaging on Android browsers. If you're on Samsung's One UI, the Gallery sometimes groups Reels into a 'Browser' album rather than 'Camera' — that's by design; you can move them in long-press > Move to Album. WhatsApp links to Instagram Reels almost always trigger the Instagram app via Intent; the workaround is to long-press the link in WhatsApp, choose Copy, then paste into SnapTok in Chrome. On Android 13+, granting Chrome notification permission once lets you see download progress without leaving Instagram in the background.",
+    troubleshooting: [
+      { issue: "Instagram app keeps opening when you tap a Reel link", fix: "Long-press the link, Copy, paste into SnapTok in Chrome. To stop this permanently: Settings > Apps > Instagram > Open by default > clear." },
+      { issue: "Reel saves but Gallery doesn't show it", fix: "Open Files / My Files and play from Downloads. MediaStore reindex usually catches up within a minute; force it by tapping the file." },
+      { issue: "Only the first carousel image saves", fix: "SnapTok lists each slide separately — scroll the result list and tap Download on each." },
+      { issue: "File downloads as .htm or .bin", fix: "Long-press in Files, Rename, change extension to .mp4 (video) or .jpg (image). Common on older Android builds with weak MIME detection." },
+    ],
     steps: [
       { title: "Copy the Instagram link", body: "On Instagram for Android, tap the three-dot menu on a Reel or post and choose Copy Link." },
       { title: "Open snaptok.org/instagram-downloader in Chrome", body: "Switch to Chrome (or any Android browser) and open the SnapTok Instagram downloader." },
@@ -115,6 +135,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Where do downloaded Reels save on Android?", a: "To the Downloads folder, then your Gallery indexes them automatically." },
       { q: "Does it work on Samsung Galaxy and Xiaomi?", a: "Yes. SnapTok works in any Android browser on Android 9 and newer." },
       { q: "Can I download Instagram Stories anonymously on Android?", a: "Yes. SnapTok fetches public Stories without notifying the account owner. Use snaptok.org/story-downloader." },
+      { q: "Why does the link always reopen Instagram?", a: "Android Intent filters route instagram.com URLs to the app. Long-press > Copy, then paste into SnapTok in Chrome." },
+      { q: "Does it need any Android permission?", a: "No. Chrome's Downloads folder is sandboxed and the MediaStore indexer surfaces new files to the Gallery automatically." },
     ],
   },
   "facebook-iphone": {
@@ -123,8 +145,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "iPhone",
     toolPath: "/facebook-video-downloader",
     title: "Facebook Video Downloader for iPhone — HD MP4 | SnapTok",
-    description: "Save Facebook videos and Reels to your iPhone in HD MP4 using Safari — no app, no signup. Works on iOS 16, 17 and 18.",
-    intro: "SnapTok is a free Facebook video downloader for iPhone that runs in Safari. Save any public Facebook video, Reel or watch clip in HD MP4 directly to your Files app or Photos.",
+    description: "Save Facebook videos, Reels and Watch clips to your iPhone in HD MP4 using Safari — no app, no signup. Works on iOS 16, 17 and 18.",
+    intro:
+      "Facebook's iPhone app deliberately strips the right-click / long-press save options that work on desktop. The official Share menu only offers Copy Link, and even that hides behind a non-obvious icon on Reels. SnapTok runs entirely in Safari, takes the fb.watch or facebook.com URL you copied and resolves it to the underlying HD MP4 stream — no Facebook login, no app install.",
+    quirks:
+      "Facebook serves three distinct video products with different URL shapes: regular feed videos (facebook.com/.../videos/...), Reels (facebook.com/reel/...), and Watch clips (fb.watch/...). All three resolve cleanly inside SnapTok, but the share sheet on iPhone surfaces a different Copy Link target for each. Reels copy the canonical /reel/ URL; Watch clips copy a short fb.watch link that SnapTok unwraps server-side. Once the MP4 is in Safari, iOS 17 and 18 sometimes preview it inline rather than triggering a download — when that happens, tap the share icon and choose Save to Files or Save Video. Long-form Facebook videos (>10 minutes) are chunked into MPEG-DASH segments; SnapTok stitches the chunks back into one MP4 on the server before serving the file, so the iPhone receives a single playable file rather than a manifest.",
+    troubleshooting: [
+      { issue: "Copy Link is missing on a Facebook Reel", fix: "Tap the three-dot icon on the Reel — Copy Link is the second option. The paper-plane icon does not include Copy Link on Reels." },
+      { issue: "Video previews in Safari but won't download", fix: "Tap the share icon in Safari, then Save to Files or Save Video. iOS treats some MP4s as streamable and skips the download prompt." },
+      { issue: "Downloaded file is silent", fix: "Some Facebook live recordings have separate audio tracks. SnapTok offers a Video + Audio combined download option — pick that variant." },
+      { issue: "Long video downloads stop at 1-2 minutes", fix: "Facebook chunks long videos via DASH. SnapTok handles stitching server-side; retry the link and pick HD MP4 (single file) rather than HD stream." },
+    ],
     steps: [
       { title: "Copy the Facebook video link", body: "In the Facebook app on iPhone, tap Share on the video and choose Copy Link. From a browser, right-tap the video and copy its URL." },
       { title: "Open snaptok.org/facebook-video-downloader in Safari", body: "Switch to Safari and open the SnapTok Facebook downloader page." },
@@ -135,6 +166,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Does it work for Facebook Reels and Watch videos?", a: "Yes — public Facebook Reels, regular videos and Watch clips all download in HD." },
       { q: "Can I download private Facebook videos?", a: "No. SnapTok only works on public Facebook content. Private and friends-only videos are not supported." },
       { q: "Do I need a Facebook account or login?", a: "No. SnapTok never asks you to log in to Facebook." },
+      { q: "Does it support fb.watch short links?", a: "Yes. SnapTok unwraps fb.watch URLs server-side and returns the canonical HD MP4." },
+      { q: "Will the Facebook video keep its original quality?", a: "Yes. SnapTok returns the highest stream Facebook publishes — typically 1080p H.264 with stereo AAC audio." },
     ],
   },
   "facebook-android": {
@@ -143,8 +176,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "Android",
     toolPath: "/facebook-video-downloader",
     title: "Facebook Video Downloader for Android — HD MP4 | SnapTok",
-    description: "Download Facebook videos and Reels on Android in HD MP4 using Chrome — no app install, no signup, free.",
-    intro: "SnapTok is a free Facebook video downloader for Android. Open Chrome, paste a Facebook URL and save the HD MP4 straight to your Gallery.",
+    description: "Download Facebook videos, Reels and Watch clips on Android in HD MP4 using Chrome — no app install, no signup, free.",
+    intro:
+      "On Android, tapping a Facebook video link in Messenger or WhatsApp usually hands it straight to the Facebook app via Intent. The Facebook app then hides any save action. SnapTok stays in the browser: paste the URL into Chrome and the underlying HD MP4 streams through the Android Download Manager into /Download, with MediaStore surfacing it to your Gallery automatically.",
+    quirks:
+      "Facebook serves three URL shapes on Android — facebook.com video posts, fb.watch short links and facebook.com/reel/ Reels — all of which resolve in SnapTok. The Android Facebook app uses Intent filters for both facebook.com and fb.watch, so a bare tap on a copied link will reopen the app instead of Chrome. Long-press in WhatsApp / Messages and choose Copy first. Once Chrome downloads the MP4, MediaStore surfaces it to the Gallery, but Samsung One UI sometimes groups it into a 'Browser' or 'Downloads' album rather than 'Camera'; that's expected. For long Facebook Live recordings, SnapTok stitches DASH chunks server-side so Chrome receives a single playable MP4 instead of a manifest your Android Gallery cannot parse. Chrome on Android 13+ asks for notification permission once so you can see download progress in the system tray — granting it is harmless.",
+    troubleshooting: [
+      { issue: "Facebook app opens instead of Chrome", fix: "Long-press the link in WhatsApp/Messages, Copy, paste into SnapTok in Chrome. To stop permanently: Settings > Apps > Facebook > Open by default > clear." },
+      { issue: "Downloaded file appears in 'Downloads' album not 'Camera'", fix: "Samsung One UI separates browser downloads. Long-press in Gallery > Move to Album to relocate it." },
+      { issue: "Long Facebook video downloads as a tiny .mpd file", fix: "That's a DASH manifest, not the video. Re-paste the link in SnapTok and pick HD MP4 (single file) — SnapTok stitches the chunks server-side." },
+      { issue: "Download stalls on slow 4G", fix: "Facebook's CDN throttles parallel requests on mobile. Pause other downloads in Chrome and retry — SnapTok resumes from the last chunk." },
+    ],
     steps: [
       { title: "Copy the Facebook video URL", body: "In the Facebook app on Android, tap Share on the video and choose Copy Link." },
       { title: "Open snaptok.org/facebook-video-downloader in Chrome", body: "Switch to Chrome (or any Android browser) and open the SnapTok Facebook downloader." },
@@ -155,6 +197,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Does it support Facebook Reels on Android?", a: "Yes. Reels, regular videos and Watch clips all download." },
       { q: "Where does the file save on Android?", a: "Downloads folder by default; the Gallery app picks it up within seconds." },
       { q: "Does it work on Samsung, Xiaomi and OnePlus?", a: "Yes. SnapTok works in any modern Android browser on Android 9 or newer." },
+      { q: "Does it support fb.watch links on Android?", a: "Yes. SnapTok unwraps fb.watch short URLs and returns the underlying HD MP4." },
+      { q: "Why does the Facebook app keep opening when I tap the link?", a: "Android Intent filters route facebook.com URLs to the app. Long-press > Copy first, then paste into SnapTok." },
     ],
   },
   "twitter-iphone": {
@@ -163,8 +207,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "iPhone",
     toolPath: "/twitter-video-downloader",
     title: "X (Twitter) Video Downloader for iPhone — HD MP4 | SnapTok",
-    description: "Save X (Twitter) videos and GIFs to your iPhone in HD MP4 using Safari — no app, no signup. Works on iOS 16, 17 and 18.",
-    intro: "SnapTok is a free X (Twitter) video downloader for iPhone — runs in Safari, no install. Save any public tweet video or GIF as HD MP4 to your Files app or Photos.",
+    description: "Save X (Twitter) videos and GIFs to your iPhone in HD MP4 using Safari — no app, no signup. Both x.com and twitter.com URLs supported. Works on iOS 16, 17 and 18.",
+    intro:
+      "X (formerly Twitter) does not offer any official Save Video option in its iPhone app. The Share menu exposes Copy Link, but tapping a video itself only opens the full-screen player. SnapTok runs in Safari, accepts both x.com and twitter.com URLs (they resolve to the same tweet), and downloads the underlying HD MP4 — including GIFs, which X actually serves as silent MP4 streams.",
+    quirks:
+      "X's video pipeline on iPhone has two quirks worth knowing. First, every 'GIF' on X is actually a silent H.264 MP4 — SnapTok respects that and returns an MP4 you can re-share as a real GIF on iOS using the Shortcuts app. Second, X serves videos at three resolutions (small, medium, HD) and the official iOS app picks based on your bandwidth; SnapTok always offers the HD variant explicitly so you can keep the highest quality even on 4G. Both x.com and twitter.com URLs work — X redirected the domain in 2024 but kept legacy URLs resolvable. On iOS 17 and 18, Safari sometimes plays the MP4 inline instead of prompting a download; tap the share icon and choose Save Video to push it to the Camera Roll, or Save to Files for a cleaner re-export path. Quote-tweet videos resolve to the original tweet's CDN URL, so paste the original quoted tweet's link for the cleanest result.",
+    troubleshooting: [
+      { issue: "x.com link redirects but SnapTok says 'not found'", fix: "Some quote-tweet wrappers strip the video reference. Open the original quoted tweet and copy its link instead." },
+      { issue: "Video plays in Safari but Save to Photos is missing", fix: "Tap the share icon in the Safari player, then Save Video. iOS hides the download prompt for inline-playable MP4s." },
+      { issue: "GIF saves as MP4 instead of an animated image", fix: "X serves all 'GIFs' as silent MP4. Use the iOS Shortcuts 'Convert to GIF' action if you need a true .gif file." },
+      { issue: "Downloaded video has no audio", fix: "Check if the original tweet's video is muted (a small mute icon in the player). X strips audio at the source for some uploads." },
+    ],
     steps: [
       { title: "Copy the tweet link", body: "In the X app on iPhone, tap Share on the tweet and choose Copy Link." },
       { title: "Open snaptok.org/twitter-video-downloader in Safari", body: "Open Safari and load the SnapTok X video downloader." },
@@ -175,6 +228,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Does it work for X GIFs?", a: "Yes — X serves GIFs as MP4, and SnapTok downloads them in HD." },
       { q: "Do I need an X account?", a: "No. SnapTok works on public tweets without any login." },
       { q: "Will the video have an X watermark?", a: "No. SnapTok returns the original HD MP4 without overlays." },
+      { q: "Does it accept both x.com and twitter.com links?", a: "Yes. Both domains resolve to the same tweet, and SnapTok handles either URL shape." },
+      { q: "Can I download a quote-tweet's video?", a: "Open the original quoted tweet and copy its link. SnapTok needs the source tweet, not the quote-wrapper." },
     ],
   },
   "twitter-android": {
@@ -183,8 +238,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "Android",
     toolPath: "/twitter-video-downloader",
     title: "X (Twitter) Video Downloader for Android — HD MP4 | SnapTok",
-    description: "Download X (Twitter) videos and GIFs on Android in HD MP4 using Chrome — no app, no signup. Free and fast.",
-    intro: "SnapTok is a free X (Twitter) video downloader for Android. Open Chrome, paste any tweet URL and save the HD MP4 to your Gallery in seconds.",
+    description: "Download X (Twitter) videos and GIFs on Android in HD MP4 using Chrome — no app, no signup. Both x.com and twitter.com supported. Free and fast.",
+    intro:
+      "Tapping an x.com link on Android usually routes to the X app via Intent — and the X app has no Save Video option. SnapTok stays in the browser: paste the tweet URL into Chrome, pick HD MP4 and the file comes down through the Android Download Manager into /Download, where the MediaStore surfaces it to your Gallery automatically.",
+    quirks:
+      "X's 'GIFs' on Android are actually silent H.264 MP4s — SnapTok returns them as MP4 by default, which is what every Android Gallery and messaging app expects. If you specifically need a .gif file, use a Files app convert action or a dedicated MP4-to-GIF app from Play Store. X serves three quality tiers (small / medium / HD) and the X app picks based on your bandwidth; SnapTok always exposes the HD tier so you keep maximum quality even on 4G. Both x.com and twitter.com URLs resolve identically — the 2024 rename kept legacy links working. On Android Intent routing: a tap on any x.com URL inside WhatsApp / Telegram / Messages opens the X app instead of Chrome. The fix is long-press > Copy, then paste into SnapTok. You can disable this permanently in Settings > Apps > X > Open by default > clear supported links.",
+    troubleshooting: [
+      { issue: "Tapping the tweet link opens the X app", fix: "Long-press the link, Copy, paste into SnapTok in Chrome. To stop this permanently: Settings > Apps > X > Open by default > clear." },
+      { issue: "Quote-tweet wrapper says no video found", fix: "Open the original quoted tweet on x.com and copy its link — SnapTok needs the source tweet, not the quote." },
+      { issue: "Downloaded GIF has no animation in Gallery", fix: "X serves GIFs as MP4. They animate when played, but Android Gallery shows a static thumbnail. Open with a video player to confirm motion." },
+      { issue: "File saves with no audio", fix: "The original tweet's video may be muted at source. Check the tweet's player for a mute icon — X strips audio for some uploads." },
+    ],
     steps: [
       { title: "Copy the tweet link", body: "In the X app on Android, tap Share on the tweet and choose Copy Link." },
       { title: "Open snaptok.org/twitter-video-downloader in Chrome", body: "Switch to Chrome and open the SnapTok X video downloader." },
@@ -195,6 +259,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Does it work on Samsung and Xiaomi phones?", a: "Yes. Any Android phone on Android 9 or newer with a modern browser is supported." },
       { q: "Can I save X GIFs as MP4 on Android?", a: "Yes. X delivers GIFs as MP4 streams; SnapTok grabs them in HD." },
       { q: "Is it free?", a: "Yes. Unlimited downloads, no signup, no ads paywall." },
+      { q: "Why does the X app keep opening when I tap the link?", a: "Android Intent filters route x.com to the X app. Long-press > Copy first, then paste into SnapTok in Chrome." },
+      { q: "Does it support twitter.com legacy URLs?", a: "Yes. Both x.com and twitter.com resolve to the same tweet and SnapTok handles either." },
     ],
   },
   "pinterest-iphone": {
@@ -203,8 +269,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "iPhone",
     toolPath: "/pinterest-downloader",
     title: "Pinterest Video Downloader for iPhone — HD & Images | SnapTok",
-    description: "Save Pinterest videos (Idea Pins) and images to your iPhone in HD using Safari — no app, no signup, free.",
-    intro: "SnapTok is a free Pinterest downloader for iPhone — works in Safari. Save Pinterest videos, Idea Pins and full-resolution images to your Files app or Photos.",
+    description: "Save Pinterest videos (Idea Pins) and full-resolution images to your iPhone in HD using Safari — no app, no signup, free. Handles pin.it short URLs.",
+    intro:
+      "Pinterest's iPhone app does not offer a Save to Photos action for video Pins or Idea Pins, and the Save button inside the app only saves the Pin to your boards — not to your device. SnapTok runs in Safari, accepts both pinterest.com and pin.it short URLs, and returns the underlying HD MP4 for video Pins or the original full-resolution JPEG for image Pins.",
+    quirks:
+      "Pinterest serves three Pin types that behave very differently. Static image Pins resolve to a single full-resolution JPEG (often 1000x1500 portrait) — SnapTok serves the original, not Pinterest's thumbnail. Video Pins return an HD MP4 in the original aspect ratio (commonly 9:16 or 1:1). Idea Pins are multi-slide stories that can mix images and short video clips; SnapTok unpacks each slide as its own download. The share sheet on iPhone produces pin.it short URLs by default — those resolve cleanly inside SnapTok. On iOS 17 and 18, Safari sometimes inlines video Pins as previews instead of triggering a download; tap the share icon in the preview and choose Save Video to push the MP4 into your Camera Roll, or Save to Files to keep a clean re-share copy. Portrait image Pins keep their original aspect ratio when imported into Photos — iOS does not auto-crop them.",
+    troubleshooting: [
+      { issue: "pin.it short link won't open in SnapTok", fix: "SnapTok unwraps pin.it server-side. If you see 'not found', the Pin was deleted or made private — paste a different Pin URL." },
+      { issue: "Image Pin saves as a small thumbnail", fix: "SnapTok always offers the Original size — make sure you tap the Original variant, not Web (used for re-pinning)." },
+      { issue: "Idea Pin only saves one slide", fix: "SnapTok lists each slide separately. Scroll the result list and tap Download on each slide." },
+      { issue: "Video Pin plays inline instead of downloading", fix: "Tap the share icon inside the Safari player, then Save Video or Save to Files." },
+    ],
     steps: [
       { title: "Copy the Pin link", body: "In the Pinterest app, tap the share arrow on a Pin and choose Copy Link." },
       { title: "Open snaptok.org/pinterest-downloader in Safari", body: "Switch to Safari and open the SnapTok Pinterest downloader." },
@@ -215,6 +290,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Does it save Pinterest Idea Pins?", a: "Yes. Both video Idea Pins and image Idea Pins download in original quality." },
       { q: "Can I save Pinterest images full-resolution?", a: "Yes. SnapTok grabs the original image, not the thumbnail." },
       { q: "Do I need a Pinterest account?", a: "No. Public Pins do not require login." },
+      { q: "Does it accept pin.it short URLs?", a: "Yes. SnapTok unwraps pin.it links server-side and returns the underlying HD MP4 or full-resolution image." },
+      { q: "Can I download a multi-slide Idea Pin in one go?", a: "Each slide is offered as a separate download — iOS doesn't unpack zips inline, so SnapTok lists slides individually for one-tap saving." },
     ],
   },
   "pinterest-android": {
@@ -223,8 +300,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "Android",
     toolPath: "/pinterest-downloader",
     title: "Pinterest Video Downloader for Android — HD & Images | SnapTok",
-    description: "Download Pinterest videos, Idea Pins and images on Android in HD using Chrome — no app, no signup, free.",
-    intro: "SnapTok is a free Pinterest downloader for Android. Paste a Pin URL in Chrome and save the video or image straight to your Gallery.",
+    description: "Download Pinterest videos, Idea Pins and full-resolution images on Android in HD using Chrome — no app, no signup, free. Handles pin.it short URLs.",
+    intro:
+      "Pinterest on Android does not offer a 'save to device' option — the in-app Save button only saves Pins to your boards. Tapping a pinterest.com or pin.it link from Messages or WhatsApp usually reopens the Pinterest app via Intent. SnapTok stays in Chrome: paste the URL, pick the variant and Android's Download Manager streams the HD MP4 or full-resolution image into /Download, where the MediaStore surfaces it to your Gallery.",
+    quirks:
+      "Pinterest serves three Pin types and SnapTok handles each differently on Android. Static image Pins return the original JPEG (typically 1000x1500 portrait) — the Android Gallery indexes it under /Download. Video Pins return an HD MP4 in the source aspect ratio (often 9:16) — Samsung's One UI Gallery groups these under 'Browser' or 'Downloads' rather than 'Camera', which is by design. Idea Pins are multi-slide stories combining images and short video; SnapTok unpacks each slide and offers it separately because Android browsers cannot package multi-MP4 downloads. pin.it short URLs are resolved server-side — paste them as-is. The Pinterest app uses Intent filters on both pinterest.com and pin.it: a bare link tap reopens the Pinterest app. Long-press > Copy in WhatsApp / Telegram, then paste into SnapTok in Chrome. To stop the Intent routing permanently: Settings > Apps > Pinterest > Open by default > clear.",
+    troubleshooting: [
+      { issue: "Pinterest app opens instead of Chrome", fix: "Long-press the link, Copy, paste into SnapTok. To stop permanently: Settings > Apps > Pinterest > Open by default > clear." },
+      { issue: "Video Pin saves but Gallery doesn't show it", fix: "Open Files / My Files and play from Downloads. MediaStore reindex usually catches up within a minute." },
+      { issue: "Idea Pin only saves one slide", fix: "SnapTok lists every slide separately — scroll the result list and tap Download on each." },
+      { issue: "Image saves as low-res", fix: "Tap the Original variant in SnapTok's result list (not Web). Pinterest's Web variant is for re-pinning, not for archiving." },
+    ],
     steps: [
       { title: "Copy the Pin link", body: "In the Pinterest app on Android, tap Share on a Pin and choose Copy Link." },
       { title: "Open snaptok.org/pinterest-downloader in Chrome", body: "Switch to Chrome and open the SnapTok Pinterest downloader." },
@@ -235,6 +321,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Where does the file save on Android?", a: "Downloads folder; the Gallery app picks it up automatically." },
       { q: "Does it support Pinterest Idea Pins?", a: "Yes — both video and image Idea Pins are supported." },
       { q: "Does it work on Samsung Galaxy and Xiaomi?", a: "Yes, on any Android 9+ device with a modern browser." },
+      { q: "Does it accept pin.it short links on Android?", a: "Yes. SnapTok unwraps pin.it server-side and returns the underlying HD MP4 or full-resolution JPEG." },
+      { q: "Why does the Pinterest app keep opening?", a: "Android Intent filters route pinterest.com and pin.it to the app. Long-press > Copy, then paste into SnapTok in Chrome." },
     ],
   },
 };

@@ -6,6 +6,7 @@ import {
   type BlogPostFull,
   type BlogPostSummary,
   isOffTopicFootball,
+  OFF_TOPIC_CATEGORIES,
 } from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 import { linkifySnaptok } from "@/lib/linkify-snaptok";
@@ -141,7 +142,7 @@ function BlogPost() {
         ← Back to blog
       </Link>
       <header className="mt-6">
-        {post.category && (
+        {post.category && !OFF_TOPIC_CATEGORIES.has(post.category) && (
           <Link
             to="/blog/category/$slug"
             params={{

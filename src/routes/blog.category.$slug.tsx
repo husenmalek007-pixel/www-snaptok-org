@@ -1,10 +1,11 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import {
   listCategories,
   listPostsByCategory,
   type CategoryListResult,
+  OFF_TOPIC_CATEGORIES,
 } from "@/lib/blog.functions";
 
 function slugify(s: string) {
@@ -57,6 +58,14 @@ export const Route = createFileRoute("/blog/category/$slug")({
   validateSearch: zodValidator(searchSchema),
   loaderDeps: ({ search }) => ({ page: search.page }),
   loader: async ({ params, deps }) => {
+    // 301 off-topic football categories (Edits, Hot Takes, Reactions, etc.)
+    // to the homepage — they're hidden from listings/sitemap to keep the site
+    // topically focused on video downloading.
+    for (const c of OFF_TOPIC_CATEGORIES) {
+      if (slugify(c) === params.slug) {
+        throw redirect({ to: "/", statusCode: 301 });
+      }
+    }
     const cats = await listCategories();
     const match = cats.find((c) => slugify(c.category) === params.slug);
     if (!match) throw notFound();

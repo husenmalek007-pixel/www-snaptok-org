@@ -5,6 +5,7 @@ import {
   getRelatedPosts,
   type BlogPostFull,
   type BlogPostSummary,
+  isOffTopicFootball,
 } from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 import { linkifySnaptok } from "@/lib/linkify-snaptok";
@@ -30,6 +31,11 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     const post = await getPostBySlug({ data: { slug: params.slug } });
     if (!post) throw notFound();
+    // Off-topic football opinion/meme/reaction posts dilute topical focus —
+    // 301 to homepage so any residual link equity isn't wasted.
+    if (isOffTopicFootball(post.category, post.slug)) {
+      throw redirect({ to: "/", statusCode: 301 });
+    }
     const related = await getRelatedPosts({
       data: { slug: post.slug, category: post.category },
     });

@@ -224,7 +224,7 @@ function BlogPost() {
                 params={{ slug: p.slug }}
                 className="group rounded-xl border border-border/60 bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent"
               >
-                {p.category && (
+                {p.category && !OFF_TOPIC_CATEGORIES.has(p.category) && (
                   <p className="text-[11px] font-medium uppercase tracking-wider text-primary">
                     {p.category}
                   </p>

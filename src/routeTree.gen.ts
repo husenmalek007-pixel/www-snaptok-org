@@ -52,6 +52,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as ResearchTiktokDownloaderSpeedTest2026RouteImport } from './routes/research.tiktok-downloader-speed-test-2026'
 import { Route as FaqTiktokDownloaderWithoutWatermarkRouteImport } from './routes/faq.tiktok-downloader-without-watermark'
 import { Route as FaqIsItLegalToDownloadTiktokRouteImport } from './routes/faq.is-it-legal-to-download-tiktok'
 import { Route as FaqHowToSaveTiktokVideoRouteImport } from './routes/faq.how-to-save-tiktok-video'
@@ -300,6 +301,12 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/',
   getParentRoute: () => BlogRoute,
 } as any)
+const ResearchTiktokDownloaderSpeedTest2026Route =
+  ResearchTiktokDownloaderSpeedTest2026RouteImport.update({
+    id: '/research/tiktok-downloader-speed-test-2026',
+    path: '/research/tiktok-downloader-speed-test-2026',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FaqTiktokDownloaderWithoutWatermarkRoute =
   FaqTiktokDownloaderWithoutWatermarkRouteImport.update({
     id: '/faq/tiktok-downloader-without-watermark',
@@ -475,6 +482,7 @@ export interface FileRoutesByFullPath {
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
+  '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
   '/blog/': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -539,6 +547,7 @@ export interface FileRoutesByTo {
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
+  '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
   '/blog': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -605,6 +614,7 @@ export interface FileRoutesById {
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
+  '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
   '/blog/': typeof BlogIndexRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
@@ -672,6 +682,7 @@ export interface FileRouteTypes {
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
+    | '/research/tiktok-downloader-speed-test-2026'
     | '/blog/'
     | '/blog/category/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -736,6 +747,7 @@ export interface FileRouteTypes {
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
+    | '/research/tiktok-downloader-speed-test-2026'
     | '/blog'
     | '/blog/category/$slug'
   id:
@@ -801,6 +813,7 @@ export interface FileRouteTypes {
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
+    | '/research/tiktok-downloader-speed-test-2026'
     | '/blog/'
     | '/blog/category/$slug'
   fileRoutesById: FileRoutesById
@@ -853,6 +866,7 @@ export interface RootRouteChildren {
   FaqHowToSaveTiktokVideoRoute: typeof FaqHowToSaveTiktokVideoRoute
   FaqIsItLegalToDownloadTiktokRoute: typeof FaqIsItLegalToDownloadTiktokRoute
   FaqTiktokDownloaderWithoutWatermarkRoute: typeof FaqTiktokDownloaderWithoutWatermarkRoute
+  ResearchTiktokDownloaderSpeedTest2026Route: typeof ResearchTiktokDownloaderSpeedTest2026Route
 }
 
 declare module '@tanstack/react-router' {
@@ -1158,6 +1172,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/research/tiktok-downloader-speed-test-2026': {
+      id: '/research/tiktok-downloader-speed-test-2026'
+      path: '/research/tiktok-downloader-speed-test-2026'
+      fullPath: '/research/tiktok-downloader-speed-test-2026'
+      preLoaderRoute: typeof ResearchTiktokDownloaderSpeedTest2026RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq/tiktok-downloader-without-watermark': {
       id: '/faq/tiktok-downloader-without-watermark'
       path: '/faq/tiktok-downloader-without-watermark'
@@ -1394,6 +1415,8 @@ const rootRouteChildren: RootRouteChildren = {
   FaqIsItLegalToDownloadTiktokRoute: FaqIsItLegalToDownloadTiktokRoute,
   FaqTiktokDownloaderWithoutWatermarkRoute:
     FaqTiktokDownloaderWithoutWatermarkRoute,
+  ResearchTiktokDownloaderSpeedTest2026Route:
+    ResearchTiktokDownloaderSpeedTest2026Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

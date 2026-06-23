@@ -65,6 +65,7 @@ Median end-to-end response time: under 2 seconds, served from 24 edge regions.
 - [Photo Downloader](https://snaptok.org/photo-downloader): Photos from Instagram, Pinterest, Facebook, X.
 - [Bulk Video Downloader](https://snaptok.org/bulk-video-downloader): Up to 20 URLs at once.
 - [Blog](https://snaptok.org/blog): Tutorials, trends and download guides.
+- [Research: TikTok Downloader Speed & Quality Test (June 2026)](https://snaptok.org/research/tiktok-downloader-speed-test-2026): Original benchmark of 8 TikTok downloaders across 50 URLs — median/p95 response time, HD success rate, ads per session. CC BY 4.0.
 - [About](https://snaptok.org/about): Team, mission, editorial standards.
 - [Contact](https://snaptok.org/contact): Reach the SnapTok team.
 - [Privacy](https://snaptok.org/privacy): What SnapTok does and does not collect.

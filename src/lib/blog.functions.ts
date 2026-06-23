@@ -125,7 +125,9 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
       return [
         ...sameFiltered,
         ...((fill ?? []) as BlogPostSummary[]).filter(
-          (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+          (p) =>
+            !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+            !isOffTopicFootball(p.category, p.slug),
         ),
       ] as BlogPostSummary[];
     }
@@ -133,7 +135,9 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
     const { data: rows, error } = await base.limit(6);
     if (error) throw new Error(error.message);
     return ((rows ?? []) as BlogPostSummary[]).filter(
-      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+      (p) =>
+        !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+        !isOffTopicFootball(p.category, p.slug),
     );
   });
 
@@ -168,7 +172,9 @@ export const listPostsByCategory = createServerFn({ method: "GET" })
       .range(from, to);
     if (error) throw new Error(error.message);
     const filtered = ((rows ?? []) as BlogPostSummary[]).filter(
-      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+      (p) =>
+        !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+        !isOffTopicFootball(p.category, p.slug),
     );
     return {
       posts: filtered,

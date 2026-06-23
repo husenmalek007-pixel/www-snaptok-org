@@ -51,6 +51,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/pinterest-video-downloader-iphone", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/pinterest-video-downloader-android", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/is-snaptok-safe", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.6" },
+          { path: "/research/tiktok-downloader-speed-test-2026", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           { path: "/faq/how-to-save-tiktok-video", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/faq/how-to-download-instagram-reels", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/faq/tiktok-downloader-without-watermark", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },

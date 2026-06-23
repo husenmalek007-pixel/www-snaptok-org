@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { listPublishedPosts, type BlogPostSummary } from "@/lib/blog.functions";
+import {
+  listPublishedPosts,
+  OFF_TOPIC_CATEGORIES,
+  type BlogPostSummary,
+} from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 
 export const Route = createFileRoute("/blog/")({
@@ -62,7 +66,7 @@ function BlogIndex() {
               params={{ slug: p.slug }}
               className="group rounded-xl border border-border/60 bg-card p-6 transition-colors hover:border-primary/50 hover:bg-accent"
             >
-              {p.category && (
+              {p.category && !OFF_TOPIC_CATEGORIES.has(p.category) && (
                 <p className="text-xs font-medium uppercase tracking-wider text-primary">
                   {p.category}
                 </p>

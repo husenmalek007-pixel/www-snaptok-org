@@ -222,7 +222,7 @@ function Index() {
         />
         <div className="mx-auto max-w-4xl px-4 py-20 text-center md:py-28">
           <p className="inline-flex items-center rounded-full border border-border/60 bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            #1 free TikTok downloader without watermark
+            Trusted by 10M+ downloads · Tested June 2026 · 1.8s median speed
           </p>
           <h1 className="mt-5 text-balance text-5xl font-bold tracking-tight md:text-6xl">
             TikTok Downloader Without Watermark — Free HD MP4

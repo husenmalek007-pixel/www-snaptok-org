@@ -31,21 +31,31 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     const post = await getPostBySlug({ data: { slug: params.slug } });
     if (!post) throw notFound();
-    // Off-topic football opinion/meme/reaction posts dilute topical focus —
-    // 301 to homepage so any residual link equity isn't wasted.
-    if (isOffTopicFootball(post.category, post.slug)) {
+    // Off-topic football opinion/meme/reaction posts dilute topical focus.
+    // Phase 1 (now): render with noindex,follow so Google deindexes them while
+    //   organic traffic naturally bleeds out. Internal listings/sitemap
+    //   already exclude them (see src/lib/blog.functions.ts).
+    // Phase 2 (in 2–4 weeks): flip `OFF_TOPIC_REDIRECT_ENABLED` to true to
+    //   swap noindex for a 301 to "/".
+    const offTopic = isOffTopicFootball(post.category, post.slug);
+    const OFF_TOPIC_REDIRECT_ENABLED = false;
+    if (offTopic && OFF_TOPIC_REDIRECT_ENABLED) {
       throw redirect({ to: "/", statusCode: 301 });
     }
     const related = await getRelatedPosts({
       data: { slug: post.slug, category: post.category },
     });
-    return { post, related };
+    return { post, related, offTopic };
   },
   head: ({ loaderData }) => {
-    const post = (loaderData as { post: BlogPostFull } | undefined)?.post;
+    const data = loaderData as
+      | { post: BlogPostFull; offTopic?: boolean }
+      | undefined;
+    const post = data?.post;
     if (!post) {
       return { meta: [{ title: "Post not found — SnapTok" }] };
     }
+    const offTopic = data?.offTopic ?? false;
     const url = `https://snaptok.org/blog/${post.slug}`;
     const SUFFIX = " — SnapTok";
     const MAX = 70;
@@ -58,6 +68,7 @@ export const Route = createFileRoute("/blog/$slug")({
       meta: [
         { title: metaTitle },
         { name: "description", content: post.excerpt ?? post.title },
+        ...(offTopic ? [{ name: "robots", content: "noindex, follow" }] : []),
         { property: "og:title", content: post.title },
         { property: "og:description", content: post.excerpt ?? post.title },
         { property: "og:url", content: url },
@@ -65,7 +76,7 @@ export const Route = createFileRoute("/blog/$slug")({
         ...(post.cover_url ? [{ property: "og:image", content: post.cover_url }] : []),
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [
+      scripts: offTopic ? [] : [
         {
           type: "application/ld+json",
           children: JSON.stringify({

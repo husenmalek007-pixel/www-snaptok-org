@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import {
@@ -58,25 +58,31 @@ export const Route = createFileRoute("/blog/category/$slug")({
   validateSearch: zodValidator(searchSchema),
   loaderDeps: ({ search }) => ({ page: search.page }),
   loader: async ({ params, deps }) => {
-    // 301 off-topic football categories (Edits, Hot Takes, Reactions, etc.)
-    // to the homepage — they're hidden from listings/sitemap to keep the site
-    // topically focused on video downloading.
-    for (const c of OFF_TOPIC_CATEGORIES) {
-      if (slugify(c) === params.slug) {
-        throw redirect({ to: "/", statusCode: 301 });
+    // Off-topic football categories (Edits, Hot Takes, Reactions, etc.) are
+    // hidden from listCategories(), but a direct hit on /blog/category/hot-takes
+    // must still resolve so we can serve a noindex response (Phase 1 of the
+    // off-topic cleanup — see src/routes/blog.$slug.tsx for Phase 2).
+    const offTopicCategoryName = (() => {
+      for (const c of OFF_TOPIC_CATEGORIES) {
+        if (slugify(c) === params.slug) return c;
       }
-    }
+      return null;
+    })();
     const cats = await listCategories();
-    const match = cats.find((c) => slugify(c.category) === params.slug);
+    const match =
+      cats.find((c) => slugify(c.category) === params.slug) ??
+      (offTopicCategoryName
+        ? { category: offTopicCategoryName, count: 0 }
+        : undefined);
     if (!match) throw notFound();
     const result = await listPostsByCategory({
       data: { category: match.category, page: deps.page, pageSize: 12 },
     });
-    return { result, categories: cats };
+    return { result, categories: cats, offTopic: offTopicCategoryName !== null };
   },
   head: ({ params, loaderData }) => {
     const data = loaderData as
-      | { result: CategoryListResult; categories: { category: string; count: number }[] }
+      | { result: CategoryListResult; categories: { category: string; count: number }[]; offTopic?: boolean }
       | undefined;
     const name = data?.result.category ?? params.slug;
     const total = data?.result.total ?? 0;
@@ -84,6 +90,7 @@ export const Route = createFileRoute("/blog/category/$slug")({
     const description = `Browse ${total} ${name} tutorials and tips for downloading and saving social media content.`;
     const url = `https://snaptok.org/blog/category/${params.slug}`;
     const page = data?.result.page ?? 1;
+    const offTopic = data?.offTopic ?? false;
     return {
       meta: [
         { title },
@@ -92,7 +99,9 @@ export const Route = createFileRoute("/blog/category/$slug")({
         { property: "og:description", content: description },
         { property: "og:url", content: url },
         { property: "og:type", content: "website" },
-        ...(page > 1 ? [{ name: "robots", content: "noindex,follow" }] : []),
+        ...(offTopic || page > 1
+          ? [{ name: "robots", content: "noindex, follow" }]
+          : []),
       ],
       links: [{ rel: "canonical", href: url }],
     };

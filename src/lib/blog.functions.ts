@@ -61,7 +61,9 @@ export const listPublishedPosts = createServerFn({ method: "GET" }).handler(
       .limit(100);
     if (error) throw new Error(error.message);
     return ((data ?? []) as BlogPostSummary[]).filter(
-      (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+      (p) =>
+        !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+        !isOffTopicFootball(p.category, p.slug),
     );
   },
 );
@@ -104,7 +106,9 @@ export const getRelatedPosts = createServerFn({ method: "GET" })
       const { data: same, error } = await base.eq("category", data.category).limit(6);
       if (error) throw new Error(error.message);
       const sameFiltered = (same ?? []).filter(
-        (p) => !CANNIBAL_REDIRECT_SLUGS.has(p.slug),
+        (p) =>
+          !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+          !isOffTopicFootball(p.category, p.slug),
       );
       if (sameFiltered.length >= 6) return sameFiltered as BlogPostSummary[];
       const need = 6 - sameFiltered.length;

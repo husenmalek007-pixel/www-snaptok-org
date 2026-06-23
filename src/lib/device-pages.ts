@@ -6,6 +6,10 @@ export interface DevicePageData {
   title: string;
   description: string;
   intro: string;
+  /** Deep, device+platform specific explainer (120-180 words). Required. */
+  quirks: string;
+  /** Common issues unique to this device+platform pairing (4 items). */
+  troubleshooting: { issue: string; fix: string }[];
   steps: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
 }

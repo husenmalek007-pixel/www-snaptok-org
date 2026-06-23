@@ -33,8 +33,8 @@ export function isOffTopicFootball(
 ): boolean {
   if (!category || !OFF_TOPIC_CATEGORIES.has(category)) return false;
   // Keep posts with download/save intent even if mis-categorised.
-  if (/^(download|save|how-to-download|how-to-save)-/.test(slug)) return false;
-  return false === /(^|-)download(-|$)/.test(slug) ? true : false;
+  if (/(^|-)(download|save)(-|$)/.test(slug)) return false;
+  return true;
 }
 
 export type BlogPostSummary = {

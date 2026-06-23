@@ -9,6 +9,8 @@ export interface LocaleContent {
   subtitle: string;
   placeholder: string;
   ctaLabel: string;
+  trustHeading: string;
+  trustStats: { value: string; label: string }[];
   platformsHeading: string;
   platforms: { name: string; tagline: string; path: string }[];
   featuresHeading: string;

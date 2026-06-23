@@ -198,6 +198,7 @@ export const listCategories = createServerFn({ method: "GET" }).handler(
     for (const row of data ?? []) {
       const c = (row as { category: string | null }).category;
       if (!c) continue;
+      if (OFF_TOPIC_CATEGORIES.has(c)) continue;
       counts.set(c, (counts.get(c) ?? 0) + 1);
     }
     return Array.from(counts.entries())

@@ -21,8 +21,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "iPhone",
     toolPath: "/tiktok-downloader",
     title: "TikTok Downloader for iPhone — Save TikTok Without Watermark | SnapTok",
-    description: "Download TikTok videos on iPhone without watermark using Safari — no app, no signup. HD MP4, works on iOS 16, 17 and 18.",
-    intro: "SnapTok is a free TikTok downloader that works in Safari on iPhone — no app required. Save any TikTok in HD MP4 without the watermark and send it straight to your Files app or Photos.",
+    description: "Download TikTok videos on iPhone without watermark using Safari — no app, no signup. HD MP4 saved to Files or Photos. Works on iOS 16, 17 and 18.",
+    intro:
+      "Saving a TikTok on iPhone is awkward by design. The official Save Video button is hidden on most uploads, Safari does not natively expose a Save to Photos for video, and tapping a TikTok link almost always re-opens the TikTok app. SnapTok solves all three: it runs entirely in Safari, downloads the clean HD MP4 stream, and hands you both Save to Files and Save to Photos so the clip lands exactly where you want it.",
+    quirks:
+      "iOS handles TikTok links differently from Android. When you tap Share inside the TikTok app, the iOS share sheet generates a vm.tiktok.com short URL — those resolve to the full video page once SnapTok unwraps them, so paste them as-is. If you open a TikTok link in Safari without copying it first, iOS will silently route you back to the TikTok app via Universal Links; the fix is to long-press the link and choose Copy Link in the context menu rather than tapping. Once you tap Download in SnapTok, Safari shows its own download button in the URL bar. Files saved through Save to Files land in iCloud Drive > Downloads by default; Save to Photos pushes the MP4 into your Camera Roll and triggers iOS 17/18's HDR preview if the source video was HDR. The Camera Roll path is what you want for re-sharing to other apps; the Files path keeps a clean MP4 you can AirDrop.",
+    troubleshooting: [
+      { issue: "Tapping the TikTok link opens the TikTok app instead of Safari", fix: "Long-press the link and choose Copy Link, then paste it manually into SnapTok in Safari. Universal Links hijack a direct tap." },
+      { issue: "Save to Photos is greyed out", fix: "iOS only enables Save to Photos for files Safari recognises as media. Tap the download button in Safari's URL bar first, then open the MP4 from the Downloads list and use the share sheet." },
+      { issue: "Downloaded file plays without sound on iPhone", fix: "Some TikToks use platform-restricted audio. SnapTok flags these and offers an HD No-Audio fallback. Re-paste the link to pick the audio variant." },
+      { issue: "iCloud Drive shows 'Waiting to upload'", fix: "Either your iCloud is full or you're on cellular with iCloud over Wi-Fi only. The file is local — move it to On My iPhone > Downloads in the Files app." },
+    ],
     steps: [
       { title: "Copy the TikTok link in the TikTok app", body: "Open TikTok on iPhone, tap the Share arrow on the video and choose Copy Link." },
       { title: "Open snaptok.org/tiktok-downloader in Safari", body: "Switch to Safari and load the SnapTok TikTok downloader page." },
@@ -33,6 +42,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Why is there no Save Video option in TikTok on iPhone?", a: "TikTok hides the official save button on many videos. SnapTok works around this by downloading the public stream directly into your browser." },
       { q: "Will the iPhone download have the TikTok watermark?", a: "No. SnapTok returns the clean HD MP4 stream without the TikTok logo." },
       { q: "Does it work on iOS 16, 17 and 18?", a: "Yes. SnapTok works on every supported iOS version and on iPadOS." },
+      { q: "Where do downloaded TikToks save on iPhone?", a: "Save to Photos puts them in your Camera Roll. Save to Files puts them in iCloud Drive > Downloads (or On My iPhone > Downloads if iCloud is off)." },
+      { q: "How do I move a saved TikTok from Files to Camera Roll?", a: "Open the file in Files, tap the share icon, choose Save Video. iOS imports the MP4 into Photos in one tap." },
     ],
   },
   "tiktok-android": {
@@ -41,8 +52,17 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "Android",
     toolPath: "/tiktok-downloader",
     title: "TikTok Downloader for Android — HD No Watermark | SnapTok",
-    description: "Download TikTok videos on Android without watermark using Chrome — no app install needed. HD MP4 saves to your Gallery.",
-    intro: "SnapTok is a free, no-watermark TikTok downloader that works in Chrome on Android. Paste a TikTok link, tap Download, and the HD MP4 lands in your Gallery.",
+    description: "Download TikTok videos on Android without watermark using Chrome — no app install needed. HD MP4 saves to your Downloads folder and the Gallery indexes it automatically.",
+    intro:
+      "On Android, TikTok downloads behave very differently from iPhone. Chrome uses the Android Download Manager, which streams the file directly to /Download on internal storage and notifies the MediaStore so your Gallery picks it up within seconds. The TikTok app aggressively intercepts vm.tiktok.com short links via Android Intents — you'll often see TikTok re-open when you tap a copied link. SnapTok stays inside the browser and avoids that hand-off entirely.",
+    quirks:
+      "Android 11 introduced Scoped Storage, which is why every modern TikTok downloader app has to go through the Storage Access Framework — and why a browser-based tool like SnapTok is actually simpler. Chrome writes to its own sandboxed Downloads folder and the MediaStore indexer runs automatically; you don't grant any storage permission. If you're on Samsung Internet or Mi Browser the flow is identical, but Samsung Internet labels the action 'Download' in a bottom sheet and lets you rename the file before saving — useful if you're batching TikToks for a project. Note: tapping a vm.tiktok.com link sent to you via WhatsApp will open the TikTok app via an Intent filter. The reliable fix on Android is to long-press the link in WhatsApp, choose Copy, then paste into SnapTok. On Android 13+, the system will ask once for notification permission so Chrome can show download progress — granting it is harmless and only affects download notifications.",
+    troubleshooting: [
+      { issue: "Tapping a TikTok link always opens the TikTok app", fix: "Long-press the link, choose Copy. Paste into SnapTok inside Chrome. Android Intent filters route bare taps to the TikTok app." },
+      { issue: "Downloaded MP4 doesn't appear in Gallery", fix: "The Gallery sometimes lags behind the MediaStore index. Open the Files / My Files app and play it from Downloads; the Gallery refresh follows within a minute." },
+      { issue: "Chrome says 'Failed - Network error' on a 4G connection", fix: "TikTok's CDN occasionally blocks ranges on mobile networks. Pause Wi-Fi-only sync, or switch to Wi-Fi and retry — SnapTok resumes from the new URL." },
+      { issue: "File is in .mp4.bin or .htm extension", fix: "Long-press the file in the Files app, Rename, change the extension to .mp4. This happens when MIME detection fails on older Android builds." },
+    ],
     steps: [
       { title: "Copy the TikTok link", body: "In the TikTok app on Android, tap Share on the video and choose Copy Link." },
       { title: "Open snaptok.org/tiktok-downloader in Chrome", body: "Open Chrome (or any Android browser) and visit the SnapTok TikTok downloader." },
@@ -53,6 +73,8 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Where do downloaded TikToks save on Android?", a: "By default to the Downloads folder; the Gallery app indexes them within seconds." },
       { q: "Does this drain my data plan?", a: "Only the size of the video itself — typically 5-20 MB per TikTok." },
       { q: "Does it work on Samsung, Xiaomi, OnePlus phones?", a: "Yes. SnapTok works on every Android phone with a modern browser (Android 9 and newer)." },
+      { q: "Why does tapping the TikTok link reopen the TikTok app?", a: "Android Intent filters route vm.tiktok.com URLs to the TikTok app. Long-press the link in WhatsApp / Messages and choose Copy, then paste into SnapTok." },
+      { q: "Do I need any storage permission?", a: "No. Chrome saves into its own scoped Downloads folder. Since Android 11, browsers don't need a manual storage grant." },
     ],
   },
   "instagram-iphone": {

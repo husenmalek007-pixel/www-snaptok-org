@@ -6,6 +6,15 @@ import {
 } from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 
+const FEATURED_CATEGORIES: { slug: string; label: string }[] = [
+  { slug: "instagram", label: "Instagram" },
+  { slug: "tiktok", label: "TikTok" },
+  { slug: "facebook", label: "Facebook" },
+  { slug: "guides", label: "Guides" },
+  { slug: "tips", label: "Tips" },
+  { slug: "tutorials", label: "Tutorials" },
+];
+
 const CATEGORY_COLORS: Record<string, string> = {
   instagram: "text-sky-600",
   tiktok: "text-pink-600",
@@ -79,6 +88,19 @@ function BlogIndex() {
           Step-by-step tutorials for saving TikToks, Reels, Stories, football highlights and more.
         </p>
       </header>
+
+      <nav aria-label="Browse by category" className="mb-8 flex flex-wrap justify-center gap-2">
+        {FEATURED_CATEGORIES.map((c) => (
+          <Link
+            key={c.slug}
+            to="/blog/category/$slug"
+            params={{ slug: c.slug }}
+            className="rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+          >
+            {c.label}
+          </Link>
+        ))}
+      </nav>
 
       <div className="mb-10">
         <AdSlot slot={AD_SLOTS.blogTop} size="leaderboard" />

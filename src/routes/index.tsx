@@ -132,25 +132,6 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "VideoObject",
-          name: "How to Download TikTok Videos Without Watermark — SnapTok",
-          description: "Watch how to save any TikTok video in HD MP4 without watermark using SnapTok — free, fast and online.",
-          thumbnailUrl: ["https://snaptok.org/assets/snaptok-logo.png"],
-          uploadDate: "2025-01-15T08:00:00+00:00",
-          duration: "PT10S",
-          contentUrl: "https://snaptok.org/",
-          embedUrl: "https://snaptok.org/",
-          publisher: {
-            "@type": "Organization",
-            name: "SnapTok",
-            logo: { "@type": "ImageObject", url: "https://snaptok.org/assets/snaptok-logo.png" },
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
           "@type": "Product",
           name: "SnapTok — TikTok Downloader Without Watermark",
           description: "Free online downloader for TikTok, Instagram, Facebook, X and Pinterest in HD MP4 without watermark.",
@@ -194,7 +175,7 @@ export const Route = createFileRoute("/")({
             name: "Priya Anand",
             jobTitle: "Head of Content & SEO",
             url: "https://snaptok.org/about",
-            worksFor: { "@type": "Organization", name: "SnapTok" },
+            worksFor: { "@type": "Organization", name: "SnapTok", url: "https://snaptok.org/" },
           },
           publisher: {
             "@type": "Organization",
@@ -203,7 +184,7 @@ export const Route = createFileRoute("/")({
           },
           datePublished: "2024-02-10",
           dateModified: "2026-06-16",
-          mainEntityOfPage: "https://snaptok.org/",
+          mainEntityOfPage: { "@type": "WebPage", "@id": "https://snaptok.org/" },
           image: "https://snaptok.org/assets/snaptok-logo.png",
         }),
       },

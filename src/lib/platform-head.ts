@@ -85,24 +85,6 @@ export function platformHead(p: PlatformConfig) {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "HowTo",
-          name: `How to use the ${p.name}`,
-          description: p.description,
-          totalTime: "PT30S",
-          tool: [{ "@type": "HowToTool", name: "Any web browser" }],
-          step: p.steps.map((s, i) => ({
-            "@type": "HowToStep",
-            position: i + 1,
-            name: s.title,
-            text: s.body,
-            url: `${url}#step-${i + 1}`,
-          })),
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
           "@type": "WebPage",
           "@id": `${url}#webpage`,
           url,

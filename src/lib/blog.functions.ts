@@ -206,3 +206,32 @@ export const listCategories = createServerFn({ method: "GET" }).handler(
       .sort((a, b) => b.count - a.count);
   },
 );
+
+export const getAdjacentPosts = createServerFn({ method: "GET" })
+  .inputValidator((input: { slug: string }) =>
+    z.object({ slug: z.string().min(1).max(200).regex(/^[a-z0-9-]+$/) }).parse(input),
+  )
+  .handler(
+    async ({ data }): Promise<{ prev: BlogPostSummary | null; next: BlogPostSummary | null }> => {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: rows, error } = await supabaseAdmin
+        .from("blog_posts")
+        .select("slug,title,excerpt,cover_url,category,published_at")
+        .eq("status", "published")
+        .order("published_at", { ascending: false })
+        .limit(500);
+      if (error) throw new Error(error.message);
+      const all = ((rows ?? []) as BlogPostSummary[]).filter(
+        (p) =>
+          !CANNIBAL_REDIRECT_SLUGS.has(p.slug) &&
+          !isOffTopicFootball(p.category, p.slug),
+      );
+      const i = all.findIndex((p) => p.slug === data.slug);
+      if (i === -1) return { prev: null, next: null };
+      // "next" = newer (earlier in DESC list), "prev" = older
+      return {
+        next: i > 0 ? all[i - 1] : null,
+        prev: i < all.length - 1 ? all[i + 1] : null,
+      };
+    },
+  );

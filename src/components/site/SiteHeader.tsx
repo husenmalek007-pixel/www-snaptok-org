@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X } from "lucide-react";
 import logoUrl from "@/assets/snaptok-logo.png";
 
 const NAV = [
@@ -11,8 +13,22 @@ const NAV = [
 ] as const;
 
 export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [open]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
+    <header ref={menuRef} className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <img
@@ -48,7 +64,42 @@ export function SiteHeader() {
             Visit Snaptok
           </a>
         </nav>
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
+      {open && (
+        <div className="md:hidden border-t border-border/60 bg-background">
+          <nav className="flex flex-col">
+            {NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className="px-4 py-3 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                activeProps={{ className: "px-4 py-3 text-sm bg-accent text-accent-foreground" }}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <a
+              href="https://snaptok.org"
+              rel="dofollow"
+              onClick={() => setOpen(false)}
+              className="px-4 py-3 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              title="Snaptok Tech Platform"
+            >
+              Visit Snaptok
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

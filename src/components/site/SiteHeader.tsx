@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
-import logoUrl from "@/assets/snaptok-logo.png";
+import logoUrl from "@/assets/snaptok-logo.webp";
 
 const NAV = [
   { to: "/tiktok-downloader", label: "TikTok" },
@@ -33,7 +33,7 @@ export function SiteHeader() {
         <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <img
             src={logoUrl}
-            alt="SnapTok social media downloader logo"
+            alt="SnapTok logo"
             width={32}
             height={32}
             fetchPriority="high"

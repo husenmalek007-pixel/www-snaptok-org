@@ -198,7 +198,7 @@ function Index() {
           aria-hidden
           className="pointer-events-none absolute -top-32 left-1/2 -z-10 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"
         />
-        <div className="mx-auto max-w-4xl px-4 py-20 text-center md:py-28">
+        <div className="mx-auto max-w-4xl px-4 py-20 text-center md:py-28 min-h-[520px] md:min-h-[600px]">
           <p className="inline-flex items-center rounded-full border border-border/60 bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
             Trusted by 10M+ downloads · Tested June 2026 · 1.8s median speed
           </p>

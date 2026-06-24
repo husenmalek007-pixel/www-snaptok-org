@@ -41,6 +41,7 @@ import { Route as InstagramDownloaderAndroidRouteImport } from './routes/instagr
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
 import { Route as IdRouteImport } from './routes/id'
 import { Route as FreeTiktokDownloaderMp4RouteImport } from './routes/free-tiktok-downloader-mp4'
+import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as FacebookVideoDownloaderIphoneRouteImport } from './routes/facebook-video-downloader-iphone'
 import { Route as FacebookVideoDownloaderAndroidRouteImport } from './routes/facebook-video-downloader-android'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
@@ -244,6 +245,11 @@ const FreeTiktokDownloaderMp4Route = FreeTiktokDownloaderMp4RouteImport.update({
   path: '/free-tiktok-downloader-mp4',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
+  id: '/feed.xml',
+  path: '/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FacebookVideoDownloaderIphoneRoute =
   FacebookVideoDownloaderIphoneRouteImport.update({
     id: '/facebook-video-downloader-iphone',
@@ -431,6 +437,7 @@ export interface FileRoutesByFullPath {
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
   '/facebook-video-downloader-iphone': typeof FacebookVideoDownloaderIphoneRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
@@ -496,6 +503,7 @@ export interface FileRoutesByTo {
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
   '/facebook-video-downloader-iphone': typeof FacebookVideoDownloaderIphoneRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
@@ -563,6 +571,7 @@ export interface FileRoutesById {
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
   '/facebook-video-downloader-iphone': typeof FacebookVideoDownloaderIphoneRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
   '/id': typeof IdRoute
   '/instagram-downloader': typeof InstagramDownloaderRoute
@@ -631,6 +640,7 @@ export interface FileRouteTypes {
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
     | '/facebook-video-downloader-iphone'
+    | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
@@ -696,6 +706,7 @@ export interface FileRouteTypes {
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
     | '/facebook-video-downloader-iphone'
+    | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
@@ -762,6 +773,7 @@ export interface FileRouteTypes {
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
     | '/facebook-video-downloader-iphone'
+    | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
     | '/id'
     | '/instagram-downloader'
@@ -829,6 +841,7 @@ export interface RootRouteChildren {
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
   FacebookVideoDownloaderAndroidRoute: typeof FacebookVideoDownloaderAndroidRoute
   FacebookVideoDownloaderIphoneRoute: typeof FacebookVideoDownloaderIphoneRoute
+  FeedDotxmlRoute: typeof FeedDotxmlRoute
   FreeTiktokDownloaderMp4Route: typeof FreeTiktokDownloaderMp4Route
   IdRoute: typeof IdRoute
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
@@ -1093,6 +1106,13 @@ declare module '@tanstack/react-router' {
       path: '/free-tiktok-downloader-mp4'
       fullPath: '/free-tiktok-downloader-mp4'
       preLoaderRoute: typeof FreeTiktokDownloaderMp4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feed.xml': {
+      id: '/feed.xml'
+      path: '/feed.xml'
+      fullPath: '/feed.xml'
+      preLoaderRoute: typeof FeedDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/facebook-video-downloader-iphone': {
@@ -1377,6 +1397,7 @@ const rootRouteChildren: RootRouteChildren = {
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
   FacebookVideoDownloaderAndroidRoute: FacebookVideoDownloaderAndroidRoute,
   FacebookVideoDownloaderIphoneRoute: FacebookVideoDownloaderIphoneRoute,
+  FeedDotxmlRoute: FeedDotxmlRoute,
   FreeTiktokDownloaderMp4Route: FreeTiktokDownloaderMp4Route,
   IdRoute: IdRoute,
   InstagramDownloaderRoute: InstagramDownloaderRoute,

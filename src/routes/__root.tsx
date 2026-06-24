@@ -103,6 +103,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "dns-prefetch", href: "https://pagead2.googlesyndication.com" },
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://www.google-analytics.com" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "SnapTok Blog",
+        href: "https://snaptok.org/feed.xml",
+      },
     ],
   }),
   shellComponent: RootShell,

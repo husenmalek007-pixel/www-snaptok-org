@@ -209,7 +209,7 @@ function Index() {
             Also downloads Instagram Reels, Facebook videos, X clips and Pinterest pins —
             no app, no signup. Paste any link and save HD MP4 videos in seconds.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 min-h-[88px]">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
           </div>
         </div>

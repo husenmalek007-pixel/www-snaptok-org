@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import {
   getPostBySlug,
   getRelatedPosts,
+  getAdjacentPosts,
   type BlogPostFull,
   type BlogPostSummary,
   isOffTopicFootball,
@@ -11,6 +12,7 @@ import {
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 import { linkifySnaptok } from "@/lib/linkify-snaptok";
 import { BlogToolCTA } from "@/components/site/BlogToolCTA";
+import { ReadingProgress } from "@/components/site/ReadingProgress";
 
 // Cannibalisation consolidation: blog posts whose intent overlaps a tool/money
 // page get 301-redirected to that page. Keeps one canonical target per intent
@@ -43,10 +45,11 @@ export const Route = createFileRoute("/blog/$slug")({
     if (offTopic && OFF_TOPIC_REDIRECT_ENABLED) {
       throw redirect({ to: "/", statusCode: 301 });
     }
-    const related = await getRelatedPosts({
-      data: { slug: post.slug, category: post.category },
-    });
-    return { post, related, offTopic };
+    const [related, adjacent] = await Promise.all([
+      getRelatedPosts({ data: { slug: post.slug, category: post.category } }),
+      getAdjacentPosts({ data: { slug: post.slug } }),
+    ]);
+    return { post, related, offTopic, adjacent };
   },
   head: ({ loaderData }) => {
     const data = loaderData as
@@ -132,12 +135,14 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPost() {
-  const { post, related } = Route.useLoaderData() as {
+  const { post, related, adjacent } = Route.useLoaderData() as {
     post: BlogPostFull;
     related: BlogPostSummary[];
+    adjacent: { prev: BlogPostSummary | null; next: BlogPostSummary | null };
   };
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
+      <ReadingProgress />
       <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground">
         ← Back to blog
       </Link>
@@ -209,6 +214,46 @@ function BlogPost() {
       <div className="mt-10">
         <AdSlot slot={AD_SLOTS.blogInArticle} />
       </div>
+
+      {(adjacent.prev || adjacent.next) && (
+        <nav
+          aria-label="Post navigation"
+          className="mt-16 grid gap-4 border-t border-border/60 pt-10 sm:grid-cols-2"
+        >
+          {adjacent.prev ? (
+            <Link
+              to="/blog/$slug"
+              params={{ slug: adjacent.prev.slug }}
+              className="group flex flex-col rounded-xl border border-border/60 bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent"
+            >
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                ← Previous
+              </span>
+              <span className="mt-2 text-base font-semibold leading-snug tracking-tight group-hover:text-primary">
+                {adjacent.prev.title}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {adjacent.next ? (
+            <Link
+              to="/blog/$slug"
+              params={{ slug: adjacent.next.slug }}
+              className="group flex flex-col rounded-xl border border-border/60 bg-card p-5 text-right transition-colors hover:border-primary/50 hover:bg-accent"
+            >
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Next →
+              </span>
+              <span className="mt-2 text-base font-semibold leading-snug tracking-tight group-hover:text-primary">
+                {adjacent.next.title}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )}
 
       {related.length > 0 && (
         <section className="mt-16 border-t border-border/60 pt-10">

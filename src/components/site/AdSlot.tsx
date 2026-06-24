@@ -17,7 +17,7 @@ interface Props {
    * Reserves vertical space BEFORE the ad loads to prevent layout shift (CLS).
    * Pick the size that matches the AdSense unit you created.
    */
-  size?: "leaderboard" | "rectangle" | "sidebar";
+  size?: "leaderboard" | "rectangle" | "sidebar" | "in-article";
 }
 
 const SIZE_DIMENSIONS: Record<
@@ -27,6 +27,7 @@ const SIZE_DIMENSIONS: Record<
   leaderboard: { minHeight: 90 },             // 728x90, responsive width
   rectangle: { minHeight: 250 },              // 300x250, responsive width
   sidebar: { minHeight: 600, width: 300 },    // 300x600 fixed
+  "in-article": { minHeight: 250 },           // fluid in-article
 };
 
 /**
@@ -58,6 +59,27 @@ export function AdSlot({
   }, []);
 
   const { minHeight, width } = SIZE_DIMENSIONS[size];
+
+  const isInArticle = size === "in-article" || slot === AD_SLOTS.blogInArticle;
+
+  if (isInArticle) {
+    return (
+      <div
+        className={className}
+        aria-label="Advertisement"
+        style={{ minHeight, background: "#f3f4f6" }}
+      >
+        <ins
+          className="adsbygoogle"
+          style={{ display: "block", textAlign: "center", minHeight, ...style }}
+          data-ad-layout="in-article"
+          data-ad-format="fluid"
+          data-ad-client={ADSENSE_CLIENT}
+          data-ad-slot={slot}
+        />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -91,7 +113,8 @@ export const AD_SLOTS = {
   // Rectangle 300x250
   inContent: "1789774134",
   belowDownload: "1789774134",
-  blogInArticle: "1789774134",
+  // In-article fluid
+  blogInArticle: "9292859633",
   // Leaderboard 728x90
   blogTop: "8554493033",
   blogBottom: "8554493033",

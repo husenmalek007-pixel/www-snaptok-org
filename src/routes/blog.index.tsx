@@ -81,7 +81,7 @@ function BlogIndex() {
       </header>
 
       <div className="mb-10">
-        <AdSlot slot={AD_SLOTS.blogTop} />
+        <AdSlot slot={AD_SLOTS.blogTop} size="leaderboard" />
       </div>
 
       {posts.length === 0 ? (

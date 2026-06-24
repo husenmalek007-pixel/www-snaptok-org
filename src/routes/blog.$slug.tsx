@@ -287,7 +287,7 @@ function BlogPost() {
       )}
 
       <div className="mt-12">
-        <AdSlot slot={AD_SLOTS.blogBottom} />
+        <AdSlot slot={AD_SLOTS.blogBottom} size="leaderboard" />
       </div>
     </article>
   );

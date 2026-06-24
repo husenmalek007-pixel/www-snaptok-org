@@ -4,6 +4,9 @@ import type {} from "@tanstack/react-start";
 const BASE_URL = "https://snaptok.org";
 const STATIC_LASTMOD = "2026-06-15";
 
+// Category slugs intentionally excluded from sitemap (low value / no inbound links)
+const EXCLUDED_CATEGORY_SLUGS = new Set(["how-it-works", "sports"]);
+
 interface SitemapEntry {
   path: string;
   lastmod?: string;
@@ -114,6 +117,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             if (!prev || lastmod > prev) catMap.set(slug, lastmod);
           }
           for (const [slug, lastmod] of catMap) {
+            if (EXCLUDED_CATEGORY_SLUGS.has(slug)) continue;
             entries.push({ path: `/blog/category/${slug}`, lastmod, changefreq: "weekly", priority: "0.6" });
           }
         } catch {

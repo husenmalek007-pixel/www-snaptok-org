@@ -185,7 +185,7 @@ export function PlatformPage({ platform }: Props) {
           ))}
         </div>
         <div className="mt-12">
-          <AdSlot slot={AD_SLOTS.sidebar} />
+          <AdSlot slot={AD_SLOTS.sidebar} size="sidebar" />
         </div>
       </section>
 

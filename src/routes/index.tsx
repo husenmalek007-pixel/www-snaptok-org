@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
 import { PLATFORMS } from "@/lib/platforms";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
+import { hreflangLinks } from "@/lib/hreflang";
 import { ShieldCheck, Zap, Music2, Smartphone, Lock, Globe2, Check, X } from "lucide-react";
 
 const LAST_UPDATED = "June 16, 2026";
@@ -29,11 +30,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://snaptok.org/" },
-      { rel: "alternate", hreflang: "en", href: "https://snaptok.org/" },
-      { rel: "alternate", hreflang: "es", href: "https://snaptok.org/es" },
-      { rel: "alternate", hreflang: "id", href: "https://snaptok.org/id" },
-      { rel: "alternate", hreflang: "pt", href: "https://snaptok.org/pt" },
-      { rel: "alternate", hreflang: "x-default", href: "https://snaptok.org/" },
+      ...hreflangLinks(),
     ],
     scripts: [
       {

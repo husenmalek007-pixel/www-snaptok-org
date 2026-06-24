@@ -13,7 +13,18 @@ interface Props {
   responsive?: boolean;
   className?: string;
   style?: React.CSSProperties;
+  /**
+   * Reserves vertical space BEFORE the ad loads to prevent layout shift (CLS).
+   * Pick the size that matches the AdSense unit you created.
+   */
+  size?: "leaderboard" | "rectangle" | "sidebar";
 }
+
+const SIZE_MIN_HEIGHT: Record<NonNullable<Props["size"]>, number> = {
+  leaderboard: 90, // 728x90
+  rectangle: 250, // 300x250
+  sidebar: 600, // 300x600
+};
 
 /**
  * Renders a Google AdSense ad unit. The AdSense script is loaded globally in
@@ -27,6 +38,7 @@ export function AdSlot({
   responsive = true,
   className,
   style,
+  size = "rectangle",
 }: Props) {
   const pushed = useRef(false);
 
@@ -42,11 +54,20 @@ export function AdSlot({
     }
   }, []);
 
+  const minHeight = SIZE_MIN_HEIGHT[size];
+
   return (
-    <div className={className} aria-label="Advertisement">
+    <div
+      className={className}
+      aria-label="Advertisement"
+      style={{
+        minHeight,
+        background: "#f3f4f6",
+      }}
+    >
       <ins
         className="adsbygoogle"
-        style={{ display: "block", ...style }}
+        style={{ display: "block", minHeight, ...style }}
         data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={slot}
         data-ad-format={format}

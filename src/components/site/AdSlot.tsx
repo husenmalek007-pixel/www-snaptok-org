@@ -20,10 +20,13 @@ interface Props {
   size?: "leaderboard" | "rectangle" | "sidebar";
 }
 
-const SIZE_MIN_HEIGHT: Record<NonNullable<Props["size"]>, number> = {
-  leaderboard: 90, // 728x90
-  rectangle: 250, // 300x250
-  sidebar: 600, // 300x600
+const SIZE_DIMENSIONS: Record<
+  NonNullable<Props["size"]>,
+  { minHeight: number; width?: number }
+> = {
+  leaderboard: { minHeight: 90 },             // 728x90, responsive width
+  rectangle: { minHeight: 250 },              // 300x250, responsive width
+  sidebar: { minHeight: 600, width: 300 },    // 300x600 fixed
 };
 
 /**
@@ -54,7 +57,7 @@ export function AdSlot({
     }
   }, []);
 
-  const minHeight = SIZE_MIN_HEIGHT[size];
+  const { minHeight, width } = SIZE_DIMENSIONS[size];
 
   return (
     <div
@@ -62,12 +65,13 @@ export function AdSlot({
       aria-label="Advertisement"
       style={{
         minHeight,
+        width,
         background: "#f3f4f6",
       }}
     >
       <ins
         className="adsbygoogle"
-        style={{ display: "block", minHeight, ...style }}
+        style={{ display: "block", minHeight, width, ...style }}
         data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={slot}
         data-ad-format={format}

@@ -58,36 +58,56 @@ function BlogIndex() {
       {posts.length === 0 ? (
         <p className="text-center text-muted-foreground">No posts published yet.</p>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
-          {posts.map((p) => (
-            <Link
-              key={p.slug}
-              to="/blog/$slug"
-              params={{ slug: p.slug }}
-              className="group rounded-xl border border-border/60 bg-card p-6 transition-colors hover:border-primary/50 hover:bg-accent"
-            >
-              {p.category && !OFF_TOPIC_CATEGORIES.has(p.category) && (
-                <p className="text-xs font-medium uppercase tracking-wider text-primary">
-                  {p.category}
-                </p>
-              )}
-              <h2 className="mt-2 text-xl font-semibold tracking-tight group-hover:text-primary">
-                {p.title}
-              </h2>
-              {p.excerpt && (
-                <p className="mt-2 text-sm text-muted-foreground line-clamp-3">{p.excerpt}</p>
-              )}
-              {p.published_at && (
-                <p className="mt-4 text-xs text-muted-foreground">
-                  {new Date(p.published_at).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </p>
-              )}
-            </Link>
-          ))}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((p) => {
+            const readMin = Math.max(3, Math.ceil(((p.excerpt?.length ?? 400) + 600) / 200));
+            return (
+              <Link
+                key={p.slug}
+                to="/blog/$slug"
+                params={{ slug: p.slug }}
+                className="group flex flex-col overflow-hidden rounded-xl border border-border/60 bg-white transition-colors hover:border-primary/50"
+              >
+                {p.cover_url && (
+                  <img
+                    src={p.cover_url}
+                    alt={p.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-40 w-full object-cover"
+                  />
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  {p.category && !OFF_TOPIC_CATEGORIES.has(p.category) && (
+                    <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                      {p.category}
+                    </p>
+                  )}
+                  <h2 className="mt-2 text-[15px] font-medium leading-snug text-foreground group-hover:text-primary">
+                    {p.title}
+                  </h2>
+                  {p.excerpt && (
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                      {p.excerpt}
+                    </p>
+                  )}
+                  <div className="mt-auto flex items-center gap-2 pt-4 text-xs text-muted-foreground">
+                    {p.published_at && (
+                      <span>
+                        {new Date(p.published_at).toLocaleDateString("en-US", {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        })}
+                      </span>
+                    )}
+                    {p.published_at && <span aria-hidden>·</span>}
+                    <span>{readMin} min read</span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       )}
     </div>

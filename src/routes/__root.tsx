@@ -90,13 +90,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/c12849aa-4d8c-42d3-abdb-a3f78025143d" },
     ],
     links: [
-      // Non-blocking CSS load (critical CSS is inlined in <head> below)
-      {
-        rel: "preload",
-        as: "style",
-        href: appCss,
-        onLoad: "this.onload=null;this.rel='stylesheet'",
-      },
+      // Full CSS is injected non-blocking via inline script in RootShell.
+      // <noscript> fallback in RootShell loads it as a normal stylesheet.
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
       { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
@@ -143,6 +138,11 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var l=document.createElement('link');l.rel='preload';l.as='style';l.href=${JSON.stringify(appCss)};l.onload=function(){this.onload=null;this.rel='stylesheet'};document.head.appendChild(l);})();`,
+          }}
+        />
         <noscript>
           <link rel="stylesheet" href={appCss} />
         </noscript>

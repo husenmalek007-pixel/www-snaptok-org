@@ -193,7 +193,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div>
-      <section className="relative overflow-hidden">
+      <section className="google-anno-skip relative overflow-hidden" data-google-anno-skip>
         <div
           aria-hidden
           className="pointer-events-none absolute -top-32 left-1/2 -z-10 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"

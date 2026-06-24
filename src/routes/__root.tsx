@@ -120,7 +120,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   const criticalCss = `
     *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid}
-    html{-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.5}
+    @font-face{font-family:"fallback-sans";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+    html{-webkit-text-size-adjust:100%;font-family:"fallback-sans",ui-sans-serif,system-ui,sans-serif;line-height:1.5}
     body{margin:0;background:#fff;color:#0b1220;font-family:inherit;line-height:inherit}
     .min-h-screen{min-height:100vh}.flex{display:flex}.flex-col{flex-direction:column}.flex-1{flex:1 1 0%}
     header.sticky{position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}

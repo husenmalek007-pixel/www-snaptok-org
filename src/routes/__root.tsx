@@ -90,9 +90,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/c12849aa-4d8c-42d3-abdb-a3f78025143d" },
     ],
     links: [
+      // Non-blocking CSS load (critical CSS is inlined in <head> below)
       {
-        rel: "stylesheet",
+        rel: "preload",
+        as: "style",
         href: appCss,
+        onLoad: "this.onload=null;this.rel='stylesheet'",
       },
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
       { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon.png" },
@@ -100,6 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "shortcut icon", href: "/favicon.ico" },
       { rel: "preconnect", href: "https://pagead2.googlesyndication.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://googleads.g.doubleclick.net", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://fundingchoicesmessages.google.com", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://pagead2.googlesyndication.com" },
       { rel: "preconnect", href: "https://www.googletagmanager.com", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
@@ -119,10 +123,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const criticalCss = `
+    *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid}
+    html{-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.5}
+    body{margin:0;background:#fff;color:#0b1220;font-family:inherit;line-height:inherit}
+    .min-h-screen{min-height:100vh}.flex{display:flex}.flex-col{flex-direction:column}.flex-1{flex:1 1 0%}
+    header.sticky{position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+    .h-16{height:4rem}.px-4{padding-left:1rem;padding-right:1rem}
+    .items-center{align-items:center}.justify-between{justify-content:space-between}
+    h1{font-size:2.25rem;line-height:2.5rem;font-weight:700;margin:0}
+    .text-center{text-align:center}
+    button,.btn-primary{cursor:pointer;border-radius:.375rem;font-weight:500;font-size:.875rem}
+    .bg-primary{background:#0b1220;color:#fff;padding:.5rem 1rem}
+    img{display:block;max-width:100%;height:auto}
+  `;
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
+        <noscript>
+          <link rel="stylesheet" href={appCss} />
+        </noscript>
       </head>
       <body>
         {children}

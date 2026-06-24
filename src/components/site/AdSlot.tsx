@@ -88,10 +88,13 @@ export function AdSlot({
  * ad units render as empty/blank space.
  */
 export const AD_SLOTS = {
-  inContent: "1234567890",
-  belowDownload: "1234567891",
-  blogTop: "1234567892",
-  blogInArticle: "1234567893",
-  blogBottom: "1234567894",
-  sidebar: "1234567895",
+  // Rectangle 300x250
+  inContent: "1789774134",
+  belowDownload: "1789774134",
+  blogInArticle: "1789774134",
+  // Leaderboard 728x90
+  blogTop: "8554493033",
+  blogBottom: "8554493033",
+  // Sidebar 300x600
+  sidebar: "1514441961",
 } as const;

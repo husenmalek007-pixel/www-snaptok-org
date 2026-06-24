@@ -6,6 +6,35 @@ import {
 } from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
 
+const CATEGORY_COLORS: Record<string, string> = {
+  instagram: "text-sky-600",
+  tiktok: "text-pink-600",
+  sports: "text-red-600",
+  football: "text-red-600",
+  guides: "text-emerald-600",
+  facebook: "text-blue-700",
+  twitter: "text-slate-700",
+  x: "text-slate-700",
+  pinterest: "text-rose-600",
+  youtube: "text-red-600",
+};
+
+function categoryColor(category: string): string {
+  return CATEGORY_COLORS[category.toLowerCase()] ?? "text-emerald-600";
+}
+
+function readTimeFor(p: BlogPostSummary): number {
+  return Math.max(3, Math.ceil(((p.excerpt?.length ?? 400) + 600) / 200));
+}
+
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
@@ -58,57 +87,108 @@ function BlogIndex() {
       {posts.length === 0 ? (
         <p className="text-center text-muted-foreground">No posts published yet.</p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((p) => {
-            const readMin = Math.max(3, Math.ceil(((p.excerpt?.length ?? 400) + 600) / 200));
+        <>
+          {(() => {
+            const [featured, ...rest] = posts;
+            const fRead = readTimeFor(featured);
+            const fCatVisible =
+              featured.category && !OFF_TOPIC_CATEGORIES.has(featured.category);
             return (
               <Link
-                key={p.slug}
                 to="/blog/$slug"
-                params={{ slug: p.slug }}
-                className="group flex flex-col overflow-hidden rounded-xl border border-border/60 bg-white transition-colors hover:border-primary/50"
+                params={{ slug: featured.slug }}
+                className="group mb-8 grid overflow-hidden rounded-xl border border-border bg-white transition-colors hover:border-foreground/40 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
               >
-                {p.cover_url && (
+                {featured.cover_url && (
                   <img
-                    src={p.cover_url}
-                    alt={p.title}
-                    loading="lazy"
+                    src={featured.cover_url}
+                    alt={featured.title}
+                    loading="eager"
                     decoding="async"
-                    className="h-40 w-full object-cover"
+                    className="h-56 w-full object-cover md:h-full md:max-h-[420px]"
                   />
                 )}
-                <div className="flex flex-1 flex-col p-5">
-                  {p.category && !OFF_TOPIC_CATEGORIES.has(p.category) && (
-                    <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                      {p.category}
+                <div className="flex flex-col justify-center p-6 md:p-10">
+                  {fCatVisible && (
+                    <p
+                      className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${categoryColor(featured.category!)}`}
+                    >
+                      {featured.category}
                     </p>
                   )}
-                  <h2 className="mt-2 text-[15px] font-medium leading-snug text-foreground group-hover:text-primary">
-                    {p.title}
+                  <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-foreground group-hover:text-foreground md:text-3xl">
+                    {featured.title}
                   </h2>
-                  {p.excerpt && (
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
-                      {p.excerpt}
+                  {featured.excerpt && (
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-2 md:text-base">
+                      {featured.excerpt}
                     </p>
                   )}
-                  <div className="mt-auto flex items-center gap-2 pt-4 text-xs text-muted-foreground">
-                    {p.published_at && (
-                      <span>
-                        {new Date(p.published_at).toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </span>
+                  <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
+                    {featured.published_at && (
+                      <>
+                        <span>{formatDate(featured.published_at)}</span>
+                        <span aria-hidden>·</span>
+                      </>
                     )}
-                    {p.published_at && <span aria-hidden>·</span>}
-                    <span>{readMin} min read</span>
+                    <span>{fRead} min read</span>
                   </div>
                 </div>
               </Link>
             );
-          })}
-        </div>
+          })()}
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            {posts.slice(1).map((p) => {
+              const readMin = readTimeFor(p);
+              const catVisible = p.category && !OFF_TOPIC_CATEGORIES.has(p.category);
+              return (
+                <Link
+                  key={p.slug}
+                  to="/blog/$slug"
+                  params={{ slug: p.slug }}
+                  className="group flex flex-col overflow-hidden rounded-xl border border-border bg-white transition-colors hover:border-foreground/40"
+                >
+                  {p.cover_url && (
+                    <img
+                      src={p.cover_url}
+                      alt={p.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[200px] w-full object-cover"
+                    />
+                  )}
+                  <div className="flex flex-1 flex-col p-5">
+                    {catVisible && (
+                      <p
+                        className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${categoryColor(p.category!)}`}
+                      >
+                        {p.category}
+                      </p>
+                    )}
+                    <h3 className="mt-2 text-[17px] font-bold leading-snug tracking-tight text-foreground">
+                      {p.title}
+                    </h3>
+                    {p.excerpt && (
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                        {p.excerpt}
+                      </p>
+                    )}
+                    <div className="mt-auto flex items-center gap-2 pt-4 text-xs text-muted-foreground">
+                      {p.published_at && (
+                        <>
+                          <span>{formatDate(p.published_at)}</span>
+                          <span aria-hidden>·</span>
+                        </>
+                      )}
+                      <span>{readMin} min read</span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </>
       )}
     </div>
   );

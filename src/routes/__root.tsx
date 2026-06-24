@@ -101,6 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://pagead2.googlesyndication.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://googleads.g.doubleclick.net", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://pagead2.googlesyndication.com" },
+      { rel: "preconnect", href: "https://www.googletagmanager.com", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://www.google-analytics.com" },
       {

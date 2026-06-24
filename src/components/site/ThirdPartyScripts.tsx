@@ -13,8 +13,14 @@ function addScript(src: string, attrs: Record<string, string> = {}) {
   document.head.appendChild(s);
 }
 
-function loadAll() {
-  // GA + Google Ads
+function loadAdSense() {
+  addScript(
+    `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
+    { crossorigin: "anonymous" },
+  );
+}
+
+function loadGA() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const w = window as any;
   w.dataLayer = w.dataLayer || [];
@@ -27,12 +33,6 @@ function loadAll() {
   w.gtag("js", new Date());
   w.gtag("config", GA_MEASUREMENT_ID, { transport_type: "beacon" });
   w.gtag("config", GOOGLE_ADS_ID);
-
-  // AdSense
-  addScript(
-    `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
-    { crossorigin: "anonymous" },
-  );
 }
 
 /**
@@ -42,31 +42,42 @@ function loadAll() {
 export function ThirdPartyScripts() {
   useEffect(() => {
     if (typeof window === "undefined") return;
-    let fired = false;
-    const fire = () => {
-      if (fired) return;
-      fired = true;
-      loadAll();
-      cleanup();
+
+    // AdSense: defer until after full page load so it never competes with LCP.
+    const adsLoader = () => loadAdSense();
+    if (document.readyState === "complete") {
+      setTimeout(adsLoader, 0);
+    } else {
+      window.addEventListener("load", adsLoader, { once: true });
+    }
+
+    // GA: load only after first user interaction. 10s fallback so bounced
+    // sessions still report.
+    let gaFired = false;
+    const fireGA = () => {
+      if (gaFired) return;
+      gaFired = true;
+      loadGA();
+      cleanupGA();
     };
-    const events: (keyof WindowEventMap)[] = [
+    const gaEvents: (keyof WindowEventMap)[] = [
+      "click",
       "scroll",
       "keydown",
       "pointerdown",
       "touchstart",
     ];
-    const cleanup = () => {
-      events.forEach((e) => window.removeEventListener(e, fire));
-      if (timeoutId) clearTimeout(timeoutId);
+    const cleanupGA = () => {
+      gaEvents.forEach((e) => window.removeEventListener(e, fireGA));
+      clearTimeout(gaTimeout);
     };
-    events.forEach((e) => window.addEventListener(e, fire, { passive: true, once: true }));
-    // Fallback: load after 4s of idle to ensure GA still fires for bounced sessions
-    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number })
-      .requestIdleCallback;
-    const timeoutId = ric
-      ? (ric(fire, { timeout: 4000 }) as unknown as ReturnType<typeof setTimeout>)
-      : setTimeout(fire, 4000);
-    return cleanup;
+    gaEvents.forEach((e) => window.addEventListener(e, fireGA, { passive: true, once: true }));
+    const gaTimeout = setTimeout(fireGA, 10000);
+
+    return () => {
+      window.removeEventListener("load", adsLoader);
+      cleanupGA();
+    };
   }, []);
   return null;
 }

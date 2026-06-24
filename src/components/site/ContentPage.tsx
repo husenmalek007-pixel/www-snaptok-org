@@ -149,23 +149,8 @@ export function buildContentHead(opts: {
       }),
     });
   }
-  if (opts.steps && opts.steps.length > 0) {
-    scripts.push({
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        name: opts.title,
-        description: opts.description,
-        step: opts.steps.map((s, i) => ({
-          "@type": "HowToStep",
-          position: i + 1,
-          name: s.title,
-          text: s.body,
-        })),
-      }),
-    });
-  }
+  // HowTo JSON-LD intentionally omitted — Google deprecated HowTo rich results
+  // in September 2023. Steps still render as HTML in the page.
   if (opts.articleHeadline) {
     scripts.push({
       type: "application/ld+json",

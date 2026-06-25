@@ -9,6 +9,8 @@ const NAV = [
   { to: "/facebook-video-downloader", label: "Facebook" },
   { to: "/twitter-video-downloader", label: "X" },
   { to: "/pinterest-downloader", label: "Pinterest" },
+  { to: "/youtube-downloader", label: "YouTube" },
+  { to: "/reddit-video-downloader", label: "Reddit" },
   { to: "/blog", label: "Blog" },
 ] as const;
 

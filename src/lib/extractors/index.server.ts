@@ -15,12 +15,13 @@ const PATTERNS: { slug: PlatformSlug; re: RegExp }[] = [
 
 export function detectPlatform(url: string): PlatformSlug | null {
   for (const p of PATTERNS) if (p.re.test(url)) return p.slug;
-  return null;
+  // Generic fallback — let the upstream API decide if it can handle it.
+  return /^https?:\/\/[^\s]+\.[^\s]+/i.test(url) ? "other" : null;
 }
 
 export async function runExtractor(url: string): Promise<MediaInfo> {
   const slug = detectPlatform(url);
-  if (!slug) throw new ExtractorError("Unsupported or unrecognized URL. Paste a link from TikTok, Instagram, Facebook, X or Pinterest.");
+  if (!slug) throw new ExtractorError("Please paste a valid video or audio URL.");
   const ex = EXTRACTORS.find((e) => e.matches(url));
   if (!ex) {
     return {

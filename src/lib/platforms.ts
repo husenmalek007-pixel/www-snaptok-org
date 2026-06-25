@@ -9,7 +9,8 @@ export type PlatformSlug =
   | "photo"
   | "tiktok-mp3"
   | "tiktok-story"
-  | "bulk";
+  | "bulk"
+  | "other";
 
 export interface PlatformConfig {
   slug: PlatformSlug;

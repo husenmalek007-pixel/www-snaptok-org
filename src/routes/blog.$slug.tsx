@@ -89,8 +89,13 @@ export const Route = createFileRoute("/blog/$slug")({
             headline: post.title,
             description: post.excerpt,
             datePublished: post.published_at,
-            mainEntityOfPage: url,
-            author: { "@type": "Organization", name: "SnapTok" },
+            dateModified: post.published_at,
+            mainEntityOfPage: { "@type": "WebPage", "@id": url },
+            author: {
+              "@type": "Person",
+              name: "SnapTok Editorial",
+              url: "https://snaptok.org/about",
+            },
             publisher: {
               "@type": "Organization",
               name: "SnapTok",
@@ -99,7 +104,13 @@ export const Route = createFileRoute("/blog/$slug")({
                 url: "https://snaptok.org/assets/snaptok-logo.png",
               },
             },
-            ...(post.cover_url ? { image: post.cover_url } : {}),
+            image: [
+              post.cover_url
+                ? (post.cover_url.startsWith("http")
+                    ? post.cover_url
+                    : `https://snaptok.org${post.cover_url}`)
+                : "https://snaptok.org/assets/snaptok-logo.png",
+            ],
           }),
         },
         {

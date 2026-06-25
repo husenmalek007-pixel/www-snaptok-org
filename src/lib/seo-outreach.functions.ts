@@ -1,5 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+
+async function assertAdmin(context: { supabase: any; userId: string }) {
+  const { data, error } = await context.supabase.rpc("has_role", {
+    _user_id: context.userId,
+    _role: "admin",
+  });
+  if (error) throw new Error("Authorization check failed");
+  if (!data) throw new Error("Forbidden: admin role required");
+}
 
 const GATEWAY_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const MODEL = "google/gemini-3-flash-preview";
@@ -38,8 +48,10 @@ async function callAI(system: string, user: string): Promise<string> {
 const TopicInput = z.object({ topic: z.string().trim().min(2).max(200) });
 
 export const generateAnchorTexts = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => TopicInput.parse(d))
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
     const content = await callAI(
       "You are an expert SEO link-builder. You produce natural, varied anchor text that avoids over-optimization and reads like a real human reference. Output ONLY a numbered list, no commentary.",
       `Generate 5 natural anchor text variations for backlinks pointing to https://snaptok.org. The site is a free TikTok video downloader (no watermark, MP4 + MP3). Topic context: "${data.topic}".
@@ -64,8 +76,10 @@ const ArticleInput = z.object({
 });
 
 export const generateArticleDraft = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => ArticleInput.parse(d))
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
     const styleMap: Record<string, string> = {
       medium: "Medium long-form essay style: strong hook, personal voice, short paragraphs, conversational but authoritative.",
       linkedin: "LinkedIn thought-leadership style: professional, first-person insights, scannable bullets, clear takeaway, soft CTA.",
@@ -99,8 +113,10 @@ const QAInput = z.object({
 });
 
 export const generateForumReply = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => QAInput.parse(d))
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
     const toneMap: Record<string, string> = {
       quora: "Quora voice: confident, slightly formal, first-person experience, well-structured short paragraphs.",
       reddit: "Reddit voice: casual, helpful, lowercase-ish, no marketing fluff, sounds like a real user. Avoid em-dashes.",

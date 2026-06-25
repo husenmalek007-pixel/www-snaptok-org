@@ -3,20 +3,19 @@ import { ExtractorError } from "./types";
 import type { PlatformSlug } from "@/lib/platforms";
 
 const ENDPOINT = "https://api.zm.io.vn/v1/social/autolink";
-const SUPPORTED_RE =
-  /(tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com|instagram\.com|facebook\.com|fb\.watch|fb\.com|twitter\.com|x\.com|pinterest\.[a-z.]+|pin\.it)/i;
 
 function platformFromUrl(url: string): PlatformSlug {
   if (/tiktok/i.test(url)) return "tiktok";
   if (/instagram/i.test(url)) return "instagram";
   if (/(facebook|fb\.watch|fb\.com)/i.test(url)) return "facebook";
   if (/(twitter|x\.com)/i.test(url)) return "twitter";
-  return "pinterest";
+  if (/(pinterest|pin\.it)/i.test(url)) return "pinterest";
+  return "other";
 }
 
 export const allInOneExtractor: Extractor = {
   platform: "tiktok",
-  matches: (url) => SUPPORTED_RE.test(url),
+  matches: (url) => /^https?:\/\//i.test(url),
   extract: async (url) => {
     const key = process.env.RAPIDAPI_KEY;
     const platform = platformFromUrl(url);

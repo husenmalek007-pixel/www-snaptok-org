@@ -152,7 +152,23 @@ export function PlatformPage({ platform }: Props) {
                 itemScope
                 itemType="https://schema.org/Review"
               >
-                <meta itemProp="reviewRating" content="5" />
+                <meta itemProp="name" content="5" />
+                <div
+                  itemProp="itemReviewed"
+                  itemScope
+                  itemType="https://schema.org/SoftwareApplication"
+                >
+                  <meta itemProp="name" content="SnapTok" />
+                </div>
+                <div
+                  itemProp="reviewRating"
+                  itemScope
+                  itemType="https://schema.org/Rating"
+                >
+                  <meta itemProp="ratingValue" content="5" />
+                  <meta itemProp="bestRating" content="5" />
+                  <meta itemProp="worstRating" content="1" />
+                </div>
                 <blockquote
                   itemProp="reviewBody"
                   className="text-sm leading-relaxed text-foreground/90"

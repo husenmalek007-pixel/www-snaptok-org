@@ -141,6 +141,47 @@ export const Route = createFileRoute("/")({
             availability: "https://schema.org/InStock",
             url: "https://snaptok.org/",
           },
+          review: [
+            {
+              "@type": "Review",
+              author: { "@type": "Person", name: "Maria T." },
+              itemReviewed: { "@type": "SoftwareApplication", name: "SnapTok" },
+              reviewRating: {
+                "@type": "Rating",
+                ratingValue: "5",
+                bestRating: "5",
+                worstRating: "1",
+              },
+              reviewBody:
+                "Fastest TikTok downloader I've found — saved 50 clips for my media class in 10 minutes.",
+            },
+            {
+              "@type": "Review",
+              author: { "@type": "Person", name: "Daniel R." },
+              itemReviewed: { "@type": "SoftwareApplication", name: "SnapTok" },
+              reviewRating: {
+                "@type": "Rating",
+                ratingValue: "5",
+                bestRating: "5",
+                worstRating: "1",
+              },
+              reviewBody:
+                "Clean MP4s, no watermark, works on my phone. I use it weekly to archive reference videos.",
+            },
+            {
+              "@type": "Review",
+              author: { "@type": "Person", name: "Aisha K." },
+              itemReviewed: { "@type": "SoftwareApplication", name: "SnapTok" },
+              reviewRating: {
+                "@type": "Rating",
+                ratingValue: "5",
+                bestRating: "5",
+                worstRating: "1",
+              },
+              reviewBody:
+                "No signup, no app — just paste and download. Easiest TikTok saver I've tried.",
+            },
+          ],
         }),
       },
       {

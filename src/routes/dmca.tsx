@@ -4,6 +4,7 @@ export const Route = createFileRoute("/dmca")({
   head: () => ({
     meta: [
       { title: "DMCA Policy & Copyright Takedown — SnapTok" },
+      { name: "robots", content: "noindex, follow" },
       {
         name: "description",
         content:

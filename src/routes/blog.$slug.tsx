@@ -89,11 +89,11 @@ export const Route = createFileRoute("/blog/$slug")({
             headline: post.title,
             description: post.excerpt,
             datePublished: post.published_at,
-            dateModified: post.updated_at ?? post.published_at,
+            dateModified: post.published_at,
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             author: {
               "@type": "Person",
-              name: post.author_name ?? "SnapTok Editorial",
+              name: "SnapTok Editorial",
               url: "https://snaptok.org/about",
             },
             publisher: {

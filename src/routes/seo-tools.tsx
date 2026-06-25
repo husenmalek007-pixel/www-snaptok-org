@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import * as React from "react";
 import { Copy, Loader2, Link2, FileText, MessageSquare, Sparkles } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,6 +22,7 @@ import {
 } from "@/lib/seo-outreach.functions";
 
 export const Route = createFileRoute("/seo-tools")({
+  ssr: false,
   component: SeoToolsPage,
   head: () => ({
     meta: [
@@ -39,6 +41,43 @@ function copy(text: string) {
 }
 
 function SeoToolsPage() {
+  const [authState, setAuthState] = React.useState<"loading" | "ok" | "denied">("loading");
+
+  React.useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data: userData } = await supabase.auth.getUser();
+      if (!userData.user) {
+        if (!cancelled) setAuthState("denied");
+        return;
+      }
+      const { data: isAdmin } = await supabase.rpc("has_role", {
+        _user_id: userData.user.id,
+        _role: "admin",
+      });
+      if (!cancelled) setAuthState(isAdmin ? "ok" : "denied");
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  if (authState === "loading") {
+    return (
+      <main className="container mx-auto max-w-4xl px-4 py-10">
+        <p className="text-muted-foreground">Checking access…</p>
+      </main>
+    );
+  }
+  if (authState === "denied") {
+    return (
+      <main className="container mx-auto max-w-4xl px-4 py-10">
+        <h1 className="text-2xl font-bold">Restricted</h1>
+        <p className="text-muted-foreground mt-2">
+          This internal tool is only available to administrators. Please sign in with an admin account.
+        </p>
+      </main>
+    );
+  }
+
   return (
     <main className="container mx-auto max-w-4xl px-4 py-10">
       <header className="mb-8">

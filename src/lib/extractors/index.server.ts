@@ -11,6 +11,16 @@ const PATTERNS: { slug: PlatformSlug; re: RegExp }[] = [
   { slug: "facebook", re: /(?:facebook\.com|fb\.watch|fb\.com)/i },
   { slug: "twitter", re: /(?:twitter\.com|x\.com)/i },
   { slug: "pinterest", re: /(?:pinterest\.[a-z.]+|pin\.it)/i },
+  { slug: "youtube", re: /(?:youtube\.com|youtu\.be)/i },
+  { slug: "reddit", re: /(?:reddit\.com|redd\.it|v\.redd\.it)/i },
+  { slug: "soundcloud", re: /soundcloud\.com/i },
+  { slug: "spotify", re: /(?:spotify\.com|open\.spotify\.com)/i },
+  { slug: "twitch", re: /(?:twitch\.tv|clips\.twitch\.tv)/i },
+  { slug: "linkedin", re: /linkedin\.com/i },
+  { slug: "snapchat", re: /snapchat\.com/i },
+  { slug: "vimeo", re: /vimeo\.com/i },
+  { slug: "threads", re: /threads\.net/i },
+  { slug: "dailymotion", re: /(?:dailymotion\.com|dai\.ly)/i },
 ];
 
 export function detectPlatform(url: string): PlatformSlug | null {

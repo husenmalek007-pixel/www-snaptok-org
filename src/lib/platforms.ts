@@ -10,6 +10,16 @@ export type PlatformSlug =
   | "tiktok-mp3"
   | "tiktok-story"
   | "bulk"
+  | "youtube"
+  | "reddit"
+  | "soundcloud"
+  | "spotify"
+  | "twitch"
+  | "linkedin"
+  | "snapchat"
+  | "vimeo"
+  | "threads"
+  | "dailymotion"
   | "other";
 
 export interface PlatformConfig {
@@ -424,6 +434,307 @@ export const PLATFORMS: PlatformConfig[] = [
       { q: "Which platforms work in bulk?", a: "TikTok, Instagram, Facebook, X (Twitter) and Pinterest public videos." },
       { q: "Is there a fee for bulk?", a: "No. Bulk downloads are completely free with no daily limit." },
       { q: "Will the files be HD?", a: "Yes — every video is saved at the highest available quality." },
+    ],
+  },
+  {
+    slug: "youtube",
+    path: "/youtube-downloader",
+    brand: "YouTube",
+    name: "YouTube Video Downloader",
+    shortName: "YouTube",
+    tagline: "Download YouTube videos and Shorts in HD MP4 or MP3 — free, no app.",
+    title: "YouTube Video Downloader — HD MP4 & MP3 Free | SnapTok",
+    ogTitle: "YouTube Downloader — HD MP4 + MP3, No App",
+    description:
+      "Free YouTube video downloader — save YouTube videos and Shorts in HD MP4 or extract MP3 audio. Paste any youtube.com or youtu.be link, no signup, works on iPhone, Android and desktop.",
+    urlExample: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    extraKeywords: [
+      "youtube downloader",
+      "youtube video downloader",
+      "youtube to mp4",
+      "youtube to mp3",
+      "youtube shorts downloader",
+      "download youtube videos",
+      "youtu.be downloader",
+      "youtube hd download",
+    ],
+    features: [
+      { title: "HD MP4 & Shorts", body: "Save regular YouTube videos and vertical Shorts at the highest quality available." },
+      { title: "MP3 audio", body: "Extract just the soundtrack as a clean MP3 — perfect for music and podcasts." },
+      { title: "All URL formats", body: "youtube.com, youtu.be, m.youtube.com and /shorts/ links are all detected automatically." },
+      { title: "No app or extension", body: "Pure browser tool — nothing to install on iPhone, Android or desktop." },
+    ],
+    steps: [
+      { title: "Copy the YouTube link", body: "Tap Share on the video or Short and choose Copy link." },
+      { title: "Paste it here", body: "Drop the URL into the input at the top of the page." },
+      { title: "Pick MP4 or MP3", body: "Choose your format and quality, then save the file to your device." },
+    ],
+    faqs: [
+      { q: "Can I download YouTube Shorts?", a: "Yes. Paste any /shorts/ link and the vertical MP4 is saved at original resolution." },
+      { q: "Does it work on iPhone?", a: "Yes — use Safari, paste the link and save the MP4 or MP3 to Files." },
+      { q: "Can I extract just the audio?", a: "Yes. After the video loads, choose the MP3 option to save the audio track only." },
+      { q: "Is there a download limit?", a: "No. The YouTube downloader is free and unlimited with no signup." },
+    ],
+  },
+  {
+    slug: "reddit",
+    path: "/reddit-video-downloader",
+    brand: "Reddit",
+    name: "Reddit Video Downloader",
+    shortName: "Reddit",
+    tagline: "Download Reddit videos with sound — v.redd.it links supported.",
+    title: "Reddit Video Downloader with Sound | SnapTok",
+    description:
+      "Free Reddit video downloader. Save Reddit videos in HD MP4 with audio merged — works with v.redd.it, reddit.com and redd.it links. No signup, no app.",
+    urlExample: "https://www.reddit.com/r/funny/comments/abc123/",
+    features: [
+      { title: "Audio merged", body: "Reddit splits video and audio; we merge them so your MP4 has sound." },
+      { title: "All link formats", body: "Works with reddit.com, v.redd.it and redd.it short links." },
+      { title: "Original quality", body: "Saved at the highest resolution the post was uploaded at." },
+      { title: "Mobile-friendly", body: "Works on iPhone Safari and Android Chrome without any app." },
+    ],
+    steps: [
+      { title: "Open the Reddit post", body: "Find the video post on Reddit (web or app)." },
+      { title: "Copy the post link", body: "Tap Share and choose Copy link." },
+      { title: "Paste & download", body: "Paste the URL above and save the MP4." },
+    ],
+    faqs: [
+      { q: "Will the video have sound?", a: "Yes. We merge Reddit's separate audio and video streams into one MP4." },
+      { q: "Are NSFW subreddits supported?", a: "Public posts work regardless of subreddit, but you must have the right to download." },
+      { q: "Can I download Reddit GIFs?", a: "Yes — GIFs hosted on i.redd.it and v.redd.it are saved as MP4." },
+      { q: "Is signup required?", a: "No. The Reddit downloader is free and works without a Reddit account." },
+    ],
+  },
+  {
+    slug: "soundcloud",
+    path: "/soundcloud-downloader",
+    brand: "SoundCloud",
+    name: "SoundCloud Downloader",
+    shortName: "SoundCloud",
+    tagline: "Download SoundCloud tracks as MP3 — free, no signup.",
+    title: "SoundCloud Downloader MP3 | SnapTok",
+    description:
+      "Free SoundCloud to MP3 downloader. Save SoundCloud tracks, mixes and podcasts as high-quality MP3 files. Paste any soundcloud.com link — no app, no signup.",
+    urlExample: "https://soundcloud.com/artist/track-name",
+    features: [
+      { title: "High-quality MP3", body: "Audio is downloaded at the bitrate the uploader provided." },
+      { title: "Tracks, mixes & podcasts", body: "Single tracks, long DJ mixes and podcast episodes all supported." },
+      { title: "No SoundCloud Go needed", body: "No paid subscription required to save publicly streamable tracks." },
+      { title: "Cross-device", body: "Works in any browser on iPhone, Android, Mac and Windows." },
+    ],
+    steps: [
+      { title: "Open the SoundCloud track", body: "Find the track or mix on soundcloud.com or in the app." },
+      { title: "Copy the link", body: "Tap Share → Copy link to track." },
+      { title: "Paste & download", body: "Paste it above to save the MP3 to your device." },
+    ],
+    faqs: [
+      { q: "What quality is the MP3?", a: "We pull the highest-quality stream SoundCloud exposes for that track." },
+      { q: "Can I download private tracks?", a: "Only tracks that are publicly streamable can be downloaded." },
+      { q: "Are SoundCloud Go+ tracks supported?", a: "No. Tracks that require a Go+ subscription to play are not downloadable." },
+      { q: "Is it free?", a: "Yes — completely free with no daily limit." },
+    ],
+  },
+  {
+    slug: "spotify",
+    path: "/spotify-downloader",
+    brand: "Spotify",
+    name: "Spotify Track Downloader",
+    shortName: "Spotify",
+    tagline: "Save Spotify track and podcast previews — free, no Premium needed.",
+    title: "Spotify Downloader — Tracks & Podcasts | SnapTok",
+    description:
+      "Free Spotify downloader for publicly available track previews and podcast episodes. Paste any Spotify share link — no Premium, no app, no signup.",
+    urlExample: "https://open.spotify.com/track/abc123",
+    features: [
+      { title: "Tracks & podcasts", body: "Works with Spotify track share links and podcast episode URLs." },
+      { title: "No Premium needed", body: "Saves what Spotify publicly exposes — no paid account required." },
+      { title: "MP3 output", body: "Files are converted to MP3 for compatibility with any player." },
+      { title: "Mobile-friendly", body: "Use the Spotify app's Share → Copy Link, then paste here." },
+    ],
+    steps: [
+      { title: "Copy the Spotify share link", body: "In the Spotify app tap the ⋯ menu and choose Share → Copy Link." },
+      { title: "Paste it here", body: "Drop the open.spotify.com URL into the input." },
+      { title: "Download", body: "Save the MP3 file to your device." },
+    ],
+    faqs: [
+      { q: "Do I need Spotify Premium?", a: "No. This tool only works with publicly accessible Spotify content." },
+      { q: "What quality is the audio?", a: "Standard MP3 — quality depends on what Spotify exposes for that track." },
+      { q: "Are full albums supported?", a: "Paste one track link at a time for best results." },
+      { q: "Is downloading Spotify music legal?", a: "Only download content you have the right to use; respect the artist's copyright." },
+    ],
+  },
+  {
+    slug: "twitch",
+    path: "/twitch-downloader",
+    brand: "Twitch",
+    name: "Twitch Clip & VOD Downloader",
+    shortName: "Twitch",
+    tagline: "Download Twitch clips and VODs in HD — free, no app.",
+    title: "Twitch Clip Downloader — VODs & Highlights | SnapTok",
+    description:
+      "Free Twitch downloader for clips, highlights and VODs. Save Twitch videos as HD MP4 — paste any clips.twitch.tv or twitch.tv/videos link, no signup.",
+    urlExample: "https://clips.twitch.tv/AwesomeClipName",
+    features: [
+      { title: "Clips & VODs", body: "Save both short Twitch clips and longer VOD/highlight videos." },
+      { title: "HD MP4", body: "Downloads come through at the highest resolution Twitch offers." },
+      { title: "No Twitch login", body: "We never ask for your Twitch account credentials." },
+      { title: "Works on mobile", body: "Save clips directly to iPhone or Android storage." },
+    ],
+    steps: [
+      { title: "Open the clip or VOD", body: "Find it on twitch.tv or clips.twitch.tv." },
+      { title: "Copy the link", body: "Use the Share button and copy the URL." },
+      { title: "Paste & download", body: "Drop it above and save the MP4 file." },
+    ],
+    faqs: [
+      { q: "Can I download whole streams?", a: "Yes — VOD links from twitch.tv/videos/ are supported." },
+      { q: "Are subscriber-only VODs supported?", a: "No. Only publicly accessible Twitch content can be downloaded." },
+      { q: "Is it free?", a: "Yes — fully free, no signup or download limit." },
+      { q: "Does it work for past broadcasts?", a: "Yes, as long as Twitch still hosts the VOD." },
+    ],
+  },
+  {
+    slug: "linkedin",
+    path: "/linkedin-video-downloader",
+    brand: "LinkedIn",
+    name: "LinkedIn Video Downloader",
+    shortName: "LinkedIn",
+    tagline: "Download LinkedIn videos in HD — free, no LinkedIn account needed.",
+    title: "LinkedIn Video Downloader HD | SnapTok",
+    description:
+      "Free LinkedIn video downloader. Save LinkedIn post videos and LinkedIn Learning previews in HD MP4. Paste the post URL — no signup, no app.",
+    urlExample: "https://www.linkedin.com/posts/username_activity-1234567890",
+    features: [
+      { title: "Post videos", body: "Save videos from LinkedIn feed posts in HD MP4." },
+      { title: "Original quality", body: "Files are downloaded at the bitrate the uploader provided." },
+      { title: "No login", body: "We never ask for your LinkedIn account credentials." },
+      { title: "Works on mobile", body: "iPhone Safari and Android Chrome — no app required." },
+    ],
+    steps: [
+      { title: "Open the LinkedIn post", body: "Find the post containing the video on LinkedIn." },
+      { title: "Copy the post link", body: "Tap the ⋯ menu on the post and choose Copy link to post." },
+      { title: "Paste & download", body: "Paste the URL above and save the MP4." },
+    ],
+    faqs: [
+      { q: "Do I need a LinkedIn account?", a: "No — only the post URL is needed, no login is required." },
+      { q: "Are private posts supported?", a: "No. Only publicly visible LinkedIn posts can be downloaded." },
+      { q: "What format are downloads in?", a: "All downloads are standard MP4 files." },
+      { q: "Is it free?", a: "Yes — completely free with no signup or daily limit." },
+    ],
+  },
+  {
+    slug: "snapchat",
+    path: "/snapchat-downloader",
+    brand: "Snapchat",
+    name: "Snapchat Spotlight Downloader",
+    shortName: "Snapchat",
+    tagline: "Download Snapchat Spotlight videos in HD MP4 — free, no app.",
+    title: "Snapchat Spotlight Downloader HD | SnapTok",
+    description:
+      "Free Snapchat Spotlight downloader. Save Snapchat Spotlight videos as HD MP4 with no watermark. Paste any snapchat.com/spotlight link — no signup, no app.",
+    urlExample: "https://www.snapchat.com/spotlight/W7_abc123",
+    features: [
+      { title: "Spotlight in HD", body: "Save Snapchat Spotlight videos at the original quality." },
+      { title: "No Snapchat account", body: "Public Spotlight URLs work without logging in." },
+      { title: "MP4 output", body: "Standard MP4 files that play on any device." },
+      { title: "Mobile-friendly", body: "Works on iPhone Safari and Android Chrome." },
+    ],
+    steps: [
+      { title: "Open the Snapchat Spotlight", body: "Find the Spotlight video on snapchat.com or in the app." },
+      { title: "Copy the link", body: "Tap Share and choose Copy Link." },
+      { title: "Paste & download", body: "Paste it above to save the MP4." },
+    ],
+    faqs: [
+      { q: "Can I download Snapchat Stories?", a: "Only publicly available Spotlight videos are supported — not private Stories." },
+      { q: "Will the sender know?", a: "Spotlight is public content — there is no view notification for download." },
+      { q: "Are Snap messages supported?", a: "No. Direct snaps and chats are private and cannot be downloaded." },
+      { q: "Is it free?", a: "Yes — fully free, no signup required." },
+    ],
+  },
+  {
+    slug: "vimeo",
+    path: "/vimeo-downloader",
+    brand: "Vimeo",
+    name: "Vimeo Video Downloader",
+    shortName: "Vimeo",
+    tagline: "Download Vimeo videos in HD — 4K, 1080p, 720p MP4.",
+    title: "Vimeo Video Downloader HD | SnapTok",
+    description:
+      "Free Vimeo video downloader. Save Vimeo videos in 4K, 1080p HD or 720p MP4. Paste any vimeo.com link — no signup, no app, works on every device.",
+    urlExample: "https://vimeo.com/123456789",
+    features: [
+      { title: "4K & 1080p HD", body: "Downloads in the highest resolution the uploader made available." },
+      { title: "Public Vimeo links", body: "Any publicly viewable vimeo.com video works." },
+      { title: "MP4 output", body: "Universally compatible MP4 — no special codec needed." },
+      { title: "No watermark", body: "Files are clean copies — no overlay added." },
+    ],
+    steps: [
+      { title: "Open the Vimeo video", body: "Find the video on vimeo.com." },
+      { title: "Copy the URL", body: "Copy the link straight from the address bar." },
+      { title: "Paste & download", body: "Drop it above and choose your resolution." },
+    ],
+    faqs: [
+      { q: "Can I download password-protected Vimeo videos?", a: "No. Only publicly viewable Vimeo videos are supported." },
+      { q: "What resolutions are available?", a: "We surface every resolution Vimeo offers — typically 360p up to 4K." },
+      { q: "Is signup required?", a: "No — the Vimeo downloader is free with no account needed." },
+      { q: "Does it work on iPhone?", a: "Yes. Paste in Safari and the MP4 saves to your Files app." },
+    ],
+  },
+  {
+    slug: "threads",
+    path: "/threads-downloader",
+    brand: "Threads",
+    name: "Threads Video Downloader",
+    shortName: "Threads",
+    tagline: "Download Threads videos, photos and posts in HD — free, no login.",
+    title: "Threads Downloader — Videos & Photos HD | SnapTok",
+    description:
+      "Free Threads video and photo downloader. Save Threads.net posts in HD MP4 or full-resolution JPG. Paste any threads.net link — no signup, no app.",
+    urlExample: "https://www.threads.net/@username/post/abc123",
+    features: [
+      { title: "Videos & photos", body: "Download both video posts and image attachments from Threads." },
+      { title: "Full resolution", body: "Files are saved at the highest size Threads exposes." },
+      { title: "No Threads login", body: "Public posts work without an Instagram or Threads account." },
+      { title: "Mobile-friendly", body: "Works on iPhone Safari and Android Chrome." },
+    ],
+    steps: [
+      { title: "Open the Threads post", body: "Find the post on threads.net or in the Threads app." },
+      { title: "Copy the post link", body: "Tap Share and choose Copy link." },
+      { title: "Paste & download", body: "Paste the URL above to save the video or photo." },
+    ],
+    faqs: [
+      { q: "Are private Threads posts supported?", a: "No — only public Threads posts can be downloaded." },
+      { q: "Can I download all photos in a carousel?", a: "Yes, every image in a multi-photo Threads post is extracted." },
+      { q: "Do I need an Instagram account?", a: "No login needed for public posts." },
+      { q: "Is it free?", a: "Yes — fully free, no signup or daily limit." },
+    ],
+  },
+  {
+    slug: "dailymotion",
+    path: "/dailymotion-downloader",
+    brand: "Dailymotion",
+    name: "Dailymotion Video Downloader",
+    shortName: "Dailymotion",
+    tagline: "Download Dailymotion videos in HD MP4 — free, no signup.",
+    title: "Dailymotion Video Downloader HD | SnapTok",
+    description:
+      "Free Dailymotion video downloader. Save Dailymotion videos in HD MP4 — paste any dailymotion.com or dai.ly link. No app, no signup, works on every device.",
+    urlExample: "https://www.dailymotion.com/video/xabcdef",
+    features: [
+      { title: "HD MP4", body: "Downloads at the highest resolution Dailymotion offers, up to 1080p." },
+      { title: "Long videos", body: "Works with full-length Dailymotion uploads, not just short clips." },
+      { title: "All URL formats", body: "dailymotion.com and dai.ly short links are detected automatically." },
+      { title: "No Dailymotion account", body: "Public videos work without signing in." },
+    ],
+    steps: [
+      { title: "Open the Dailymotion video", body: "Find the video on dailymotion.com." },
+      { title: "Copy the URL", body: "Copy the link from the share menu or address bar." },
+      { title: "Paste & download", body: "Paste it above and save the MP4." },
+    ],
+    faqs: [
+      { q: "What resolutions are supported?", a: "We surface every resolution Dailymotion offers — typically up to 1080p HD." },
+      { q: "Are private videos supported?", a: "No — only publicly viewable Dailymotion videos can be downloaded." },
+      { q: "Does it work on mobile?", a: "Yes — iPhone Safari and Android Chrome both supported, no app needed." },
+      { q: "Is signup required?", a: "No. Completely free with no account or daily limit." },
     ],
   },
 ];

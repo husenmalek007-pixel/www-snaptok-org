@@ -72,6 +72,7 @@ import { Route as BlogHowToDownloadPinterestVideosRouteImport } from './routes/b
 import { Route as BlogHowToDownloadInstagramReelsOnPcRouteImport } from './routes/blog.how-to-download-instagram-reels-on-pc'
 import { Route as BlogHowToDownloadFacebookVideosHdRouteImport } from './routes/blog.how-to-download-facebook-videos-hd'
 import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.download-tiktok-sound-as-mp3'
+import { Route as BlogDoesTiktokNotifyDownloadsRouteImport } from './routes/blog.does-tiktok-notify-downloads'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 
@@ -415,6 +416,12 @@ const BlogDownloadTiktokSoundAsMp3Route =
     path: '/download-tiktok-sound-as-mp3',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogDoesTiktokNotifyDownloadsRoute =
+  BlogDoesTiktokNotifyDownloadsRouteImport.update({
+    id: '/does-tiktok-notify-downloads',
+    path: '/does-tiktok-notify-downloads',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -471,6 +478,7 @@ export interface FileRoutesByFullPath {
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
@@ -537,6 +545,7 @@ export interface FileRoutesByTo {
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
@@ -605,6 +614,7 @@ export interface FileRoutesById {
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
@@ -674,6 +684,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-iphone'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/does-tiktok-notify-downloads'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
@@ -740,6 +751,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-iphone'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/does-tiktok-notify-downloads'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
@@ -807,6 +819,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-iphone'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/does-tiktok-notify-downloads'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
@@ -1325,6 +1338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDownloadTiktokSoundAsMp3RouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/does-tiktok-notify-downloads': {
+      id: '/blog/does-tiktok-notify-downloads'
+      path: '/does-tiktok-notify-downloads'
+      fullPath: '/blog/does-tiktok-notify-downloads'
+      preLoaderRoute: typeof BlogDoesTiktokNotifyDownloadsRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -1344,6 +1364,7 @@ declare module '@tanstack/react-router' {
 
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
+  BlogDoesTiktokNotifyDownloadsRoute: typeof BlogDoesTiktokNotifyDownloadsRoute
   BlogDownloadTiktokSoundAsMp3Route: typeof BlogDownloadTiktokSoundAsMp3Route
   BlogHowToDownloadFacebookVideosHdRoute: typeof BlogHowToDownloadFacebookVideosHdRoute
   BlogHowToDownloadInstagramReelsOnPcRoute: typeof BlogHowToDownloadInstagramReelsOnPcRoute
@@ -1363,6 +1384,7 @@ interface BlogRouteChildren {
 
 const BlogRouteChildren: BlogRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
+  BlogDoesTiktokNotifyDownloadsRoute: BlogDoesTiktokNotifyDownloadsRoute,
   BlogDownloadTiktokSoundAsMp3Route: BlogDownloadTiktokSoundAsMp3Route,
   BlogHowToDownloadFacebookVideosHdRoute:
     BlogHowToDownloadFacebookVideosHdRoute,

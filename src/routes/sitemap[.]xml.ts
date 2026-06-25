@@ -73,6 +73,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog/how-to-download-twitter-videos", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/how-to-download-pinterest-videos", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/how-to-download-private-instagram-videos", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.6" },
+          { path: "/blog/does-tiktok-notify-downloads", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/dmca", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
           { path: "/terms", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
           { path: "/contact", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.4" },

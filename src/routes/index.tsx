@@ -244,7 +244,7 @@ function Index() {
             Trusted by 10M+ downloads · Tested June 2026 · 1.8s median speed
           </p>
           <h1 className="mt-5 text-5xl font-bold tracking-tight md:text-6xl min-h-[120px] md:min-h-[144px]">
-            TikTok Downloader Without Watermark — Free HD MP4
+            TikTok Downloader Without Watermark Free HD MP4
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground min-h-[56px] md:min-h-[28px]">
             Also downloads Instagram Reels, Facebook videos, X clips and Pinterest pins —

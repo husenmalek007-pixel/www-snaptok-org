@@ -148,7 +148,7 @@ function ResultCard({ media }: { media: MediaInfo }) {
               Demo mode — add RapidAPI key for live downloads
             </p>
           )}
-          <h3 className="line-clamp-2 font-semibold">{media.title ?? "Untitled"}</h3>
+          <h2 className="line-clamp-2 font-semibold">{media.title ?? "Untitled"}</h2>
           {media.author && <p className="mt-1 text-sm text-muted-foreground">{media.author}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {media.downloads.map((d) => (

@@ -10,6 +10,16 @@ export type PlatformSlug =
   | "tiktok-mp3"
   | "tiktok-story"
   | "bulk"
+  | "youtube"
+  | "reddit"
+  | "soundcloud"
+  | "spotify"
+  | "twitch"
+  | "linkedin"
+  | "snapchat"
+  | "vimeo"
+  | "threads"
+  | "dailymotion"
   | "other";
 
 export interface PlatformConfig {

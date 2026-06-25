@@ -10,6 +10,16 @@ function platformFromUrl(url: string): PlatformSlug {
   if (/(facebook|fb\.watch|fb\.com)/i.test(url)) return "facebook";
   if (/(twitter|x\.com)/i.test(url)) return "twitter";
   if (/(pinterest|pin\.it)/i.test(url)) return "pinterest";
+  if (/(youtube\.com|youtu\.be)/i.test(url)) return "youtube";
+  if (/(reddit\.com|redd\.it)/i.test(url)) return "reddit";
+  if (/soundcloud\.com/i.test(url)) return "soundcloud";
+  if (/spotify\.com/i.test(url)) return "spotify";
+  if (/twitch\.tv/i.test(url)) return "twitch";
+  if (/linkedin\.com/i.test(url)) return "linkedin";
+  if (/snapchat\.com/i.test(url)) return "snapchat";
+  if (/vimeo\.com/i.test(url)) return "vimeo";
+  if (/threads\.net/i.test(url)) return "threads";
+  if (/(dailymotion\.com|dai\.ly)/i.test(url)) return "dailymotion";
   return "other";
 }
 

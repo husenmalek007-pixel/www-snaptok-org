@@ -20,15 +20,45 @@ function getCategoryIntro(category: string): string[] {
   const name = category.trim();
   const lower = name.toLowerCase();
   const map: Record<string, string[]> = {
-    tutorials: [
-      `Step-by-step ${name.toLowerCase()} for saving high-quality video from TikTok, Instagram Reels, YouTube Shorts, Facebook, Twitter / X and Pinterest. Every guide is written and screenshot-tested on the current version of each app so the steps you see actually match what's on your screen.`,
-      `If you're new to SnapTok, these tutorials are the fastest way in: how to grab a TikTok without the watermark, how to pull MP3 audio from a video, how to keep original HD quality when reposting between platforms, and how to do it all from an iPhone, Android phone or desktop browser without installing anything.`,
-      `Browse the posts below or jump straight to the tool you need from the homepage — every tutorial links back to the matching downloader so you can read, then immediately try.`,
-    ],
     facebook: [
       `Everything you need to download Facebook videos, Reels and Watch clips in HD — public posts, group videos, page uploads and live replays. Each guide walks through the exact steps for desktop and mobile, including how to grab the share link from inside the Facebook app when the URL bar is hidden.`,
       `These ${name} posts also cover the edge cases people actually hit: private videos you can't download (and the legal alternatives), audio-only MP3 extraction, and how to fix the "this video is unavailable" message when a share link expires.`,
       `Pair these tutorials with the SnapTok Facebook downloader for the fastest path from share link to saved file.`,
+    ],
+    tiktok: [
+      `TikTok-focused tutorials covering the questions every TikTok user eventually Googles: how to save a TikTok without the watermark, how to download a sound as MP3, how to grab a TikTok story before it expires, and how to do it from an iPhone or Android phone without installing a sketchy app.`,
+      `These ${name} guides are written against the current TikTok app and are re-tested every few weeks as TikTok ships changes — when something breaks (a share menu moves, a URL format changes), the posts are updated rather than left to rot.`,
+      `Every post links back to the matching tool on snaptok.org so you can read the guide, copy a TikTok link, and try it immediately.`,
+    ],
+    guides: [
+      `General social-media downloading guides — the cross-platform stuff that applies whether you're saving from TikTok, Instagram, Facebook, YouTube, Twitter / X, Pinterest or Reddit. Think setup explainers, format comparisons (MP4 vs MOV, MP3 vs M4A), and "which downloader to use when" decision trees.`,
+      `These ${name} are written for creators, students, marketers and journalists who need to archive social content reliably. We cover the fundamentals once so the platform-specific posts don't have to repeat them.`,
+      `Start here if you're new to snaptok.org — then jump into the tutorials category for step-by-step walkthroughs.`,
+    ],
+    sports: [
+      `Guides for downloading sports highlights, goals, knockouts and match clips from social media — Premier League, Champions League, NBA, F1, UFC, NFL, cricket and beyond. We focus on the legal grey area: how to save the public clips fans repost, not the broadcaster feeds.`,
+      `These ${name} posts also explain how to find official highlight reels on club and league accounts (where downloading is generally fine for personal viewing) versus pirated full-match uploads (which we will never link to).`,
+      `Pair these guides with the SnapTok TikTok, Instagram and X downloaders to build a personal highlight archive.`,
+    ],
+    tips: [
+      `Short, sharp social media tips and tricks — the kind of one-paragraph improvements that compound over time. Better hashtag selection, faster posting workflows, smarter use of native scheduling tools, and the small UX shortcuts inside each app that most people never discover.`,
+      `These ${name} cover TikTok, Instagram, YouTube, X and Reddit. Each one is a single focused idea you can act on in under five minutes — no 3,000-word think-pieces, no "10 ways to do X" filler.`,
+      `Bookmark this category and skim it weekly; new tips drop most weeks.`,
+    ],
+    tutorials: [
+      `Step-by-step ${name.toLowerCase()} for saving high-quality video from TikTok, Instagram Reels, YouTube Shorts, Facebook, Twitter / X and Pinterest. Every guide is written and screenshot-tested on the current version of each app so the steps you see actually match what's on your screen.`,
+      `If you're new to SnapTok, these tutorials are the fastest way in: how to grab a TikTok without the watermark, how to pull MP3 audio from a video, how to keep original HD quality when reposting between platforms, and how to do it all from an iPhone, Android phone or desktop browser without installing anything.`,
+      `Browse the posts below or jump straight to the tool you need from the homepage on snaptok.org — every tutorial links back to the matching downloader so you can read, then immediately try.`,
+    ],
+    twitter: [
+      `Guides for downloading videos from X (formerly Twitter) — single-video tweets, threaded videos, Spaces audio replays and quoted-tweet media. Each post walks through the share-link flow on the X app for iPhone, Android and desktop web, plus the workarounds for "this post is unavailable" errors.`,
+      `These ${name} also cover the trickier cases: long-form X video uploads, Community posts, and how to grab the highest available bitrate when X auto-serves a compressed mobile stream.`,
+      `Use these tutorials alongside the SnapTok X / Twitter downloader for one-click MP4 saves with no X account required.`,
+    ],
+    "how-it-works": [
+      `Behind-the-scenes explainers on how social media video downloaders actually work — what the share link contains, how platforms serve video (HLS vs DASH vs progressive MP4), why some clips download silent, and what "watermark removal" really means under the hood.`,
+      `These ${name} posts are written for the curious — creators, developers and journalists who want to understand the plumbing rather than just push a button. We cover topics like the difference between a TikTok with and without a watermark URL, how Reddit splits audio from video, and why Vimeo gates some uploads.`,
+      `If you ever wondered "how does snaptok.org actually do this?" — start here.`,
     ],
     edits: [
       `Short, opinionated breakdowns of viral football edits, transitions and aesthetic clips — what makes them work, how creators source the footage, and how to repost them without losing quality. Useful whether you make edits yourself or just want to understand why certain styles blow up on TikTok and Reels.`,

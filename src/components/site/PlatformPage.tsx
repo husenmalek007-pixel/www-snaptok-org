@@ -3,6 +3,7 @@ import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { DownloaderForm } from "./DownloaderForm";
 import { PLATFORMS, type PlatformConfig } from "@/lib/platforms";
 import { PLATFORM_ANSWERS } from "@/lib/platform-answers";
+import { PLATFORM_EXTRAS } from "@/lib/platform-extras";
 import { AdSlot, AD_SLOTS } from "./AdSlot";
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 export function PlatformPage({ platform }: Props) {
   const others = PLATFORMS.filter((p) => p.slug !== platform.slug);
   const answer = PLATFORM_ANSWERS[platform.slug];
+  const extra = PLATFORM_EXTRAS[platform.slug];
   return (
     <div className="bg-background">
       {/* Hero */}
@@ -223,6 +225,74 @@ export function PlatformPage({ platform }: Props) {
           </div>
         </div>
       </section>
+
+      {extra && (
+        <section className="border-t border-border/60">
+          <div className="mx-auto max-w-3xl px-4 py-16 space-y-12">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                {extra.howToTitle}
+              </h2>
+              <ol className="mt-6 space-y-5">
+                {extra.howToSteps.map((s, i) => (
+                  <li key={s.title} className="flex gap-4">
+                    <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-semibold">{s.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {s.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                {extra.whyTitle}
+              </h2>
+              <ul className="mt-6 space-y-4">
+                {extra.whyBullets.map((b) => (
+                  <li key={b.title} className="flex gap-3">
+                    <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
+                    <div>
+                      <h3 className="font-semibold">{b.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {b.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                Frequently Asked Questions
+              </h2>
+              <div className="mt-6 divide-y divide-border/60 rounded-xl border border-border/60 bg-card">
+                {extra.extraFaqs.map((f) => (
+                  <details
+                    key={f.q}
+                    className="group p-5 [&_summary::-webkit-details-marker]:hidden"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                      {f.q}
+                      <span className="text-muted-foreground transition group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 text-sm text-muted-foreground">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useState, useRef, type FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2, Download, AlertCircle, Music, Image as ImageIcon, Video, ClipboardPaste, X } from "lucide-react";
@@ -6,6 +6,33 @@ import { useServerFn } from "@tanstack/react-start";
 import { submitDownload } from "@/lib/downloads.functions";
 import type { MediaInfo, DownloadLink } from "@/lib/extractors/types";
 import { AdSlot, AD_SLOTS } from "./AdSlot";
+
+function isIOSDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  if (/iPad|iPhone|iPod/.test(ua)) return true;
+  // iPadOS 13+ reports as Mac with touch
+  return ua.includes("Mac") && typeof document !== "undefined" && "ontouchend" in document;
+}
+
+function IOSDownloadTip() {
+  return (
+    <div
+      role="note"
+      className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
+    >
+      <p className="font-semibold">📱 iPhone or iPad? Save in 3 quick steps:</p>
+      <ol className="mt-2 list-decimal space-y-1 pl-5">
+        <li>Tap <strong>Download HD</strong> — the video opens in a new Safari tab.</li>
+        <li><strong>Tap and hold</strong> on the video for ~1 second.</li>
+        <li>Choose <strong>Save to Photos</strong> (or <strong>Download Linked File</strong>).</li>
+      </ol>
+      <p className="mt-2 text-xs text-amber-800/80">
+        Safari on iOS ignores direct downloads for security reasons — this is the official Apple workaround.
+      </p>
+    </div>
+  );
+}
 
 interface Props {
   placeholder: string;
@@ -20,6 +47,10 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
   const [showAd, setShowAd] = useState(false);
   const call = useServerFn(submitDownload);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [isIOS, setIsIOS] = useState(false);
+  useEffect(() => {
+    if (isIOSDevice()) setIsIOS(true);
+  }, []);
 
   async function onPaste() {
     setError(null);
@@ -106,6 +137,7 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
         </div>
       )}
 
+      {result && isIOS && !result.comingSoon && <IOSDownloadTip />}
       {result && <ResultCard media={result} />}
 
       {showAd && (

@@ -69,6 +69,14 @@ import { Route as FaqIsItLegalToDownloadTiktokRouteImport } from './routes/faq.i
 import { Route as FaqHowToSaveTiktokVideoRouteImport } from './routes/faq.how-to-save-tiktok-video'
 import { Route as FaqHowToDownloadInstagramReelsRouteImport } from './routes/faq.how-to-download-instagram-reels'
 import { Route as FaqBestFreeVideoDownloaderRouteImport } from './routes/faq.best-free-video-downloader'
+import { Route as BlogTiktokVideoDownloadHdGuideRouteImport } from './routes/blog.tiktok-video-download-hd-guide'
+import { Route as BlogTiktokToMp3ConverterFree2026RouteImport } from './routes/blog.tiktok-to-mp3-converter-free-2026'
+import { Route as BlogTiktokStoryDownloaderGuideRouteImport } from './routes/blog.tiktok-story-downloader-guide'
+import { Route as BlogTiktokStoryDownloadAnonymousRouteImport } from './routes/blog.tiktok-story-download-anonymous'
+import { Route as BlogTiktokSaverBestToolsRouteImport } from './routes/blog.tiktok-saver-best-tools'
+import { Route as BlogTiktokMp3DownloadGuideRouteImport } from './routes/blog.tiktok-mp3-download-guide'
+import { Route as BlogTiktokCaptionCopyGuideRouteImport } from './routes/blog.tiktok-caption-copy-guide'
+import { Route as BlogTiktokAudioDownloaderGuideRouteImport } from './routes/blog.tiktok-audio-downloader-guide'
 import { Route as BlogSsstikAlternativeRouteImport } from './routes/blog.ssstik-alternative'
 import { Route as BlogSnaptokVsSsstikRouteImport } from './routes/blog.snaptok-vs-ssstik'
 import { Route as BlogSnaptokVsSnaptikRouteImport } from './routes/blog.snaptok-vs-snaptik'
@@ -81,7 +89,9 @@ import { Route as BlogHowToDownloadPrivateInstagramVideosRouteImport } from './r
 import { Route as BlogHowToDownloadPinterestVideosRouteImport } from './routes/blog.how-to-download-pinterest-videos'
 import { Route as BlogHowToDownloadInstagramReelsOnPcRouteImport } from './routes/blog.how-to-download-instagram-reels-on-pc'
 import { Route as BlogHowToDownloadFacebookVideosHdRouteImport } from './routes/blog.how-to-download-facebook-videos-hd'
+import { Route as BlogDownloadTiktokSoundMp3RouteImport } from './routes/blog.download-tiktok-sound-mp3'
 import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.download-tiktok-sound-as-mp3'
+import { Route as BlogDouyinDownloaderGuideRouteImport } from './routes/blog.douyin-downloader-guide'
 import { Route as BlogDoesTiktokNotifyDownloadsRouteImport } from './routes/blog.does-tiktok-notify-downloads'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
@@ -404,6 +414,54 @@ const FaqBestFreeVideoDownloaderRoute =
     path: '/faq/best-free-video-downloader',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogTiktokVideoDownloadHdGuideRoute =
+  BlogTiktokVideoDownloadHdGuideRouteImport.update({
+    id: '/tiktok-video-download-hd-guide',
+    path: '/tiktok-video-download-hd-guide',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogTiktokToMp3ConverterFree2026Route =
+  BlogTiktokToMp3ConverterFree2026RouteImport.update({
+    id: '/tiktok-to-mp3-converter-free-2026',
+    path: '/tiktok-to-mp3-converter-free-2026',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogTiktokStoryDownloaderGuideRoute =
+  BlogTiktokStoryDownloaderGuideRouteImport.update({
+    id: '/tiktok-story-downloader-guide',
+    path: '/tiktok-story-downloader-guide',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogTiktokStoryDownloadAnonymousRoute =
+  BlogTiktokStoryDownloadAnonymousRouteImport.update({
+    id: '/tiktok-story-download-anonymous',
+    path: '/tiktok-story-download-anonymous',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogTiktokSaverBestToolsRoute =
+  BlogTiktokSaverBestToolsRouteImport.update({
+    id: '/tiktok-saver-best-tools',
+    path: '/tiktok-saver-best-tools',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogTiktokMp3DownloadGuideRoute =
+  BlogTiktokMp3DownloadGuideRouteImport.update({
+    id: '/tiktok-mp3-download-guide',
+    path: '/tiktok-mp3-download-guide',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogTiktokCaptionCopyGuideRoute =
+  BlogTiktokCaptionCopyGuideRouteImport.update({
+    id: '/tiktok-caption-copy-guide',
+    path: '/tiktok-caption-copy-guide',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogTiktokAudioDownloaderGuideRoute =
+  BlogTiktokAudioDownloaderGuideRouteImport.update({
+    id: '/tiktok-audio-downloader-guide',
+    path: '/tiktok-audio-downloader-guide',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogSsstikAlternativeRoute = BlogSsstikAlternativeRouteImport.update({
   id: '/ssstik-alternative',
   path: '/ssstik-alternative',
@@ -471,10 +529,22 @@ const BlogHowToDownloadFacebookVideosHdRoute =
     path: '/how-to-download-facebook-videos-hd',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogDownloadTiktokSoundMp3Route =
+  BlogDownloadTiktokSoundMp3RouteImport.update({
+    id: '/download-tiktok-sound-mp3',
+    path: '/download-tiktok-sound-mp3',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogDownloadTiktokSoundAsMp3Route =
   BlogDownloadTiktokSoundAsMp3RouteImport.update({
     id: '/download-tiktok-sound-as-mp3',
     path: '/download-tiktok-sound-as-mp3',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogDouyinDownloaderGuideRoute =
+  BlogDouyinDownloaderGuideRouteImport.update({
+    id: '/douyin-downloader-guide',
+    path: '/douyin-downloader-guide',
     getParentRoute: () => BlogRoute,
   } as any)
 const BlogDoesTiktokNotifyDownloadsRoute =
@@ -555,7 +625,9 @@ export interface FileRoutesByFullPath {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
+  '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
+  '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
   '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
@@ -568,6 +640,14 @@ export interface FileRoutesByFullPath {
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
+  '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
+  '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
+  '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
+  '/blog/tiktok-story-download-anonymous': typeof BlogTiktokStoryDownloadAnonymousRoute
+  '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
+  '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
+  '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
@@ -633,7 +713,9 @@ export interface FileRoutesByTo {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
+  '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
+  '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
   '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
@@ -646,6 +728,14 @@ export interface FileRoutesByTo {
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
+  '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
+  '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
+  '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
+  '/blog/tiktok-story-download-anonymous': typeof BlogTiktokStoryDownloadAnonymousRoute
+  '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
+  '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
+  '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
@@ -713,7 +803,9 @@ export interface FileRoutesById {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
+  '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
+  '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
   '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
@@ -726,6 +818,14 @@ export interface FileRoutesById {
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
+  '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
+  '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
+  '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
+  '/blog/tiktok-story-download-anonymous': typeof BlogTiktokStoryDownloadAnonymousRoute
+  '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
+  '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
+  '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
@@ -794,7 +894,9 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
     | '/blog/does-tiktok-notify-downloads'
+    | '/blog/douyin-downloader-guide'
     | '/blog/download-tiktok-sound-as-mp3'
+    | '/blog/download-tiktok-sound-mp3'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
     | '/blog/how-to-download-pinterest-videos'
@@ -807,6 +909,14 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
+    | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-caption-copy-guide'
+    | '/blog/tiktok-mp3-download-guide'
+    | '/blog/tiktok-saver-best-tools'
+    | '/blog/tiktok-story-download-anonymous'
+    | '/blog/tiktok-story-downloader-guide'
+    | '/blog/tiktok-to-mp3-converter-free-2026'
+    | '/blog/tiktok-video-download-hd-guide'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
@@ -872,7 +982,9 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
     | '/blog/does-tiktok-notify-downloads'
+    | '/blog/douyin-downloader-guide'
     | '/blog/download-tiktok-sound-as-mp3'
+    | '/blog/download-tiktok-sound-mp3'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
     | '/blog/how-to-download-pinterest-videos'
@@ -885,6 +997,14 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
+    | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-caption-copy-guide'
+    | '/blog/tiktok-mp3-download-guide'
+    | '/blog/tiktok-saver-best-tools'
+    | '/blog/tiktok-story-download-anonymous'
+    | '/blog/tiktok-story-downloader-guide'
+    | '/blog/tiktok-to-mp3-converter-free-2026'
+    | '/blog/tiktok-video-download-hd-guide'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
@@ -951,7 +1071,9 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
     | '/blog/does-tiktok-notify-downloads'
+    | '/blog/douyin-downloader-guide'
     | '/blog/download-tiktok-sound-as-mp3'
+    | '/blog/download-tiktok-sound-mp3'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
     | '/blog/how-to-download-pinterest-videos'
@@ -964,6 +1086,14 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
+    | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-caption-copy-guide'
+    | '/blog/tiktok-mp3-download-guide'
+    | '/blog/tiktok-saver-best-tools'
+    | '/blog/tiktok-story-download-anonymous'
+    | '/blog/tiktok-story-downloader-guide'
+    | '/blog/tiktok-to-mp3-converter-free-2026'
+    | '/blog/tiktok-video-download-hd-guide'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
@@ -1460,6 +1590,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqBestFreeVideoDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/tiktok-video-download-hd-guide': {
+      id: '/blog/tiktok-video-download-hd-guide'
+      path: '/tiktok-video-download-hd-guide'
+      fullPath: '/blog/tiktok-video-download-hd-guide'
+      preLoaderRoute: typeof BlogTiktokVideoDownloadHdGuideRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/tiktok-to-mp3-converter-free-2026': {
+      id: '/blog/tiktok-to-mp3-converter-free-2026'
+      path: '/tiktok-to-mp3-converter-free-2026'
+      fullPath: '/blog/tiktok-to-mp3-converter-free-2026'
+      preLoaderRoute: typeof BlogTiktokToMp3ConverterFree2026RouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/tiktok-story-downloader-guide': {
+      id: '/blog/tiktok-story-downloader-guide'
+      path: '/tiktok-story-downloader-guide'
+      fullPath: '/blog/tiktok-story-downloader-guide'
+      preLoaderRoute: typeof BlogTiktokStoryDownloaderGuideRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/tiktok-story-download-anonymous': {
+      id: '/blog/tiktok-story-download-anonymous'
+      path: '/tiktok-story-download-anonymous'
+      fullPath: '/blog/tiktok-story-download-anonymous'
+      preLoaderRoute: typeof BlogTiktokStoryDownloadAnonymousRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/tiktok-saver-best-tools': {
+      id: '/blog/tiktok-saver-best-tools'
+      path: '/tiktok-saver-best-tools'
+      fullPath: '/blog/tiktok-saver-best-tools'
+      preLoaderRoute: typeof BlogTiktokSaverBestToolsRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/tiktok-mp3-download-guide': {
+      id: '/blog/tiktok-mp3-download-guide'
+      path: '/tiktok-mp3-download-guide'
+      fullPath: '/blog/tiktok-mp3-download-guide'
+      preLoaderRoute: typeof BlogTiktokMp3DownloadGuideRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/tiktok-caption-copy-guide': {
+      id: '/blog/tiktok-caption-copy-guide'
+      path: '/tiktok-caption-copy-guide'
+      fullPath: '/blog/tiktok-caption-copy-guide'
+      preLoaderRoute: typeof BlogTiktokCaptionCopyGuideRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/tiktok-audio-downloader-guide': {
+      id: '/blog/tiktok-audio-downloader-guide'
+      path: '/tiktok-audio-downloader-guide'
+      fullPath: '/blog/tiktok-audio-downloader-guide'
+      preLoaderRoute: typeof BlogTiktokAudioDownloaderGuideRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/ssstik-alternative': {
       id: '/blog/ssstik-alternative'
       path: '/ssstik-alternative'
@@ -1544,11 +1730,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowToDownloadFacebookVideosHdRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/download-tiktok-sound-mp3': {
+      id: '/blog/download-tiktok-sound-mp3'
+      path: '/download-tiktok-sound-mp3'
+      fullPath: '/blog/download-tiktok-sound-mp3'
+      preLoaderRoute: typeof BlogDownloadTiktokSoundMp3RouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/download-tiktok-sound-as-mp3': {
       id: '/blog/download-tiktok-sound-as-mp3'
       path: '/download-tiktok-sound-as-mp3'
       fullPath: '/blog/download-tiktok-sound-as-mp3'
       preLoaderRoute: typeof BlogDownloadTiktokSoundAsMp3RouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/douyin-downloader-guide': {
+      id: '/blog/douyin-downloader-guide'
+      path: '/douyin-downloader-guide'
+      fullPath: '/blog/douyin-downloader-guide'
+      preLoaderRoute: typeof BlogDouyinDownloaderGuideRouteImport
       parentRoute: typeof BlogRoute
     }
     '/blog/does-tiktok-notify-downloads': {
@@ -1585,7 +1785,9 @@ declare module '@tanstack/react-router' {
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   BlogDoesTiktokNotifyDownloadsRoute: typeof BlogDoesTiktokNotifyDownloadsRoute
+  BlogDouyinDownloaderGuideRoute: typeof BlogDouyinDownloaderGuideRoute
   BlogDownloadTiktokSoundAsMp3Route: typeof BlogDownloadTiktokSoundAsMp3Route
+  BlogDownloadTiktokSoundMp3Route: typeof BlogDownloadTiktokSoundMp3Route
   BlogHowToDownloadFacebookVideosHdRoute: typeof BlogHowToDownloadFacebookVideosHdRoute
   BlogHowToDownloadInstagramReelsOnPcRoute: typeof BlogHowToDownloadInstagramReelsOnPcRoute
   BlogHowToDownloadPinterestVideosRoute: typeof BlogHowToDownloadPinterestVideosRoute
@@ -1598,6 +1800,14 @@ interface BlogRouteChildren {
   BlogSnaptokVsSnaptikRoute: typeof BlogSnaptokVsSnaptikRoute
   BlogSnaptokVsSsstikRoute: typeof BlogSnaptokVsSsstikRoute
   BlogSsstikAlternativeRoute: typeof BlogSsstikAlternativeRoute
+  BlogTiktokAudioDownloaderGuideRoute: typeof BlogTiktokAudioDownloaderGuideRoute
+  BlogTiktokCaptionCopyGuideRoute: typeof BlogTiktokCaptionCopyGuideRoute
+  BlogTiktokMp3DownloadGuideRoute: typeof BlogTiktokMp3DownloadGuideRoute
+  BlogTiktokSaverBestToolsRoute: typeof BlogTiktokSaverBestToolsRoute
+  BlogTiktokStoryDownloadAnonymousRoute: typeof BlogTiktokStoryDownloadAnonymousRoute
+  BlogTiktokStoryDownloaderGuideRoute: typeof BlogTiktokStoryDownloaderGuideRoute
+  BlogTiktokToMp3ConverterFree2026Route: typeof BlogTiktokToMp3ConverterFree2026Route
+  BlogTiktokVideoDownloadHdGuideRoute: typeof BlogTiktokVideoDownloadHdGuideRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
 }
@@ -1605,7 +1815,9 @@ interface BlogRouteChildren {
 const BlogRouteChildren: BlogRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   BlogDoesTiktokNotifyDownloadsRoute: BlogDoesTiktokNotifyDownloadsRoute,
+  BlogDouyinDownloaderGuideRoute: BlogDouyinDownloaderGuideRoute,
   BlogDownloadTiktokSoundAsMp3Route: BlogDownloadTiktokSoundAsMp3Route,
+  BlogDownloadTiktokSoundMp3Route: BlogDownloadTiktokSoundMp3Route,
   BlogHowToDownloadFacebookVideosHdRoute:
     BlogHowToDownloadFacebookVideosHdRoute,
   BlogHowToDownloadInstagramReelsOnPcRoute:
@@ -1622,6 +1834,14 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogSnaptokVsSnaptikRoute: BlogSnaptokVsSnaptikRoute,
   BlogSnaptokVsSsstikRoute: BlogSnaptokVsSsstikRoute,
   BlogSsstikAlternativeRoute: BlogSsstikAlternativeRoute,
+  BlogTiktokAudioDownloaderGuideRoute: BlogTiktokAudioDownloaderGuideRoute,
+  BlogTiktokCaptionCopyGuideRoute: BlogTiktokCaptionCopyGuideRoute,
+  BlogTiktokMp3DownloadGuideRoute: BlogTiktokMp3DownloadGuideRoute,
+  BlogTiktokSaverBestToolsRoute: BlogTiktokSaverBestToolsRoute,
+  BlogTiktokStoryDownloadAnonymousRoute: BlogTiktokStoryDownloadAnonymousRoute,
+  BlogTiktokStoryDownloaderGuideRoute: BlogTiktokStoryDownloaderGuideRoute,
+  BlogTiktokToMp3ConverterFree2026Route: BlogTiktokToMp3ConverterFree2026Route,
+  BlogTiktokVideoDownloadHdGuideRoute: BlogTiktokVideoDownloadHdGuideRoute,
   BlogIndexRoute: BlogIndexRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
 }

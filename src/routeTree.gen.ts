@@ -74,6 +74,7 @@ import { Route as BlogTiktokToMp3ConverterFree2026RouteImport } from './routes/b
 import { Route as BlogTiktokStoryDownloaderGuideRouteImport } from './routes/blog.tiktok-story-downloader-guide'
 import { Route as BlogTiktokSaverBestToolsRouteImport } from './routes/blog.tiktok-saver-best-tools'
 import { Route as BlogTiktokMp3DownloadGuideRouteImport } from './routes/blog.tiktok-mp3-download-guide'
+import { Route as BlogTiktokCaptionCopyGuideRouteImport } from './routes/blog.tiktok-caption-copy-guide'
 import { Route as BlogTiktokAudioDownloaderGuideRouteImport } from './routes/blog.tiktok-audio-downloader-guide'
 import { Route as BlogSsstikAlternativeRouteImport } from './routes/blog.ssstik-alternative'
 import { Route as BlogSnaptokVsSsstikRouteImport } from './routes/blog.snaptok-vs-ssstik'
@@ -442,6 +443,12 @@ const BlogTiktokMp3DownloadGuideRoute =
     path: '/tiktok-mp3-download-guide',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogTiktokCaptionCopyGuideRoute =
+  BlogTiktokCaptionCopyGuideRouteImport.update({
+    id: '/tiktok-caption-copy-guide',
+    path: '/tiktok-caption-copy-guide',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogTiktokAudioDownloaderGuideRoute =
   BlogTiktokAudioDownloaderGuideRouteImport.update({
     id: '/tiktok-audio-downloader-guide',
@@ -627,6 +634,7 @@ export interface FileRoutesByFullPath {
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
@@ -713,6 +721,7 @@ export interface FileRoutesByTo {
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
@@ -801,6 +810,7 @@ export interface FileRoutesById {
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
@@ -890,6 +900,7 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
     | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
     | '/blog/tiktok-story-downloader-guide'
@@ -976,6 +987,7 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
     | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
     | '/blog/tiktok-story-downloader-guide'
@@ -1063,6 +1075,7 @@ export interface FileRouteTypes {
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
     | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
     | '/blog/tiktok-story-downloader-guide'
@@ -1599,6 +1612,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogTiktokMp3DownloadGuideRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/tiktok-caption-copy-guide': {
+      id: '/blog/tiktok-caption-copy-guide'
+      path: '/tiktok-caption-copy-guide'
+      fullPath: '/blog/tiktok-caption-copy-guide'
+      preLoaderRoute: typeof BlogTiktokCaptionCopyGuideRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/tiktok-audio-downloader-guide': {
       id: '/blog/tiktok-audio-downloader-guide'
       path: '/tiktok-audio-downloader-guide'
@@ -1761,6 +1781,7 @@ interface BlogRouteChildren {
   BlogSnaptokVsSsstikRoute: typeof BlogSnaptokVsSsstikRoute
   BlogSsstikAlternativeRoute: typeof BlogSsstikAlternativeRoute
   BlogTiktokAudioDownloaderGuideRoute: typeof BlogTiktokAudioDownloaderGuideRoute
+  BlogTiktokCaptionCopyGuideRoute: typeof BlogTiktokCaptionCopyGuideRoute
   BlogTiktokMp3DownloadGuideRoute: typeof BlogTiktokMp3DownloadGuideRoute
   BlogTiktokSaverBestToolsRoute: typeof BlogTiktokSaverBestToolsRoute
   BlogTiktokStoryDownloaderGuideRoute: typeof BlogTiktokStoryDownloaderGuideRoute
@@ -1793,6 +1814,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogSnaptokVsSsstikRoute: BlogSnaptokVsSsstikRoute,
   BlogSsstikAlternativeRoute: BlogSsstikAlternativeRoute,
   BlogTiktokAudioDownloaderGuideRoute: BlogTiktokAudioDownloaderGuideRoute,
+  BlogTiktokCaptionCopyGuideRoute: BlogTiktokCaptionCopyGuideRoute,
   BlogTiktokMp3DownloadGuideRoute: BlogTiktokMp3DownloadGuideRoute,
   BlogTiktokSaverBestToolsRoute: BlogTiktokSaverBestToolsRoute,
   BlogTiktokStoryDownloaderGuideRoute: BlogTiktokStoryDownloaderGuideRoute,

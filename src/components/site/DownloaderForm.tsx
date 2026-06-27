@@ -1,4 +1,4 @@
-import { useState, useRef, type FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2, Download, AlertCircle, Music, Image as ImageIcon, Video, ClipboardPaste, X } from "lucide-react";
@@ -48,12 +48,9 @@ export function DownloaderForm({ placeholder, ctaLabel = "Download" }: Props) {
   const call = useServerFn(submitDownload);
   const inputRef = useRef<HTMLInputElement>(null);
   const [isIOS, setIsIOS] = useState(false);
-
-  // Detect iOS on mount (client-only)
-  if (typeof window !== "undefined" && !isIOS && isIOSDevice()) {
-    // set once
-    queueMicrotask(() => setIsIOS(true));
-  }
+  useEffect(() => {
+    if (isIOSDevice()) setIsIOS(true);
+  }, []);
 
   async function onPaste() {
     setError(null);

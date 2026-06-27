@@ -102,7 +102,7 @@ export const PLATFORMS: PlatformConfig[] = [
     brand: "Instagram",
     name: "Instagram Downloader",
     shortName: "Instagram",
-    tagline: "Instagram downloader — download Instagram videos, Reels & photos in HD.",
+    tagline: "Instagram downloader. Download Instagram videos, Reels & photos in HD.",
     title: "Instagram Downloader — Download Instagram Videos HD | SnapTok",
     ogTitle: "Instagram Downloader — Download Instagram Videos Free",
     description:
@@ -442,7 +442,7 @@ export const PLATFORMS: PlatformConfig[] = [
     brand: "YouTube",
     name: "YouTube Video Downloader",
     shortName: "YouTube",
-    tagline: "Download YouTube videos and Shorts in HD MP4 or MP3 — free, no app.",
+    tagline: "Download YouTube videos and Shorts in HD MP4 or MP3. Free, no app.",
     title: "YouTube Video Downloader — HD MP4 & MP3 Free | SnapTok",
     ogTitle: "YouTube Downloader — HD MP4 + MP3, No App",
     description:
@@ -482,7 +482,7 @@ export const PLATFORMS: PlatformConfig[] = [
     brand: "Reddit",
     name: "Reddit Video Downloader",
     shortName: "Reddit",
-    tagline: "Download Reddit videos with sound — v.redd.it links supported.",
+    tagline: "Download Reddit videos with sound. v.redd.it links supported.",
     title: "Reddit Video Downloader with Sound | SnapTok",
     description:
       "Free Reddit video downloader. Save Reddit videos in HD MP4 with audio merged — works with v.redd.it, reddit.com and redd.it links. No signup, no app.",

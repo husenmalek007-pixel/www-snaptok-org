@@ -68,6 +68,11 @@ export const Route = createFileRoute("/blog/$slug")({
         ? post.title
         : `${post.title.slice(0, MAX - SUFFIX.length - 1).trimEnd()}…`;
     const metaTitle = `${titlePart}${SUFFIX}`;
+    const ogImage = post.cover_url
+      ? (post.cover_url.startsWith("http")
+          ? post.cover_url
+          : `https://snaptok.org${post.cover_url}`)
+      : "https://snaptok.org/assets/snaptok-og-default.jpg";
     return {
       meta: [
         { title: metaTitle },
@@ -77,7 +82,14 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: post.excerpt ?? post.title },
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
-        ...(post.cover_url ? [{ property: "og:image", content: post.cover_url }] : []),
+        { property: "og:image", content: ogImage },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: post.title },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: post.title },
+        { name: "twitter:description", content: post.excerpt ?? post.title },
+        { name: "twitter:image", content: ogImage },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: offTopic ? [] : [
@@ -104,13 +116,7 @@ export const Route = createFileRoute("/blog/$slug")({
                 url: "https://snaptok.org/assets/snaptok-logo.png",
               },
             },
-            image: [
-              post.cover_url
-                ? (post.cover_url.startsWith("http")
-                    ? post.cover_url
-                    : `https://snaptok.org${post.cover_url}`)
-                : "https://snaptok.org/assets/snaptok-logo.png",
-            ],
+            image: [ogImage],
           }),
         },
         {

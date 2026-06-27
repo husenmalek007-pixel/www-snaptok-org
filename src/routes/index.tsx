@@ -65,7 +65,12 @@ export const Route = createFileRoute("/")({
           name: "SnapTok — TikTok & Social Media Downloader",
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Web, Android, iOS, Windows, macOS",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+          },
           aggregateRating: {
             "@type": "AggregateRating",
             ratingValue: "4.8",
@@ -152,6 +157,7 @@ export const Route = createFileRoute("/")({
                 bestRating: "5",
                 worstRating: "1",
               },
+              name: "5",
               reviewBody:
                 "Fastest TikTok downloader I've found — saved 50 clips for my media class in 10 minutes.",
             },
@@ -165,6 +171,7 @@ export const Route = createFileRoute("/")({
                 bestRating: "5",
                 worstRating: "1",
               },
+              name: "5",
               reviewBody:
                 "Clean MP4s, no watermark, works on my phone. I use it weekly to archive reference videos.",
             },
@@ -178,6 +185,7 @@ export const Route = createFileRoute("/")({
                 bestRating: "5",
                 worstRating: "1",
               },
+              name: "5",
               reviewBody:
                 "No signup, no app — just paste and download. Easiest TikTok saver I've tried.",
             },

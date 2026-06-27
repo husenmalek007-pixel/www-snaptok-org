@@ -70,6 +70,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/faq/best-free-video-downloader", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/snaptik-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/ssstik-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/ssstik-alternative-free-tiktok-downloader", lastmod: "2026-06-27", changefreq: "monthly", priority: "0.7" },
           { path: "/blog/savett-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.6" },
           { path: "/blog/snaptok-vs-snaptik", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/snaptok-vs-ssstik", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },

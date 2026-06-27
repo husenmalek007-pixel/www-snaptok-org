@@ -54,7 +54,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "TikTok Video Downloader — HD MP4, No Watermark | SnapTok",
     ogTitle: "TikTok Downloader Without Watermark — HD MP4 Free",
     description:
-      "Free TikTok downloader without watermark — save TikTok videos to MP4 HD or MP3. Best ssstiktok, sssTikTok, ssstik & snaptik alternative. TT downloader, TikTok saver & TikTok video downloader online — no app, no signup.",
+      "Free TikTok video downloader without watermark — popular ssstik and ssstiktok alternative. Download HD MP4 free in under 2 seconds. No app, no signup, works on iPhone and Android.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
     extraKeywords: [
       "ssstiktok",

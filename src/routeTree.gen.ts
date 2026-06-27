@@ -85,6 +85,7 @@ import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.
 import { Route as BlogDoesTiktokNotifyDownloadsRouteImport } from './routes/blog.does-tiktok-notify-downloads'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
+import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
 
 const YoutubeShortsDownloaderRoute = YoutubeShortsDownloaderRouteImport.update({
   id: '/youtube-shorts-downloader',
@@ -492,6 +493,11 @@ const BlogCategorySlugRoute = BlogCategorySlugRouteImport.update({
   path: '/category/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
+const ApiPublicIndexnowRoute = ApiPublicIndexnowRouteImport.update({
+  id: '/api/public/indexnow',
+  path: '/api/public/indexnow',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -569,6 +575,7 @@ export interface FileRoutesByFullPath {
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
   '/blog/': typeof BlogIndexRoute
+  '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
 export interface FileRoutesByTo {
@@ -646,6 +653,7 @@ export interface FileRoutesByTo {
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
   '/blog': typeof BlogIndexRoute
+  '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
 export interface FileRoutesById {
@@ -725,6 +733,7 @@ export interface FileRoutesById {
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
   '/blog/': typeof BlogIndexRoute
+  '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
 }
 export interface FileRouteTypes {
@@ -805,6 +814,7 @@ export interface FileRouteTypes {
     | '/faq/tiktok-downloader-without-watermark'
     | '/research/tiktok-downloader-speed-test-2026'
     | '/blog/'
+    | '/api/public/indexnow'
     | '/blog/category/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -882,6 +892,7 @@ export interface FileRouteTypes {
     | '/faq/tiktok-downloader-without-watermark'
     | '/research/tiktok-downloader-speed-test-2026'
     | '/blog'
+    | '/api/public/indexnow'
     | '/blog/category/$slug'
   id:
     | '__root__'
@@ -960,6 +971,7 @@ export interface FileRouteTypes {
     | '/faq/tiktok-downloader-without-watermark'
     | '/research/tiktok-downloader-speed-test-2026'
     | '/blog/'
+    | '/api/public/indexnow'
     | '/blog/category/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -1023,6 +1035,7 @@ export interface RootRouteChildren {
   FaqIsItLegalToDownloadTiktokRoute: typeof FaqIsItLegalToDownloadTiktokRoute
   FaqTiktokDownloaderWithoutWatermarkRoute: typeof FaqTiktokDownloaderWithoutWatermarkRoute
   ResearchTiktokDownloaderSpeedTest2026Route: typeof ResearchTiktokDownloaderSpeedTest2026Route
+  ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1559,6 +1572,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogCategorySlugRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/api/public/indexnow': {
+      id: '/api/public/indexnow'
+      path: '/api/public/indexnow'
+      fullPath: '/api/public/indexnow'
+      preLoaderRoute: typeof ApiPublicIndexnowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1670,6 +1690,7 @@ const rootRouteChildren: RootRouteChildren = {
     FaqTiktokDownloaderWithoutWatermarkRoute,
   ResearchTiktokDownloaderSpeedTest2026Route:
     ResearchTiktokDownloaderSpeedTest2026Route,
+  ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

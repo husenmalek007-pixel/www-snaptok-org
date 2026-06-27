@@ -50,7 +50,7 @@ export const PLATFORMS: PlatformConfig[] = [
     brand: "TikTok",
     name: "TikTok Downloader",
     shortName: "TikTok",
-    tagline: "Download TikTok videos in HD — no watermark, no app, free.",
+    tagline: "Download TikTok videos in HD. No watermark, no app, free.",
     title: "TikTok Video Downloader — HD MP4, No Watermark | SnapTok",
     ogTitle: "TikTok Downloader Without Watermark — HD MP4 Free",
     description:

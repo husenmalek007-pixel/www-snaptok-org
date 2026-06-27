@@ -255,8 +255,7 @@ function Index() {
             TikTok Downloader Without Watermark Free HD MP4
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground min-h-[56px] md:min-h-[28px]">
-            Also downloads Instagram Reels, Facebook videos, X clips and Pinterest pins —
-            no app, no signup. Paste any link and save HD MP4 videos in seconds.
+            Also downloads Instagram Reels, Facebook videos, X clips and Pinterest pins. No app, no signup. Paste any link and save HD MP4 videos in seconds.
           </p>
           <div className="mt-8 min-h-[88px]">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />

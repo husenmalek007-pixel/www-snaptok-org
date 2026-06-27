@@ -71,11 +71,16 @@ export function platformHead(p: PlatformConfig) {
           name: p.name,
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Web, Android, iOS, Windows, macOS",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+          },
           aggregateRating: {
             "@type": "AggregateRating",
             ratingValue: "4.8",
-            ratingCount: "12480",
+            ratingCount: "18742",
             bestRating: "5",
             worstRating: "1",
           },

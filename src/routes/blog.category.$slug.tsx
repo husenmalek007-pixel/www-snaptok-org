@@ -20,11 +20,6 @@ function getCategoryIntro(category: string): string[] {
   const name = category.trim();
   const lower = name.toLowerCase();
   const map: Record<string, string[]> = {
-    tutorials: [
-      `Step-by-step ${name.toLowerCase()} for saving high-quality video from TikTok, Instagram Reels, YouTube Shorts, Facebook, Twitter / X and Pinterest. Every guide is written and screenshot-tested on the current version of each app so the steps you see actually match what's on your screen.`,
-      `If you're new to SnapTok, these tutorials are the fastest way in: how to grab a TikTok without the watermark, how to pull MP3 audio from a video, how to keep original HD quality when reposting between platforms, and how to do it all from an iPhone, Android phone or desktop browser without installing anything.`,
-      `Browse the posts below or jump straight to the tool you need from the homepage — every tutorial links back to the matching downloader so you can read, then immediately try.`,
-    ],
     facebook: [
       `Everything you need to download Facebook videos, Reels and Watch clips in HD — public posts, group videos, page uploads and live replays. Each guide walks through the exact steps for desktop and mobile, including how to grab the share link from inside the Facebook app when the URL bar is hidden.`,
       `These ${name} posts also cover the edge cases people actually hit: private videos you can't download (and the legal alternatives), audio-only MP3 extraction, and how to fix the "this video is unavailable" message when a share link expires.`,

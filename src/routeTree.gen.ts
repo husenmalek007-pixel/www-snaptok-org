@@ -72,6 +72,7 @@ import { Route as FaqBestFreeVideoDownloaderRouteImport } from './routes/faq.bes
 import { Route as BlogTiktokVideoDownloadHdGuideRouteImport } from './routes/blog.tiktok-video-download-hd-guide'
 import { Route as BlogTiktokToMp3ConverterFree2026RouteImport } from './routes/blog.tiktok-to-mp3-converter-free-2026'
 import { Route as BlogTiktokStoryDownloaderGuideRouteImport } from './routes/blog.tiktok-story-downloader-guide'
+import { Route as BlogTiktokStoryDownloadAnonymousRouteImport } from './routes/blog.tiktok-story-download-anonymous'
 import { Route as BlogTiktokSaverBestToolsRouteImport } from './routes/blog.tiktok-saver-best-tools'
 import { Route as BlogTiktokMp3DownloadGuideRouteImport } from './routes/blog.tiktok-mp3-download-guide'
 import { Route as BlogTiktokCaptionCopyGuideRouteImport } from './routes/blog.tiktok-caption-copy-guide'
@@ -431,6 +432,12 @@ const BlogTiktokStoryDownloaderGuideRoute =
     path: '/tiktok-story-downloader-guide',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogTiktokStoryDownloadAnonymousRoute =
+  BlogTiktokStoryDownloadAnonymousRouteImport.update({
+    id: '/tiktok-story-download-anonymous',
+    path: '/tiktok-story-download-anonymous',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogTiktokSaverBestToolsRoute =
   BlogTiktokSaverBestToolsRouteImport.update({
     id: '/tiktok-saver-best-tools',
@@ -637,6 +644,7 @@ export interface FileRoutesByFullPath {
   '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
+  '/blog/tiktok-story-download-anonymous': typeof BlogTiktokStoryDownloadAnonymousRoute
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
@@ -724,6 +732,7 @@ export interface FileRoutesByTo {
   '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
+  '/blog/tiktok-story-download-anonymous': typeof BlogTiktokStoryDownloadAnonymousRoute
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
@@ -813,6 +822,7 @@ export interface FileRoutesById {
   '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
+  '/blog/tiktok-story-download-anonymous': typeof BlogTiktokStoryDownloadAnonymousRoute
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
@@ -903,6 +913,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
+    | '/blog/tiktok-story-download-anonymous'
     | '/blog/tiktok-story-downloader-guide'
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
@@ -990,6 +1001,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
+    | '/blog/tiktok-story-download-anonymous'
     | '/blog/tiktok-story-downloader-guide'
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
@@ -1078,6 +1090,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
+    | '/blog/tiktok-story-download-anonymous'
     | '/blog/tiktok-story-downloader-guide'
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
@@ -1598,6 +1611,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogTiktokStoryDownloaderGuideRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/tiktok-story-download-anonymous': {
+      id: '/blog/tiktok-story-download-anonymous'
+      path: '/tiktok-story-download-anonymous'
+      fullPath: '/blog/tiktok-story-download-anonymous'
+      preLoaderRoute: typeof BlogTiktokStoryDownloadAnonymousRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/tiktok-saver-best-tools': {
       id: '/blog/tiktok-saver-best-tools'
       path: '/tiktok-saver-best-tools'
@@ -1784,6 +1804,7 @@ interface BlogRouteChildren {
   BlogTiktokCaptionCopyGuideRoute: typeof BlogTiktokCaptionCopyGuideRoute
   BlogTiktokMp3DownloadGuideRoute: typeof BlogTiktokMp3DownloadGuideRoute
   BlogTiktokSaverBestToolsRoute: typeof BlogTiktokSaverBestToolsRoute
+  BlogTiktokStoryDownloadAnonymousRoute: typeof BlogTiktokStoryDownloadAnonymousRoute
   BlogTiktokStoryDownloaderGuideRoute: typeof BlogTiktokStoryDownloaderGuideRoute
   BlogTiktokToMp3ConverterFree2026Route: typeof BlogTiktokToMp3ConverterFree2026Route
   BlogTiktokVideoDownloadHdGuideRoute: typeof BlogTiktokVideoDownloadHdGuideRoute
@@ -1817,6 +1838,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogTiktokCaptionCopyGuideRoute: BlogTiktokCaptionCopyGuideRoute,
   BlogTiktokMp3DownloadGuideRoute: BlogTiktokMp3DownloadGuideRoute,
   BlogTiktokSaverBestToolsRoute: BlogTiktokSaverBestToolsRoute,
+  BlogTiktokStoryDownloadAnonymousRoute: BlogTiktokStoryDownloadAnonymousRoute,
   BlogTiktokStoryDownloaderGuideRoute: BlogTiktokStoryDownloaderGuideRoute,
   BlogTiktokToMp3ConverterFree2026Route: BlogTiktokToMp3ConverterFree2026Route,
   BlogTiktokVideoDownloadHdGuideRoute: BlogTiktokVideoDownloadHdGuideRoute,

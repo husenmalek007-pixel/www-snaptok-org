@@ -195,16 +195,47 @@ function ResultCard({ media }: { media: MediaInfo }) {
 
 function DownloadButton({ link }: { link: DownloadLink }) {
   const Icon = link.type === "audio" ? Music : link.type === "image" ? ImageIcon : Video;
+  const [busy, setBusy] = useState(false);
+
+  async function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (!isIOSDevice()) return; // default browser behaviour everywhere else
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    const ext = link.type === "audio" ? "mp3" : link.type === "image" ? "jpg" : "mp4";
+    const filename = `snaptok-${Date.now()}.${ext}`;
+    try {
+      const res = await fetch(link.url, { mode: "cors" });
+      if (!res.ok) throw new Error("fetch failed");
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+    } catch {
+      // CORS or network blocked — fall back to opening the file in a new tab
+      // so the user can long-press → "Save to Photos" / "Download Linked File".
+      window.open(link.url, "_blank", "noopener,noreferrer");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <a
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
       download
+      onClick={handleClick}
       className="inline-flex items-center gap-2 rounded-lg border border-border/60 bg-background px-3 py-2 text-sm font-medium transition-colors hover:border-primary/50 hover:bg-accent"
     >
-      <Icon className="h-4 w-4" />
-      {link.label}
+      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Icon className="h-4 w-4" />}
+      {busy ? "Preparing…" : link.label}
     </a>
   );
 }

@@ -169,8 +169,19 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Facebook videos and Reels in HD or SD quality.",
     title: "Facebook Video Downloader HD | SnapTok",
     description:
-      "Free Facebook video downloader. Save Facebook videos, Reels and Watch clips as HD or SD MP4 — paste any public FB video URL, no login, works on mobile & PC.",
+      "Free Facebook video downloader — download Facebook videos, Reels and Watch clips as HD or SD MP4. Paste any public Facebook video URL, no login, no app — works on iPhone, Android, Mac and PC.",
     urlExample: "https://www.facebook.com/watch/?v=1234567890",
+    extraKeywords: [
+      "facebook video downloader",
+      "download facebook videos",
+      "facebook downloader",
+      "facebook video download",
+      "fb video downloader",
+      "facebook reels downloader",
+      "facebook watch downloader",
+      "save facebook videos",
+      "facebook to mp4",
+    ],
     features: [
       { title: "HD & SD options", body: "Choose between HD MP4 and a smaller SD file depending on your connection." },
       { title: "Reels supported", body: "Works with Facebook Reels, Watch videos and standard feed videos." },

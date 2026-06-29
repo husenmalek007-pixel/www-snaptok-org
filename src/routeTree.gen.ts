@@ -73,6 +73,7 @@ import { Route as FaqHowToSaveTiktokVideoRouteImport } from './routes/faq.how-to
 import { Route as FaqHowToDownloadInstagramReelsRouteImport } from './routes/faq.how-to-download-instagram-reels'
 import { Route as FaqBestFreeVideoDownloaderRouteImport } from './routes/faq.best-free-video-downloader'
 import { Route as BlogWhyCantSaveTiktoksRouteImport } from './routes/blog.why-cant-save-tiktoks'
+import { Route as BlogWhoViewedInstagramStoryRouteImport } from './routes/blog.who-viewed-instagram-story'
 import { Route as BlogTiktokVideoDownloadHdGuideRouteImport } from './routes/blog.tiktok-video-download-hd-guide'
 import { Route as BlogTiktokToMp3ConverterFree2026RouteImport } from './routes/blog.tiktok-to-mp3-converter-free-2026'
 import { Route as BlogTiktokStoryDownloaderGuideRouteImport } from './routes/blog.tiktok-story-downloader-guide'
@@ -444,6 +445,12 @@ const BlogWhyCantSaveTiktoksRoute = BlogWhyCantSaveTiktoksRouteImport.update({
   path: '/why-cant-save-tiktoks',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogWhoViewedInstagramStoryRoute =
+  BlogWhoViewedInstagramStoryRouteImport.update({
+    id: '/who-viewed-instagram-story',
+    path: '/who-viewed-instagram-story',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogTiktokVideoDownloadHdGuideRoute =
   BlogTiktokVideoDownloadHdGuideRouteImport.update({
     id: '/tiktok-video-download-hd-guide',
@@ -722,6 +729,7 @@ export interface FileRoutesByFullPath {
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
+  '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
   '/blog/why-cant-save-tiktoks': typeof BlogWhyCantSaveTiktoksRoute
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
@@ -820,6 +828,7 @@ export interface FileRoutesByTo {
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
+  '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
   '/blog/why-cant-save-tiktoks': typeof BlogWhyCantSaveTiktoksRoute
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
@@ -920,6 +929,7 @@ export interface FileRoutesById {
   '/blog/tiktok-story-downloader-guide': typeof BlogTiktokStoryDownloaderGuideRoute
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
+  '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
   '/blog/why-cant-save-tiktoks': typeof BlogWhyCantSaveTiktoksRoute
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
@@ -1021,6 +1031,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-story-downloader-guide'
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
+    | '/blog/who-viewed-instagram-story'
     | '/blog/why-cant-save-tiktoks'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
@@ -1119,6 +1130,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-story-downloader-guide'
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
+    | '/blog/who-viewed-instagram-story'
     | '/blog/why-cant-save-tiktoks'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
@@ -1218,6 +1230,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-story-downloader-guide'
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
+    | '/blog/who-viewed-instagram-story'
     | '/blog/why-cant-save-tiktoks'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
@@ -1746,6 +1759,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogWhyCantSaveTiktoksRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/who-viewed-instagram-story': {
+      id: '/blog/who-viewed-instagram-story'
+      path: '/who-viewed-instagram-story'
+      fullPath: '/blog/who-viewed-instagram-story'
+      preLoaderRoute: typeof BlogWhoViewedInstagramStoryRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/tiktok-video-download-hd-guide': {
       id: '/blog/tiktok-video-download-hd-guide'
       path: '/tiktok-video-download-hd-guide'
@@ -2012,6 +2032,7 @@ interface BlogRouteChildren {
   BlogTiktokStoryDownloaderGuideRoute: typeof BlogTiktokStoryDownloaderGuideRoute
   BlogTiktokToMp3ConverterFree2026Route: typeof BlogTiktokToMp3ConverterFree2026Route
   BlogTiktokVideoDownloadHdGuideRoute: typeof BlogTiktokVideoDownloadHdGuideRoute
+  BlogWhoViewedInstagramStoryRoute: typeof BlogWhoViewedInstagramStoryRoute
   BlogWhyCantSaveTiktoksRoute: typeof BlogWhyCantSaveTiktoksRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
@@ -2054,6 +2075,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogTiktokStoryDownloaderGuideRoute: BlogTiktokStoryDownloaderGuideRoute,
   BlogTiktokToMp3ConverterFree2026Route: BlogTiktokToMp3ConverterFree2026Route,
   BlogTiktokVideoDownloadHdGuideRoute: BlogTiktokVideoDownloadHdGuideRoute,
+  BlogWhoViewedInstagramStoryRoute: BlogWhoViewedInstagramStoryRoute,
   BlogWhyCantSaveTiktoksRoute: BlogWhyCantSaveTiktoksRoute,
   BlogIndexRoute: BlogIndexRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,

@@ -29,6 +29,7 @@ import { Route as TiktokDownloaderIphoneRouteImport } from './routes/tiktok-down
 import { Route as TiktokDownloaderChromeExtensionRouteImport } from './routes/tiktok-downloader-chrome-extension'
 import { Route as TiktokDownloaderAndroidRouteImport } from './routes/tiktok-downloader-android'
 import { Route as TiktokDownloaderRouteImport } from './routes/tiktok-downloader'
+import { Route as TiktokCaptionDownloaderRouteImport } from './routes/tiktok-caption-downloader'
 import { Route as ThreadsDownloaderRouteImport } from './routes/threads-downloader'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
@@ -204,6 +205,11 @@ const TiktokDownloaderAndroidRoute = TiktokDownloaderAndroidRouteImport.update({
 const TiktokDownloaderRoute = TiktokDownloaderRouteImport.update({
   id: '/tiktok-downloader',
   path: '/tiktok-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiktokCaptionDownloaderRoute = TiktokCaptionDownloaderRouteImport.update({
+  id: '/tiktok-caption-downloader',
+  path: '/tiktok-caption-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThreadsDownloaderRoute = ThreadsDownloaderRouteImport.update({
@@ -624,6 +630,7 @@ export interface FileRoutesByFullPath {
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
+  '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
   '/tiktok-downloader-android': typeof TiktokDownloaderAndroidRoute
   '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
@@ -715,6 +722,7 @@ export interface FileRoutesByTo {
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
+  '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
   '/tiktok-downloader-android': typeof TiktokDownloaderAndroidRoute
   '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
@@ -808,6 +816,7 @@ export interface FileRoutesById {
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
+  '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
   '/tiktok-downloader-android': typeof TiktokDownloaderAndroidRoute
   '/tiktok-downloader-chrome-extension': typeof TiktokDownloaderChromeExtensionRoute
@@ -902,6 +911,7 @@ export interface FileRouteTypes {
     | '/story-downloader'
     | '/terms'
     | '/threads-downloader'
+    | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
     | '/tiktok-downloader-android'
     | '/tiktok-downloader-chrome-extension'
@@ -993,6 +1003,7 @@ export interface FileRouteTypes {
     | '/story-downloader'
     | '/terms'
     | '/threads-downloader'
+    | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
     | '/tiktok-downloader-android'
     | '/tiktok-downloader-chrome-extension'
@@ -1085,6 +1096,7 @@ export interface FileRouteTypes {
     | '/story-downloader'
     | '/terms'
     | '/threads-downloader'
+    | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
     | '/tiktok-downloader-android'
     | '/tiktok-downloader-chrome-extension'
@@ -1178,6 +1190,7 @@ export interface RootRouteChildren {
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TermsRoute: typeof TermsRoute
   ThreadsDownloaderRoute: typeof ThreadsDownloaderRoute
+  TiktokCaptionDownloaderRoute: typeof TiktokCaptionDownloaderRoute
   TiktokDownloaderRoute: typeof TiktokDownloaderRoute
   TiktokDownloaderAndroidRoute: typeof TiktokDownloaderAndroidRoute
   TiktokDownloaderChromeExtensionRoute: typeof TiktokDownloaderChromeExtensionRoute
@@ -1347,6 +1360,13 @@ declare module '@tanstack/react-router' {
       path: '/tiktok-downloader'
       fullPath: '/tiktok-downloader'
       preLoaderRoute: typeof TiktokDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiktok-caption-downloader': {
+      id: '/tiktok-caption-downloader'
+      path: '/tiktok-caption-downloader'
+      fullPath: '/tiktok-caption-downloader'
+      preLoaderRoute: typeof TiktokCaptionDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/threads-downloader': {
@@ -1947,6 +1967,7 @@ const rootRouteChildren: RootRouteChildren = {
   StoryDownloaderRoute: StoryDownloaderRoute,
   TermsRoute: TermsRoute,
   ThreadsDownloaderRoute: ThreadsDownloaderRoute,
+  TiktokCaptionDownloaderRoute: TiktokCaptionDownloaderRoute,
   TiktokDownloaderRoute: TiktokDownloaderRoute,
   TiktokDownloaderAndroidRoute: TiktokDownloaderAndroidRoute,
   TiktokDownloaderChromeExtensionRoute: TiktokDownloaderChromeExtensionRoute,

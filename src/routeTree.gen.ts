@@ -115,6 +115,7 @@ import { Route as BlogDownloadTiktokStoryAnonymouslyRouteImport } from './routes
 import { Route as BlogDownloadTiktokSoundMp3RouteImport } from './routes/blog.download-tiktok-sound-mp3'
 import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.download-tiktok-sound-as-mp3'
 import { Route as BlogDownloadFacebookVideosRouteImport } from './routes/blog.download-facebook-videos'
+import { Route as BlogDouyinVsTiktokRouteImport } from './routes/blog.douyin-vs-tiktok'
 import { Route as BlogDouyinDownloaderGuideRouteImport } from './routes/blog.douyin-downloader-guide'
 import { Route as BlogDoesTiktokNotifyDownloadsRouteImport } from './routes/blog.does-tiktok-notify-downloads'
 import { Route as BlogCopyTiktokVideoLinkRouteImport } from './routes/blog.copy-tiktok-video-link'
@@ -703,6 +704,11 @@ const BlogDownloadFacebookVideosRoute =
     path: '/download-facebook-videos',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogDouyinVsTiktokRoute = BlogDouyinVsTiktokRouteImport.update({
+  id: '/douyin-vs-tiktok',
+  path: '/douyin-vs-tiktok',
+  getParentRoute: () => BlogRoute,
+} as any)
 const BlogDouyinDownloaderGuideRoute =
   BlogDouyinDownloaderGuideRouteImport.update({
     id: '/douyin-downloader-guide',
@@ -797,6 +803,7 @@ export interface FileRoutesByFullPath {
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
+  '/blog/douyin-vs-tiktok': typeof BlogDouyinVsTiktokRoute
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
@@ -910,6 +917,7 @@ export interface FileRoutesByTo {
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
+  '/blog/douyin-vs-tiktok': typeof BlogDouyinVsTiktokRoute
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
@@ -1025,6 +1033,7 @@ export interface FileRoutesById {
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
+  '/blog/douyin-vs-tiktok': typeof BlogDouyinVsTiktokRoute
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
@@ -1141,6 +1150,7 @@ export interface FileRouteTypes {
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
+    | '/blog/douyin-vs-tiktok'
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
@@ -1254,6 +1264,7 @@ export interface FileRouteTypes {
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
+    | '/blog/douyin-vs-tiktok'
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
@@ -1368,6 +1379,7 @@ export interface FileRouteTypes {
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
+    | '/blog/douyin-vs-tiktok'
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
@@ -2232,6 +2244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDownloadFacebookVideosRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/douyin-vs-tiktok': {
+      id: '/blog/douyin-vs-tiktok'
+      path: '/douyin-vs-tiktok'
+      fullPath: '/blog/douyin-vs-tiktok'
+      preLoaderRoute: typeof BlogDouyinVsTiktokRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/douyin-downloader-guide': {
       id: '/blog/douyin-downloader-guide'
       path: '/douyin-downloader-guide'
@@ -2282,6 +2301,7 @@ interface BlogRouteChildren {
   BlogCopyTiktokVideoLinkRoute: typeof BlogCopyTiktokVideoLinkRoute
   BlogDoesTiktokNotifyDownloadsRoute: typeof BlogDoesTiktokNotifyDownloadsRoute
   BlogDouyinDownloaderGuideRoute: typeof BlogDouyinDownloaderGuideRoute
+  BlogDouyinVsTiktokRoute: typeof BlogDouyinVsTiktokRoute
   BlogDownloadFacebookVideosRoute: typeof BlogDownloadFacebookVideosRoute
   BlogDownloadTiktokSoundAsMp3Route: typeof BlogDownloadTiktokSoundAsMp3Route
   BlogDownloadTiktokSoundMp3Route: typeof BlogDownloadTiktokSoundMp3Route
@@ -2334,6 +2354,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogCopyTiktokVideoLinkRoute: BlogCopyTiktokVideoLinkRoute,
   BlogDoesTiktokNotifyDownloadsRoute: BlogDoesTiktokNotifyDownloadsRoute,
   BlogDouyinDownloaderGuideRoute: BlogDouyinDownloaderGuideRoute,
+  BlogDouyinVsTiktokRoute: BlogDouyinVsTiktokRoute,
   BlogDownloadFacebookVideosRoute: BlogDownloadFacebookVideosRoute,
   BlogDownloadTiktokSoundAsMp3Route: BlogDownloadTiktokSoundAsMp3Route,
   BlogDownloadTiktokSoundMp3Route: BlogDownloadTiktokSoundMp3Route,

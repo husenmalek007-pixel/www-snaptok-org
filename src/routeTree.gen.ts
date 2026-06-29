@@ -16,6 +16,7 @@ import { Route as TwitterVideoDownloaderIphoneRouteImport } from './routes/twitt
 import { Route as TwitterVideoDownloaderAndroidRouteImport } from './routes/twitter-video-downloader-android'
 import { Route as TwitterVideoDownloaderRouteImport } from './routes/twitter-video-downloader'
 import { Route as TwitchDownloaderRouteImport } from './routes/twitch-downloader'
+import { Route as TiktokVideoDownloaderHdRouteImport } from './routes/tiktok-video-downloader-hd'
 import { Route as TiktokToMp4RouteImport } from './routes/tiktok-to-mp4'
 import { Route as TiktokToMp3RouteImport } from './routes/tiktok-to-mp3'
 import { Route as TiktokThumbnailDownloaderRouteImport } from './routes/tiktok-thumbnail-downloader'
@@ -134,6 +135,11 @@ const TwitterVideoDownloaderRoute = TwitterVideoDownloaderRouteImport.update({
 const TwitchDownloaderRoute = TwitchDownloaderRouteImport.update({
   id: '/twitch-downloader',
   path: '/twitch-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiktokVideoDownloaderHdRoute = TiktokVideoDownloaderHdRouteImport.update({
+  id: '/tiktok-video-downloader-hd',
+  path: '/tiktok-video-downloader-hd',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TiktokToMp4Route = TiktokToMp4RouteImport.update({
@@ -630,6 +636,7 @@ export interface FileRoutesByFullPath {
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/tiktok-to-mp4': typeof TiktokToMp4Route
+  '/tiktok-video-downloader-hd': typeof TiktokVideoDownloaderHdRoute
   '/twitch-downloader': typeof TwitchDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
@@ -720,6 +727,7 @@ export interface FileRoutesByTo {
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/tiktok-to-mp4': typeof TiktokToMp4Route
+  '/tiktok-video-downloader-hd': typeof TiktokVideoDownloaderHdRoute
   '/twitch-downloader': typeof TwitchDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
@@ -812,6 +820,7 @@ export interface FileRoutesById {
   '/tiktok-thumbnail-downloader': typeof TiktokThumbnailDownloaderRoute
   '/tiktok-to-mp3': typeof TiktokToMp3Route
   '/tiktok-to-mp4': typeof TiktokToMp4Route
+  '/tiktok-video-downloader-hd': typeof TiktokVideoDownloaderHdRoute
   '/twitch-downloader': typeof TwitchDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
@@ -905,6 +914,7 @@ export interface FileRouteTypes {
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/tiktok-to-mp4'
+    | '/tiktok-video-downloader-hd'
     | '/twitch-downloader'
     | '/twitter-video-downloader'
     | '/twitter-video-downloader-android'
@@ -995,6 +1005,7 @@ export interface FileRouteTypes {
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/tiktok-to-mp4'
+    | '/tiktok-video-downloader-hd'
     | '/twitch-downloader'
     | '/twitter-video-downloader'
     | '/twitter-video-downloader-android'
@@ -1086,6 +1097,7 @@ export interface FileRouteTypes {
     | '/tiktok-thumbnail-downloader'
     | '/tiktok-to-mp3'
     | '/tiktok-to-mp4'
+    | '/tiktok-video-downloader-hd'
     | '/twitch-downloader'
     | '/twitter-video-downloader'
     | '/twitter-video-downloader-android'
@@ -1178,6 +1190,7 @@ export interface RootRouteChildren {
   TiktokThumbnailDownloaderRoute: typeof TiktokThumbnailDownloaderRoute
   TiktokToMp3Route: typeof TiktokToMp3Route
   TiktokToMp4Route: typeof TiktokToMp4Route
+  TiktokVideoDownloaderHdRoute: typeof TiktokVideoDownloaderHdRoute
   TwitchDownloaderRoute: typeof TwitchDownloaderRoute
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
   TwitterVideoDownloaderAndroidRoute: typeof TwitterVideoDownloaderAndroidRoute
@@ -1243,6 +1256,13 @@ declare module '@tanstack/react-router' {
       path: '/twitch-downloader'
       fullPath: '/twitch-downloader'
       preLoaderRoute: typeof TwitchDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiktok-video-downloader-hd': {
+      id: '/tiktok-video-downloader-hd'
+      path: '/tiktok-video-downloader-hd'
+      fullPath: '/tiktok-video-downloader-hd'
+      preLoaderRoute: typeof TiktokVideoDownloaderHdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tiktok-to-mp4': {
@@ -1939,6 +1959,7 @@ const rootRouteChildren: RootRouteChildren = {
   TiktokThumbnailDownloaderRoute: TiktokThumbnailDownloaderRoute,
   TiktokToMp3Route: TiktokToMp3Route,
   TiktokToMp4Route: TiktokToMp4Route,
+  TiktokVideoDownloaderHdRoute: TiktokVideoDownloaderHdRoute,
   TwitchDownloaderRoute: TwitchDownloaderRoute,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
   TwitterVideoDownloaderAndroidRoute: TwitterVideoDownloaderAndroidRoute,

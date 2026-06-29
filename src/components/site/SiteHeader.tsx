@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import logoUrl from "@/assets/snaptok-logo.webp";
@@ -18,6 +18,12 @@ const NAV = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -79,7 +85,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <div className="md:hidden border-t border-border/60 bg-background">
+        <div className="md:hidden border-t border-border/60 bg-background max-h-[calc(100vh-4rem)] overflow-y-auto">
           <nav className="flex flex-col">
             {NAV.map((item) => (
               <Link
@@ -101,6 +107,9 @@ export function SiteHeader() {
             >
               Visit Snaptok
             </a>
+            <div className="border-t border-border/60 px-4 py-3">
+              <LanguageSwitcher onNavigate={() => setOpen(false)} />
+            </div>
           </nav>
         </div>
       )}

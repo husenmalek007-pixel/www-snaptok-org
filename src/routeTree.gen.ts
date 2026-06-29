@@ -89,6 +89,7 @@ import { Route as BlogSnaptokVsSnaptikRouteImport } from './routes/blog.snaptok-
 import { Route as BlogSnaptikAlternativeRouteImport } from './routes/blog.snaptik-alternative'
 import { Route as BlogSavettAlternativeRouteImport } from './routes/blog.savett-alternative'
 import { Route as BlogSaveInstagramStoriesRouteImport } from './routes/blog.save-instagram-stories'
+import { Route as BlogRemoveTiktokWatermarkRouteImport } from './routes/blog.remove-tiktok-watermark'
 import { Route as BlogHowToSaveTiktokVideosRouteImport } from './routes/blog.how-to-save-tiktok-videos'
 import { Route as BlogHowToSaveTiktokToCameraRollRouteImport } from './routes/blog.how-to-save-tiktok-to-camera-roll'
 import { Route as BlogHowToSaveInstagramReelsRouteImport } from './routes/blog.how-to-save-instagram-reels'
@@ -543,6 +544,12 @@ const BlogSaveInstagramStoriesRoute =
     path: '/save-instagram-stories',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogRemoveTiktokWatermarkRoute =
+  BlogRemoveTiktokWatermarkRouteImport.update({
+    id: '/remove-tiktok-watermark',
+    path: '/remove-tiktok-watermark',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogHowToSaveTiktokVideosRoute =
   BlogHowToSaveTiktokVideosRouteImport.update({
     id: '/how-to-save-tiktok-videos',
@@ -769,6 +776,7 @@ export interface FileRoutesByFullPath {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
@@ -875,6 +883,7 @@ export interface FileRoutesByTo {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
@@ -983,6 +992,7 @@ export interface FileRoutesById {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
@@ -1092,6 +1102,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
@@ -1198,6 +1209,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
@@ -1305,6 +1317,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
@@ -1961,6 +1974,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSaveInstagramStoriesRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/remove-tiktok-watermark': {
+      id: '/blog/remove-tiktok-watermark'
+      path: '/remove-tiktok-watermark'
+      fullPath: '/blog/remove-tiktok-watermark'
+      preLoaderRoute: typeof BlogRemoveTiktokWatermarkRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/how-to-save-tiktok-videos': {
       id: '/blog/how-to-save-tiktok-videos'
       path: '/how-to-save-tiktok-videos'
@@ -2163,6 +2183,7 @@ interface BlogRouteChildren {
   BlogHowToSaveInstagramReelsRoute: typeof BlogHowToSaveInstagramReelsRoute
   BlogHowToSaveTiktokToCameraRollRoute: typeof BlogHowToSaveTiktokToCameraRollRoute
   BlogHowToSaveTiktokVideosRoute: typeof BlogHowToSaveTiktokVideosRoute
+  BlogRemoveTiktokWatermarkRoute: typeof BlogRemoveTiktokWatermarkRoute
   BlogSaveInstagramStoriesRoute: typeof BlogSaveInstagramStoriesRoute
   BlogSavettAlternativeRoute: typeof BlogSavettAlternativeRoute
   BlogSnaptikAlternativeRoute: typeof BlogSnaptikAlternativeRoute
@@ -2212,6 +2233,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogHowToSaveInstagramReelsRoute: BlogHowToSaveInstagramReelsRoute,
   BlogHowToSaveTiktokToCameraRollRoute: BlogHowToSaveTiktokToCameraRollRoute,
   BlogHowToSaveTiktokVideosRoute: BlogHowToSaveTiktokVideosRoute,
+  BlogRemoveTiktokWatermarkRoute: BlogRemoveTiktokWatermarkRoute,
   BlogSaveInstagramStoriesRoute: BlogSaveInstagramStoriesRoute,
   BlogSavettAlternativeRoute: BlogSavettAlternativeRoute,
   BlogSnaptikAlternativeRoute: BlogSnaptikAlternativeRoute,
@@ -2306,13 +2328,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

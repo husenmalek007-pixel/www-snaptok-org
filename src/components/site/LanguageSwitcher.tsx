@@ -56,14 +56,45 @@ export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
   const current = detectLocale(pathname);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onClick = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        btnRef.current?.focus();
+        return;
+      }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const items = Array.from(
+          listRef.current?.querySelectorAll<HTMLAnchorElement>("a") ?? [],
+        );
+        if (!items.length) return;
+        const idx = items.indexOf(document.activeElement as HTMLAnchorElement);
+        const next =
+          e.key === "ArrowDown"
+            ? items[(idx + 1) % items.length]
+            : items[(idx - 1 + items.length) % items.length];
+        next.focus();
+      }
+    };
     document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    // Focus first item on open
+    queueMicrotask(() => {
+      listRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    });
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const active = LANGUAGES.find((l) => l.code === current) ?? LANGUAGES[0];
@@ -71,6 +102,7 @@ export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div ref={ref} className="relative">
       <button
+        ref={btnRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
@@ -84,11 +116,13 @@ export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
       </button>
       {open && (
         <ul
+          ref={listRef}
           role="listbox"
+          aria-label="Select language"
           className="absolute right-0 mt-1 w-44 overflow-hidden rounded-md border border-border bg-background shadow-lg"
         >
           {LANGUAGES.map((lang) => (
-            <li key={lang.code}>
+            <li key={lang.code} role="option" aria-selected={lang.code === current}>
               <Link
                 to={mapPathToLocale(pathname, lang.code)}
                 onClick={() => {

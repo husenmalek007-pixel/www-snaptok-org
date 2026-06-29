@@ -89,6 +89,7 @@ import { Route as BlogSnaptikAlternativeRouteImport } from './routes/blog.snapti
 import { Route as BlogSavettAlternativeRouteImport } from './routes/blog.savett-alternative'
 import { Route as BlogHowToSaveTiktokVideosRouteImport } from './routes/blog.how-to-save-tiktok-videos'
 import { Route as BlogHowToSaveTiktokToCameraRollRouteImport } from './routes/blog.how-to-save-tiktok-to-camera-roll'
+import { Route as BlogHowToSaveInstagramReelsRouteImport } from './routes/blog.how-to-save-instagram-reels'
 import { Route as BlogHowToDownloadTwitterVideosRouteImport } from './routes/blog.how-to-download-twitter-videos'
 import { Route as BlogHowToDownloadTiktokWithoutWatermarkRouteImport } from './routes/blog.how-to-download-tiktok-without-watermark'
 import { Route as BlogHowToDownloadTiktokVideosRouteImport } from './routes/blog.how-to-download-tiktok-videos'
@@ -533,6 +534,12 @@ const BlogHowToSaveTiktokToCameraRollRoute =
     path: '/how-to-save-tiktok-to-camera-roll',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogHowToSaveInstagramReelsRoute =
+  BlogHowToSaveInstagramReelsRouteImport.update({
+    id: '/how-to-save-instagram-reels',
+    path: '/how-to-save-instagram-reels',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogHowToDownloadTwitterVideosRoute =
   BlogHowToDownloadTwitterVideosRouteImport.update({
     id: '/how-to-download-twitter-videos',
@@ -690,6 +697,7 @@ export interface FileRoutesByFullPath {
   '/blog/how-to-download-tiktok-videos': typeof BlogHowToDownloadTiktokVideosRoute
   '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
   '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
+  '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
@@ -786,6 +794,7 @@ export interface FileRoutesByTo {
   '/blog/how-to-download-tiktok-videos': typeof BlogHowToDownloadTiktokVideosRoute
   '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
   '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
+  '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
@@ -884,6 +893,7 @@ export interface FileRoutesById {
   '/blog/how-to-download-tiktok-videos': typeof BlogHowToDownloadTiktokVideosRoute
   '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
   '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
+  '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
@@ -983,6 +993,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-download-tiktok-videos'
     | '/blog/how-to-download-tiktok-without-watermark'
     | '/blog/how-to-download-twitter-videos'
+    | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
     | '/blog/savett-alternative'
@@ -1079,6 +1090,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-download-tiktok-videos'
     | '/blog/how-to-download-tiktok-without-watermark'
     | '/blog/how-to-download-twitter-videos'
+    | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
     | '/blog/savett-alternative'
@@ -1176,6 +1188,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-download-tiktok-videos'
     | '/blog/how-to-download-tiktok-without-watermark'
     | '/blog/how-to-download-twitter-videos'
+    | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
     | '/blog/savett-alternative'
@@ -1832,6 +1845,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowToSaveTiktokToCameraRollRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/how-to-save-instagram-reels': {
+      id: '/blog/how-to-save-instagram-reels'
+      path: '/how-to-save-instagram-reels'
+      fullPath: '/blog/how-to-save-instagram-reels'
+      preLoaderRoute: typeof BlogHowToSaveInstagramReelsRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/how-to-download-twitter-videos': {
       id: '/blog/how-to-download-twitter-videos'
       path: '/how-to-download-twitter-videos'
@@ -1954,6 +1974,7 @@ interface BlogRouteChildren {
   BlogHowToDownloadTiktokVideosRoute: typeof BlogHowToDownloadTiktokVideosRoute
   BlogHowToDownloadTiktokWithoutWatermarkRoute: typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
   BlogHowToDownloadTwitterVideosRoute: typeof BlogHowToDownloadTwitterVideosRoute
+  BlogHowToSaveInstagramReelsRoute: typeof BlogHowToSaveInstagramReelsRoute
   BlogHowToSaveTiktokToCameraRollRoute: typeof BlogHowToSaveTiktokToCameraRollRoute
   BlogHowToSaveTiktokVideosRoute: typeof BlogHowToSaveTiktokVideosRoute
   BlogSavettAlternativeRoute: typeof BlogSavettAlternativeRoute
@@ -1993,6 +2014,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogHowToDownloadTiktokWithoutWatermarkRoute:
     BlogHowToDownloadTiktokWithoutWatermarkRoute,
   BlogHowToDownloadTwitterVideosRoute: BlogHowToDownloadTwitterVideosRoute,
+  BlogHowToSaveInstagramReelsRoute: BlogHowToSaveInstagramReelsRoute,
   BlogHowToSaveTiktokToCameraRollRoute: BlogHowToSaveTiktokToCameraRollRoute,
   BlogHowToSaveTiktokVideosRoute: BlogHowToSaveTiktokVideosRoute,
   BlogSavettAlternativeRoute: BlogSavettAlternativeRoute,

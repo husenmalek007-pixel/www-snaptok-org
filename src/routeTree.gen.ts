@@ -121,6 +121,7 @@ import { Route as BlogDouyinVsTiktokRouteImport } from './routes/blog.douyin-vs-
 import { Route as BlogDouyinDownloaderGuideRouteImport } from './routes/blog.douyin-downloader-guide'
 import { Route as BlogDoesTiktokNotifyDownloadsRouteImport } from './routes/blog.does-tiktok-notify-downloads'
 import { Route as BlogCopyTiktokVideoLinkRouteImport } from './routes/blog.copy-tiktok-video-link'
+import { Route as BlogBestTiktokDownloader2026RouteImport } from './routes/blog.best-tiktok-downloader-2026'
 import { Route as BlogArchiveTiktokVideosRouteImport } from './routes/blog.archive-tiktok-videos'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogPtBaixarVideoTiktokRouteImport } from './routes/blog.pt.baixar-video-tiktok'
@@ -745,6 +746,12 @@ const BlogCopyTiktokVideoLinkRoute = BlogCopyTiktokVideoLinkRouteImport.update({
   path: '/copy-tiktok-video-link',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogBestTiktokDownloader2026Route =
+  BlogBestTiktokDownloader2026RouteImport.update({
+    id: '/best-tiktok-downloader-2026',
+    path: '/best-tiktok-downloader-2026',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogArchiveTiktokVideosRoute = BlogArchiveTiktokVideosRouteImport.update({
   id: '/archive-tiktok-videos',
   path: '/archive-tiktok-videos',
@@ -848,6 +855,7 @@ export interface FileRoutesByFullPath {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
+  '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
@@ -969,6 +977,7 @@ export interface FileRoutesByTo {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
+  '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
@@ -1092,6 +1101,7 @@ export interface FileRoutesById {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
+  '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
@@ -1216,6 +1226,7 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
+    | '/blog/best-tiktok-downloader-2026'
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
@@ -1337,6 +1348,7 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
+    | '/blog/best-tiktok-downloader-2026'
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
@@ -1459,6 +1471,7 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
+    | '/blog/best-tiktok-downloader-2026'
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
@@ -2375,6 +2388,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogCopyTiktokVideoLinkRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/best-tiktok-downloader-2026': {
+      id: '/blog/best-tiktok-downloader-2026'
+      path: '/best-tiktok-downloader-2026'
+      fullPath: '/blog/best-tiktok-downloader-2026'
+      preLoaderRoute: typeof BlogBestTiktokDownloader2026RouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/archive-tiktok-videos': {
       id: '/blog/archive-tiktok-videos'
       path: '/archive-tiktok-videos'
@@ -2437,6 +2457,7 @@ declare module '@tanstack/react-router' {
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   BlogArchiveTiktokVideosRoute: typeof BlogArchiveTiktokVideosRoute
+  BlogBestTiktokDownloader2026Route: typeof BlogBestTiktokDownloader2026Route
   BlogCopyTiktokVideoLinkRoute: typeof BlogCopyTiktokVideoLinkRoute
   BlogDoesTiktokNotifyDownloadsRoute: typeof BlogDoesTiktokNotifyDownloadsRoute
   BlogDouyinDownloaderGuideRoute: typeof BlogDouyinDownloaderGuideRoute
@@ -2497,6 +2518,7 @@ interface BlogRouteChildren {
 const BlogRouteChildren: BlogRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   BlogArchiveTiktokVideosRoute: BlogArchiveTiktokVideosRoute,
+  BlogBestTiktokDownloader2026Route: BlogBestTiktokDownloader2026Route,
   BlogCopyTiktokVideoLinkRoute: BlogCopyTiktokVideoLinkRoute,
   BlogDoesTiktokNotifyDownloadsRoute: BlogDoesTiktokNotifyDownloadsRoute,
   BlogDouyinDownloaderGuideRoute: BlogDouyinDownloaderGuideRoute,

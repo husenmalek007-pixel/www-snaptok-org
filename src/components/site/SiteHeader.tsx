@@ -68,6 +68,8 @@ export function SiteHeader() {
     getFocusable()[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        // Defer to nested popovers (e.g. language listbox) if they're open
+        if (panelRef.current?.querySelector('[role="listbox"]')) return;
         e.preventDefault();
         setOpen(false);
         toggleRef.current?.focus();

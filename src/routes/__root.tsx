@@ -106,6 +106,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         title: "SnapTok Blog",
         href: "https://snaptok.org/feed.xml",
       },
+      // hreflang — locale landing pages. Per-page hreflang lives on each
+      // localized route's head() when a translation exists.
+      { rel: "alternate", hrefLang: "en", href: "https://snaptok.org/" },
+      { rel: "alternate", hrefLang: "es", href: "https://snaptok.org/es" },
+      { rel: "alternate", hrefLang: "id", href: "https://snaptok.org/id" },
+      { rel: "alternate", hrefLang: "pt", href: "https://snaptok.org/pt" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://snaptok.org/" },
     ],
   }),
   shellComponent: RootShell,

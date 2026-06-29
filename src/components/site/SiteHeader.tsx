@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import logoUrl from "@/assets/snaptok-logo.webp";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const NAV = [
   { to: "/tiktok-downloader", label: "TikTok" },
@@ -65,16 +66,20 @@ export function SiteHeader() {
           >
             Visit Snaptok
           </a>
+          <LanguageSwitcher />
         </nav>
-        <button
+        <div className="flex items-center gap-1 md:hidden">
+          <LanguageSwitcher />
+          <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          </button>
+        </div>
       </div>
       {open && (
         <div className="md:hidden border-t border-border/60 bg-background">

@@ -100,6 +100,7 @@ import { Route as BlogDownloadTiktokSoundMp3RouteImport } from './routes/blog.do
 import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.download-tiktok-sound-as-mp3'
 import { Route as BlogDouyinDownloaderGuideRouteImport } from './routes/blog.douyin-downloader-guide'
 import { Route as BlogDoesTiktokNotifyDownloadsRouteImport } from './routes/blog.does-tiktok-notify-downloads'
+import { Route as BlogCopyTiktokVideoLinkRouteImport } from './routes/blog.copy-tiktok-video-link'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
@@ -598,6 +599,11 @@ const BlogDoesTiktokNotifyDownloadsRoute =
     path: '/does-tiktok-notify-downloads',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogCopyTiktokVideoLinkRoute = BlogCopyTiktokVideoLinkRouteImport.update({
+  id: '/copy-tiktok-video-link',
+  path: '/copy-tiktok-video-link',
+  getParentRoute: () => BlogRoute,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -672,6 +678,7 @@ export interface FileRoutesByFullPath {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
@@ -767,6 +774,7 @@ export interface FileRoutesByTo {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
@@ -864,6 +872,7 @@ export interface FileRoutesById {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
@@ -962,6 +971,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
     | '/blog/download-tiktok-sound-as-mp3'
@@ -1057,6 +1067,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
     | '/blog/download-tiktok-sound-as-mp3'
@@ -1153,6 +1164,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
     | '/blog/download-tiktok-sound-as-mp3'
@@ -1897,6 +1909,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDoesTiktokNotifyDownloadsRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/copy-tiktok-video-link': {
+      id: '/blog/copy-tiktok-video-link'
+      path: '/copy-tiktok-video-link'
+      fullPath: '/blog/copy-tiktok-video-link'
+      preLoaderRoute: typeof BlogCopyTiktokVideoLinkRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -1923,6 +1942,7 @@ declare module '@tanstack/react-router' {
 
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
+  BlogCopyTiktokVideoLinkRoute: typeof BlogCopyTiktokVideoLinkRoute
   BlogDoesTiktokNotifyDownloadsRoute: typeof BlogDoesTiktokNotifyDownloadsRoute
   BlogDouyinDownloaderGuideRoute: typeof BlogDouyinDownloaderGuideRoute
   BlogDownloadTiktokSoundAsMp3Route: typeof BlogDownloadTiktokSoundAsMp3Route
@@ -1957,6 +1977,7 @@ interface BlogRouteChildren {
 
 const BlogRouteChildren: BlogRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
+  BlogCopyTiktokVideoLinkRoute: BlogCopyTiktokVideoLinkRoute,
   BlogDoesTiktokNotifyDownloadsRoute: BlogDoesTiktokNotifyDownloadsRoute,
   BlogDouyinDownloaderGuideRoute: BlogDouyinDownloaderGuideRoute,
   BlogDownloadTiktokSoundAsMp3Route: BlogDownloadTiktokSoundAsMp3Route,

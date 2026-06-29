@@ -209,8 +209,19 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download videos and GIFs from X (formerly Twitter) in seconds.",
     title: "Twitter/X Video Downloader HD | SnapTok",
     description:
-      "Free Twitter video download — save X (Twitter) videos and GIFs in HD MP4. Paste any tweet URL, no signup, works on iPhone, Android, Mac & Windows.",
+      "Free Twitter / X video downloader — download Twitter videos, X video clips and tweet GIFs in HD MP4. Paste any x.com or twitter.com URL, no signup, works on iPhone, Android, Mac and Windows.",
     urlExample: "https://x.com/username/status/1234567890",
+    extraKeywords: [
+      "twitter video downloader",
+      "x video downloader",
+      "download twitter videos",
+      "twitter video download",
+      "tweet video downloader",
+      "twitter gif downloader",
+      "save twitter videos",
+      "x.com video downloader",
+      "twitter to mp4",
+    ],
     features: [
       { title: "Videos & GIFs", body: "Save both native tweet videos and GIFs as MP4 files." },
       { title: "Original quality", body: "Downloads keep the highest bitrate the tweet was uploaded with." },

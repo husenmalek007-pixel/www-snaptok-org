@@ -8,6 +8,9 @@ export type PlatformSlug =
   | "story"
   | "photo"
   | "tiktok-mp3"
+  | "tiktok-mp4"
+  | "tiktok-hd"
+  | "tiktok-caption"
   | "tiktok-story"
   | "bulk"
   | "youtube"
@@ -166,8 +169,19 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Facebook videos and Reels in HD or SD quality.",
     title: "Facebook Video Downloader HD | SnapTok",
     description:
-      "Free Facebook video downloader. Save Facebook videos, Reels and Watch clips as HD or SD MP4 — paste any public FB video URL, no login, works on mobile & PC.",
+      "Free Facebook video downloader — download Facebook videos, Reels and Watch clips as HD or SD MP4. Paste any public Facebook video URL, no login, no app — works on iPhone, Android, Mac and PC.",
     urlExample: "https://www.facebook.com/watch/?v=1234567890",
+    extraKeywords: [
+      "facebook video downloader",
+      "download facebook videos",
+      "facebook downloader",
+      "facebook video download",
+      "fb video downloader",
+      "facebook reels downloader",
+      "facebook watch downloader",
+      "save facebook videos",
+      "facebook to mp4",
+    ],
     features: [
       { title: "HD & SD options", body: "Choose between HD MP4 and a smaller SD file depending on your connection." },
       { title: "Reels supported", body: "Works with Facebook Reels, Watch videos and standard feed videos." },
@@ -195,8 +209,19 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download videos and GIFs from X (formerly Twitter) in seconds.",
     title: "Twitter/X Video Downloader HD | SnapTok",
     description:
-      "Free Twitter video download — save X (Twitter) videos and GIFs in HD MP4. Paste any tweet URL, no signup, works on iPhone, Android, Mac & Windows.",
+      "Free Twitter / X video downloader — download Twitter videos, X video clips and tweet GIFs in HD MP4. Paste any x.com or twitter.com URL, no signup, works on iPhone, Android, Mac and Windows.",
     urlExample: "https://x.com/username/status/1234567890",
+    extraKeywords: [
+      "twitter video downloader",
+      "x video downloader",
+      "download twitter videos",
+      "twitter video download",
+      "tweet video downloader",
+      "twitter gif downloader",
+      "save twitter videos",
+      "x.com video downloader",
+      "twitter to mp4",
+    ],
     features: [
       { title: "Videos & GIFs", body: "Save both native tweet videos and GIFs as MP4 files." },
       { title: "Original quality", body: "Downloads keep the highest bitrate the tweet was uploaded with." },
@@ -225,8 +250,18 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Pinterest Video Downloader HD | SnapTok",
     ogTitle: "Pinterest Downloader — Videos, Pins & Images",
     description:
-      "Free Pinterest video downloader and image saver. Download Pinterest videos, Idea Pins and full-resolution photos — no login, no app, works in any browser.",
+      "Free Pinterest video downloader — download Pinterest videos, Idea Pins, story pins and full-resolution photos in HD. Paste any pinterest.com or pin.it URL, no login, no app, works in any browser.",
     urlExample: "https://www.pinterest.com/pin/1234567890/",
+    extraKeywords: [
+      "pinterest video downloader",
+      "download pinterest videos",
+      "pinterest downloader",
+      "pinterest video download",
+      "pinterest image downloader",
+      "pinterest idea pin downloader",
+      "pin.it downloader",
+      "save pinterest videos",
+    ],
     features: [
       { title: "Pins & Idea Pins", body: "Download both classic video pins and multi-page Idea Pins." },
       { title: "Full-size images", body: "Saves pin images at the largest resolution Pinterest exposes." },
@@ -255,8 +290,18 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Reels Downloader for Instagram & Facebook | SnapTok",
     ogTitle: "Reels Downloader — Instagram & Facebook Reels HD",
     description:
-      "Free Reels downloader — download Instagram Reels and Facebook Reels in HD MP4. Paste any Reel URL, save video or MP3 audio. No signup, no watermark.",
+      "Free Instagram Reels downloader — download Instagram Reels and Facebook Reels in HD MP4. Save Reel video or extract MP3 audio. Paste any Reel URL, no signup, no watermark, no app.",
     urlExample: "https://www.instagram.com/reel/AbCdEfGhIj/",
+    extraKeywords: [
+      "instagram reels downloader",
+      "reels downloader",
+      "download instagram reels",
+      "instagram reel downloader",
+      "facebook reels downloader",
+      "reel video downloader",
+      "save instagram reels",
+      "reels to mp4",
+    ],
     features: [
       { title: "Instagram & Facebook", body: "One tool for both Instagram Reels and Facebook Reels." },
       { title: "HD MP4", body: "Saved at the highest quality the platform makes available." },
@@ -284,8 +329,19 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Instagram and Facebook Stories anonymously.",
     title: "Story Downloader for Instagram & Facebook | SnapTok",
     description:
-      "Anonymous Instagram Story downloader and Facebook Story saver. Download Stories and Highlights as MP4 or JPG — no login, the owner never sees you viewed.",
+      "Anonymous Instagram story downloader and Instagram story viewer — download Instagram Stories, Highlights and Facebook Stories as MP4 or JPG. No login, no app, the account owner never knows you viewed.",
     urlExample: "https://www.instagram.com/stories/username/",
+    extraKeywords: [
+      "instagram story downloader",
+      "instagram story viewer",
+      "anonymous instagram story viewer",
+      "ig story viewer",
+      "instagram stories download",
+      "view instagram stories anonymously",
+      "download instagram stories",
+      "facebook story downloader",
+      "instagram highlights downloader",
+    ],
     features: [
       { title: "Anonymous viewing", body: "Save Stories without the account owner seeing you in the viewer list." },
       { title: "Stories & Highlights", body: "Works with both 24-hour Stories and saved Highlights." },
@@ -314,8 +370,18 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Photo Downloader for Social Media | SnapTok",
     ogTitle: "Photo Downloader — Instagram, Pinterest, FB & X",
     description:
-      "Free photo downloader for Instagram, Pinterest, Facebook and X (Twitter). Save full-resolution images and carousels in JPG or PNG — no login, no app.",
+      "Free Instagram photo downloader — download Instagram photos, Pinterest pins, Facebook images and X (Twitter) photos. Save carousels and full-resolution images as JPG or PNG, no login, no app.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
+    extraKeywords: [
+      "instagram photo downloader",
+      "download instagram photos",
+      "instagram carousel downloader",
+      "photo downloader",
+      "social media photo downloader",
+      "pinterest image downloader",
+      "facebook photo downloader",
+      "twitter photo downloader",
+    ],
     features: [
       { title: "Multi-platform", body: "One tool for Instagram, Pinterest, Facebook and X / Twitter photos." },
       { title: "Full resolution", body: "Always saves the largest version of the image the platform exposes." },
@@ -485,8 +551,18 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Reddit videos with sound. v.redd.it links supported.",
     title: "Reddit Video Downloader with Sound | SnapTok",
     description:
-      "Free Reddit video downloader. Save Reddit videos in HD MP4 with audio merged — works with v.redd.it, reddit.com and redd.it links. No signup, no app.",
+      "Free Reddit video downloader with sound — download Reddit videos in HD MP4 with audio merged. Works with v.redd.it, reddit.com and redd.it links. No signup, no app, mobile-friendly.",
     urlExample: "https://www.reddit.com/r/funny/comments/abc123/",
+    extraKeywords: [
+      "reddit video downloader",
+      "download reddit videos",
+      "reddit video downloader with sound",
+      "v.redd.it downloader",
+      "redd.it downloader",
+      "save reddit videos",
+      "reddit to mp4",
+      "reddit gif downloader",
+    ],
     features: [
       { title: "Audio merged", body: "Reddit splits video and audio; we merge them so your MP4 has sound." },
       { title: "All link formats", body: "Works with reddit.com, v.redd.it and redd.it short links." },
@@ -735,6 +811,129 @@ export const PLATFORMS: PlatformConfig[] = [
       { q: "Are private videos supported?", a: "No — only publicly viewable Dailymotion videos can be downloaded." },
       { q: "Does it work on mobile?", a: "Yes — iPhone Safari and Android Chrome both supported, no app needed." },
       { q: "Is signup required?", a: "No. Completely free with no account or daily limit." },
+    ],
+  },
+  {
+    slug: "tiktok-mp4",
+    path: "/tiktok-to-mp4",
+    brand: "TikTok MP4",
+    name: "TikTok to MP4 Converter",
+    shortName: "TikTok MP4",
+    tagline: "Convert TikTok videos to MP4 in HD. No watermark, no app, free.",
+    title: "TikTok to MP4 — Convert TikTok Videos HD MP4 Free | SnapTok",
+    ogTitle: "TikTok to MP4 Converter — HD MP4, No Watermark",
+    description:
+      "Free TikTok to MP4 converter — convert any TikTok video to HD MP4 without watermark. Best TikTok MP4 downloader: paste any tiktok.com link, no signup, no app, works on iPhone, Android and PC.",
+    urlExample: "https://www.tiktok.com/@username/video/1234567890",
+    extraKeywords: [
+      "tiktok to mp4",
+      "tiktok mp4",
+      "tiktok mp4 downloader",
+      "tiktok mp4 converter",
+      "convert tiktok to mp4",
+      "tiktok video to mp4",
+      "tiktok to mp4 converter",
+      "download tiktok mp4",
+      "tiktok mp4 download",
+      "tiktok video mp4 converter",
+    ],
+    features: [
+      { title: "HD MP4 output", body: "Convert TikTok to MP4 at the highest resolution TikTok serves — typically 1080p." },
+      { title: "No watermark", body: "Clean MP4 file with the TikTok logo overlay removed." },
+      { title: "Universal format", body: "MP4 plays on every device, editor and media player — perfect for reposts." },
+      { title: "Free & unlimited", body: "No daily cap, no signup, no email required." },
+    ],
+    steps: [
+      { title: "Copy the TikTok link", body: "Open TikTok, tap Share on the video and choose Copy Link." },
+      { title: "Paste the URL", body: "Drop the tiktok.com or vm.tiktok.com link into the input above." },
+      { title: "Convert & download MP4", body: "Pick HD MP4 and save the converted file to your device." },
+    ],
+    faqs: [
+      { q: "Is the TikTok to MP4 converter free?", a: "Yes — unlimited free TikTok to MP4 conversions with no signup or watermark." },
+      { q: "What resolution is the MP4?", a: "We export at the highest resolution TikTok provides for that video, usually 1080p HD." },
+      { q: "Does the MP4 have the TikTok watermark?", a: "No. Converted MP4 files are saved without the TikTok logo overlay." },
+      { q: "Can I convert TikTok to MP4 on iPhone?", a: "Yes. Use Safari, paste the link and save the MP4 to your Files app." },
+    ],
+  },
+  {
+    slug: "tiktok-hd",
+    path: "/tiktok-video-downloader-hd",
+    brand: "TikTok HD",
+    name: "TikTok Video Downloader HD",
+    shortName: "TikTok HD",
+    tagline: "Download TikTok videos in true HD — 1080p MP4 without watermark.",
+    title: "TikTok Video Downloader HD — 1080p MP4 No Watermark | SnapTok",
+    ogTitle: "TikTok HD Downloader — 1080p MP4 Without Watermark",
+    description:
+      "Free TikTok HD downloader — download TikTok videos in 1080p HD MP4 without watermark. Best TikTok video downloader HD: paste any link, save the highest-quality MP4. No app, no signup, iPhone, Android and PC.",
+    urlExample: "https://www.tiktok.com/@username/video/1234567890",
+    extraKeywords: [
+      "tiktok downloader hd",
+      "tiktok video downloader hd",
+      "tiktok hd downloader",
+      "tiktok video downloader without watermark",
+      "tiktok 1080p downloader",
+      "tiktok hd video download",
+      "download tiktok hd",
+      "tiktok no watermark hd",
+      "hd tiktok downloader",
+    ],
+    features: [
+      { title: "True 1080p HD", body: "Saves at the highest resolution TikTok exposes — full 1080p when available." },
+      { title: "No watermark", body: "Clean HD file with the TikTok logo overlay removed." },
+      { title: "Original bitrate", body: "Keeps the original audio and video bitrate — no re-compression." },
+      { title: "Any device", body: "iPhone, Android, Mac, Windows — works in any modern browser." },
+    ],
+    steps: [
+      { title: "Copy the TikTok link", body: "On TikTok, tap Share and choose Copy Link." },
+      { title: "Paste it here", body: "Drop the URL into the input above." },
+      { title: "Download HD", body: "Pick the HD MP4 option and save to your device." },
+    ],
+    faqs: [
+      { q: "What does HD mean here?", a: "HD means the highest resolution TikTok serves for that video — usually 1080p, sometimes 720p if the upload was lower." },
+      { q: "Will the HD video have a watermark?", a: "No. The HD MP4 is saved without the TikTok logo overlay." },
+      { q: "Why is some TikTok video not 1080p?", a: "TikTok only stores the resolution the creator uploaded. If they posted in 720p, that's the highest available." },
+      { q: "Is the HD downloader free?", a: "Yes — 100% free, no signup, no daily limit, no watermark." },
+    ],
+  },
+  {
+    slug: "tiktok-caption",
+    path: "/tiktok-caption-downloader",
+    brand: "TikTok Caption",
+    name: "TikTok Caption Downloader",
+    shortName: "TikTok Captions",
+    tagline: "Copy TikTok captions, hashtags and subtitles in one click.",
+    title: "TikTok Caption Downloader — Copy Captions & Subtitles | SnapTok",
+    ogTitle: "TikTok Caption Downloader — Copy Captions & Hashtags",
+    description:
+      "Free TikTok caption downloader — copy the caption, hashtags and on-screen subtitles from any public TikTok in one click. No app, no signup, works on iPhone, Android and PC.",
+    urlExample: "https://www.tiktok.com/@username/video/1234567890",
+    extraKeywords: [
+      "tiktok caption downloader",
+      "copy tiktok caption",
+      "tiktok subtitle downloader",
+      "tiktok caption copy",
+      "tiktok hashtag extractor",
+      "tiktok captions download",
+      "extract tiktok caption",
+      "tiktok subtitle extractor",
+    ],
+    features: [
+      { title: "Caption & hashtags", body: "Pulls the full caption text plus every hashtag from the post." },
+      { title: "On-screen subtitles", body: "Extracts auto-captions and creator-added subtitles when available." },
+      { title: "One-click copy", body: "Tap to copy the caption to your clipboard — paste anywhere." },
+      { title: "No login", body: "Public TikTok videos only — no account or app needed." },
+    ],
+    steps: [
+      { title: "Copy the TikTok link", body: "On TikTok, tap Share on the video and choose Copy Link." },
+      { title: "Paste the URL", body: "Drop the link into the input above." },
+      { title: "Copy the caption", body: "We extract the caption, hashtags and subtitles — tap to copy." },
+    ],
+    faqs: [
+      { q: "What does the caption downloader copy?", a: "The full caption text, every hashtag, the @ mentions and any auto-caption / subtitle track the video exposes." },
+      { q: "Do subtitles always work?", a: "Only TikToks with auto-captions enabled or creator-added subtitles will expose subtitle text. Otherwise just the caption and hashtags are returned." },
+      { q: "Is it free?", a: "Yes — 100% free with no signup or daily limit." },
+      { q: "Does it work on iPhone?", a: "Yes. Use Safari, paste the link and tap Copy to send the caption to your clipboard." },
     ],
   },
 ];

@@ -76,7 +76,6 @@ function Page() {
         ] },
       ]}
       faqs={FAQS}
-      cta={{ heading: "Try the #1 tool — download TikTok in 1.8 seconds", body: "Free, HD MP4, no watermark, no ads.", primary: { to: "/tiktok-downloader", label: "Open SnapTok" } }}
     />
   );
 }

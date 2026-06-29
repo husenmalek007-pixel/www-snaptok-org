@@ -551,8 +551,18 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Reddit videos with sound. v.redd.it links supported.",
     title: "Reddit Video Downloader with Sound | SnapTok",
     description:
-      "Free Reddit video downloader. Save Reddit videos in HD MP4 with audio merged — works with v.redd.it, reddit.com and redd.it links. No signup, no app.",
+      "Free Reddit video downloader with sound — download Reddit videos in HD MP4 with audio merged. Works with v.redd.it, reddit.com and redd.it links. No signup, no app, mobile-friendly.",
     urlExample: "https://www.reddit.com/r/funny/comments/abc123/",
+    extraKeywords: [
+      "reddit video downloader",
+      "download reddit videos",
+      "reddit video downloader with sound",
+      "v.redd.it downloader",
+      "redd.it downloader",
+      "save reddit videos",
+      "reddit to mp4",
+      "reddit gif downloader",
+    ],
     features: [
       { title: "Audio merged", body: "Reddit splits video and audio; we merge them so your MP4 has sound." },
       { title: "All link formats", body: "Works with reddit.com, v.redd.it and redd.it short links." },

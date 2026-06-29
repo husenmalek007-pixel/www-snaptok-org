@@ -128,6 +128,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog/es/descargar-tiktok-sin-marca-agua", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           { path: "/blog/es/descargar-videos-instagram", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/pt/baixar-video-tiktok", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/best-tiktok-downloader-2026", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.9" },
           { path: "/dmca", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
           { path: "/terms", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
           { path: "/contact", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.4" },

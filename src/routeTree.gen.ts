@@ -99,6 +99,7 @@ import { Route as BlogHowToDownloadPrivateInstagramVideosRouteImport } from './r
 import { Route as BlogHowToDownloadPinterestVideosRouteImport } from './routes/blog.how-to-download-pinterest-videos'
 import { Route as BlogHowToDownloadInstagramReelsOnPcRouteImport } from './routes/blog.how-to-download-instagram-reels-on-pc'
 import { Route as BlogHowToDownloadFacebookVideosHdRouteImport } from './routes/blog.how-to-download-facebook-videos-hd'
+import { Route as BlogDownloadYoutubeVideosFreeRouteImport } from './routes/blog.download-youtube-videos-free'
 import { Route as BlogDownloadTiktokSoundMp3RouteImport } from './routes/blog.download-tiktok-sound-mp3'
 import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.download-tiktok-sound-as-mp3'
 import { Route as BlogDownloadFacebookVideosRouteImport } from './routes/blog.download-facebook-videos'
@@ -597,6 +598,12 @@ const BlogHowToDownloadFacebookVideosHdRoute =
     path: '/how-to-download-facebook-videos-hd',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogDownloadYoutubeVideosFreeRoute =
+  BlogDownloadYoutubeVideosFreeRouteImport.update({
+    id: '/download-youtube-videos-free',
+    path: '/download-youtube-videos-free',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogDownloadTiktokSoundMp3Route =
   BlogDownloadTiktokSoundMp3RouteImport.update({
     id: '/download-tiktok-sound-mp3',
@@ -712,6 +719,7 @@ export interface FileRoutesByFullPath {
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
+  '/blog/download-youtube-videos-free': typeof BlogDownloadYoutubeVideosFreeRoute
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
   '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
@@ -812,6 +820,7 @@ export interface FileRoutesByTo {
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
+  '/blog/download-youtube-videos-free': typeof BlogDownloadYoutubeVideosFreeRoute
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
   '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
@@ -914,6 +923,7 @@ export interface FileRoutesById {
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
+  '/blog/download-youtube-videos-free': typeof BlogDownloadYoutubeVideosFreeRoute
   '/blog/how-to-download-facebook-videos-hd': typeof BlogHowToDownloadFacebookVideosHdRoute
   '/blog/how-to-download-instagram-reels-on-pc': typeof BlogHowToDownloadInstagramReelsOnPcRoute
   '/blog/how-to-download-pinterest-videos': typeof BlogHowToDownloadPinterestVideosRoute
@@ -1017,6 +1027,7 @@ export interface FileRouteTypes {
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
+    | '/blog/download-youtube-videos-free'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
     | '/blog/how-to-download-pinterest-videos'
@@ -1117,6 +1128,7 @@ export interface FileRouteTypes {
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
+    | '/blog/download-youtube-videos-free'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
     | '/blog/how-to-download-pinterest-videos'
@@ -1218,6 +1230,7 @@ export interface FileRouteTypes {
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
+    | '/blog/download-youtube-videos-free'
     | '/blog/how-to-download-facebook-videos-hd'
     | '/blog/how-to-download-instagram-reels-on-pc'
     | '/blog/how-to-download-pinterest-videos'
@@ -1954,6 +1967,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowToDownloadFacebookVideosHdRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/download-youtube-videos-free': {
+      id: '/blog/download-youtube-videos-free'
+      path: '/download-youtube-videos-free'
+      fullPath: '/blog/download-youtube-videos-free'
+      preLoaderRoute: typeof BlogDownloadYoutubeVideosFreeRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/download-tiktok-sound-mp3': {
       id: '/blog/download-tiktok-sound-mp3'
       path: '/download-tiktok-sound-mp3'
@@ -2028,6 +2048,7 @@ interface BlogRouteChildren {
   BlogDownloadFacebookVideosRoute: typeof BlogDownloadFacebookVideosRoute
   BlogDownloadTiktokSoundAsMp3Route: typeof BlogDownloadTiktokSoundAsMp3Route
   BlogDownloadTiktokSoundMp3Route: typeof BlogDownloadTiktokSoundMp3Route
+  BlogDownloadYoutubeVideosFreeRoute: typeof BlogDownloadYoutubeVideosFreeRoute
   BlogHowToDownloadFacebookVideosHdRoute: typeof BlogHowToDownloadFacebookVideosHdRoute
   BlogHowToDownloadInstagramReelsOnPcRoute: typeof BlogHowToDownloadInstagramReelsOnPcRoute
   BlogHowToDownloadPinterestVideosRoute: typeof BlogHowToDownloadPinterestVideosRoute
@@ -2067,6 +2088,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogDownloadFacebookVideosRoute: BlogDownloadFacebookVideosRoute,
   BlogDownloadTiktokSoundAsMp3Route: BlogDownloadTiktokSoundAsMp3Route,
   BlogDownloadTiktokSoundMp3Route: BlogDownloadTiktokSoundMp3Route,
+  BlogDownloadYoutubeVideosFreeRoute: BlogDownloadYoutubeVideosFreeRoute,
   BlogHowToDownloadFacebookVideosHdRoute:
     BlogHowToDownloadFacebookVideosHdRoute,
   BlogHowToDownloadInstagramReelsOnPcRoute:

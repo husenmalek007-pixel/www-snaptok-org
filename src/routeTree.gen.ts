@@ -76,6 +76,7 @@ import { Route as BlogWhyCantSaveTiktoksRouteImport } from './routes/blog.why-ca
 import { Route as BlogWhoViewedInstagramStoryRouteImport } from './routes/blog.who-viewed-instagram-story'
 import { Route as BlogWhatIsTiktokWatermarkRouteImport } from './routes/blog.what-is-tiktok-watermark'
 import { Route as BlogWhatIsDouyinRouteImport } from './routes/blog.what-is-douyin'
+import { Route as BlogViewTiktokWithoutAccountRouteImport } from './routes/blog.view-tiktok-without-account'
 import { Route as BlogTiktokVsInstagramReelsRouteImport } from './routes/blog.tiktok-vs-instagram-reels'
 import { Route as BlogTiktokVideoDownloadHdGuideRouteImport } from './routes/blog.tiktok-video-download-hd-guide'
 import { Route as BlogTiktokToMp3ConverterFree2026RouteImport } from './routes/blog.tiktok-to-mp3-converter-free-2026'
@@ -84,6 +85,7 @@ import { Route as BlogTiktokStoryDownloadAnonymousRouteImport } from './routes/b
 import { Route as BlogTiktokSaverBestToolsRouteImport } from './routes/blog.tiktok-saver-best-tools'
 import { Route as BlogTiktokMp3DownloadGuideRouteImport } from './routes/blog.tiktok-mp3-download-guide'
 import { Route as BlogTiktokCaptionCopyGuideRouteImport } from './routes/blog.tiktok-caption-copy-guide'
+import { Route as BlogTiktokBulkDownloadGuideRouteImport } from './routes/blog.tiktok-bulk-download-guide'
 import { Route as BlogTiktokAudioDownloaderGuideRouteImport } from './routes/blog.tiktok-audio-downloader-guide'
 import { Route as BlogSsstikAlternativeFreeTiktokDownloaderRouteImport } from './routes/blog.ssstik-alternative-free-tiktok-downloader'
 import { Route as BlogSsstikAlternativeRouteImport } from './routes/blog.ssstik-alternative'
@@ -119,7 +121,12 @@ import { Route as BlogDouyinVsTiktokRouteImport } from './routes/blog.douyin-vs-
 import { Route as BlogDouyinDownloaderGuideRouteImport } from './routes/blog.douyin-downloader-guide'
 import { Route as BlogDoesTiktokNotifyDownloadsRouteImport } from './routes/blog.does-tiktok-notify-downloads'
 import { Route as BlogCopyTiktokVideoLinkRouteImport } from './routes/blog.copy-tiktok-video-link'
+import { Route as BlogArchiveTiktokVideosRouteImport } from './routes/blog.archive-tiktok-videos'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as BlogPtBaixarVideoTiktokRouteImport } from './routes/blog.pt.baixar-video-tiktok'
+import { Route as BlogEsDescargarVideosTiktokRouteImport } from './routes/blog.es.descargar-videos-tiktok'
+import { Route as BlogEsDescargarVideosInstagramRouteImport } from './routes/blog.es.descargar-videos-instagram'
+import { Route as BlogEsDescargarTiktokSinMarcaAguaRouteImport } from './routes/blog.es.descargar-tiktok-sin-marca-agua'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
 
@@ -477,6 +484,12 @@ const BlogWhatIsDouyinRoute = BlogWhatIsDouyinRouteImport.update({
   path: '/what-is-douyin',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogViewTiktokWithoutAccountRoute =
+  BlogViewTiktokWithoutAccountRouteImport.update({
+    id: '/view-tiktok-without-account',
+    path: '/view-tiktok-without-account',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogTiktokVsInstagramReelsRoute =
   BlogTiktokVsInstagramReelsRouteImport.update({
     id: '/tiktok-vs-instagram-reels',
@@ -523,6 +536,12 @@ const BlogTiktokCaptionCopyGuideRoute =
   BlogTiktokCaptionCopyGuideRouteImport.update({
     id: '/tiktok-caption-copy-guide',
     path: '/tiktok-caption-copy-guide',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogTiktokBulkDownloadGuideRoute =
+  BlogTiktokBulkDownloadGuideRouteImport.update({
+    id: '/tiktok-bulk-download-guide',
+    path: '/tiktok-bulk-download-guide',
     getParentRoute: () => BlogRoute,
   } as any)
 const BlogTiktokAudioDownloaderGuideRoute =
@@ -726,11 +745,39 @@ const BlogCopyTiktokVideoLinkRoute = BlogCopyTiktokVideoLinkRouteImport.update({
   path: '/copy-tiktok-video-link',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogArchiveTiktokVideosRoute = BlogArchiveTiktokVideosRouteImport.update({
+  id: '/archive-tiktok-videos',
+  path: '/archive-tiktok-videos',
+  getParentRoute: () => BlogRoute,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogPtBaixarVideoTiktokRoute = BlogPtBaixarVideoTiktokRouteImport.update({
+  id: '/pt/baixar-video-tiktok',
+  path: '/pt/baixar-video-tiktok',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogEsDescargarVideosTiktokRoute =
+  BlogEsDescargarVideosTiktokRouteImport.update({
+    id: '/es/descargar-videos-tiktok',
+    path: '/es/descargar-videos-tiktok',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogEsDescargarVideosInstagramRoute =
+  BlogEsDescargarVideosInstagramRouteImport.update({
+    id: '/es/descargar-videos-instagram',
+    path: '/es/descargar-videos-instagram',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogEsDescargarTiktokSinMarcaAguaRoute =
+  BlogEsDescargarTiktokSinMarcaAguaRouteImport.update({
+    id: '/es/descargar-tiktok-sin-marca-agua',
+    path: '/es/descargar-tiktok-sin-marca-agua',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogCategorySlugRoute = BlogCategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
@@ -800,6 +847,7 @@ export interface FileRoutesByFullPath {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
@@ -835,6 +883,7 @@ export interface FileRoutesByFullPath {
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog/ssstik-alternative-free-tiktok-downloader': typeof BlogSsstikAlternativeFreeTiktokDownloaderRoute
   '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-bulk-download-guide': typeof BlogTiktokBulkDownloadGuideRoute
   '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
@@ -843,6 +892,7 @@ export interface FileRoutesByFullPath {
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/blog/tiktok-vs-instagram-reels': typeof BlogTiktokVsInstagramReelsRoute
+  '/blog/view-tiktok-without-account': typeof BlogViewTiktokWithoutAccountRoute
   '/blog/what-is-douyin': typeof BlogWhatIsDouyinRoute
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
   '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
@@ -856,6 +906,10 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
+  '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
+  '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
+  '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -914,6 +968,7 @@ export interface FileRoutesByTo {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
@@ -949,6 +1004,7 @@ export interface FileRoutesByTo {
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog/ssstik-alternative-free-tiktok-downloader': typeof BlogSsstikAlternativeFreeTiktokDownloaderRoute
   '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-bulk-download-guide': typeof BlogTiktokBulkDownloadGuideRoute
   '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
@@ -957,6 +1013,7 @@ export interface FileRoutesByTo {
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/blog/tiktok-vs-instagram-reels': typeof BlogTiktokVsInstagramReelsRoute
+  '/blog/view-tiktok-without-account': typeof BlogViewTiktokWithoutAccountRoute
   '/blog/what-is-douyin': typeof BlogWhatIsDouyinRoute
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
   '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
@@ -970,6 +1027,10 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
+  '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
+  '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
+  '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1030,6 +1091,7 @@ export interface FileRoutesById {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/copy-tiktok-video-link': typeof BlogCopyTiktokVideoLinkRoute
   '/blog/does-tiktok-notify-downloads': typeof BlogDoesTiktokNotifyDownloadsRoute
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
@@ -1065,6 +1127,7 @@ export interface FileRoutesById {
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
   '/blog/ssstik-alternative-free-tiktok-downloader': typeof BlogSsstikAlternativeFreeTiktokDownloaderRoute
   '/blog/tiktok-audio-downloader-guide': typeof BlogTiktokAudioDownloaderGuideRoute
+  '/blog/tiktok-bulk-download-guide': typeof BlogTiktokBulkDownloadGuideRoute
   '/blog/tiktok-caption-copy-guide': typeof BlogTiktokCaptionCopyGuideRoute
   '/blog/tiktok-mp3-download-guide': typeof BlogTiktokMp3DownloadGuideRoute
   '/blog/tiktok-saver-best-tools': typeof BlogTiktokSaverBestToolsRoute
@@ -1073,6 +1136,7 @@ export interface FileRoutesById {
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/blog/tiktok-vs-instagram-reels': typeof BlogTiktokVsInstagramReelsRoute
+  '/blog/view-tiktok-without-account': typeof BlogViewTiktokWithoutAccountRoute
   '/blog/what-is-douyin': typeof BlogWhatIsDouyinRoute
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
   '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
@@ -1086,6 +1150,10 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
+  '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
+  '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
+  '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1147,6 +1215,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/archive-tiktok-videos'
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
@@ -1182,6 +1251,7 @@ export interface FileRouteTypes {
     | '/blog/ssstik-alternative'
     | '/blog/ssstik-alternative-free-tiktok-downloader'
     | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-bulk-download-guide'
     | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
@@ -1190,6 +1260,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
     | '/blog/tiktok-vs-instagram-reels'
+    | '/blog/view-tiktok-without-account'
     | '/blog/what-is-douyin'
     | '/blog/what-is-tiktok-watermark'
     | '/blog/who-viewed-instagram-story'
@@ -1203,6 +1274,10 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
+    | '/blog/es/descargar-tiktok-sin-marca-agua'
+    | '/blog/es/descargar-videos-instagram'
+    | '/blog/es/descargar-videos-tiktok'
+    | '/blog/pt/baixar-video-tiktok'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1261,6 +1336,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/archive-tiktok-videos'
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
@@ -1296,6 +1372,7 @@ export interface FileRouteTypes {
     | '/blog/ssstik-alternative'
     | '/blog/ssstik-alternative-free-tiktok-downloader'
     | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-bulk-download-guide'
     | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
@@ -1304,6 +1381,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
     | '/blog/tiktok-vs-instagram-reels'
+    | '/blog/view-tiktok-without-account'
     | '/blog/what-is-douyin'
     | '/blog/what-is-tiktok-watermark'
     | '/blog/who-viewed-instagram-story'
@@ -1317,6 +1395,10 @@ export interface FileRouteTypes {
     | '/blog'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
+    | '/blog/es/descargar-tiktok-sin-marca-agua'
+    | '/blog/es/descargar-videos-instagram'
+    | '/blog/es/descargar-videos-tiktok'
+    | '/blog/pt/baixar-video-tiktok'
   id:
     | '__root__'
     | '/'
@@ -1376,6 +1458,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
+    | '/blog/archive-tiktok-videos'
     | '/blog/copy-tiktok-video-link'
     | '/blog/does-tiktok-notify-downloads'
     | '/blog/douyin-downloader-guide'
@@ -1411,6 +1494,7 @@ export interface FileRouteTypes {
     | '/blog/ssstik-alternative'
     | '/blog/ssstik-alternative-free-tiktok-downloader'
     | '/blog/tiktok-audio-downloader-guide'
+    | '/blog/tiktok-bulk-download-guide'
     | '/blog/tiktok-caption-copy-guide'
     | '/blog/tiktok-mp3-download-guide'
     | '/blog/tiktok-saver-best-tools'
@@ -1419,6 +1503,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
     | '/blog/tiktok-vs-instagram-reels'
+    | '/blog/view-tiktok-without-account'
     | '/blog/what-is-douyin'
     | '/blog/what-is-tiktok-watermark'
     | '/blog/who-viewed-instagram-story'
@@ -1432,6 +1517,10 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
+    | '/blog/es/descargar-tiktok-sin-marca-agua'
+    | '/blog/es/descargar-videos-instagram'
+    | '/blog/es/descargar-videos-tiktok'
+    | '/blog/pt/baixar-video-tiktok'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1971,6 +2060,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogWhatIsDouyinRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/view-tiktok-without-account': {
+      id: '/blog/view-tiktok-without-account'
+      path: '/view-tiktok-without-account'
+      fullPath: '/blog/view-tiktok-without-account'
+      preLoaderRoute: typeof BlogViewTiktokWithoutAccountRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/tiktok-vs-instagram-reels': {
       id: '/blog/tiktok-vs-instagram-reels'
       path: '/tiktok-vs-instagram-reels'
@@ -2025,6 +2121,13 @@ declare module '@tanstack/react-router' {
       path: '/tiktok-caption-copy-guide'
       fullPath: '/blog/tiktok-caption-copy-guide'
       preLoaderRoute: typeof BlogTiktokCaptionCopyGuideRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/tiktok-bulk-download-guide': {
+      id: '/blog/tiktok-bulk-download-guide'
+      path: '/tiktok-bulk-download-guide'
+      fullPath: '/blog/tiktok-bulk-download-guide'
+      preLoaderRoute: typeof BlogTiktokBulkDownloadGuideRouteImport
       parentRoute: typeof BlogRoute
     }
     '/blog/tiktok-audio-downloader-guide': {
@@ -2272,11 +2375,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogCopyTiktokVideoLinkRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/archive-tiktok-videos': {
+      id: '/blog/archive-tiktok-videos'
+      path: '/archive-tiktok-videos'
+      fullPath: '/blog/archive-tiktok-videos'
+      preLoaderRoute: typeof BlogArchiveTiktokVideosRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/pt/baixar-video-tiktok': {
+      id: '/blog/pt/baixar-video-tiktok'
+      path: '/pt/baixar-video-tiktok'
+      fullPath: '/blog/pt/baixar-video-tiktok'
+      preLoaderRoute: typeof BlogPtBaixarVideoTiktokRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/es/descargar-videos-tiktok': {
+      id: '/blog/es/descargar-videos-tiktok'
+      path: '/es/descargar-videos-tiktok'
+      fullPath: '/blog/es/descargar-videos-tiktok'
+      preLoaderRoute: typeof BlogEsDescargarVideosTiktokRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/es/descargar-videos-instagram': {
+      id: '/blog/es/descargar-videos-instagram'
+      path: '/es/descargar-videos-instagram'
+      fullPath: '/blog/es/descargar-videos-instagram'
+      preLoaderRoute: typeof BlogEsDescargarVideosInstagramRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/es/descargar-tiktok-sin-marca-agua': {
+      id: '/blog/es/descargar-tiktok-sin-marca-agua'
+      path: '/es/descargar-tiktok-sin-marca-agua'
+      fullPath: '/blog/es/descargar-tiktok-sin-marca-agua'
+      preLoaderRoute: typeof BlogEsDescargarTiktokSinMarcaAguaRouteImport
       parentRoute: typeof BlogRoute
     }
     '/blog/category/$slug': {
@@ -2298,6 +2436,7 @@ declare module '@tanstack/react-router' {
 
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
+  BlogArchiveTiktokVideosRoute: typeof BlogArchiveTiktokVideosRoute
   BlogCopyTiktokVideoLinkRoute: typeof BlogCopyTiktokVideoLinkRoute
   BlogDoesTiktokNotifyDownloadsRoute: typeof BlogDoesTiktokNotifyDownloadsRoute
   BlogDouyinDownloaderGuideRoute: typeof BlogDouyinDownloaderGuideRoute
@@ -2333,6 +2472,7 @@ interface BlogRouteChildren {
   BlogSsstikAlternativeRoute: typeof BlogSsstikAlternativeRoute
   BlogSsstikAlternativeFreeTiktokDownloaderRoute: typeof BlogSsstikAlternativeFreeTiktokDownloaderRoute
   BlogTiktokAudioDownloaderGuideRoute: typeof BlogTiktokAudioDownloaderGuideRoute
+  BlogTiktokBulkDownloadGuideRoute: typeof BlogTiktokBulkDownloadGuideRoute
   BlogTiktokCaptionCopyGuideRoute: typeof BlogTiktokCaptionCopyGuideRoute
   BlogTiktokMp3DownloadGuideRoute: typeof BlogTiktokMp3DownloadGuideRoute
   BlogTiktokSaverBestToolsRoute: typeof BlogTiktokSaverBestToolsRoute
@@ -2341,16 +2481,22 @@ interface BlogRouteChildren {
   BlogTiktokToMp3ConverterFree2026Route: typeof BlogTiktokToMp3ConverterFree2026Route
   BlogTiktokVideoDownloadHdGuideRoute: typeof BlogTiktokVideoDownloadHdGuideRoute
   BlogTiktokVsInstagramReelsRoute: typeof BlogTiktokVsInstagramReelsRoute
+  BlogViewTiktokWithoutAccountRoute: typeof BlogViewTiktokWithoutAccountRoute
   BlogWhatIsDouyinRoute: typeof BlogWhatIsDouyinRoute
   BlogWhatIsTiktokWatermarkRoute: typeof BlogWhatIsTiktokWatermarkRoute
   BlogWhoViewedInstagramStoryRoute: typeof BlogWhoViewedInstagramStoryRoute
   BlogWhyCantSaveTiktoksRoute: typeof BlogWhyCantSaveTiktoksRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
+  BlogEsDescargarTiktokSinMarcaAguaRoute: typeof BlogEsDescargarTiktokSinMarcaAguaRoute
+  BlogEsDescargarVideosInstagramRoute: typeof BlogEsDescargarVideosInstagramRoute
+  BlogEsDescargarVideosTiktokRoute: typeof BlogEsDescargarVideosTiktokRoute
+  BlogPtBaixarVideoTiktokRoute: typeof BlogPtBaixarVideoTiktokRoute
 }
 
 const BlogRouteChildren: BlogRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
+  BlogArchiveTiktokVideosRoute: BlogArchiveTiktokVideosRoute,
   BlogCopyTiktokVideoLinkRoute: BlogCopyTiktokVideoLinkRoute,
   BlogDoesTiktokNotifyDownloadsRoute: BlogDoesTiktokNotifyDownloadsRoute,
   BlogDouyinDownloaderGuideRoute: BlogDouyinDownloaderGuideRoute,
@@ -2392,6 +2538,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogSsstikAlternativeFreeTiktokDownloaderRoute:
     BlogSsstikAlternativeFreeTiktokDownloaderRoute,
   BlogTiktokAudioDownloaderGuideRoute: BlogTiktokAudioDownloaderGuideRoute,
+  BlogTiktokBulkDownloadGuideRoute: BlogTiktokBulkDownloadGuideRoute,
   BlogTiktokCaptionCopyGuideRoute: BlogTiktokCaptionCopyGuideRoute,
   BlogTiktokMp3DownloadGuideRoute: BlogTiktokMp3DownloadGuideRoute,
   BlogTiktokSaverBestToolsRoute: BlogTiktokSaverBestToolsRoute,
@@ -2400,12 +2547,18 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogTiktokToMp3ConverterFree2026Route: BlogTiktokToMp3ConverterFree2026Route,
   BlogTiktokVideoDownloadHdGuideRoute: BlogTiktokVideoDownloadHdGuideRoute,
   BlogTiktokVsInstagramReelsRoute: BlogTiktokVsInstagramReelsRoute,
+  BlogViewTiktokWithoutAccountRoute: BlogViewTiktokWithoutAccountRoute,
   BlogWhatIsDouyinRoute: BlogWhatIsDouyinRoute,
   BlogWhatIsTiktokWatermarkRoute: BlogWhatIsTiktokWatermarkRoute,
   BlogWhoViewedInstagramStoryRoute: BlogWhoViewedInstagramStoryRoute,
   BlogWhyCantSaveTiktoksRoute: BlogWhyCantSaveTiktoksRoute,
   BlogIndexRoute: BlogIndexRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
+  BlogEsDescargarTiktokSinMarcaAguaRoute:
+    BlogEsDescargarTiktokSinMarcaAguaRoute,
+  BlogEsDescargarVideosInstagramRoute: BlogEsDescargarVideosInstagramRoute,
+  BlogEsDescargarVideosTiktokRoute: BlogEsDescargarVideosTiktokRoute,
+  BlogPtBaixarVideoTiktokRoute: BlogPtBaixarVideoTiktokRoute,
 }
 
 const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)

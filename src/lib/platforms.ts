@@ -290,8 +290,18 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Reels Downloader for Instagram & Facebook | SnapTok",
     ogTitle: "Reels Downloader — Instagram & Facebook Reels HD",
     description:
-      "Free Reels downloader — download Instagram Reels and Facebook Reels in HD MP4. Paste any Reel URL, save video or MP3 audio. No signup, no watermark.",
+      "Free Instagram Reels downloader — download Instagram Reels and Facebook Reels in HD MP4. Save Reel video or extract MP3 audio. Paste any Reel URL, no signup, no watermark, no app.",
     urlExample: "https://www.instagram.com/reel/AbCdEfGhIj/",
+    extraKeywords: [
+      "instagram reels downloader",
+      "reels downloader",
+      "download instagram reels",
+      "instagram reel downloader",
+      "facebook reels downloader",
+      "reel video downloader",
+      "save instagram reels",
+      "reels to mp4",
+    ],
     features: [
       { title: "Instagram & Facebook", body: "One tool for both Instagram Reels and Facebook Reels." },
       { title: "HD MP4", body: "Saved at the highest quality the platform makes available." },

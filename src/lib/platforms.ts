@@ -370,8 +370,18 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Photo Downloader for Social Media | SnapTok",
     ogTitle: "Photo Downloader — Instagram, Pinterest, FB & X",
     description:
-      "Free photo downloader for Instagram, Pinterest, Facebook and X (Twitter). Save full-resolution images and carousels in JPG or PNG — no login, no app.",
+      "Free Instagram photo downloader — download Instagram photos, Pinterest pins, Facebook images and X (Twitter) photos. Save carousels and full-resolution images as JPG or PNG, no login, no app.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
+    extraKeywords: [
+      "instagram photo downloader",
+      "download instagram photos",
+      "instagram carousel downloader",
+      "photo downloader",
+      "social media photo downloader",
+      "pinterest image downloader",
+      "facebook photo downloader",
+      "twitter photo downloader",
+    ],
     features: [
       { title: "Multi-platform", body: "One tool for Instagram, Pinterest, Facebook and X / Twitter photos." },
       { title: "Full resolution", body: "Always saves the largest version of the image the platform exposes." },

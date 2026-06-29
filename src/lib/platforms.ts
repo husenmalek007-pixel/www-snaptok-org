@@ -329,8 +329,19 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Instagram and Facebook Stories anonymously.",
     title: "Story Downloader for Instagram & Facebook | SnapTok",
     description:
-      "Anonymous Instagram Story downloader and Facebook Story saver. Download Stories and Highlights as MP4 or JPG — no login, the owner never sees you viewed.",
+      "Anonymous Instagram story downloader and Instagram story viewer — download Instagram Stories, Highlights and Facebook Stories as MP4 or JPG. No login, no app, the account owner never knows you viewed.",
     urlExample: "https://www.instagram.com/stories/username/",
+    extraKeywords: [
+      "instagram story downloader",
+      "instagram story viewer",
+      "anonymous instagram story viewer",
+      "ig story viewer",
+      "instagram stories download",
+      "view instagram stories anonymously",
+      "download instagram stories",
+      "facebook story downloader",
+      "instagram highlights downloader",
+    ],
     features: [
       { title: "Anonymous viewing", body: "Save Stories without the account owner seeing you in the viewer list." },
       { title: "Stories & Highlights", body: "Works with both 24-hour Stories and saved Highlights." },

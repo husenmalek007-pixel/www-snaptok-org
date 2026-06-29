@@ -250,8 +250,18 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Pinterest Video Downloader HD | SnapTok",
     ogTitle: "Pinterest Downloader — Videos, Pins & Images",
     description:
-      "Free Pinterest video downloader and image saver. Download Pinterest videos, Idea Pins and full-resolution photos — no login, no app, works in any browser.",
+      "Free Pinterest video downloader — download Pinterest videos, Idea Pins, story pins and full-resolution photos in HD. Paste any pinterest.com or pin.it URL, no login, no app, works in any browser.",
     urlExample: "https://www.pinterest.com/pin/1234567890/",
+    extraKeywords: [
+      "pinterest video downloader",
+      "download pinterest videos",
+      "pinterest downloader",
+      "pinterest video download",
+      "pinterest image downloader",
+      "pinterest idea pin downloader",
+      "pin.it downloader",
+      "save pinterest videos",
+    ],
     features: [
       { title: "Pins & Idea Pins", body: "Download both classic video pins and multi-page Idea Pins." },
       { title: "Full-size images", body: "Saves pin images at the largest resolution Pinterest exposes." },

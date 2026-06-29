@@ -108,6 +108,7 @@ import { Route as BlogDownloadYoutubeVideosAndroidRouteImport } from './routes/b
 import { Route as BlogDownloadVideosFromWebsitesRouteImport } from './routes/blog.download-videos-from-websites'
 import { Route as BlogDownloadVideoIphoneRouteImport } from './routes/blog.download-video-iphone'
 import { Route as BlogDownloadVideoAndroidRouteImport } from './routes/blog.download-video-android'
+import { Route as BlogDownloadTiktokStoryAnonymouslyRouteImport } from './routes/blog.download-tiktok-story-anonymously'
 import { Route as BlogDownloadTiktokSoundMp3RouteImport } from './routes/blog.download-tiktok-sound-mp3'
 import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.download-tiktok-sound-as-mp3'
 import { Route as BlogDownloadFacebookVideosRouteImport } from './routes/blog.download-facebook-videos'
@@ -659,6 +660,12 @@ const BlogDownloadVideoAndroidRoute =
     path: '/download-video-android',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogDownloadTiktokStoryAnonymouslyRoute =
+  BlogDownloadTiktokStoryAnonymouslyRouteImport.update({
+    id: '/download-tiktok-story-anonymously',
+    path: '/download-tiktok-story-anonymously',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogDownloadTiktokSoundMp3Route =
   BlogDownloadTiktokSoundMp3RouteImport.update({
     id: '/download-tiktok-sound-mp3',
@@ -774,6 +781,7 @@ export interface FileRoutesByFullPath {
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
+  '/blog/download-tiktok-story-anonymously': typeof BlogDownloadTiktokStoryAnonymouslyRoute
   '/blog/download-video-android': typeof BlogDownloadVideoAndroidRoute
   '/blog/download-video-iphone': typeof BlogDownloadVideoIphoneRoute
   '/blog/download-videos-from-websites': typeof BlogDownloadVideosFromWebsitesRoute
@@ -883,6 +891,7 @@ export interface FileRoutesByTo {
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
+  '/blog/download-tiktok-story-anonymously': typeof BlogDownloadTiktokStoryAnonymouslyRoute
   '/blog/download-video-android': typeof BlogDownloadVideoAndroidRoute
   '/blog/download-video-iphone': typeof BlogDownloadVideoIphoneRoute
   '/blog/download-videos-from-websites': typeof BlogDownloadVideosFromWebsitesRoute
@@ -994,6 +1003,7 @@ export interface FileRoutesById {
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
+  '/blog/download-tiktok-story-anonymously': typeof BlogDownloadTiktokStoryAnonymouslyRoute
   '/blog/download-video-android': typeof BlogDownloadVideoAndroidRoute
   '/blog/download-video-iphone': typeof BlogDownloadVideoIphoneRoute
   '/blog/download-videos-from-websites': typeof BlogDownloadVideosFromWebsitesRoute
@@ -1106,6 +1116,7 @@ export interface FileRouteTypes {
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
+    | '/blog/download-tiktok-story-anonymously'
     | '/blog/download-video-android'
     | '/blog/download-video-iphone'
     | '/blog/download-videos-from-websites'
@@ -1215,6 +1226,7 @@ export interface FileRouteTypes {
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
+    | '/blog/download-tiktok-story-anonymously'
     | '/blog/download-video-android'
     | '/blog/download-video-iphone'
     | '/blog/download-videos-from-websites'
@@ -1325,6 +1337,7 @@ export interface FileRouteTypes {
     | '/blog/download-facebook-videos'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
+    | '/blog/download-tiktok-story-anonymously'
     | '/blog/download-video-android'
     | '/blog/download-video-iphone'
     | '/blog/download-videos-from-websites'
@@ -2133,6 +2146,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDownloadVideoAndroidRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/download-tiktok-story-anonymously': {
+      id: '/blog/download-tiktok-story-anonymously'
+      path: '/download-tiktok-story-anonymously'
+      fullPath: '/blog/download-tiktok-story-anonymously'
+      preLoaderRoute: typeof BlogDownloadTiktokStoryAnonymouslyRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/download-tiktok-sound-mp3': {
       id: '/blog/download-tiktok-sound-mp3'
       path: '/download-tiktok-sound-mp3'
@@ -2207,6 +2227,7 @@ interface BlogRouteChildren {
   BlogDownloadFacebookVideosRoute: typeof BlogDownloadFacebookVideosRoute
   BlogDownloadTiktokSoundAsMp3Route: typeof BlogDownloadTiktokSoundAsMp3Route
   BlogDownloadTiktokSoundMp3Route: typeof BlogDownloadTiktokSoundMp3Route
+  BlogDownloadTiktokStoryAnonymouslyRoute: typeof BlogDownloadTiktokStoryAnonymouslyRoute
   BlogDownloadVideoAndroidRoute: typeof BlogDownloadVideoAndroidRoute
   BlogDownloadVideoIphoneRoute: typeof BlogDownloadVideoIphoneRoute
   BlogDownloadVideosFromWebsitesRoute: typeof BlogDownloadVideosFromWebsitesRoute
@@ -2255,6 +2276,8 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogDownloadFacebookVideosRoute: BlogDownloadFacebookVideosRoute,
   BlogDownloadTiktokSoundAsMp3Route: BlogDownloadTiktokSoundAsMp3Route,
   BlogDownloadTiktokSoundMp3Route: BlogDownloadTiktokSoundMp3Route,
+  BlogDownloadTiktokStoryAnonymouslyRoute:
+    BlogDownloadTiktokStoryAnonymouslyRoute,
   BlogDownloadVideoAndroidRoute: BlogDownloadVideoAndroidRoute,
   BlogDownloadVideoIphoneRoute: BlogDownloadVideoIphoneRoute,
   BlogDownloadVideosFromWebsitesRoute: BlogDownloadVideosFromWebsitesRoute,

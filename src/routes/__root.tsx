@@ -164,18 +164,18 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
-        {/* Load full stylesheet non-blocking; critical CSS above prevents FOUC */}
-        <link
-          rel="preload"
-          as="style"
-          href={appCss}
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore - onLoad swap for async CSS
-          onLoad={"this.onload=null;this.rel='stylesheet'" as unknown as undefined}
-        />
+        {/* Non-blocking CSS: load via print media, swap to all once parsed.
+            Critical CSS above prevents FOUC. Improves LCP for text-heavy pages. */}
+        <link rel="stylesheet" href={appCss} media="print" data-async-css="" />
         <noscript>
           <link rel="stylesheet" href={appCss} />
         </noscript>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.querySelectorAll('link[data-async-css]').forEach(function(l){l.media='all';});",
+          }}
+        />
       </head>
       <body>
         <noscript>

@@ -123,6 +123,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "alternate", hrefLang: "de", href: `${BASE}/de${path}` },
       { rel: "alternate", hrefLang: "x-default", href: `${BASE}${path || "/"}` },
     ],
+    scripts: [
+      // Google Analytics (gtag.js) — placed in <head> so Google can verify site
+      // ownership via the analytics snippet. Loads async; no LCP impact.
+      { src: "https://www.googletagmanager.com/gtag/js?id=G-RBZTR9L91Z", async: true },
+      {
+        children:
+          "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBZTR9L91Z');",
+      },
+    ],
     });
   },
   shellComponent: RootShell,

@@ -3,6 +3,7 @@ import { useEffect } from "react";
 const ADSENSE_CLIENT = "ca-pub-6690601935118649";
 const GA_MEASUREMENT_ID = "G-RBZTR9L91Z";
 const GOOGLE_ADS_ID = "AW-16884727081";
+const GTM_ID = "GTM-W8HVQ7RF";
 
 function addScript(src: string, attrs: Record<string, string> = {}) {
   if (document.querySelector(`script[src="${src}"]`)) return;
@@ -35,6 +36,14 @@ function loadGA() {
   w.gtag("config", GOOGLE_ADS_ID);
 }
 
+function loadGTM() {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const w = window as any;
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  addScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
+}
+
 /**
  * Defers third-party scripts (GA, Google Ads, AdSense) until the browser is
  * idle or the user interacts, drastically reducing TBT and improving LCP.
@@ -58,6 +67,7 @@ export function ThirdPartyScripts() {
       if (gaFired) return;
       gaFired = true;
       loadGA();
+      loadGTM();
       cleanupGA();
     };
     const gaEvents: (keyof WindowEventMap)[] = [

@@ -17,4 +17,4 @@ Allow: /
 User-agent: Googlebot-Image
 Allow: /
 
-Sitemap: https://www.snaptok.org/sitemap.xml
+Sitemap: https://snaptok.org/sitemap.xml

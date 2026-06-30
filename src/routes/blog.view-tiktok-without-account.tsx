@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/view-tiktok-without-account";
+const URL = "https://snaptok.org/blog/view-tiktok-without-account";
 const TITLE = "How to View TikTok Without an Account (2026)";
 const DESC = "Watch TikTok videos and profiles without signing up. Free, anonymous, works on iPhone, Android and desktop — full 2026 guide.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/view-tiktok-without-account")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to view TikTok without an account",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "View TikTok without account", url: URL },
     ],
   }),

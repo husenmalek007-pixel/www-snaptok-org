@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/tiktok-bulk-download-guide";
+const URL = "https://snaptok.org/blog/tiktok-bulk-download-guide";
 const TITLE = "TikTok Bulk Download Guide: Save 100s of Videos at Once (2026)";
 const DESC = "Download dozens or hundreds of TikTok videos in one go. Free bulk TikTok downloader guide — works on desktop, iPhone and Android.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/tiktok-bulk-download-guide")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "TikTok bulk download guide",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "TikTok bulk download guide", url: URL },
     ],
   }),

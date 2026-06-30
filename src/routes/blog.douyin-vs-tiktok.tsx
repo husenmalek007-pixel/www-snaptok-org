@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/douyin-vs-tiktok";
+const URL = "https://snaptok.org/blog/douyin-vs-tiktok";
 const TITLE = "Douyin vs TikTok: 7 Real Differences (2026)";
 const DESC = "Douyin vs TikTok in 2026 — same parent, different apps. Compared: content, algorithm, e-commerce, video length, monetization, censorship, and downloads.";
 const FAQS = [
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/blog/douyin-vs-tiktok")({
     url: URL, title: TITLE, description: DESC, faqs: FAQS,
     articleHeadline: "Douyin vs TikTok",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Douyin vs TikTok", url: URL },
     ],
   }),

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/tiktok-caption-copy-guide";
+const URL = "https://snaptok.org/blog/tiktok-caption-copy-guide";
 const TITLE = "How to Copy TikTok Captions — 3 Methods That Work in 2026";
 const DESC = "TikTok blocks text selection in captions. Here are 3 reliable methods to copy any TikTok caption — including hashtags and emojis — in 2026.";
 const STEPS = [
@@ -22,8 +22,8 @@ export const Route = createFileRoute("/blog/tiktok-caption-copy-guide")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Copy TikTok caption guide", url: URL },
     ],
   }),

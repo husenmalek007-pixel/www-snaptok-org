@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/snaptik-alternative";
+const URL = "https://snaptok.org/blog/snaptik-alternative";
 const TITLE = "Best SnapTik Alternative in 2026 — SnapTok vs SnapTik";
 const DESC = "Looking for a SnapTik alternative? SnapTok is faster, supports 5 platforms (not just TikTok), has no popup ads and stays 100% free with no signup.";
 
@@ -9,8 +9,8 @@ export const Route = createFileRoute("/blog/snaptik-alternative")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC, articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "SnapTik Alternative", url: URL },
     ],
     faqs: FAQS,

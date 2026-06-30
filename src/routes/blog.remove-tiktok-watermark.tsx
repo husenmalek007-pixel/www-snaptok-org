@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/remove-tiktok-watermark";
+const URL = "https://snaptok.org/blog/remove-tiktok-watermark";
 const TITLE = "How to Remove the TikTok Watermark (2026) — Free HD Method";
 const DESC = "Remove the TikTok watermark from any video in seconds. Free, no app, HD MP4. Works on iPhone, Android, Mac and Windows.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/remove-tiktok-watermark")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to remove the TikTok watermark",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Remove TikTok watermark", url: URL },
     ],
   }),

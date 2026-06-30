@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/how-to-download-facebook-videos-hd";
+const URL = "https://snaptok.org/blog/how-to-download-facebook-videos-hd";
 const TITLE = "How to Download Facebook Videos in HD (2026) — SnapTok";
 const DESC = "Download Facebook videos and Reels in HD MP4 — free, no app, works on iPhone, Android, Mac and Windows.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/how-to-download-facebook-videos-hd")
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to download Facebook videos in HD",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Download Facebook videos HD", url: URL },
     ],
   }),

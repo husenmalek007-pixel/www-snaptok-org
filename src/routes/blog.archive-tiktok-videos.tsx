@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/archive-tiktok-videos";
+const URL = "https://snaptok.org/blog/archive-tiktok-videos";
 const TITLE = "How to Archive TikTok Videos (Before They're Deleted) — 2026";
 const DESC = "Back up TikTok videos before they disappear. Step-by-step archive guide for creators and fans — works on iPhone, Android and desktop.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/archive-tiktok-videos")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to archive TikTok videos",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Archive TikTok videos", url: URL },
     ],
   }),

@@ -4,7 +4,7 @@ import { DownloaderForm } from "@/components/site/DownloaderForm";
 const TITLE = "TikTok Thumbnail Downloader — Save Video Cover Images HD";
 const DESCRIPTION =
   "Download the thumbnail (cover image) of any TikTok video in HD. Free, no signup. Perfect for content creators and researchers.";
-const URL = "https://www.snaptok.org/tiktok-thumbnail-downloader";
+const URL = "https://snaptok.org/tiktok-thumbnail-downloader";
 
 export const Route = createFileRoute("/tiktok-thumbnail-downloader")({
   head: () => ({

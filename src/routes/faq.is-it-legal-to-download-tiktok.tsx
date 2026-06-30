@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/faq/is-it-legal-to-download-tiktok";
+const URL = "https://snaptok.org/faq/is-it-legal-to-download-tiktok";
 const TITLE = "Is It Legal to Download TikTok Videos? (2026) — SnapTok";
 const DESC = "Is it legal to download TikTok videos? In most countries it is legal for personal, non-commercial use of public videos. Redistribution requires the creator's permission.";
 const FAQS = [
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/faq/is-it-legal-to-download-tiktok")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC,
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Home", url: "https://snaptok.org/" },
       { name: "Is it legal to download TikTok", url: URL },
     ],
     faqs: FAQS,

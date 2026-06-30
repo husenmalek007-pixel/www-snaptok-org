@@ -122,7 +122,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <a
-            href="https://www.snaptok.org"
+            href="https://snaptok.org"
             rel="dofollow"
             className="ml-2 rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
             title="Snaptok Tech Platform"
@@ -165,7 +165,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <a
-              href="https://www.snaptok.org"
+              href="https://snaptok.org"
               rel="dofollow"
               onClick={() => setOpen(false)}
               className="px-4 py-3 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"

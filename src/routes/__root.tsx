@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // strip locale prefix to get the canonical path
     const stripped = raw.replace(/^\/(es|pt|id|vn|th|de)(?=\/|$)/, "") || "/";
     const path = stripped === "/" ? "" : stripped.replace(/\/$/, "");
-    const BASE = "https://www.snaptok.org";
+    const BASE = "https://snaptok.org";
     return ({
     meta: [
       { charSet: "utf-8" },
@@ -110,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "alternate",
         type: "application/rss+xml",
         title: "SnapTok Blog",
-        href: "https://www.snaptok.org/feed.xml",
+        href: "https://snaptok.org/feed.xml",
       },
       // hreflang — locale landing pages. Per-page hreflang lives on each
       // localized route's head() when a translation exists.

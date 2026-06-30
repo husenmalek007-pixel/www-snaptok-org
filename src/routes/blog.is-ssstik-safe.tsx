@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/is-ssstik-safe";
+const URL = "https://snaptok.org/blog/is-ssstik-safe";
 const TITLE = "Is SSSTik Safe to Use in 2026? Honest Review";
 const DESC = "Is SSSTik safe? An honest 2026 review of the popular TikTok downloader — ads, redirects, malware risk, privacy and a safer alternative.";
 const FAQS = [
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/blog/is-ssstik-safe")({
     url: URL, title: TITLE, description: DESC, faqs: FAQS,
     articleHeadline: "Is SSSTik safe in 2026",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Is SSSTik safe", url: URL },
     ],
   }),

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/tiktok-to-mp3-converter-free-2026";
+const URL = "https://snaptok.org/blog/tiktok-to-mp3-converter-free-2026";
 const TITLE = "TikTok to MP3 — 5 Free Converters That Actually Work in 2026";
 const DESC = "Tested 5 free TikTok to MP3 converters in 2026. SnapTok wins on speed, quality and zero ads. Full comparison, step-by-step guide, FAQs.";
 const STEPS = [
@@ -22,8 +22,8 @@ export const Route = createFileRoute("/blog/tiktok-to-mp3-converter-free-2026")(
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "TikTok to MP3 converter 2026", url: URL },
     ],
   }),

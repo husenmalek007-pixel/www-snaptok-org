@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/snaptok-vs-ssstik";
+const URL = "https://snaptok.org/blog/snaptok-vs-ssstik";
 const TITLE = "SnapTok vs SSSTik: Full Comparison (2026)";
 const DESC = "SnapTok vs SSSTik compared on speed, supported platforms, ad behavior and privacy. Honest 2026 review.";
 
@@ -15,8 +15,8 @@ export const Route = createFileRoute("/blog/snaptok-vs-ssstik")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC, articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "SnapTok vs SSSTik", url: URL },
     ],
     faqs: FAQS,

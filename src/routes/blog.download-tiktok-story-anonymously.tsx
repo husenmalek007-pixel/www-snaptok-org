@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/download-tiktok-story-anonymously";
+const URL = "https://snaptok.org/blog/download-tiktok-story-anonymously";
 const TITLE = "How to View & Download TikTok Stories Anonymously (2026)";
 const DESC = "View and download TikTok stories without the creator knowing. Free, no login, no app — works on iPhone, Android and desktop. Step-by-step.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/download-tiktok-story-anonymously")(
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to view and download TikTok stories anonymously",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Download TikTok story anonymously", url: URL },
     ],
   }),

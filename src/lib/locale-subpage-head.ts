@@ -1,6 +1,6 @@
 import type { LocaleSubPageContent } from "./locale-subpages";
 
-const BASE = "https://www.snaptok.org";
+const BASE = "https://snaptok.org";
 
 export function localeSubPageHead(c: LocaleSubPageContent) {
   const url = `${BASE}${c.path}`;

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-const URL = "https://www.snaptok.org/research/tiktok-downloader-speed-test-2026";
+const URL = "https://snaptok.org/research/tiktok-downloader-speed-test-2026";
 const TITLE = "TikTok Downloader Speed & Quality Test: 8 Tools Compared (June 2026)";
 const DESC =
   "We tested 8 popular TikTok downloaders on response time, output quality, ad load and watermark removal across 50 videos in June 2026. Full methodology and raw scores.";
@@ -20,7 +20,7 @@ type Row = {
 };
 
 const RESULTS: Row[] = [
-  { tool: "SnapTok",   url: "https://www.snaptok.org",       medianMs: 1420, p95Ms: 2380, hdSuccess: 98, watermarkRemoved: true,  adsPerSession: 0, signupRequired: false, notes: "Fastest median; zero interstitials; HD MP4 returned on 49/50 URLs." },
+  { tool: "SnapTok",   url: "https://snaptok.org",       medianMs: 1420, p95Ms: 2380, hdSuccess: 98, watermarkRemoved: true,  adsPerSession: 0, signupRequired: false, notes: "Fastest median; zero interstitials; HD MP4 returned on 49/50 URLs." },
   { tool: "SSSTik",    url: "https://ssstik.io",         medianMs: 2210, p95Ms: 4100, hdSuccess: 92, watermarkRemoved: true,  adsPerSession: 3, signupRequired: false, notes: "Two display ads + one popunder per session; HD failed on 4/50." },
   { tool: "SnapTik",   url: "https://snaptik.app",       medianMs: 2640, p95Ms: 4880, hdSuccess: 88, watermarkRemoved: true,  adsPerSession: 4, signupRequired: false, notes: "Aggressive popunder ads; HD link missing on 6/50, fell back to SD." },
   { tool: "SaveTT",    url: "https://savett.cc",         medianMs: 1980, p95Ms: 3520, hdSuccess: 94, watermarkRemoved: true,  adsPerSession: 2, signupRequired: false, notes: "Clean UI; HD failed on 3/50." },
@@ -43,7 +43,7 @@ const datasetJsonLd = {
   creator: {
     "@type": "Organization",
     name: "SnapTok",
-    url: "https://www.snaptok.org/",
+    url: "https://snaptok.org/",
   },
   license: "https://creativecommons.org/licenses/by/4.0/",
   keywords: [
@@ -75,15 +75,15 @@ const articleJsonLd = {
     "@type": "Person",
     name: "Priya Anand",
     jobTitle: "Head of Content & SEO, SnapTok",
-    url: "https://www.snaptok.org/about",
+    url: "https://snaptok.org/about",
   },
   publisher: {
     "@type": "Organization",
     name: "SnapTok",
-    url: "https://www.snaptok.org/",
+    url: "https://snaptok.org/",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.snaptok.org/favicon-512.png",
+      url: "https://snaptok.org/favicon-512.png",
     },
   },
 };

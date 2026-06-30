@@ -7,9 +7,9 @@ export const Route = createFileRoute("/contact")({
       { title: "Contact SnapTok — Support, Feedback, Partnerships" },
       { name: "description", content: "Get in touch with the SnapTok team for support, feedback, DMCA, or partnerships." },
       { property: "og:title", content: "Contact SnapTok" },
-      { property: "og:url", content: "https://www.snaptok.org/contact" },
+      { property: "og:url", content: "https://snaptok.org/contact" },
     ],
-    links: [{ rel: "canonical", href: "https://www.snaptok.org/contact" }],
+    links: [{ rel: "canonical", href: "https://snaptok.org/contact" }],
   }),
   component: ContactPage,
 });

@@ -4,7 +4,7 @@ import { DownloaderForm } from "@/components/site/DownloaderForm";
 const TITLE = "TikTok Profile Picture Downloader — Save HD PFP in Full Size";
 const DESCRIPTION =
   "Free TikTok profile picture downloader. Save any TikTok user's profile photo (PFP / DP) in full HD resolution. Paste the @username — no login, no app.";
-const URL = "https://www.snaptok.org/tiktok-profile-picture-downloader";
+const URL = "https://snaptok.org/tiktok-profile-picture-downloader";
 
 export const Route = createFileRoute("/tiktok-profile-picture-downloader")({
   head: () => ({

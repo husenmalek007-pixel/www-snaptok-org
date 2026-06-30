@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/douyin-downloader-guide";
+const URL = "https://www.snaptok.org/blog/douyin-downloader-guide";
 const TITLE = "Douyin Downloader — How to Download Douyin Videos Free (2026)";
 const DESC = "Download Douyin videos in HD without an account. This 2026 guide explains the easiest way to save Douyin (Chinese TikTok) videos from outside China.";
 const STEPS = [
@@ -22,8 +22,8 @@ export const Route = createFileRoute("/blog/douyin-downloader-guide")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Douyin downloader guide", url: URL },
     ],
   }),

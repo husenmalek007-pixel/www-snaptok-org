@@ -1,4 +1,4 @@
-const BASE = "https://snaptok.org";
+const BASE = "https://www.snaptok.org";
 
 export const HREFLANG_ALTERNATES = [
   { hreflang: "en", path: "/" },

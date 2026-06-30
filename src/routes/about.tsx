@@ -35,7 +35,7 @@ const PERSON_SCHEMAS = TEAM.map((m) => ({
   jobTitle: m.role,
   description: m.bio,
   knowsAbout: m.expertise,
-  worksFor: { "@type": "Organization", name: "SnapTok", url: "https://snaptok.org/" },
+  worksFor: { "@type": "Organization", name: "SnapTok", url: "https://www.snaptok.org/" },
   sameAs: m.sameAs,
 }));
 
@@ -54,10 +54,10 @@ export const Route = createFileRoute("/about")({
         content:
           "Meet the engineers, editors and trust-and-safety leads building SnapTok — the free HD downloader for TikTok, Instagram, Facebook, X and Pinterest.",
       },
-      { property: "og:url", content: "https://snaptok.org/about" },
+      { property: "og:url", content: "https://www.snaptok.org/about" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://snaptok.org/about" }],
+    links: [{ rel: "canonical", href: "https://www.snaptok.org/about" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -65,12 +65,12 @@ export const Route = createFileRoute("/about")({
           "@context": "https://schema.org",
           "@type": "AboutPage",
           name: "About SnapTok",
-          url: "https://snaptok.org/about",
+          url: "https://www.snaptok.org/about",
           mainEntity: {
             "@type": "Organization",
             name: "SnapTok",
-            url: "https://snaptok.org/",
-            logo: "https://snaptok.org/assets/snaptok-logo.png",
+            url: "https://www.snaptok.org/",
+            logo: "https://www.snaptok.org/assets/snaptok-logo.png",
             foundingDate: "2023-09-01",
             description:
               "SnapTok is a free online video downloader for TikTok, Instagram, Facebook, X (Twitter) and Pinterest, focused on HD MP4 output without watermark.",
@@ -97,8 +97,8 @@ export const Route = createFileRoute("/about")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://snaptok.org/" },
-            { "@type": "ListItem", position: 2, name: "About", item: "https://snaptok.org/about" },
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.snaptok.org/" },
+            { "@type": "ListItem", position: 2, name: "About", item: "https://www.snaptok.org/about" },
           ],
         }),
       },

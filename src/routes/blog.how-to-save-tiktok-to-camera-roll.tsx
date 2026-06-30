@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/how-to-save-tiktok-to-camera-roll";
+const URL = "https://www.snaptok.org/blog/how-to-save-tiktok-to-camera-roll";
 const TITLE = "How to Save a TikTok to Your Camera Roll (iPhone & Android) — SnapTok";
 const DESC = "Save any TikTok video straight to your iPhone Camera Roll or Android Gallery in HD — no watermark, no app, free.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/how-to-save-tiktok-to-camera-roll")(
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to save a TikTok to your camera roll",
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Save TikTok to camera roll", url: URL },
     ],
   }),

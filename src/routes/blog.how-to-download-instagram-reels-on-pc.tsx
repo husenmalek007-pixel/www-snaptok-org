@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/how-to-download-instagram-reels-on-pc";
+const URL = "https://www.snaptok.org/blog/how-to-download-instagram-reels-on-pc";
 const TITLE = "How to Download Instagram Reels on PC (Windows & Mac) — SnapTok";
 const DESC = "Download Instagram Reels on Windows or Mac in HD MP4 — no software, no signup. Works in Chrome, Edge, Safari and Firefox.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/how-to-download-instagram-reels-on-p
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to download Instagram Reels on PC",
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Download Instagram Reels on PC", url: URL },
     ],
   }),

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/why-cant-save-tiktoks";
+const URL = "https://www.snaptok.org/blog/why-cant-save-tiktoks";
 const TITLE = "Why Can't I Save TikToks Anymore? (2026 Fix)";
 const DESC = "If you can't save TikTok videos anymore — the Save Video button is missing or greyed out — here's why, and the simple workaround that still works in 2026.";
 
@@ -14,7 +14,7 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/blog/why-cant-save-tiktoks")({
-  head: () => buildContentHead({ url: URL, title: TITLE, description: DESC, articleHeadline: TITLE, faqs: FAQS, breadcrumb: [{ name: "Home", url: "https://snaptok.org/" }, { name: "Blog", url: "https://snaptok.org/blog" }, { name: TITLE, url: URL }] }),
+  head: () => buildContentHead({ url: URL, title: TITLE, description: DESC, articleHeadline: TITLE, faqs: FAQS, breadcrumb: [{ name: "Home", url: "https://www.snaptok.org/" }, { name: "Blog", url: "https://www.snaptok.org/blog" }, { name: TITLE, url: URL }] }),
   component: Page,
 });
 

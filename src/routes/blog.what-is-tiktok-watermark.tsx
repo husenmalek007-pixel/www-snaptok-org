@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/what-is-tiktok-watermark";
+const URL = "https://www.snaptok.org/blog/what-is-tiktok-watermark";
 const TITLE = "What Is the TikTok Watermark? (And Why It's There) — 2026";
 const DESC = "The TikTok watermark explained: what it looks like, why TikTok adds it, where it appears in the video, and how to download videos without it.";
 const FAQS = [
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/blog/what-is-tiktok-watermark")({
     url: URL, title: TITLE, description: DESC, faqs: FAQS,
     articleHeadline: "What is the TikTok watermark",
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "What is the TikTok watermark", url: URL },
     ],
   }),

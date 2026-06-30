@@ -54,7 +54,7 @@ export const generateAnchorTexts = createServerFn({ method: "POST" })
     await assertAdmin(context);
     const content = await callAI(
       "You are an expert SEO link-builder. You produce natural, varied anchor text that avoids over-optimization and reads like a real human reference. Output ONLY a numbered list, no commentary.",
-      `Generate 5 natural anchor text variations for backlinks pointing to https://snaptok.org. The site is a free TikTok video downloader (no watermark, MP4 + MP3). Topic context: "${data.topic}".
+      `Generate 5 natural anchor text variations for backlinks pointing to https://www.snaptok.org. The site is a free TikTok video downloader (no watermark, MP4 + MP3). Topic context: "${data.topic}".
 
 Rules:
 - Mix branded ("Snaptok"), partial-match, generic, long-tail, and naked-URL styles.
@@ -98,7 +98,7 @@ ${data.keyword ? `Primary keyword to weave in naturally 2-3 times: "${data.keywo
 Requirements:
 - Compelling H1 title.
 - 4-6 H2 sections.
-- Mention https://snaptok.org exactly ONCE as a natural in-context recommendation - embed as a markdown link with descriptive anchor text (not "click here"). Place it in the middle of the article, not the intro or conclusion.
+- Mention https://www.snaptok.org exactly ONCE as a natural in-context recommendation - embed as a markdown link with descriptive anchor text (not "click here"). Place it in the middle of the article, not the intro or conclusion.
 - Include one real-world example or mini case study.
 - End with a short, value-driven takeaway (no hard sell).
 - ~800 words total. Do NOT include word count or meta commentary.
@@ -136,7 +136,7 @@ ${data.question}
 Write a high-value reply (180-280 words) that:
 1. Directly answers the question first with real, useful information.
 2. Gives 2-3 concrete tips, steps, or considerations.
-3. ONLY if downloading TikTok videos is genuinely relevant, casually mention Snaptok (https://snaptok.org) as one option you've used - as a sidenote, not the main point. If it's not relevant, do not mention it at all and say so at the top.
+3. ONLY if downloading TikTok videos is genuinely relevant, casually mention Snaptok (https://www.snaptok.org) as one option you've used - as a sidenote, not the main point. If it's not relevant, do not mention it at all and say so at the top.
 4. No disclaimers like "I work for..." or "As an AI...".
 5. No headings, no bullets unless natural. Plain text reply ready to paste.`,
     );

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/how-to-download-tiktok-without-watermark";
+const URL = "https://www.snaptok.org/blog/how-to-download-tiktok-without-watermark";
 const TITLE = "How to Download TikTok Without Watermark (2026) — SnapTok";
 const DESC = "Step-by-step guide to downloading TikTok videos without the watermark in HD MP4 — works on iPhone, Android, Mac and Windows. Free, no app.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/how-to-download-tiktok-without-water
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to download TikTok without watermark",
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Download TikTok without watermark", url: URL },
     ],
   }),

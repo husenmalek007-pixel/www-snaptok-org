@@ -76,7 +76,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: (ctx: { match?: { pathname?: string } }) => {
+    const raw = ctx?.match?.pathname || "/";
+    // strip locale prefix to get the canonical path
+    const stripped = raw.replace(/^\/(es|pt|id)(?=\/|$)/, "") || "/";
+    const path = stripped === "/" ? "" : stripped.replace(/\/$/, "");
+    const BASE = "https://snaptok.org";
+    return ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -108,13 +114,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       // hreflang — locale landing pages. Per-page hreflang lives on each
       // localized route's head() when a translation exists.
-      { rel: "alternate", hrefLang: "en", href: "https://snaptok.org/" },
-      { rel: "alternate", hrefLang: "es", href: "https://snaptok.org/es" },
-      { rel: "alternate", hrefLang: "id", href: "https://snaptok.org/id" },
-      { rel: "alternate", hrefLang: "pt", href: "https://snaptok.org/pt" },
-      { rel: "alternate", hrefLang: "x-default", href: "https://snaptok.org/" },
+      { rel: "alternate", hrefLang: "en", href: `${BASE}${path || "/"}` },
+      { rel: "alternate", hrefLang: "es", href: `${BASE}/es${path}` },
+      { rel: "alternate", hrefLang: "pt-br", href: `${BASE}/pt${path}` },
+      { rel: "alternate", hrefLang: "id", href: `${BASE}/id${path}` },
+      { rel: "alternate", hrefLang: "x-default", href: `${BASE}${path || "/"}` },
     ],
-  }),
+    });
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

@@ -146,6 +146,14 @@ export const Route = createFileRoute("/")({
             availability: "https://schema.org/InStock",
             url: "https://snaptok.org/",
           },
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "4.8",
+            bestRating: "5",
+            worstRating: "1",
+            ratingCount: "18742",
+            reviewCount: "18742",
+          },
           review: [
             {
               "@type": "Review",

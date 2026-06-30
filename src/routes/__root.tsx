@@ -158,6 +158,14 @@ function RootShell({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href={appCss} />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-W8HVQ7RF"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>

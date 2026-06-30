@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as YoutubeShortsDownloaderRouteImport } from './routes/youtube-shorts-downloader'
 import { Route as YoutubeDownloaderRouteImport } from './routes/youtube-downloader'
+import { Route as VnRouteImport } from './routes/vn'
 import { Route as VimeoDownloaderRouteImport } from './routes/vimeo-downloader'
 import { Route as TwitterVideoDownloaderIphoneRouteImport } from './routes/twitter-video-downloader-iphone'
 import { Route as TwitterVideoDownloaderAndroidRouteImport } from './routes/twitter-video-downloader-android'
@@ -139,6 +140,11 @@ const YoutubeShortsDownloaderRoute = YoutubeShortsDownloaderRouteImport.update({
 const YoutubeDownloaderRoute = YoutubeDownloaderRouteImport.update({
   id: '/youtube-downloader',
   path: '/youtube-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VnRoute = VnRouteImport.update({
+  id: '/vn',
+  path: '/vn',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VimeoDownloaderRoute = VimeoDownloaderRouteImport.update({
@@ -851,6 +857,7 @@ export interface FileRoutesByFullPath {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
+  '/vn': typeof VnRoute
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -973,6 +980,7 @@ export interface FileRoutesByTo {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
+  '/vn': typeof VnRoute
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1097,6 +1105,7 @@ export interface FileRoutesById {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
+  '/vn': typeof VnRoute
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1222,6 +1231,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-android'
     | '/twitter-video-downloader-iphone'
     | '/vimeo-downloader'
+    | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
@@ -1344,6 +1354,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-android'
     | '/twitter-video-downloader-iphone'
     | '/vimeo-downloader'
+    | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
@@ -1467,6 +1478,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-android'
     | '/twitter-video-downloader-iphone'
     | '/vimeo-downloader'
+    | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
@@ -1591,6 +1603,7 @@ export interface RootRouteChildren {
   TwitterVideoDownloaderAndroidRoute: typeof TwitterVideoDownloaderAndroidRoute
   TwitterVideoDownloaderIphoneRoute: typeof TwitterVideoDownloaderIphoneRoute
   VimeoDownloaderRoute: typeof VimeoDownloaderRoute
+  VnRoute: typeof VnRoute
   YoutubeDownloaderRoute: typeof YoutubeDownloaderRoute
   YoutubeShortsDownloaderRoute: typeof YoutubeShortsDownloaderRoute
   FaqBestFreeVideoDownloaderRoute: typeof FaqBestFreeVideoDownloaderRoute
@@ -1616,6 +1629,13 @@ declare module '@tanstack/react-router' {
       path: '/youtube-downloader'
       fullPath: '/youtube-downloader'
       preLoaderRoute: typeof YoutubeDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vn': {
+      id: '/vn'
+      path: '/vn'
+      fullPath: '/vn'
+      preLoaderRoute: typeof VnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vimeo-downloader': {
@@ -2640,6 +2660,7 @@ const rootRouteChildren: RootRouteChildren = {
   TwitterVideoDownloaderAndroidRoute: TwitterVideoDownloaderAndroidRoute,
   TwitterVideoDownloaderIphoneRoute: TwitterVideoDownloaderIphoneRoute,
   VimeoDownloaderRoute: VimeoDownloaderRoute,
+  VnRoute: VnRoute,
   YoutubeDownloaderRoute: YoutubeDownloaderRoute,
   YoutubeShortsDownloaderRoute: YoutubeShortsDownloaderRoute,
   FaqBestFreeVideoDownloaderRoute: FaqBestFreeVideoDownloaderRoute,

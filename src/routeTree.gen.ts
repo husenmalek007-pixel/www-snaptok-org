@@ -69,12 +69,21 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as VnToMp3RouteImport } from './routes/vn.to-mp3'
+import { Route as VnTiktokDownloaderRouteImport } from './routes/vn.tiktok-downloader'
+import { Route as VnStoryDownloaderRouteImport } from './routes/vn.story-downloader'
+import { Route as ThToMp3RouteImport } from './routes/th.to-mp3'
+import { Route as ThTiktokDownloaderRouteImport } from './routes/th.tiktok-downloader'
+import { Route as ThStoryDownloaderRouteImport } from './routes/th.story-downloader'
 import { Route as ResearchTiktokDownloaderSpeedTest2026RouteImport } from './routes/research.tiktok-downloader-speed-test-2026'
 import { Route as FaqTiktokDownloaderWithoutWatermarkRouteImport } from './routes/faq.tiktok-downloader-without-watermark'
 import { Route as FaqIsItLegalToDownloadTiktokRouteImport } from './routes/faq.is-it-legal-to-download-tiktok'
 import { Route as FaqHowToSaveTiktokVideoRouteImport } from './routes/faq.how-to-save-tiktok-video'
 import { Route as FaqHowToDownloadInstagramReelsRouteImport } from './routes/faq.how-to-download-instagram-reels'
 import { Route as FaqBestFreeVideoDownloaderRouteImport } from './routes/faq.best-free-video-downloader'
+import { Route as DeZuMp3RouteImport } from './routes/de.zu-mp3'
+import { Route as DeTiktokWasserzeichenEntfernenRouteImport } from './routes/de.tiktok-wasserzeichen-entfernen'
+import { Route as DeStoryDownloaderRouteImport } from './routes/de.story-downloader'
 import { Route as BlogWhyCantSaveTiktoksRouteImport } from './routes/blog.why-cant-save-tiktoks'
 import { Route as BlogWhoViewedInstagramStoryRouteImport } from './routes/blog.who-viewed-instagram-story'
 import { Route as BlogWhatIsTiktokWatermarkRouteImport } from './routes/blog.what-is-tiktok-watermark'
@@ -446,6 +455,36 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/',
   getParentRoute: () => BlogRoute,
 } as any)
+const VnToMp3Route = VnToMp3RouteImport.update({
+  id: '/to-mp3',
+  path: '/to-mp3',
+  getParentRoute: () => VnRoute,
+} as any)
+const VnTiktokDownloaderRoute = VnTiktokDownloaderRouteImport.update({
+  id: '/tiktok-downloader',
+  path: '/tiktok-downloader',
+  getParentRoute: () => VnRoute,
+} as any)
+const VnStoryDownloaderRoute = VnStoryDownloaderRouteImport.update({
+  id: '/story-downloader',
+  path: '/story-downloader',
+  getParentRoute: () => VnRoute,
+} as any)
+const ThToMp3Route = ThToMp3RouteImport.update({
+  id: '/to-mp3',
+  path: '/to-mp3',
+  getParentRoute: () => ThRoute,
+} as any)
+const ThTiktokDownloaderRoute = ThTiktokDownloaderRouteImport.update({
+  id: '/tiktok-downloader',
+  path: '/tiktok-downloader',
+  getParentRoute: () => ThRoute,
+} as any)
+const ThStoryDownloaderRoute = ThStoryDownloaderRouteImport.update({
+  id: '/story-downloader',
+  path: '/story-downloader',
+  getParentRoute: () => ThRoute,
+} as any)
 const ResearchTiktokDownloaderSpeedTest2026Route =
   ResearchTiktokDownloaderSpeedTest2026RouteImport.update({
     id: '/research/tiktok-downloader-speed-test-2026',
@@ -481,6 +520,22 @@ const FaqBestFreeVideoDownloaderRoute =
     path: '/faq/best-free-video-downloader',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DeZuMp3Route = DeZuMp3RouteImport.update({
+  id: '/zu-mp3',
+  path: '/zu-mp3',
+  getParentRoute: () => DeRoute,
+} as any)
+const DeTiktokWasserzeichenEntfernenRoute =
+  DeTiktokWasserzeichenEntfernenRouteImport.update({
+    id: '/tiktok-wasserzeichen-entfernen',
+    path: '/tiktok-wasserzeichen-entfernen',
+    getParentRoute: () => DeRoute,
+  } as any)
+const DeStoryDownloaderRoute = DeStoryDownloaderRouteImport.update({
+  id: '/story-downloader',
+  path: '/story-downloader',
+  getParentRoute: () => DeRoute,
+} as any)
 const BlogWhyCantSaveTiktoksRoute = BlogWhyCantSaveTiktoksRouteImport.update({
   id: '/why-cant-save-tiktoks',
   path: '/why-cant-save-tiktoks',
@@ -821,7 +876,7 @@ export interface FileRoutesByFullPath {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
-  '/de': typeof DeRoute
+  '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -850,7 +905,7 @@ export interface FileRoutesByFullPath {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
-  '/th': typeof ThRoute
+  '/th': typeof ThRouteWithChildren
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -871,7 +926,7 @@ export interface FileRoutesByFullPath {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
-  '/vn': typeof VnRoute
+  '/vn': typeof VnRouteWithChildren
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -926,12 +981,21 @@ export interface FileRoutesByFullPath {
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
   '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
   '/blog/why-cant-save-tiktoks': typeof BlogWhyCantSaveTiktoksRoute
+  '/de/story-downloader': typeof DeStoryDownloaderRoute
+  '/de/tiktok-wasserzeichen-entfernen': typeof DeTiktokWasserzeichenEntfernenRoute
+  '/de/zu-mp3': typeof DeZuMp3Route
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
+  '/th/story-downloader': typeof ThStoryDownloaderRoute
+  '/th/tiktok-downloader': typeof ThTiktokDownloaderRoute
+  '/th/to-mp3': typeof ThToMp3Route
+  '/vn/story-downloader': typeof VnStoryDownloaderRoute
+  '/vn/tiktok-downloader': typeof VnTiktokDownloaderRoute
+  '/vn/to-mp3': typeof VnToMp3Route
   '/blog/': typeof BlogIndexRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -946,7 +1010,7 @@ export interface FileRoutesByTo {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
-  '/de': typeof DeRoute
+  '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -975,7 +1039,7 @@ export interface FileRoutesByTo {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
-  '/th': typeof ThRoute
+  '/th': typeof ThRouteWithChildren
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -996,7 +1060,7 @@ export interface FileRoutesByTo {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
-  '/vn': typeof VnRoute
+  '/vn': typeof VnRouteWithChildren
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1051,12 +1115,21 @@ export interface FileRoutesByTo {
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
   '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
   '/blog/why-cant-save-tiktoks': typeof BlogWhyCantSaveTiktoksRoute
+  '/de/story-downloader': typeof DeStoryDownloaderRoute
+  '/de/tiktok-wasserzeichen-entfernen': typeof DeTiktokWasserzeichenEntfernenRoute
+  '/de/zu-mp3': typeof DeZuMp3Route
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
+  '/th/story-downloader': typeof ThStoryDownloaderRoute
+  '/th/tiktok-downloader': typeof ThTiktokDownloaderRoute
+  '/th/to-mp3': typeof ThToMp3Route
+  '/vn/story-downloader': typeof VnStoryDownloaderRoute
+  '/vn/tiktok-downloader': typeof VnTiktokDownloaderRoute
+  '/vn/to-mp3': typeof VnToMp3Route
   '/blog': typeof BlogIndexRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -1073,7 +1146,7 @@ export interface FileRoutesById {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
-  '/de': typeof DeRoute
+  '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -1102,7 +1175,7 @@ export interface FileRoutesById {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
-  '/th': typeof ThRoute
+  '/th': typeof ThRouteWithChildren
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -1123,7 +1196,7 @@ export interface FileRoutesById {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
-  '/vn': typeof VnRoute
+  '/vn': typeof VnRouteWithChildren
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1178,12 +1251,21 @@ export interface FileRoutesById {
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
   '/blog/who-viewed-instagram-story': typeof BlogWhoViewedInstagramStoryRoute
   '/blog/why-cant-save-tiktoks': typeof BlogWhyCantSaveTiktoksRoute
+  '/de/story-downloader': typeof DeStoryDownloaderRoute
+  '/de/tiktok-wasserzeichen-entfernen': typeof DeTiktokWasserzeichenEntfernenRoute
+  '/de/zu-mp3': typeof DeZuMp3Route
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
   '/research/tiktok-downloader-speed-test-2026': typeof ResearchTiktokDownloaderSpeedTest2026Route
+  '/th/story-downloader': typeof ThStoryDownloaderRoute
+  '/th/tiktok-downloader': typeof ThTiktokDownloaderRoute
+  '/th/to-mp3': typeof ThToMp3Route
+  '/vn/story-downloader': typeof VnStoryDownloaderRoute
+  '/vn/tiktok-downloader': typeof VnTiktokDownloaderRoute
+  '/vn/to-mp3': typeof VnToMp3Route
   '/blog/': typeof BlogIndexRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -1306,12 +1388,21 @@ export interface FileRouteTypes {
     | '/blog/what-is-tiktok-watermark'
     | '/blog/who-viewed-instagram-story'
     | '/blog/why-cant-save-tiktoks'
+    | '/de/story-downloader'
+    | '/de/tiktok-wasserzeichen-entfernen'
+    | '/de/zu-mp3'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
     | '/research/tiktok-downloader-speed-test-2026'
+    | '/th/story-downloader'
+    | '/th/tiktok-downloader'
+    | '/th/to-mp3'
+    | '/vn/story-downloader'
+    | '/vn/tiktok-downloader'
+    | '/vn/to-mp3'
     | '/blog/'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
@@ -1431,12 +1522,21 @@ export interface FileRouteTypes {
     | '/blog/what-is-tiktok-watermark'
     | '/blog/who-viewed-instagram-story'
     | '/blog/why-cant-save-tiktoks'
+    | '/de/story-downloader'
+    | '/de/tiktok-wasserzeichen-entfernen'
+    | '/de/zu-mp3'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
     | '/research/tiktok-downloader-speed-test-2026'
+    | '/th/story-downloader'
+    | '/th/tiktok-downloader'
+    | '/th/to-mp3'
+    | '/vn/story-downloader'
+    | '/vn/tiktok-downloader'
+    | '/vn/to-mp3'
     | '/blog'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
@@ -1557,12 +1657,21 @@ export interface FileRouteTypes {
     | '/blog/what-is-tiktok-watermark'
     | '/blog/who-viewed-instagram-story'
     | '/blog/why-cant-save-tiktoks'
+    | '/de/story-downloader'
+    | '/de/tiktok-wasserzeichen-entfernen'
+    | '/de/zu-mp3'
     | '/faq/best-free-video-downloader'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
     | '/research/tiktok-downloader-speed-test-2026'
+    | '/th/story-downloader'
+    | '/th/tiktok-downloader'
+    | '/th/to-mp3'
+    | '/vn/story-downloader'
+    | '/vn/tiktok-downloader'
+    | '/vn/to-mp3'
     | '/blog/'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
@@ -1579,7 +1688,7 @@ export interface RootRouteChildren {
   BulkVideoDownloaderRoute: typeof BulkVideoDownloaderRoute
   ContactRoute: typeof ContactRoute
   DailymotionDownloaderRoute: typeof DailymotionDownloaderRoute
-  DeRoute: typeof DeRoute
+  DeRoute: typeof DeRouteWithChildren
   DmcaRoute: typeof DmcaRoute
   EsRoute: typeof EsRoute
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
@@ -1608,7 +1717,7 @@ export interface RootRouteChildren {
   SpotifyDownloaderRoute: typeof SpotifyDownloaderRoute
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TermsRoute: typeof TermsRoute
-  ThRoute: typeof ThRoute
+  ThRoute: typeof ThRouteWithChildren
   ThreadsDownloaderRoute: typeof ThreadsDownloaderRoute
   TiktokCaptionDownloaderRoute: typeof TiktokCaptionDownloaderRoute
   TiktokDownloaderRoute: typeof TiktokDownloaderRoute
@@ -1629,7 +1738,7 @@ export interface RootRouteChildren {
   TwitterVideoDownloaderAndroidRoute: typeof TwitterVideoDownloaderAndroidRoute
   TwitterVideoDownloaderIphoneRoute: typeof TwitterVideoDownloaderIphoneRoute
   VimeoDownloaderRoute: typeof VimeoDownloaderRoute
-  VnRoute: typeof VnRoute
+  VnRoute: typeof VnRouteWithChildren
   YoutubeDownloaderRoute: typeof YoutubeDownloaderRoute
   YoutubeShortsDownloaderRoute: typeof YoutubeShortsDownloaderRoute
   FaqBestFreeVideoDownloaderRoute: typeof FaqBestFreeVideoDownloaderRoute
@@ -2063,6 +2172,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/vn/to-mp3': {
+      id: '/vn/to-mp3'
+      path: '/to-mp3'
+      fullPath: '/vn/to-mp3'
+      preLoaderRoute: typeof VnToMp3RouteImport
+      parentRoute: typeof VnRoute
+    }
+    '/vn/tiktok-downloader': {
+      id: '/vn/tiktok-downloader'
+      path: '/tiktok-downloader'
+      fullPath: '/vn/tiktok-downloader'
+      preLoaderRoute: typeof VnTiktokDownloaderRouteImport
+      parentRoute: typeof VnRoute
+    }
+    '/vn/story-downloader': {
+      id: '/vn/story-downloader'
+      path: '/story-downloader'
+      fullPath: '/vn/story-downloader'
+      preLoaderRoute: typeof VnStoryDownloaderRouteImport
+      parentRoute: typeof VnRoute
+    }
+    '/th/to-mp3': {
+      id: '/th/to-mp3'
+      path: '/to-mp3'
+      fullPath: '/th/to-mp3'
+      preLoaderRoute: typeof ThToMp3RouteImport
+      parentRoute: typeof ThRoute
+    }
+    '/th/tiktok-downloader': {
+      id: '/th/tiktok-downloader'
+      path: '/tiktok-downloader'
+      fullPath: '/th/tiktok-downloader'
+      preLoaderRoute: typeof ThTiktokDownloaderRouteImport
+      parentRoute: typeof ThRoute
+    }
+    '/th/story-downloader': {
+      id: '/th/story-downloader'
+      path: '/story-downloader'
+      fullPath: '/th/story-downloader'
+      preLoaderRoute: typeof ThStoryDownloaderRouteImport
+      parentRoute: typeof ThRoute
+    }
     '/research/tiktok-downloader-speed-test-2026': {
       id: '/research/tiktok-downloader-speed-test-2026'
       path: '/research/tiktok-downloader-speed-test-2026'
@@ -2104,6 +2255,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/faq/best-free-video-downloader'
       preLoaderRoute: typeof FaqBestFreeVideoDownloaderRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/de/zu-mp3': {
+      id: '/de/zu-mp3'
+      path: '/zu-mp3'
+      fullPath: '/de/zu-mp3'
+      preLoaderRoute: typeof DeZuMp3RouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/tiktok-wasserzeichen-entfernen': {
+      id: '/de/tiktok-wasserzeichen-entfernen'
+      path: '/tiktok-wasserzeichen-entfernen'
+      fullPath: '/de/tiktok-wasserzeichen-entfernen'
+      preLoaderRoute: typeof DeTiktokWasserzeichenEntfernenRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/story-downloader': {
+      id: '/de/story-downloader'
+      path: '/story-downloader'
+      fullPath: '/de/story-downloader'
+      preLoaderRoute: typeof DeStoryDownloaderRouteImport
+      parentRoute: typeof DeRoute
     }
     '/blog/why-cant-save-tiktoks': {
       id: '/blog/why-cant-save-tiktoks'
@@ -2645,6 +2817,48 @@ const BlogRouteChildren: BlogRouteChildren = {
 
 const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 
+interface DeRouteChildren {
+  DeStoryDownloaderRoute: typeof DeStoryDownloaderRoute
+  DeTiktokWasserzeichenEntfernenRoute: typeof DeTiktokWasserzeichenEntfernenRoute
+  DeZuMp3Route: typeof DeZuMp3Route
+}
+
+const DeRouteChildren: DeRouteChildren = {
+  DeStoryDownloaderRoute: DeStoryDownloaderRoute,
+  DeTiktokWasserzeichenEntfernenRoute: DeTiktokWasserzeichenEntfernenRoute,
+  DeZuMp3Route: DeZuMp3Route,
+}
+
+const DeRouteWithChildren = DeRoute._addFileChildren(DeRouteChildren)
+
+interface ThRouteChildren {
+  ThStoryDownloaderRoute: typeof ThStoryDownloaderRoute
+  ThTiktokDownloaderRoute: typeof ThTiktokDownloaderRoute
+  ThToMp3Route: typeof ThToMp3Route
+}
+
+const ThRouteChildren: ThRouteChildren = {
+  ThStoryDownloaderRoute: ThStoryDownloaderRoute,
+  ThTiktokDownloaderRoute: ThTiktokDownloaderRoute,
+  ThToMp3Route: ThToMp3Route,
+}
+
+const ThRouteWithChildren = ThRoute._addFileChildren(ThRouteChildren)
+
+interface VnRouteChildren {
+  VnStoryDownloaderRoute: typeof VnStoryDownloaderRoute
+  VnTiktokDownloaderRoute: typeof VnTiktokDownloaderRoute
+  VnToMp3Route: typeof VnToMp3Route
+}
+
+const VnRouteChildren: VnRouteChildren = {
+  VnStoryDownloaderRoute: VnStoryDownloaderRoute,
+  VnTiktokDownloaderRoute: VnTiktokDownloaderRoute,
+  VnToMp3Route: VnToMp3Route,
+}
+
+const VnRouteWithChildren = VnRoute._addFileChildren(VnRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -2652,7 +2866,7 @@ const rootRouteChildren: RootRouteChildren = {
   BulkVideoDownloaderRoute: BulkVideoDownloaderRoute,
   ContactRoute: ContactRoute,
   DailymotionDownloaderRoute: DailymotionDownloaderRoute,
-  DeRoute: DeRoute,
+  DeRoute: DeRouteWithChildren,
   DmcaRoute: DmcaRoute,
   EsRoute: EsRoute,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
@@ -2681,7 +2895,7 @@ const rootRouteChildren: RootRouteChildren = {
   SpotifyDownloaderRoute: SpotifyDownloaderRoute,
   StoryDownloaderRoute: StoryDownloaderRoute,
   TermsRoute: TermsRoute,
-  ThRoute: ThRoute,
+  ThRoute: ThRouteWithChildren,
   ThreadsDownloaderRoute: ThreadsDownloaderRoute,
   TiktokCaptionDownloaderRoute: TiktokCaptionDownloaderRoute,
   TiktokDownloaderRoute: TiktokDownloaderRoute,
@@ -2702,7 +2916,7 @@ const rootRouteChildren: RootRouteChildren = {
   TwitterVideoDownloaderAndroidRoute: TwitterVideoDownloaderAndroidRoute,
   TwitterVideoDownloaderIphoneRoute: TwitterVideoDownloaderIphoneRoute,
   VimeoDownloaderRoute: VimeoDownloaderRoute,
-  VnRoute: VnRoute,
+  VnRoute: VnRouteWithChildren,
   YoutubeDownloaderRoute: YoutubeDownloaderRoute,
   YoutubeShortsDownloaderRoute: YoutubeShortsDownloaderRoute,
   FaqBestFreeVideoDownloaderRoute: FaqBestFreeVideoDownloaderRoute,

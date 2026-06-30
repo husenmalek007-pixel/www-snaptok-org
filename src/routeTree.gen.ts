@@ -32,6 +32,7 @@ import { Route as TiktokDownloaderAndroidRouteImport } from './routes/tiktok-dow
 import { Route as TiktokDownloaderRouteImport } from './routes/tiktok-downloader'
 import { Route as TiktokCaptionDownloaderRouteImport } from './routes/tiktok-caption-downloader'
 import { Route as ThreadsDownloaderRouteImport } from './routes/threads-downloader'
+import { Route as ThRouteImport } from './routes/th'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
 import { Route as SpotifyDownloaderRouteImport } from './routes/spotify-downloader'
@@ -251,6 +252,11 @@ const TiktokCaptionDownloaderRoute = TiktokCaptionDownloaderRouteImport.update({
 const ThreadsDownloaderRoute = ThreadsDownloaderRouteImport.update({
   id: '/threads-downloader',
   path: '/threads-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThRoute = ThRouteImport.update({
+  id: '/th',
+  path: '/th',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -837,6 +843,7 @@ export interface FileRoutesByFullPath {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
+  '/th': typeof ThRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -960,6 +967,7 @@ export interface FileRoutesByTo {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
+  '/th': typeof ThRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -1085,6 +1093,7 @@ export interface FileRoutesById {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
+  '/th': typeof ThRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -1211,6 +1220,7 @@ export interface FileRouteTypes {
     | '/spotify-downloader'
     | '/story-downloader'
     | '/terms'
+    | '/th'
     | '/threads-downloader'
     | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
@@ -1334,6 +1344,7 @@ export interface FileRouteTypes {
     | '/spotify-downloader'
     | '/story-downloader'
     | '/terms'
+    | '/th'
     | '/threads-downloader'
     | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
@@ -1458,6 +1469,7 @@ export interface FileRouteTypes {
     | '/spotify-downloader'
     | '/story-downloader'
     | '/terms'
+    | '/th'
     | '/threads-downloader'
     | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
@@ -1583,6 +1595,7 @@ export interface RootRouteChildren {
   SpotifyDownloaderRoute: typeof SpotifyDownloaderRoute
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TermsRoute: typeof TermsRoute
+  ThRoute: typeof ThRoute
   ThreadsDownloaderRoute: typeof ThreadsDownloaderRoute
   TiktokCaptionDownloaderRoute: typeof TiktokCaptionDownloaderRoute
   TiktokDownloaderRoute: typeof TiktokDownloaderRoute
@@ -1776,6 +1789,13 @@ declare module '@tanstack/react-router' {
       path: '/threads-downloader'
       fullPath: '/threads-downloader'
       preLoaderRoute: typeof ThreadsDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/th': {
+      id: '/th'
+      path: '/th'
+      fullPath: '/th'
+      preLoaderRoute: typeof ThRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -2640,6 +2660,7 @@ const rootRouteChildren: RootRouteChildren = {
   SpotifyDownloaderRoute: SpotifyDownloaderRoute,
   StoryDownloaderRoute: StoryDownloaderRoute,
   TermsRoute: TermsRoute,
+  ThRoute: ThRoute,
   ThreadsDownloaderRoute: ThreadsDownloaderRoute,
   TiktokCaptionDownloaderRoute: TiktokCaptionDownloaderRoute,
   TiktokDownloaderRoute: TiktokDownloaderRoute,

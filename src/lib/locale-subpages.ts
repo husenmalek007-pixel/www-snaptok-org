@@ -1,0 +1,340 @@
+import type { LocaleContent } from "./locales";
+
+export interface LocaleSubPageContent {
+  locale: LocaleContent["code"];
+  htmlLang: string;
+  path: string; // e.g. "/vn/tiktok-downloader"
+  title: string;
+  description: string;
+  h1: string;
+  subtitle: string;
+  placeholder: string;
+  ctaLabel: string;
+  intro: string;
+  features: { title: string; body: string }[];
+  steps: { title: string; body: string }[];
+  faqs: { q: string; a: string }[];
+  backLabel: string;
+  backTo: string;
+}
+
+const VN_TIKTOK: LocaleSubPageContent = {
+  locale: "vn",
+  htmlLang: "vi",
+  path: "/vn/tiktok-downloader",
+  title: "Tải video TikTok không logo — MP4 HD miễn phí | SnapTok",
+  description:
+    "Tải video TikTok không có logo, MP4 HD, miễn phí và không cần cài app. Hoạt động trên iPhone, Android và PC. Dán liên kết TikTok và tải về sau 2 giây.",
+  h1: "Tải video TikTok không logo — MP4 HD",
+  subtitle:
+    "Dán liên kết TikTok bất kỳ và tải video MP4 chất lượng cao mà không có hình mờ. Không cần đăng nhập, không cần ứng dụng.",
+  placeholder: "Dán liên kết TikTok tại đây",
+  ctaLabel: "Tải về",
+  intro:
+    "SnapTok là công cụ tải video TikTok nhanh, miễn phí và an toàn nhất năm 2026. Chúng tôi loại bỏ logo TikTok và lưu video gốc MP4 HD trực tiếp về điện thoại hoặc máy tính của bạn.",
+  features: [
+    { title: "Không có logo TikTok", body: "Video được lưu sạch, không có hình mờ ở góc." },
+    { title: "Chất lượng HD", body: "Hỗ trợ độ phân giải gốc lên đến 1080p và 4K khi có." },
+    { title: "Miễn phí mãi mãi", body: "Không giới hạn lượt tải, không cần đăng ký tài khoản." },
+    { title: "Tương thích mọi thiết bị", body: "Hoạt động trên iPhone, Android, Windows và macOS." },
+  ],
+  steps: [
+    { title: "Sao chép liên kết", body: "Mở TikTok, nhấn Chia sẻ và chọn Sao chép liên kết." },
+    { title: "Dán liên kết", body: "Quay lại SnapTok và dán URL vào ô bên trên." },
+    { title: "Tải MP4", body: "Nhấn nút Tải về và lưu file MP4 chất lượng cao." },
+  ],
+  faqs: [
+    { q: "Tải video TikTok không logo có miễn phí không?", a: "Có, SnapTok hoàn toàn miễn phí và không giới hạn." },
+    { q: "Tôi có cần cài ứng dụng không?", a: "Không, SnapTok hoạt động trực tiếp trên trình duyệt." },
+    { q: "Chất lượng video có giảm không?", a: "Không, chúng tôi giữ nguyên độ phân giải gốc của TikTok." },
+    { q: "TikTok có thông báo cho người đăng không?", a: "Không, người đăng không nhận được thông báo khi bạn tải." },
+  ],
+  backLabel: "← Trang chủ tiếng Việt",
+  backTo: "/vn",
+};
+
+const VN_MP3: LocaleSubPageContent = {
+  locale: "vn",
+  htmlLang: "vi",
+  path: "/vn/to-mp3",
+  title: "Chuyển TikTok sang MP3 — Tải nhạc TikTok miễn phí | SnapTok",
+  description:
+    "Chuyển video TikTok sang MP3 miễn phí. Tải nhạc nền, âm thanh TikTok chất lượng cao 320 kbps về điện thoại hoặc PC.",
+  h1: "TikTok sang MP3 — Tải nhạc nền miễn phí",
+  subtitle: "Trích xuất âm thanh từ bất kỳ video TikTok nào và lưu thành file MP3 320 kbps.",
+  placeholder: "Dán liên kết TikTok để chuyển sang MP3",
+  ctaLabel: "Chuyển MP3",
+  intro:
+    "Công cụ TikTok sang MP3 của SnapTok cho phép bạn lưu nhạc nền yêu thích từ TikTok thành file MP3 chất lượng cao, miễn phí và không cần đăng ký.",
+  features: [
+    { title: "Âm thanh 320 kbps", body: "Chất lượng MP3 tối đa, không bị nén." },
+    { title: "Trích xuất tức thì", body: "Chuyển đổi chỉ trong vài giây." },
+    { title: "Miễn phí", body: "Không giới hạn số lượt chuyển." },
+    { title: "Bảo mật", body: "Liên kết không được lưu trên máy chủ." },
+  ],
+  steps: [
+    { title: "Sao chép liên kết TikTok", body: "Nhấn Chia sẻ > Sao chép liên kết trên video." },
+    { title: "Dán URL", body: "Dán vào ô trên trang này." },
+    { title: "Tải MP3", body: "Nhấn nút và lưu file MP3 về thiết bị." },
+  ],
+  faqs: [
+    { q: "Chất lượng MP3 là bao nhiêu?", a: "Lên đến 320 kbps tùy nguồn TikTok." },
+    { q: "Có giới hạn không?", a: "Không có giới hạn lượt chuyển đổi." },
+    { q: "Có hợp pháp không?", a: "Chỉ sử dụng cho mục đích cá nhân, tôn trọng bản quyền." },
+    { q: "Hoạt động trên iPhone?", a: "Có, hoạt động trên Safari iOS và mọi trình duyệt." },
+  ],
+  backLabel: "← Trang chủ tiếng Việt",
+  backTo: "/vn",
+};
+
+const VN_STORY: LocaleSubPageContent = {
+  locale: "vn",
+  htmlLang: "vi",
+  path: "/vn/story-downloader",
+  title: "Tải Story Instagram ẩn danh — Không cần đăng nhập | SnapTok",
+  description:
+    "Xem và tải Story Instagram ẩn danh, không cần đăng nhập, không cần app. Người đăng sẽ không biết bạn đã xem.",
+  h1: "Tải Story Instagram ẩn danh",
+  subtitle:
+    "Xem và lưu Story Instagram của bất kỳ tài khoản công khai nào mà không cần đăng nhập. Hoàn toàn ẩn danh.",
+  placeholder: "Nhập tên người dùng hoặc liên kết Instagram",
+  ctaLabel: "Xem Story",
+  intro:
+    "Công cụ tải Story Instagram ẩn danh của SnapTok giúp bạn xem và lưu story của tài khoản công khai mà chủ tài khoản không biết.",
+  features: [
+    { title: "Hoàn toàn ẩn danh", body: "Người đăng không thấy bạn trong danh sách xem." },
+    { title: "Không cần đăng nhập", body: "Không cần tài khoản Instagram." },
+    { title: "Tải HD", body: "Lưu story ở chất lượng gốc." },
+    { title: "Tài khoản công khai", body: "Chỉ hoạt động với tài khoản không khóa." },
+  ],
+  steps: [
+    { title: "Nhập tên người dùng", body: "Gõ @username Instagram vào ô." },
+    { title: "Xem story", body: "Tất cả story 24 giờ sẽ hiển thị." },
+    { title: "Tải về", body: "Nhấn vào story để lưu MP4 hoặc JPG." },
+  ],
+  faqs: [
+    { q: "Người đăng có biết tôi xem không?", a: "Không, hoàn toàn ẩn danh." },
+    { q: "Có thể xem tài khoản riêng tư?", a: "Không, chỉ hoạt động với tài khoản công khai." },
+    { q: "Có miễn phí không?", a: "Có, hoàn toàn miễn phí và không giới hạn." },
+    { q: "Có cần cài app không?", a: "Không, chỉ cần trình duyệt." },
+  ],
+  backLabel: "← Trang chủ tiếng Việt",
+  backTo: "/vn",
+};
+
+const TH_TIKTOK: LocaleSubPageContent = {
+  locale: "th",
+  htmlLang: "th",
+  path: "/th/tiktok-downloader",
+  title: "ดาวน์โหลดวิดีโอ TikTok ไม่มีลายน้ำ — MP4 HD ฟรี | SnapTok",
+  description:
+    "ดาวน์โหลดวิดีโอ TikTok ไม่มีลายน้ำ ฟรี MP4 HD ไม่ต้องติดตั้งแอป ใช้ได้บน iPhone, Android และ PC วางลิงก์แล้วโหลดได้ใน 2 วินาที",
+  h1: "ดาวน์โหลด TikTok ไม่มีลายน้ำ — MP4 HD",
+  subtitle: "วางลิงก์ TikTok แล้วบันทึกวิดีโอ MP4 คุณภาพสูงโดยไม่มีลายน้ำ ไม่ต้องล็อกอิน ไม่ต้องใช้แอป",
+  placeholder: "วางลิงก์ TikTok ที่นี่",
+  ctaLabel: "ดาวน์โหลด",
+  intro:
+    "SnapTok เป็นเครื่องมือดาวน์โหลดวิดีโอ TikTok ที่เร็วและฟรีที่สุดในปี 2026 เราลบลายน้ำ TikTok และบันทึกไฟล์ MP4 HD ต้นฉบับลงในอุปกรณ์ของคุณโดยตรง",
+  features: [
+    { title: "ไม่มีลายน้ำ TikTok", body: "วิดีโอที่บันทึกไม่มีโลโก้หรือลายน้ำใดๆ" },
+    { title: "คุณภาพ HD", body: "รองรับความละเอียดต้นฉบับสูงสุดถึง 1080p และ 4K" },
+    { title: "ฟรีตลอดไป", body: "ไม่จำกัดจำนวนครั้ง ไม่ต้องสมัครสมาชิก" },
+    { title: "ใช้ได้ทุกอุปกรณ์", body: "iPhone, Android, Windows และ macOS" },
+  ],
+  steps: [
+    { title: "คัดลอกลิงก์", body: "กดแชร์บนแอป TikTok แล้วเลือกคัดลอกลิงก์" },
+    { title: "วางลิงก์", body: "กลับมาที่ SnapTok แล้ววาง URL ในช่องด้านบน" },
+    { title: "ดาวน์โหลด MP4", body: "กดปุ่มดาวน์โหลดและบันทึกไฟล์ MP4" },
+  ],
+  faqs: [
+    { q: "ดาวน์โหลดฟรีไหม?", a: "ฟรี 100% และไม่จำกัดจำนวนครั้ง" },
+    { q: "ต้องติดตั้งแอปไหม?", a: "ไม่ต้อง SnapTok ทำงานบนเบราว์เซอร์" },
+    { q: "คุณภาพลดลงไหม?", a: "ไม่ เราเก็บความละเอียดต้นฉบับไว้" },
+    { q: "เจ้าของวิดีโอรู้ไหม?", a: "ไม่ ไม่มีการแจ้งเตือนถึงเจ้าของวิดีโอ" },
+  ],
+  backLabel: "← หน้าแรกภาษาไทย",
+  backTo: "/th",
+};
+
+const TH_MP3: LocaleSubPageContent = {
+  locale: "th",
+  htmlLang: "th",
+  path: "/th/to-mp3",
+  title: "แปลง TikTok เป็น MP3 — โหลดเพลง TikTok ฟรี | SnapTok",
+  description:
+    "แปลงวิดีโอ TikTok เป็น MP3 ฟรี ดาวน์โหลดเสียงและเพลงประกอบจาก TikTok คุณภาพ 320 kbps ลงในอุปกรณ์ของคุณ",
+  h1: "TikTok เป็น MP3 — โหลดเพลงฟรี",
+  subtitle: "ดึงเสียงจากวิดีโอ TikTok ใดๆ และบันทึกเป็น MP3 คุณภาพ 320 kbps",
+  placeholder: "วางลิงก์ TikTok เพื่อแปลงเป็น MP3",
+  ctaLabel: "แปลงเป็น MP3",
+  intro:
+    "เครื่องมือ TikTok เป็น MP3 ของ SnapTok ช่วยให้คุณบันทึกเพลงโปรดจาก TikTok เป็นไฟล์ MP3 คุณภาพสูงได้ฟรี ไม่ต้องสมัครสมาชิก",
+  features: [
+    { title: "เสียง 320 kbps", body: "คุณภาพ MP3 สูงสุด ไม่บีบอัด" },
+    { title: "แปลงทันที", body: "ใช้เวลาไม่กี่วินาที" },
+    { title: "ฟรี", body: "ไม่จำกัดจำนวนการแปลง" },
+    { title: "ปลอดภัย", body: "ลิงก์ไม่ถูกเก็บไว้บนเซิร์ฟเวอร์" },
+  ],
+  steps: [
+    { title: "คัดลอกลิงก์ TikTok", body: "กดแชร์ > คัดลอกลิงก์บนวิดีโอ" },
+    { title: "วาง URL", body: "วางในช่องด้านบน" },
+    { title: "โหลด MP3", body: "กดปุ่มและบันทึก MP3 ลงอุปกรณ์" },
+  ],
+  faqs: [
+    { q: "คุณภาพ MP3 เท่าไหร่?", a: "สูงสุด 320 kbps ตามต้นฉบับ TikTok" },
+    { q: "มีข้อจำกัดไหม?", a: "ไม่ ใช้ได้ไม่จำกัด" },
+    { q: "ถูกกฎหมายไหม?", a: "ใช้เพื่อส่วนตัวเท่านั้น เคารพลิขสิทธิ์" },
+    { q: "ใช้บน iPhone ได้ไหม?", a: "ได้ ใช้ได้บน Safari iOS และเบราว์เซอร์ทุกตัว" },
+  ],
+  backLabel: "← หน้าแรกภาษาไทย",
+  backTo: "/th",
+};
+
+const TH_STORY: LocaleSubPageContent = {
+  locale: "th",
+  htmlLang: "th",
+  path: "/th/story-downloader",
+  title: "ดาวน์โหลด Story Instagram แบบไม่เปิดเผยตัว | SnapTok",
+  description:
+    "ดูและดาวน์โหลด Story Instagram แบบไม่เปิดเผยตัว ไม่ต้องล็อกอิน ไม่ต้องใช้แอป เจ้าของบัญชีจะไม่รู้ว่าคุณดู",
+  h1: "ดาวน์โหลด Story Instagram แบบนิรนาม",
+  subtitle: "ดูและบันทึก Story Instagram ของบัญชีสาธารณะใดๆ โดยไม่ต้องล็อกอิน",
+  placeholder: "ใส่ username หรือลิงก์ Instagram",
+  ctaLabel: "ดู Story",
+  intro:
+    "เครื่องมือดาวน์โหลด Story Instagram แบบนิรนามของ SnapTok ช่วยให้คุณดูและบันทึก story ของบัญชีสาธารณะโดยที่เจ้าของบัญชีไม่ทราบ",
+  features: [
+    { title: "นิรนามเต็มรูปแบบ", body: "เจ้าของบัญชีจะไม่เห็นคุณในรายการผู้ดู" },
+    { title: "ไม่ต้องล็อกอิน", body: "ไม่จำเป็นต้องมีบัญชี Instagram" },
+    { title: "โหลด HD", body: "บันทึก story ในคุณภาพต้นฉบับ" },
+    { title: "บัญชีสาธารณะ", body: "ใช้ได้กับบัญชีที่ไม่ตั้งค่าเป็นส่วนตัว" },
+  ],
+  steps: [
+    { title: "ใส่ username", body: "พิมพ์ @username Instagram ในช่อง" },
+    { title: "ดู story", body: "story 24 ชั่วโมงทั้งหมดจะแสดง" },
+    { title: "ดาวน์โหลด", body: "แตะ story เพื่อบันทึกเป็น MP4 หรือ JPG" },
+  ],
+  faqs: [
+    { q: "เจ้าของรู้ไหมว่าฉันดู?", a: "ไม่ นิรนามเต็มรูปแบบ" },
+    { q: "ดูบัญชีส่วนตัวได้ไหม?", a: "ไม่ ใช้ได้กับบัญชีสาธารณะเท่านั้น" },
+    { q: "ฟรีไหม?", a: "ฟรี 100% และไม่จำกัด" },
+    { q: "ต้องติดตั้งแอปไหม?", a: "ไม่ ใช้แค่เบราว์เซอร์" },
+  ],
+  backLabel: "← หน้าแรกภาษาไทย",
+  backTo: "/th",
+};
+
+const DE_TIKTOK: LocaleSubPageContent = {
+  locale: "de",
+  htmlLang: "de",
+  path: "/de/tiktok-wasserzeichen-entfernen",
+  title: "TikTok Wasserzeichen entfernen — HD MP4 kostenlos | SnapTok",
+  description:
+    "TikTok-Videos ohne Wasserzeichen herunterladen. Kostenlos, HD MP4, ohne App. Funktioniert auf iPhone, Android und PC. Link einfügen und in 2 Sekunden speichern.",
+  h1: "TikTok Wasserzeichen entfernen — HD MP4",
+  subtitle:
+    "Füge einen beliebigen TikTok-Link ein und speichere das Video als MP4 in HD ohne Wasserzeichen. Keine Anmeldung, keine App nötig.",
+  placeholder: "TikTok-Link hier einfügen",
+  ctaLabel: "Herunterladen",
+  intro:
+    "SnapTok ist der schnellste und sicherste TikTok-Downloader 2026. Wir entfernen das TikTok-Wasserzeichen und speichern die Original-MP4-Datei direkt auf dein Gerät.",
+  features: [
+    { title: "Kein TikTok-Logo", body: "Videos werden sauber ohne Wasserzeichen gespeichert." },
+    { title: "HD-Qualität", body: "Originalauflösung bis 1080p und 4K wenn verfügbar." },
+    { title: "Für immer kostenlos", body: "Unbegrenzte Downloads, keine Registrierung." },
+    { title: "Alle Geräte", body: "Funktioniert auf iPhone, Android, Windows und macOS." },
+  ],
+  steps: [
+    { title: "Link kopieren", body: "Tippe in der TikTok-App auf Teilen und wähle Link kopieren." },
+    { title: "Link einfügen", body: "Zurück zu SnapTok und URL oben einfügen." },
+    { title: "MP4 herunterladen", body: "Klick auf Herunterladen und speichere die MP4-Datei." },
+  ],
+  faqs: [
+    { q: "Ist der TikTok-Downloader kostenlos?", a: "Ja, SnapTok ist 100% kostenlos und unbegrenzt." },
+    { q: "Muss ich eine App installieren?", a: "Nein, SnapTok läuft direkt im Browser." },
+    { q: "Wird die Qualität reduziert?", a: "Nein, wir behalten die Originalauflösung von TikTok bei." },
+    { q: "Wird der Ersteller benachrichtigt?", a: "Nein, niemand wird über deinen Download informiert." },
+  ],
+  backLabel: "← Deutsche Startseite",
+  backTo: "/de",
+};
+
+const DE_MP3: LocaleSubPageContent = {
+  locale: "de",
+  htmlLang: "de",
+  path: "/de/zu-mp3",
+  title: "TikTok zu MP3 — Musik kostenlos herunterladen | SnapTok",
+  description:
+    "TikTok-Videos kostenlos in MP3 umwandeln. Lade TikTok-Sounds und Hintergrundmusik in 320 kbps auf dein Gerät.",
+  h1: "TikTok zu MP3 — Musik kostenlos",
+  subtitle: "Extrahiere Audio aus jedem TikTok-Video und speichere es als MP3 mit 320 kbps.",
+  placeholder: "TikTok-Link zum Umwandeln in MP3 einfügen",
+  ctaLabel: "In MP3 umwandeln",
+  intro:
+    "Mit dem TikTok-zu-MP3-Tool von SnapTok speicherst du deine Lieblings-TikTok-Sounds als hochwertige MP3-Datei — kostenlos und ohne Anmeldung.",
+  features: [
+    { title: "320 kbps Audio", body: "Maximale MP3-Qualität ohne Kompressionsverlust." },
+    { title: "Sofortige Umwandlung", body: "Konvertierung in wenigen Sekunden." },
+    { title: "Kostenlos", body: "Keine Begrenzung der Umwandlungen." },
+    { title: "Sicher", body: "Links werden nicht auf Servern gespeichert." },
+  ],
+  steps: [
+    { title: "TikTok-Link kopieren", body: "Tippe auf Teilen > Link kopieren." },
+    { title: "URL einfügen", body: "Im Feld oben einfügen." },
+    { title: "MP3 herunterladen", body: "Klick auf den Button und speichere die MP3-Datei." },
+  ],
+  faqs: [
+    { q: "Welche MP3-Qualität wird unterstützt?", a: "Bis zu 320 kbps abhängig vom TikTok-Original." },
+    { q: "Gibt es ein Limit?", a: "Nein, unbegrenzte Umwandlungen." },
+    { q: "Ist das legal?", a: "Nur für privaten Gebrauch — respektiere Urheberrechte." },
+    { q: "Funktioniert es auf iPhone?", a: "Ja, auf Safari iOS und allen Browsern." },
+  ],
+  backLabel: "← Deutsche Startseite",
+  backTo: "/de",
+};
+
+const DE_STORY: LocaleSubPageContent = {
+  locale: "de",
+  htmlLang: "de",
+  path: "/de/story-downloader",
+  title: "Instagram Stories anonym herunterladen — ohne Login | SnapTok",
+  description:
+    "Instagram Stories anonym ansehen und herunterladen — ohne Login, ohne App. Der Account-Besitzer erfährt nicht, dass du seine Story angesehen hast.",
+  h1: "Instagram Stories anonym herunterladen",
+  subtitle: "Sieh und speichere Instagram Stories jedes öffentlichen Accounts — komplett anonym, ohne Login.",
+  placeholder: "Instagram-Username oder Link eingeben",
+  ctaLabel: "Story anzeigen",
+  intro:
+    "Mit dem anonymen Story-Downloader von SnapTok kannst du Instagram Stories öffentlicher Accounts ansehen und speichern, ohne dass der Besitzer es bemerkt.",
+  features: [
+    { title: "Vollständig anonym", body: "Du erscheinst nicht in der Zuschauerliste." },
+    { title: "Kein Login nötig", body: "Kein Instagram-Konto erforderlich." },
+    { title: "HD-Download", body: "Stories in Originalqualität speichern." },
+    { title: "Öffentliche Accounts", body: "Funktioniert nur mit nicht-privaten Profilen." },
+  ],
+  steps: [
+    { title: "Username eingeben", body: "Gib den @username im Feld ein." },
+    { title: "Stories ansehen", body: "Alle 24-Stunden-Stories werden angezeigt." },
+    { title: "Herunterladen", body: "Tippe auf eine Story, um sie als MP4 oder JPG zu speichern." },
+  ],
+  faqs: [
+    { q: "Erfährt der Besitzer, dass ich seine Story gesehen habe?", a: "Nein, komplett anonym." },
+    { q: "Kann ich private Accounts sehen?", a: "Nein, nur öffentliche Accounts." },
+    { q: "Ist es kostenlos?", a: "Ja, 100% kostenlos und unbegrenzt." },
+    { q: "Muss ich eine App installieren?", a: "Nein, nur ein Browser ist nötig." },
+  ],
+  backLabel: "← Deutsche Startseite",
+  backTo: "/de",
+};
+
+export const LOCALE_SUBPAGES = {
+  "/vn/tiktok-downloader": VN_TIKTOK,
+  "/vn/to-mp3": VN_MP3,
+  "/vn/story-downloader": VN_STORY,
+  "/th/tiktok-downloader": TH_TIKTOK,
+  "/th/to-mp3": TH_MP3,
+  "/th/story-downloader": TH_STORY,
+  "/de/tiktok-wasserzeichen-entfernen": DE_TIKTOK,
+  "/de/zu-mp3": DE_MP3,
+  "/de/story-downloader": DE_STORY,
+} as const;

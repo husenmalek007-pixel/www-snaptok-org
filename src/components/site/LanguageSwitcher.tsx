@@ -7,6 +7,9 @@ export const LANGUAGES = [
   { code: "es", label: "Español", path: "/es" },
   { code: "id", label: "Bahasa Indonesia", path: "/id" },
   { code: "pt", label: "Português", path: "/pt" },
+  { code: "vn", label: "Tiếng Việt", path: "/vn" },
+  { code: "th", label: "ไทย", path: "/th" },
+  { code: "de", label: "Deutsch", path: "/de" },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];
@@ -17,7 +20,7 @@ export type LanguageCode = (typeof LANGUAGES)[number]["code"];
  */
 export function detectLocale(pathname: string): LanguageCode {
   const seg = pathname.split("/")[1];
-  if (seg === "es" || seg === "id" || seg === "pt") return seg;
+  if (seg === "es" || seg === "id" || seg === "pt" || seg === "vn" || seg === "th" || seg === "de") return seg;
   // /blog/es/* and /blog/pt/* are localized blog posts
   const parts = pathname.split("/");
   if (parts[1] === "blog" && (parts[2] === "es" || parts[2] === "pt" || parts[2] === "id")) {

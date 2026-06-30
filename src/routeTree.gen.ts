@@ -61,6 +61,7 @@ import { Route as FacebookVideoDownloaderAndroidRouteImport } from './routes/fac
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
 import { Route as EsRouteImport } from './routes/es'
 import { Route as DmcaRouteImport } from './routes/dmca'
+import { Route as DeRouteImport } from './routes/de'
 import { Route as DailymotionDownloaderRouteImport } from './routes/dailymotion-downloader'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BulkVideoDownloaderRouteImport } from './routes/bulk-video-downloader'
@@ -403,6 +404,11 @@ const EsRoute = EsRouteImport.update({
 const DmcaRoute = DmcaRouteImport.update({
   id: '/dmca',
   path: '/dmca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeRoute = DeRouteImport.update({
+  id: '/de',
+  path: '/de',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DailymotionDownloaderRoute = DailymotionDownloaderRouteImport.update({
@@ -815,6 +821,7 @@ export interface FileRoutesByFullPath {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
+  '/de': typeof DeRoute
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -939,6 +946,7 @@ export interface FileRoutesByTo {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
+  '/de': typeof DeRoute
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -1065,6 +1073,7 @@ export interface FileRoutesById {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
+  '/de': typeof DeRoute
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -1192,6 +1201,7 @@ export interface FileRouteTypes {
     | '/bulk-video-downloader'
     | '/contact'
     | '/dailymotion-downloader'
+    | '/de'
     | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
@@ -1316,6 +1326,7 @@ export interface FileRouteTypes {
     | '/bulk-video-downloader'
     | '/contact'
     | '/dailymotion-downloader'
+    | '/de'
     | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
@@ -1441,6 +1452,7 @@ export interface FileRouteTypes {
     | '/bulk-video-downloader'
     | '/contact'
     | '/dailymotion-downloader'
+    | '/de'
     | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
@@ -1567,6 +1579,7 @@ export interface RootRouteChildren {
   BulkVideoDownloaderRoute: typeof BulkVideoDownloaderRoute
   ContactRoute: typeof ContactRoute
   DailymotionDownloaderRoute: typeof DailymotionDownloaderRoute
+  DeRoute: typeof DeRoute
   DmcaRoute: typeof DmcaRoute
   EsRoute: typeof EsRoute
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
@@ -1992,6 +2005,13 @@ declare module '@tanstack/react-router' {
       path: '/dmca'
       fullPath: '/dmca'
       preLoaderRoute: typeof DmcaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de': {
+      id: '/de'
+      path: '/de'
+      fullPath: '/de'
+      preLoaderRoute: typeof DeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dailymotion-downloader': {
@@ -2632,6 +2652,7 @@ const rootRouteChildren: RootRouteChildren = {
   BulkVideoDownloaderRoute: BulkVideoDownloaderRoute,
   ContactRoute: ContactRoute,
   DailymotionDownloaderRoute: DailymotionDownloaderRoute,
+  DeRoute: DeRoute,
   DmcaRoute: DmcaRoute,
   EsRoute: EsRoute,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,

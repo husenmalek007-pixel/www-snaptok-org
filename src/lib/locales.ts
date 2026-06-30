@@ -1,5 +1,5 @@
 export interface LocaleContent {
-  code: "es" | "id" | "pt";
+  code: "es" | "id" | "pt" | "vn" | "th" | "de";
   path: string;
   htmlLang: string;
   badge: string;
@@ -21,7 +21,7 @@ export interface LocaleContent {
   faqs: { q: string; a: string }[];
 }
 
-export const LOCALES: Record<"es" | "id" | "pt", LocaleContent> = {
+export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleContent> = {
   es: {
     code: "es",
     path: "/es",

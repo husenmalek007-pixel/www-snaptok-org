@@ -164,7 +164,18 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
-        <link rel="stylesheet" href={appCss} />
+        {/* Non-blocking CSS: load via print media, swap to all once parsed.
+            Critical CSS above prevents FOUC. Improves LCP for text-heavy pages. */}
+        <link rel="stylesheet" href={appCss} media="print" data-async-css="" />
+        <noscript>
+          <link rel="stylesheet" href={appCss} />
+        </noscript>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.querySelectorAll('link[data-async-css]').forEach(function(l){l.media='all';});",
+          }}
+        />
       </head>
       <body>
         <noscript>

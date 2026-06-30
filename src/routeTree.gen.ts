@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as YoutubeShortsDownloaderRouteImport } from './routes/youtube-shorts-downloader'
 import { Route as YoutubeDownloaderRouteImport } from './routes/youtube-downloader'
+import { Route as VnRouteImport } from './routes/vn'
 import { Route as VimeoDownloaderRouteImport } from './routes/vimeo-downloader'
 import { Route as TwitterVideoDownloaderIphoneRouteImport } from './routes/twitter-video-downloader-iphone'
 import { Route as TwitterVideoDownloaderAndroidRouteImport } from './routes/twitter-video-downloader-android'
@@ -31,6 +32,7 @@ import { Route as TiktokDownloaderAndroidRouteImport } from './routes/tiktok-dow
 import { Route as TiktokDownloaderRouteImport } from './routes/tiktok-downloader'
 import { Route as TiktokCaptionDownloaderRouteImport } from './routes/tiktok-caption-downloader'
 import { Route as ThreadsDownloaderRouteImport } from './routes/threads-downloader'
+import { Route as ThRouteImport } from './routes/th'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
 import { Route as SpotifyDownloaderRouteImport } from './routes/spotify-downloader'
@@ -59,6 +61,7 @@ import { Route as FacebookVideoDownloaderAndroidRouteImport } from './routes/fac
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
 import { Route as EsRouteImport } from './routes/es'
 import { Route as DmcaRouteImport } from './routes/dmca'
+import { Route as DeRouteImport } from './routes/de'
 import { Route as DailymotionDownloaderRouteImport } from './routes/dailymotion-downloader'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BulkVideoDownloaderRouteImport } from './routes/bulk-video-downloader'
@@ -139,6 +142,11 @@ const YoutubeShortsDownloaderRoute = YoutubeShortsDownloaderRouteImport.update({
 const YoutubeDownloaderRoute = YoutubeDownloaderRouteImport.update({
   id: '/youtube-downloader',
   path: '/youtube-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VnRoute = VnRouteImport.update({
+  id: '/vn',
+  path: '/vn',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VimeoDownloaderRoute = VimeoDownloaderRouteImport.update({
@@ -245,6 +253,11 @@ const TiktokCaptionDownloaderRoute = TiktokCaptionDownloaderRouteImport.update({
 const ThreadsDownloaderRoute = ThreadsDownloaderRouteImport.update({
   id: '/threads-downloader',
   path: '/threads-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThRoute = ThRouteImport.update({
+  id: '/th',
+  path: '/th',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -391,6 +404,11 @@ const EsRoute = EsRouteImport.update({
 const DmcaRoute = DmcaRouteImport.update({
   id: '/dmca',
   path: '/dmca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeRoute = DeRouteImport.update({
+  id: '/de',
+  path: '/de',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DailymotionDownloaderRoute = DailymotionDownloaderRouteImport.update({
@@ -803,6 +821,7 @@ export interface FileRoutesByFullPath {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
+  '/de': typeof DeRoute
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -831,6 +850,7 @@ export interface FileRoutesByFullPath {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
+  '/th': typeof ThRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -851,6 +871,7 @@ export interface FileRoutesByFullPath {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
+  '/vn': typeof VnRoute
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -925,6 +946,7 @@ export interface FileRoutesByTo {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
+  '/de': typeof DeRoute
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -953,6 +975,7 @@ export interface FileRoutesByTo {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
+  '/th': typeof ThRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -973,6 +996,7 @@ export interface FileRoutesByTo {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
+  '/vn': typeof VnRoute
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1049,6 +1073,7 @@ export interface FileRoutesById {
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
+  '/de': typeof DeRoute
   '/dmca': typeof DmcaRoute
   '/es': typeof EsRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
@@ -1077,6 +1102,7 @@ export interface FileRoutesById {
   '/spotify-downloader': typeof SpotifyDownloaderRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
+  '/th': typeof ThRoute
   '/threads-downloader': typeof ThreadsDownloaderRoute
   '/tiktok-caption-downloader': typeof TiktokCaptionDownloaderRoute
   '/tiktok-downloader': typeof TiktokDownloaderRoute
@@ -1097,6 +1123,7 @@ export interface FileRoutesById {
   '/twitter-video-downloader-android': typeof TwitterVideoDownloaderAndroidRoute
   '/twitter-video-downloader-iphone': typeof TwitterVideoDownloaderIphoneRoute
   '/vimeo-downloader': typeof VimeoDownloaderRoute
+  '/vn': typeof VnRoute
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1174,6 +1201,7 @@ export interface FileRouteTypes {
     | '/bulk-video-downloader'
     | '/contact'
     | '/dailymotion-downloader'
+    | '/de'
     | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
@@ -1202,6 +1230,7 @@ export interface FileRouteTypes {
     | '/spotify-downloader'
     | '/story-downloader'
     | '/terms'
+    | '/th'
     | '/threads-downloader'
     | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
@@ -1222,6 +1251,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-android'
     | '/twitter-video-downloader-iphone'
     | '/vimeo-downloader'
+    | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
@@ -1296,6 +1326,7 @@ export interface FileRouteTypes {
     | '/bulk-video-downloader'
     | '/contact'
     | '/dailymotion-downloader'
+    | '/de'
     | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
@@ -1324,6 +1355,7 @@ export interface FileRouteTypes {
     | '/spotify-downloader'
     | '/story-downloader'
     | '/terms'
+    | '/th'
     | '/threads-downloader'
     | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
@@ -1344,6 +1376,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-android'
     | '/twitter-video-downloader-iphone'
     | '/vimeo-downloader'
+    | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
@@ -1419,6 +1452,7 @@ export interface FileRouteTypes {
     | '/bulk-video-downloader'
     | '/contact'
     | '/dailymotion-downloader'
+    | '/de'
     | '/dmca'
     | '/es'
     | '/facebook-video-downloader'
@@ -1447,6 +1481,7 @@ export interface FileRouteTypes {
     | '/spotify-downloader'
     | '/story-downloader'
     | '/terms'
+    | '/th'
     | '/threads-downloader'
     | '/tiktok-caption-downloader'
     | '/tiktok-downloader'
@@ -1467,6 +1502,7 @@ export interface FileRouteTypes {
     | '/twitter-video-downloader-android'
     | '/twitter-video-downloader-iphone'
     | '/vimeo-downloader'
+    | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/blog/$slug'
@@ -1543,6 +1579,7 @@ export interface RootRouteChildren {
   BulkVideoDownloaderRoute: typeof BulkVideoDownloaderRoute
   ContactRoute: typeof ContactRoute
   DailymotionDownloaderRoute: typeof DailymotionDownloaderRoute
+  DeRoute: typeof DeRoute
   DmcaRoute: typeof DmcaRoute
   EsRoute: typeof EsRoute
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
@@ -1571,6 +1608,7 @@ export interface RootRouteChildren {
   SpotifyDownloaderRoute: typeof SpotifyDownloaderRoute
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TermsRoute: typeof TermsRoute
+  ThRoute: typeof ThRoute
   ThreadsDownloaderRoute: typeof ThreadsDownloaderRoute
   TiktokCaptionDownloaderRoute: typeof TiktokCaptionDownloaderRoute
   TiktokDownloaderRoute: typeof TiktokDownloaderRoute
@@ -1591,6 +1629,7 @@ export interface RootRouteChildren {
   TwitterVideoDownloaderAndroidRoute: typeof TwitterVideoDownloaderAndroidRoute
   TwitterVideoDownloaderIphoneRoute: typeof TwitterVideoDownloaderIphoneRoute
   VimeoDownloaderRoute: typeof VimeoDownloaderRoute
+  VnRoute: typeof VnRoute
   YoutubeDownloaderRoute: typeof YoutubeDownloaderRoute
   YoutubeShortsDownloaderRoute: typeof YoutubeShortsDownloaderRoute
   FaqBestFreeVideoDownloaderRoute: typeof FaqBestFreeVideoDownloaderRoute
@@ -1616,6 +1655,13 @@ declare module '@tanstack/react-router' {
       path: '/youtube-downloader'
       fullPath: '/youtube-downloader'
       preLoaderRoute: typeof YoutubeDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vn': {
+      id: '/vn'
+      path: '/vn'
+      fullPath: '/vn'
+      preLoaderRoute: typeof VnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vimeo-downloader': {
@@ -1756,6 +1802,13 @@ declare module '@tanstack/react-router' {
       path: '/threads-downloader'
       fullPath: '/threads-downloader'
       preLoaderRoute: typeof ThreadsDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/th': {
+      id: '/th'
+      path: '/th'
+      fullPath: '/th'
+      preLoaderRoute: typeof ThRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1952,6 +2005,13 @@ declare module '@tanstack/react-router' {
       path: '/dmca'
       fullPath: '/dmca'
       preLoaderRoute: typeof DmcaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de': {
+      id: '/de'
+      path: '/de'
+      fullPath: '/de'
+      preLoaderRoute: typeof DeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dailymotion-downloader': {
@@ -2592,6 +2652,7 @@ const rootRouteChildren: RootRouteChildren = {
   BulkVideoDownloaderRoute: BulkVideoDownloaderRoute,
   ContactRoute: ContactRoute,
   DailymotionDownloaderRoute: DailymotionDownloaderRoute,
+  DeRoute: DeRoute,
   DmcaRoute: DmcaRoute,
   EsRoute: EsRoute,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
@@ -2620,6 +2681,7 @@ const rootRouteChildren: RootRouteChildren = {
   SpotifyDownloaderRoute: SpotifyDownloaderRoute,
   StoryDownloaderRoute: StoryDownloaderRoute,
   TermsRoute: TermsRoute,
+  ThRoute: ThRoute,
   ThreadsDownloaderRoute: ThreadsDownloaderRoute,
   TiktokCaptionDownloaderRoute: TiktokCaptionDownloaderRoute,
   TiktokDownloaderRoute: TiktokDownloaderRoute,
@@ -2640,6 +2702,7 @@ const rootRouteChildren: RootRouteChildren = {
   TwitterVideoDownloaderAndroidRoute: TwitterVideoDownloaderAndroidRoute,
   TwitterVideoDownloaderIphoneRoute: TwitterVideoDownloaderIphoneRoute,
   VimeoDownloaderRoute: VimeoDownloaderRoute,
+  VnRoute: VnRoute,
   YoutubeDownloaderRoute: YoutubeDownloaderRoute,
   YoutubeShortsDownloaderRoute: YoutubeShortsDownloaderRoute,
   FaqBestFreeVideoDownloaderRoute: FaqBestFreeVideoDownloaderRoute,

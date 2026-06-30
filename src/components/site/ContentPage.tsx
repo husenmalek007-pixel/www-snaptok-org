@@ -163,7 +163,7 @@ export function buildContentHead(opts: {
         publisher: {
           "@type": "Organization",
           name: "SnapTok",
-          logo: { "@type": "ImageObject", url: "https://snaptok.org/assets/snaptok-logo.png" },
+          logo: { "@type": "ImageObject", url: "https://www.snaptok.org/assets/snaptok-logo.png" },
         },
         mainEntityOfPage: opts.url,
         datePublished: "2026-01-15",

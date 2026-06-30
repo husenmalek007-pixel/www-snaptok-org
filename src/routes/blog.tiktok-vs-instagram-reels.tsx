@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/tiktok-vs-instagram-reels";
+const URL = "https://www.snaptok.org/blog/tiktok-vs-instagram-reels";
 const TITLE = "TikTok vs Instagram Reels: Honest 2026 Comparison";
 const DESC = "TikTok vs Instagram Reels in 2026 — algorithm, audience, monetization, editing tools and download options compared side by side.";
 const FAQS = [
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/blog/tiktok-vs-instagram-reels")({
     url: URL, title: TITLE, description: DESC, faqs: FAQS,
     articleHeadline: "TikTok vs Instagram Reels",
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "TikTok vs Instagram Reels", url: URL },
     ],
   }),

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/faq/how-to-download-instagram-reels";
+const URL = "https://www.snaptok.org/faq/how-to-download-instagram-reels";
 const TITLE = "How to Download Instagram Reels in HD (2026) — SnapTok";
 const DESC = "Download any Instagram Reel as HD MP4 — no app, no signup. Works on iPhone, Android, Mac and Windows. Step-by-step guide.";
 const STEPS = [
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/faq/how-to-download-instagram-reels")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Home", url: "https://www.snaptok.org/" },
       { name: "How to download Instagram Reels", url: URL },
     ],
     steps: STEPS, faqs: FAQS,

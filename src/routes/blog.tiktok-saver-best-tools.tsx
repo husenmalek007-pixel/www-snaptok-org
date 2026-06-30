@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/tiktok-saver-best-tools";
+const URL = "https://www.snaptok.org/blog/tiktok-saver-best-tools";
 const TITLE = "Best TikTok Saver Tools 2026 — Save Any TikTok Video Free";
 const DESC = "We tested 30+ TikTok saver tools in 2026. Here are the 7 that actually work — free, no watermark, no signup, no malware. Full ranked comparison.";
 const STEPS = [
@@ -22,8 +22,8 @@ export const Route = createFileRoute("/blog/tiktok-saver-best-tools")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Best TikTok saver tools 2026", url: URL },
     ],
   }),

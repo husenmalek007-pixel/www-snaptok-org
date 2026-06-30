@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/ssstik-alternative";
+const URL = "https://www.snaptok.org/blog/ssstik-alternative";
 const TITLE = "Best SSSTik Alternative in 2026 — SnapTok vs SSSTik";
 const DESC = "SSSTik only supports TikTok. SnapTok is a faster, ad-light SSSTik alternative that also covers Instagram, Facebook, X and Pinterest — free, no signup.";
 
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/blog/ssstik-alternative")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC, articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "SSSTik Alternative", url: URL },
     ],
     faqs: FAQS,

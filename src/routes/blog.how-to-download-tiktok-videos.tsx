@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/how-to-download-tiktok-videos";
+const URL = "https://www.snaptok.org/blog/how-to-download-tiktok-videos";
 const TITLE = "How to Download TikTok Videos from a Link (2026 Guide)";
 const DESC = "Download any TikTok video from its link — free, HD MP4, no watermark, no app. Works on iPhone, Android, Mac, PC. Updated for 2026.";
 
@@ -21,7 +21,7 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/blog/how-to-download-tiktok-videos")({
-  head: () => buildContentHead({ url: URL, title: TITLE, description: DESC, articleHeadline: TITLE, steps: STEPS, faqs: FAQS, breadcrumb: [{ name: "Home", url: "https://snaptok.org/" }, { name: "Blog", url: "https://snaptok.org/blog" }, { name: TITLE, url: URL }] }),
+  head: () => buildContentHead({ url: URL, title: TITLE, description: DESC, articleHeadline: TITLE, steps: STEPS, faqs: FAQS, breadcrumb: [{ name: "Home", url: "https://www.snaptok.org/" }, { name: "Blog", url: "https://www.snaptok.org/blog" }, { name: TITLE, url: URL }] }),
   component: Page,
 });
 

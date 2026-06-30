@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/youtube-shorts-downloader";
+const URL = "https://www.snaptok.org/youtube-shorts-downloader";
 const TITLE = "YouTube Shorts Downloader — Coming Soon | SnapTok";
 const DESC = "SnapTok YouTube Shorts downloader — download YouTube Shorts in HD MP4. Launching Q3 2026. Join the waitlist.";
 
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/youtube-shorts-downloader")({
       title: TITLE,
       description: DESC,
       breadcrumb: [
-        { name: "Home", url: "https://snaptok.org/" },
+        { name: "Home", url: "https://www.snaptok.org/" },
         { name: "YouTube Shorts Downloader", url: URL },
       ],
     }),

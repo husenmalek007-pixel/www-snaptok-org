@@ -60,7 +60,7 @@ export const Route = createFileRoute("/blog/$slug")({
       return { meta: [{ title: "Post not found — SnapTok" }] };
     }
     const offTopic = data?.offTopic ?? false;
-    const url = `https://snaptok.org/blog/${post.slug}`;
+    const url = `https://www.snaptok.org/blog/${post.slug}`;
     const SUFFIX = " — SnapTok";
     const MAX = 70;
     const titlePart =
@@ -71,8 +71,8 @@ export const Route = createFileRoute("/blog/$slug")({
     const ogImage = post.cover_url
       ? (post.cover_url.startsWith("http")
           ? post.cover_url
-          : `https://snaptok.org${post.cover_url}`)
-      : "https://snaptok.org/assets/snaptok-og-default.jpg";
+          : `https://www.snaptok.org${post.cover_url}`)
+      : "https://www.snaptok.org/assets/snaptok-og-default.jpg";
     return {
       meta: [
         { title: metaTitle },
@@ -106,14 +106,14 @@ export const Route = createFileRoute("/blog/$slug")({
             author: {
               "@type": "Person",
               name: "SnapTok Editorial",
-              url: "https://snaptok.org/about",
+              url: "https://www.snaptok.org/about",
             },
             publisher: {
               "@type": "Organization",
               name: "SnapTok",
               logo: {
                 "@type": "ImageObject",
-                url: "https://snaptok.org/assets/snaptok-logo.png",
+                url: "https://www.snaptok.org/assets/snaptok-logo.png",
               },
             },
             image: [ogImage],
@@ -125,8 +125,8 @@ export const Route = createFileRoute("/blog/$slug")({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://snaptok.org/" },
-              { "@type": "ListItem", position: 2, name: "Blog", item: "https://snaptok.org/blog" },
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.snaptok.org/" },
+              { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.snaptok.org/blog" },
               { "@type": "ListItem", position: 3, name: post.title, item: url },
             ],
           }),

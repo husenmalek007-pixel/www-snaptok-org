@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/tiktok-audio-downloader-guide";
+const URL = "https://www.snaptok.org/blog/tiktok-audio-downloader-guide";
 const TITLE = "TikTok Audio Downloader — How to Save Any TikTok Sound as MP3 (2026)";
 const DESC = "The complete TikTok audio downloader guide for 2026. Save any TikTok sound, original audio, or music track as a high-quality MP3 — free, no app.";
 const STEPS = [
@@ -23,8 +23,8 @@ export const Route = createFileRoute("/blog/tiktok-audio-downloader-guide")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "TikTok audio downloader guide", url: URL },
     ],
   }),

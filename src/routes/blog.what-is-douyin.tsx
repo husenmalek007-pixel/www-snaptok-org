@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/what-is-douyin";
+const URL = "https://www.snaptok.org/blog/what-is-douyin";
 const TITLE = "What Is Douyin? The Chinese TikTok Explained (2026)";
 const DESC = "What is Douyin? A 2026 guide to China's original TikTok — what it is, how it differs from TikTok, who uses it, and how to download Douyin videos.";
 const FAQS = [
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/blog/what-is-douyin")({
     url: URL, title: TITLE, description: DESC, faqs: FAQS,
     articleHeadline: "What is Douyin",
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "What is Douyin", url: URL },
     ],
   }),

@@ -164,7 +164,18 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
-        <link rel="stylesheet" href={appCss} />
+        {/* Load full stylesheet non-blocking; critical CSS above prevents FOUC */}
+        <link
+          rel="preload"
+          as="style"
+          href={appCss}
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-ignore - onLoad swap for async CSS
+          onLoad={"this.onload=null;this.rel='stylesheet'" as unknown as undefined}
+        />
+        <noscript>
+          <link rel="stylesheet" href={appCss} />
+        </noscript>
       </head>
       <body>
         <noscript>

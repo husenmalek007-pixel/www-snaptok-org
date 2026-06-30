@@ -363,7 +363,7 @@ export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleCont
     ],
     stepsHeading: "So lädst du ein Video herunter",
     steps: [
-      { title: "Link kopieren", body: "TikTok öffnen, auf Teilen tippen und „Link kopieren" wählen." },
+      { title: "Link kopieren", body: "TikTok öffnen, auf Teilen tippen und 'Link kopieren' wählen." },
       { title: "Link einfügen", body: "URL in das Feld oben auf dieser Seite einfügen." },
       { title: "HD speichern", body: "Auf Herunterladen klicken und das MP4 ohne Wasserzeichen speichern." },
     ],

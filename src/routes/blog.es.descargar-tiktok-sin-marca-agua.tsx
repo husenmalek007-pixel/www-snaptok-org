@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/es/descargar-tiktok-sin-marca-agua";
+const URL = "https://snaptok.org/blog/es/descargar-tiktok-sin-marca-agua";
 const TITLE = "Descargar TikTok Sin Marca de Agua (2026) — HD Gratis";
 const DESC = "Descarga TikTok sin marca de agua en HD MP4. Gratis, sin app, funciona en iPhone, Android y PC. Guía paso a paso en español.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/es/descargar-tiktok-sin-marca-agua")
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "Descargar TikTok sin marca de agua",
     breadcrumb: [
-      { name: "Inicio", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Inicio", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Descargar TikTok sin marca de agua", url: URL },
     ],
   }),

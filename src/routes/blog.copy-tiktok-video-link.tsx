@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/copy-tiktok-video-link";
+const URL = "https://snaptok.org/blog/copy-tiktok-video-link";
 const TITLE = "How to Copy a TikTok Video Link (and What Copy Link Does)";
 const DESC = "How to copy a TikTok video link on iPhone, Android and desktop — and exactly what 'Copy Link' does. Then use the link to download HD MP4 free.";
 
@@ -21,7 +21,7 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/blog/copy-tiktok-video-link")({
-  head: () => buildContentHead({ url: URL, title: TITLE, description: DESC, articleHeadline: TITLE, steps: STEPS, faqs: FAQS, breadcrumb: [{ name: "Home", url: "https://www.snaptok.org/" }, { name: "Blog", url: "https://www.snaptok.org/blog" }, { name: TITLE, url: URL }] }),
+  head: () => buildContentHead({ url: URL, title: TITLE, description: DESC, articleHeadline: TITLE, steps: STEPS, faqs: FAQS, breadcrumb: [{ name: "Home", url: "https://snaptok.org/" }, { name: "Blog", url: "https://snaptok.org/blog" }, { name: TITLE, url: URL }] }),
   component: Page,
 });
 

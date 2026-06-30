@@ -11,10 +11,10 @@ export const Route = createFileRoute("/dmca")({
       },
       { property: "og:title", content: "DMCA Policy — SnapTok" },
       { property: "og:description", content: "Copyright takedown and counter-notice procedure for SnapTok." },
-      { property: "og:url", content: "https://www.snaptok.org/dmca" },
+      { property: "og:url", content: "https://snaptok.org/dmca" },
       { property: "og:type", content: "article" },
     ],
-    links: [{ rel: "canonical", href: "https://www.snaptok.org/dmca" }],
+    links: [{ rel: "canonical", href: "https://snaptok.org/dmca" }],
   }),
   component: DmcaPage,
 });

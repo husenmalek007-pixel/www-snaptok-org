@@ -1,7 +1,7 @@
 import type { PlatformConfig } from "./platforms";
 import { PLATFORM_ANSWERS } from "./platform-answers";
 
-const BASE = "https://www.snaptok.org";
+const BASE = "https://snaptok.org";
 
 const AUTHOR = {
   "@type": "Person",

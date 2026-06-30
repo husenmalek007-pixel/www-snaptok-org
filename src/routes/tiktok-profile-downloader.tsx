@@ -4,7 +4,7 @@ import { DownloaderForm } from "@/components/site/DownloaderForm";
 const TITLE = "TikTok Profile Downloader — Save All Videos by Username";
 const DESCRIPTION =
   "Download an entire TikTok profile in bulk: all videos, photos and the profile picture. Paste a @username — no login, no app, free.";
-const URL = "https://www.snaptok.org/tiktok-profile-downloader";
+const URL = "https://snaptok.org/tiktok-profile-downloader";
 
 export const Route = createFileRoute("/tiktok-profile-downloader")({
   head: () => ({

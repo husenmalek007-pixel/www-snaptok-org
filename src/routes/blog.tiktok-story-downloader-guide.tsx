@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/tiktok-story-downloader-guide";
+const URL = "https://snaptok.org/blog/tiktok-story-downloader-guide";
 const TITLE = "TikTok Story Downloader — Save TikTok Stories Before They Expire";
 const DESC = "TikTok Stories disappear after 24 hours. Learn how to download and save them in HD before they vanish — free, no app, works on iPhone and Android.";
 const STEPS = [
@@ -23,8 +23,8 @@ export const Route = createFileRoute("/blog/tiktok-story-downloader-guide")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "TikTok Story downloader guide", url: URL },
     ],
   }),

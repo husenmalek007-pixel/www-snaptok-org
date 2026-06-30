@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/does-tiktok-notify-downloads";
+const URL = "https://snaptok.org/blog/does-tiktok-notify-downloads";
 const TITLE = "Does TikTok Notify You When Someone Downloads Your Video?";
 const DESC = "No — TikTok does not tell creators who downloaded their video, and there's no 'who saved your TikTok' list. Here's exactly what TikTok logs, what it doesn't, and how third-party tools like SnapTok save videos anonymously.";
 
@@ -18,8 +18,8 @@ export const Route = createFileRoute("/blog/does-tiktok-notify-downloads")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC, articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Does TikTok Notify You When Someone Downloads Your Video?", url: URL },
     ],
     faqs: FAQS,

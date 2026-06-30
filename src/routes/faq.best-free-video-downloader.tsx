@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/faq/best-free-video-downloader";
+const URL = "https://snaptok.org/faq/best-free-video-downloader";
 const TITLE = "Best Free Video Downloader (2026) — SnapTok";
 const DESC = "The best free video downloader in 2026 — SnapTok handles TikTok, Instagram, Facebook, X and Pinterest in HD without watermark. No app, no signup.";
 const FAQS = [
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/faq/best-free-video-downloader")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC,
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Home", url: "https://snaptok.org/" },
       { name: "Best free video downloader", url: URL },
     ],
     faqs: FAQS,

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://www.snaptok.org";
+const BASE_URL = "https://snaptok.org";
 const STATIC_LASTMOD = "2026-06-15";
 
 // Category slugs intentionally excluded from sitemap (low value / no inbound links)

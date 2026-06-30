@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/who-viewed-instagram-story";
+const URL = "https://snaptok.org/blog/who-viewed-instagram-story";
 const TITLE = "Can I See Who Viewed My Instagram Story? (2026 Truth)";
 const DESC = "Yes — Instagram shows you exactly who viewed your Story. Here is where to find the viewer list, what the order means, and what about anonymous viewers.";
 
@@ -15,7 +15,7 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/blog/who-viewed-instagram-story")({
-  head: () => buildContentHead({ url: URL, title: TITLE, description: DESC, articleHeadline: TITLE, faqs: FAQS, breadcrumb: [{ name: "Home", url: "https://www.snaptok.org/" }, { name: "Blog", url: "https://www.snaptok.org/blog" }, { name: TITLE, url: URL }] }),
+  head: () => buildContentHead({ url: URL, title: TITLE, description: DESC, articleHeadline: TITLE, faqs: FAQS, breadcrumb: [{ name: "Home", url: "https://snaptok.org/" }, { name: "Blog", url: "https://snaptok.org/blog" }, { name: TITLE, url: URL }] }),
   component: Page,
 });
 

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://www.snaptok.org/blog/how-to-download-private-instagram-videos";
+const URL = "https://snaptok.org/blog/how-to-download-private-instagram-videos";
 const TITLE = "Can You Download Private Instagram Videos? — SnapTok 2026";
 const DESC = "The honest answer about downloading private Instagram videos — what's possible, what isn't, and the safe ways to save Instagram content.";
 const FAQS = [
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/blog/how-to-download-private-instagram-vi
     url: URL, title: TITLE, description: DESC, faqs: FAQS,
     articleHeadline: "Can you download private Instagram videos?",
     breadcrumb: [
-      { name: "Home", url: "https://www.snaptok.org/" },
-      { name: "Blog", url: "https://www.snaptok.org/blog" },
+      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Blog", url: "https://snaptok.org/blog" },
       { name: "Private Instagram videos", url: URL },
     ],
   }),

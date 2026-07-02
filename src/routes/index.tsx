@@ -209,6 +209,10 @@ export const Route = createFileRoute("/")({
           url: "https://snaptok.org/",
           name: "TikTok Downloader Without Watermark | SnapTok",
           inLanguage: "en",
+          datePublished: "2024-02-10",
+          dateModified: "2026-06-16",
+          description:
+            "Summary: SnapTok is a free web-based HD video downloader for TikTok, Instagram, Facebook, X and Pinterest — no watermark, no app, no signup. Best for creators, marketers, journalists, teachers and everyday viewers who need to save public social videos as MP4 files.",
           speakable: {
             "@type": "SpeakableSpecification",
             cssSelector: ["h1", "h2", ".speakable"],

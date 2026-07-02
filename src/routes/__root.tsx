@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -141,6 +142,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const localeMatch = pathname.match(/^\/(es|pt|id|vn|th|de)(?=\/|$)/);
+  const localeMap: Record<string, string> = {
+    es: "es",
+    pt: "pt-BR",
+    id: "id",
+    vn: "vi",
+    th: "th",
+    de: "de",
+  };
+  const htmlLang = localeMatch ? localeMap[localeMatch[1]] : "en";
   const criticalCss = `
     *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid}
     @font-face{font-family:"fallback-sans";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
@@ -160,7 +172,7 @@ function RootShell({ children }: { children: ReactNode }) {
     img{display:block;max-width:100%;height:auto}
   `;
   return (
-    <html lang="en">
+    <html lang={htmlLang}>
       <head>
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />

@@ -119,6 +119,7 @@ export function buildContentHead(opts: {
   breadcrumb: { name: string; url: string }[];
   steps?: { title: string; body: string }[];
   articleHeadline?: string;
+  image?: string;
 }) {
   const scripts: { type: "application/ld+json"; children: string }[] = [
     {
@@ -171,6 +172,11 @@ export function buildContentHead(opts: {
       }),
     });
   }
+  const absImage = opts.image
+    ? opts.image.startsWith("http")
+      ? opts.image
+      : `https://snaptok.org${opts.image.startsWith("/") ? "" : "/"}${opts.image}`
+    : undefined;
   return {
     meta: [
       { title: opts.title },
@@ -178,7 +184,18 @@ export function buildContentHead(opts: {
       { property: "og:title", content: opts.title },
       { property: "og:description", content: opts.description },
       { property: "og:url", content: opts.url },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: opts.articleHeadline ? "article" : "website" },
+      ...(absImage
+        ? [
+            { property: "og:image", content: absImage },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { name: "twitter:card", content: "summary_large_image" },
+            { name: "twitter:title", content: opts.title },
+            { name: "twitter:description", content: opts.description },
+            { name: "twitter:image", content: absImage },
+          ]
+        : []),
     ],
     links: [{ rel: "canonical", href: opts.url }],
     scripts,

@@ -89,6 +89,7 @@ import { Route as BlogWhoViewedInstagramStoryRouteImport } from './routes/blog.w
 import { Route as BlogWhatIsTiktokWatermarkRouteImport } from './routes/blog.what-is-tiktok-watermark'
 import { Route as BlogWhatIsDouyinRouteImport } from './routes/blog.what-is-douyin'
 import { Route as BlogViewTiktokWithoutAccountRouteImport } from './routes/blog.view-tiktok-without-account'
+import { Route as BlogUltimateGuideTiktokInstagramYoutubeDownloadersRouteImport } from './routes/blog.ultimate-guide-tiktok-instagram-youtube-downloaders'
 import { Route as BlogTiktokVsInstagramReelsRouteImport } from './routes/blog.tiktok-vs-instagram-reels'
 import { Route as BlogTiktokVideoDownloadHdGuideRouteImport } from './routes/blog.tiktok-video-download-hd-guide'
 import { Route as BlogTiktokToMp3ConverterFree2026RouteImport } from './routes/blog.tiktok-to-mp3-converter-free-2026'
@@ -564,6 +565,12 @@ const BlogViewTiktokWithoutAccountRoute =
     path: '/view-tiktok-without-account',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogUltimateGuideTiktokInstagramYoutubeDownloadersRoute =
+  BlogUltimateGuideTiktokInstagramYoutubeDownloadersRouteImport.update({
+    id: '/ultimate-guide-tiktok-instagram-youtube-downloaders',
+    path: '/ultimate-guide-tiktok-instagram-youtube-downloaders',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogTiktokVsInstagramReelsRoute =
   BlogTiktokVsInstagramReelsRouteImport.update({
     id: '/tiktok-vs-instagram-reels',
@@ -976,6 +983,7 @@ export interface FileRoutesByFullPath {
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/blog/tiktok-vs-instagram-reels': typeof BlogTiktokVsInstagramReelsRoute
+  '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders': typeof BlogUltimateGuideTiktokInstagramYoutubeDownloadersRoute
   '/blog/view-tiktok-without-account': typeof BlogViewTiktokWithoutAccountRoute
   '/blog/what-is-douyin': typeof BlogWhatIsDouyinRoute
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
@@ -1110,6 +1118,7 @@ export interface FileRoutesByTo {
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/blog/tiktok-vs-instagram-reels': typeof BlogTiktokVsInstagramReelsRoute
+  '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders': typeof BlogUltimateGuideTiktokInstagramYoutubeDownloadersRoute
   '/blog/view-tiktok-without-account': typeof BlogViewTiktokWithoutAccountRoute
   '/blog/what-is-douyin': typeof BlogWhatIsDouyinRoute
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
@@ -1246,6 +1255,7 @@ export interface FileRoutesById {
   '/blog/tiktok-to-mp3-converter-free-2026': typeof BlogTiktokToMp3ConverterFree2026Route
   '/blog/tiktok-video-download-hd-guide': typeof BlogTiktokVideoDownloadHdGuideRoute
   '/blog/tiktok-vs-instagram-reels': typeof BlogTiktokVsInstagramReelsRoute
+  '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders': typeof BlogUltimateGuideTiktokInstagramYoutubeDownloadersRoute
   '/blog/view-tiktok-without-account': typeof BlogViewTiktokWithoutAccountRoute
   '/blog/what-is-douyin': typeof BlogWhatIsDouyinRoute
   '/blog/what-is-tiktok-watermark': typeof BlogWhatIsTiktokWatermarkRoute
@@ -1383,6 +1393,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
     | '/blog/tiktok-vs-instagram-reels'
+    | '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders'
     | '/blog/view-tiktok-without-account'
     | '/blog/what-is-douyin'
     | '/blog/what-is-tiktok-watermark'
@@ -1517,6 +1528,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
     | '/blog/tiktok-vs-instagram-reels'
+    | '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders'
     | '/blog/view-tiktok-without-account'
     | '/blog/what-is-douyin'
     | '/blog/what-is-tiktok-watermark'
@@ -1652,6 +1664,7 @@ export interface FileRouteTypes {
     | '/blog/tiktok-to-mp3-converter-free-2026'
     | '/blog/tiktok-video-download-hd-guide'
     | '/blog/tiktok-vs-instagram-reels'
+    | '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders'
     | '/blog/view-tiktok-without-account'
     | '/blog/what-is-douyin'
     | '/blog/what-is-tiktok-watermark'
@@ -2312,6 +2325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogViewTiktokWithoutAccountRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders': {
+      id: '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders'
+      path: '/ultimate-guide-tiktok-instagram-youtube-downloaders'
+      fullPath: '/blog/ultimate-guide-tiktok-instagram-youtube-downloaders'
+      preLoaderRoute: typeof BlogUltimateGuideTiktokInstagramYoutubeDownloadersRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/tiktok-vs-instagram-reels': {
       id: '/blog/tiktok-vs-instagram-reels'
       path: '/tiktok-vs-instagram-reels'
@@ -2734,6 +2754,7 @@ interface BlogRouteChildren {
   BlogTiktokToMp3ConverterFree2026Route: typeof BlogTiktokToMp3ConverterFree2026Route
   BlogTiktokVideoDownloadHdGuideRoute: typeof BlogTiktokVideoDownloadHdGuideRoute
   BlogTiktokVsInstagramReelsRoute: typeof BlogTiktokVsInstagramReelsRoute
+  BlogUltimateGuideTiktokInstagramYoutubeDownloadersRoute: typeof BlogUltimateGuideTiktokInstagramYoutubeDownloadersRoute
   BlogViewTiktokWithoutAccountRoute: typeof BlogViewTiktokWithoutAccountRoute
   BlogWhatIsDouyinRoute: typeof BlogWhatIsDouyinRoute
   BlogWhatIsTiktokWatermarkRoute: typeof BlogWhatIsTiktokWatermarkRoute
@@ -2801,6 +2822,8 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogTiktokToMp3ConverterFree2026Route: BlogTiktokToMp3ConverterFree2026Route,
   BlogTiktokVideoDownloadHdGuideRoute: BlogTiktokVideoDownloadHdGuideRoute,
   BlogTiktokVsInstagramReelsRoute: BlogTiktokVsInstagramReelsRoute,
+  BlogUltimateGuideTiktokInstagramYoutubeDownloadersRoute:
+    BlogUltimateGuideTiktokInstagramYoutubeDownloadersRoute,
   BlogViewTiktokWithoutAccountRoute: BlogViewTiktokWithoutAccountRoute,
   BlogWhatIsDouyinRoute: BlogWhatIsDouyinRoute,
   BlogWhatIsTiktokWatermarkRoute: BlogWhatIsTiktokWatermarkRoute,
@@ -2932,13 +2955,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

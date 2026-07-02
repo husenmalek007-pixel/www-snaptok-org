@@ -114,6 +114,7 @@ import { Route as BlogHowToSaveTiktokToCameraRollRouteImport } from './routes/bl
 import { Route as BlogHowToSaveInstagramReelsRouteImport } from './routes/blog.how-to-save-instagram-reels'
 import { Route as BlogHowToDownloadTwitterVideosRouteImport } from './routes/blog.how-to-download-twitter-videos'
 import { Route as BlogHowToDownloadTiktokWithoutWatermarkRouteImport } from './routes/blog.how-to-download-tiktok-without-watermark'
+import { Route as BlogHowToDownloadTiktokVideosWithoutWatermark2026RouteImport } from './routes/blog.how-to-download-tiktok-videos-without-watermark-2026'
 import { Route as BlogHowToDownloadTiktokVideosRouteImport } from './routes/blog.how-to-download-tiktok-videos'
 import { Route as BlogHowToDownloadTiktokAudioRouteImport } from './routes/blog.how-to-download-tiktok-audio'
 import { Route as BlogHowToDownloadPrivateInstagramVideosRouteImport } from './routes/blog.how-to-download-private-instagram-videos'
@@ -709,6 +710,12 @@ const BlogHowToDownloadTiktokWithoutWatermarkRoute =
     path: '/how-to-download-tiktok-without-watermark',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogHowToDownloadTiktokVideosWithoutWatermark2026Route =
+  BlogHowToDownloadTiktokVideosWithoutWatermark2026RouteImport.update({
+    id: '/how-to-download-tiktok-videos-without-watermark-2026',
+    path: '/how-to-download-tiktok-videos-without-watermark-2026',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogHowToDownloadTiktokVideosRoute =
   BlogHowToDownloadTiktokVideosRouteImport.update({
     id: '/how-to-download-tiktok-videos',
@@ -959,6 +966,7 @@ export interface FileRoutesByFullPath {
   '/blog/how-to-download-private-instagram-videos': typeof BlogHowToDownloadPrivateInstagramVideosRoute
   '/blog/how-to-download-tiktok-audio': typeof BlogHowToDownloadTiktokAudioRoute
   '/blog/how-to-download-tiktok-videos': typeof BlogHowToDownloadTiktokVideosRoute
+  '/blog/how-to-download-tiktok-videos-without-watermark-2026': typeof BlogHowToDownloadTiktokVideosWithoutWatermark2026Route
   '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
   '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
@@ -1094,6 +1102,7 @@ export interface FileRoutesByTo {
   '/blog/how-to-download-private-instagram-videos': typeof BlogHowToDownloadPrivateInstagramVideosRoute
   '/blog/how-to-download-tiktok-audio': typeof BlogHowToDownloadTiktokAudioRoute
   '/blog/how-to-download-tiktok-videos': typeof BlogHowToDownloadTiktokVideosRoute
+  '/blog/how-to-download-tiktok-videos-without-watermark-2026': typeof BlogHowToDownloadTiktokVideosWithoutWatermark2026Route
   '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
   '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
@@ -1231,6 +1240,7 @@ export interface FileRoutesById {
   '/blog/how-to-download-private-instagram-videos': typeof BlogHowToDownloadPrivateInstagramVideosRoute
   '/blog/how-to-download-tiktok-audio': typeof BlogHowToDownloadTiktokAudioRoute
   '/blog/how-to-download-tiktok-videos': typeof BlogHowToDownloadTiktokVideosRoute
+  '/blog/how-to-download-tiktok-videos-without-watermark-2026': typeof BlogHowToDownloadTiktokVideosWithoutWatermark2026Route
   '/blog/how-to-download-tiktok-without-watermark': typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
   '/blog/how-to-download-twitter-videos': typeof BlogHowToDownloadTwitterVideosRoute
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
@@ -1369,6 +1379,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-download-private-instagram-videos'
     | '/blog/how-to-download-tiktok-audio'
     | '/blog/how-to-download-tiktok-videos'
+    | '/blog/how-to-download-tiktok-videos-without-watermark-2026'
     | '/blog/how-to-download-tiktok-without-watermark'
     | '/blog/how-to-download-twitter-videos'
     | '/blog/how-to-save-instagram-reels'
@@ -1504,6 +1515,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-download-private-instagram-videos'
     | '/blog/how-to-download-tiktok-audio'
     | '/blog/how-to-download-tiktok-videos'
+    | '/blog/how-to-download-tiktok-videos-without-watermark-2026'
     | '/blog/how-to-download-tiktok-without-watermark'
     | '/blog/how-to-download-twitter-videos'
     | '/blog/how-to-save-instagram-reels'
@@ -1640,6 +1652,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-download-private-instagram-videos'
     | '/blog/how-to-download-tiktok-audio'
     | '/blog/how-to-download-tiktok-videos'
+    | '/blog/how-to-download-tiktok-videos-without-watermark-2026'
     | '/blog/how-to-download-tiktok-without-watermark'
     | '/blog/how-to-download-twitter-videos'
     | '/blog/how-to-save-instagram-reels'
@@ -2500,6 +2513,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowToDownloadTiktokWithoutWatermarkRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/how-to-download-tiktok-videos-without-watermark-2026': {
+      id: '/blog/how-to-download-tiktok-videos-without-watermark-2026'
+      path: '/how-to-download-tiktok-videos-without-watermark-2026'
+      fullPath: '/blog/how-to-download-tiktok-videos-without-watermark-2026'
+      preLoaderRoute: typeof BlogHowToDownloadTiktokVideosWithoutWatermark2026RouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/how-to-download-tiktok-videos': {
       id: '/blog/how-to-download-tiktok-videos'
       path: '/how-to-download-tiktok-videos'
@@ -2730,6 +2750,7 @@ interface BlogRouteChildren {
   BlogHowToDownloadPrivateInstagramVideosRoute: typeof BlogHowToDownloadPrivateInstagramVideosRoute
   BlogHowToDownloadTiktokAudioRoute: typeof BlogHowToDownloadTiktokAudioRoute
   BlogHowToDownloadTiktokVideosRoute: typeof BlogHowToDownloadTiktokVideosRoute
+  BlogHowToDownloadTiktokVideosWithoutWatermark2026Route: typeof BlogHowToDownloadTiktokVideosWithoutWatermark2026Route
   BlogHowToDownloadTiktokWithoutWatermarkRoute: typeof BlogHowToDownloadTiktokWithoutWatermarkRoute
   BlogHowToDownloadTwitterVideosRoute: typeof BlogHowToDownloadTwitterVideosRoute
   BlogHowToSaveInstagramReelsRoute: typeof BlogHowToSaveInstagramReelsRoute
@@ -2796,6 +2817,8 @@ const BlogRouteChildren: BlogRouteChildren = {
     BlogHowToDownloadPrivateInstagramVideosRoute,
   BlogHowToDownloadTiktokAudioRoute: BlogHowToDownloadTiktokAudioRoute,
   BlogHowToDownloadTiktokVideosRoute: BlogHowToDownloadTiktokVideosRoute,
+  BlogHowToDownloadTiktokVideosWithoutWatermark2026Route:
+    BlogHowToDownloadTiktokVideosWithoutWatermark2026Route,
   BlogHowToDownloadTiktokWithoutWatermarkRoute:
     BlogHowToDownloadTiktokWithoutWatermarkRoute,
   BlogHowToDownloadTwitterVideosRoute: BlogHowToDownloadTwitterVideosRoute,

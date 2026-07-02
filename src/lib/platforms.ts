@@ -207,7 +207,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "X (Twitter) Video Downloader",
     shortName: "X / Twitter",
     tagline: "Download videos and GIFs from X (formerly Twitter) in seconds.",
-    title: "Twitter/X Video Downloader HD | SnapTok",
+    title: "X (Twitter) Video Downloader — Save Tweet Videos & GIFs HD | SnapTok",
     description:
       "Free Twitter / X video downloader — save X (Twitter) videos and tweet GIFs as HD MP4. No signup, works on iPhone, Android, Mac and Windows.",
     urlExample: "https://x.com/username/status/1234567890",

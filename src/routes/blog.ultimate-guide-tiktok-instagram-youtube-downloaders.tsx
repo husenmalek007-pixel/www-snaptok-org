@@ -1,14 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
+import coverAsset from "@/assets/blog/ultimate-downloader-guide.jpg.asset.json";
 
 const URL = "https://snaptok.org/blog/ultimate-guide-tiktok-instagram-youtube-downloaders";
 const TITLE = "Ultimate Guide: TikTok, Instagram & YouTube Downloaders";
 const DESC =
   "The complete 2026 guide to downloading TikTok, Instagram and YouTube videos — no watermark, HD MP4, works on iPhone, Android and PC.";
+const COVER = `https://snaptok.org${coverAsset.url}`;
 
 export const Route = createFileRoute("/blog/ultimate-guide-tiktok-instagram-youtube-downloaders")({
-  head: () =>
-    buildContentHead({
+  head: () => {
+    const base = buildContentHead({
       url: URL,
       title: TITLE,
       description: DESC,
@@ -32,7 +34,17 @@ export const Route = createFileRoute("/blog/ultimate-guide-tiktok-instagram-yout
           a: "Yes — SnapTok is 100% free with no sign-up, no watermark and no daily limit.",
         },
       ],
-    }),
+    });
+    return {
+      ...base,
+      meta: [
+        ...(base.meta ?? []),
+        { property: "og:image", content: COVER },
+        { name: "twitter:image", content: COVER },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: Page,
 });
 
@@ -52,6 +64,14 @@ function Page() {
           h2: "Why use a video downloader?",
           body: (
             <>
+              <img
+                src={COVER}
+                alt="Download TikTok, Instagram and YouTube videos on a smartphone"
+                width={1024}
+                height={1024}
+                className="mb-6 aspect-video w-full rounded-xl border border-border/60 object-cover"
+                fetchPriority="high"
+              />
               <p>
                 A good video downloader turns any public link into a clean MP4 you can watch offline, remix, or archive.
                 Whether you need to save a viral TikTok before it disappears, keep an Instagram Reel for a class project,

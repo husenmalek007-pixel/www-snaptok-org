@@ -109,7 +109,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Instagram Downloader — Download Instagram Videos HD | SnapTok",
     ogTitle: "Instagram Downloader — Download Instagram Videos Free",
     description:
-      "Free Instagram downloader — download Instagram videos, Reels, IGTV, photos & stories in HD. Best fastdl alternative. Paste any Instagram URL, no login, no app — works on iPhone, Android & PC.",
+      "Free Instagram downloader — save Instagram videos, Reels, IGTV, photos & Stories in HD. No login, no app — works on iPhone, Android & PC.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
     extraKeywords: [
       "instagram downloader",
@@ -169,7 +169,7 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Facebook videos and Reels in HD or SD quality.",
     title: "Facebook Video Downloader HD | SnapTok",
     description:
-      "Free Facebook video downloader — download Facebook videos, Reels and Watch clips as HD or SD MP4. Paste any public Facebook video URL, no login, no app — works on iPhone, Android, Mac and PC.",
+      "Free Facebook video downloader — save Facebook videos, Reels and Watch clips as HD or SD MP4. No login, no app, works on any device.",
     urlExample: "https://www.facebook.com/watch/?v=1234567890",
     extraKeywords: [
       "facebook video downloader",
@@ -209,7 +209,7 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download videos and GIFs from X (formerly Twitter) in seconds.",
     title: "Twitter/X Video Downloader HD | SnapTok",
     description:
-      "Free Twitter / X video downloader — download Twitter videos, X video clips and tweet GIFs in HD MP4. Paste any x.com or twitter.com URL, no signup, works on iPhone, Android, Mac and Windows.",
+      "Free Twitter / X video downloader — save X (Twitter) videos and tweet GIFs as HD MP4. No signup, works on iPhone, Android, Mac and Windows.",
     urlExample: "https://x.com/username/status/1234567890",
     extraKeywords: [
       "twitter video downloader",
@@ -250,7 +250,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Pinterest Video Downloader HD | SnapTok",
     ogTitle: "Pinterest Downloader — Videos, Pins & Images",
     description:
-      "Free Pinterest video downloader — download Pinterest videos, Idea Pins, story pins and full-resolution photos in HD. Paste any pinterest.com or pin.it URL, no login, no app, works in any browser.",
+      "Free Pinterest downloader — save Pinterest videos, Idea Pins and full-resolution photos in HD. No login, no app, works in any browser.",
     urlExample: "https://www.pinterest.com/pin/1234567890/",
     extraKeywords: [
       "pinterest video downloader",
@@ -290,7 +290,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Reels Downloader for Instagram & Facebook | SnapTok",
     ogTitle: "Reels Downloader — Instagram & Facebook Reels HD",
     description:
-      "Free Instagram Reels downloader — download Instagram Reels and Facebook Reels in HD MP4. Save Reel video or extract MP3 audio. Paste any Reel URL, no signup, no watermark, no app.",
+      "Free Instagram Reels downloader — save Instagram and Facebook Reels in HD MP4 or extract MP3 audio. No signup, no watermark, no app.",
     urlExample: "https://www.instagram.com/reel/AbCdEfGhIj/",
     extraKeywords: [
       "instagram reels downloader",
@@ -329,7 +329,7 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Instagram and Facebook Stories anonymously.",
     title: "Story Downloader for Instagram & Facebook | SnapTok",
     description:
-      "Anonymous Instagram story downloader and Instagram story viewer — download Instagram Stories, Highlights and Facebook Stories as MP4 or JPG. No login, no app, the account owner never knows you viewed.",
+      "Anonymous Instagram Story downloader & viewer — save Instagram Stories, Highlights and Facebook Stories as MP4 or JPG. No login required.",
     urlExample: "https://www.instagram.com/stories/username/",
     extraKeywords: [
       "instagram story downloader",
@@ -370,7 +370,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Photo Downloader for Social Media | SnapTok",
     ogTitle: "Photo Downloader — Instagram, Pinterest, FB & X",
     description:
-      "Free Instagram photo downloader — download Instagram photos, Pinterest pins, Facebook images and X (Twitter) photos. Save carousels and full-resolution images as JPG or PNG, no login, no app.",
+      "Free social media photo downloader — save Instagram, Pinterest, Facebook and X photos in full resolution. Carousels supported. No login.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
     extraKeywords: [
       "instagram photo downloader",
@@ -410,7 +410,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "TikTok to MP3 — Download TikTok Audio MP3 Free | SnapTok",
     ogTitle: "TikTok to MP3 — Free Audio Downloader",
     description:
-      "Free TikTok to MP3 converter & TikTok audio downloader. Extract TikTok sound to MP3 in HQ — best ssstiktok MP3 alternative. No app, no signup, works on iPhone, Android & PC.",
+      "Free TikTok to MP3 converter — extract TikTok audio to clean 128 kbps MP3. No app, no signup, works on iPhone, Android and desktop.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
     extraKeywords: [
       "tiktok mp3",
@@ -482,7 +482,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Bulk Video Downloader | SnapTok",
     ogTitle: "Bulk Video Downloader — Multi-Link, HD MP4",
     description:
-      "Free bulk video downloader for TikTok, Instagram, Facebook, X and Pinterest. Paste multiple URLs, one per line, and save them all in HD MP4 — no app, no signup.",
+      "Free bulk video downloader for TikTok, Instagram, Facebook, X and Pinterest. Paste multiple links, save them all in HD MP4. No signup.",
     urlExample: "https://www.tiktok.com/@user/video/123",
     features: [
       { title: "Multiple links at once", body: "Paste one URL per line and process them in a single batch." },
@@ -512,7 +512,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "YouTube Video Downloader — HD MP4 & MP3 Free | SnapTok",
     ogTitle: "YouTube Downloader — HD MP4 + MP3, No App",
     description:
-      "Free YouTube video downloader — save YouTube videos and Shorts in HD MP4 or extract MP3 audio. Paste any youtube.com or youtu.be link, no signup, works on iPhone, Android and desktop.",
+      "Free YouTube video downloader — save YouTube videos and Shorts in HD MP4 or extract MP3 audio. No app, no signup, works on any device.",
     urlExample: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     extraKeywords: [
       "youtube downloader",
@@ -551,7 +551,7 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download Reddit videos with sound. v.redd.it links supported.",
     title: "Reddit Video Downloader with Sound | SnapTok",
     description:
-      "Free Reddit video downloader with sound — download Reddit videos in HD MP4 with audio merged. Works with v.redd.it, reddit.com and redd.it links. No signup, no app, mobile-friendly.",
+      "Free Reddit video downloader with sound — save Reddit videos in HD MP4 with audio merged. No app, no signup, works on iPhone and Android.",
     urlExample: "https://www.reddit.com/r/funny/comments/abc123/",
     extraKeywords: [
       "reddit video downloader",
@@ -823,7 +823,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "TikTok to MP4 — Convert TikTok Videos HD MP4 Free | SnapTok",
     ogTitle: "TikTok to MP4 Converter — HD MP4, No Watermark",
     description:
-      "Free TikTok to MP4 converter — convert any TikTok video to HD MP4 without watermark. Best TikTok MP4 downloader: paste any tiktok.com link, no signup, no app, works on iPhone, Android and PC.",
+      "Free TikTok to MP4 converter — save any TikTok video as HD MP4 without watermark. No app, no signup, works on iPhone, Android and desktop.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
     extraKeywords: [
       "tiktok to mp4",
@@ -865,7 +865,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "TikTok Video Downloader HD — 1080p MP4 No Watermark | SnapTok",
     ogTitle: "TikTok HD Downloader — 1080p MP4 Without Watermark",
     description:
-      "Free TikTok HD downloader — download TikTok videos in 1080p HD MP4 without watermark. Best TikTok video downloader HD: paste any link, save the highest-quality MP4. No app, no signup, iPhone, Android and PC.",
+      "Free TikTok HD downloader — save TikTok videos in 1080p HD MP4 without watermark. Original quality, no app, no signup, works on any device.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
     extraKeywords: [
       "tiktok downloader hd",
@@ -906,7 +906,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "TikTok Caption Downloader — Copy Captions & Subtitles | SnapTok",
     ogTitle: "TikTok Caption Downloader — Copy Captions & Hashtags",
     description:
-      "Free TikTok caption downloader — copy the caption, hashtags and on-screen subtitles from any public TikTok in one click. No app, no signup, works on iPhone, Android and PC.",
+      "Free TikTok caption downloader — copy the caption, hashtags and on-screen text from any TikTok. No app, no signup, works in the browser.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
     extraKeywords: [
       "tiktok caption downloader",

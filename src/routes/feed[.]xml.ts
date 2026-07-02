@@ -19,6 +19,28 @@ export const Route = createFileRoute("/feed.xml")({
         const items: string[] = [];
         let latest = new Date().toUTCString();
 
+        const staticPosts = [
+          {
+            slug: "how-to-download-tiktok-videos-without-watermark-2026",
+            title: "How to Download TikTok Videos Without Watermark in 2026 — Full Guide",
+            excerpt: "Complete 2026 guide to downloading TikTok videos without watermark in HD MP4 — free, no app, works on iPhone, Android, Windows and Mac.",
+            published_at: "2026-07-02T00:00:00Z",
+          },
+        ];
+        for (const row of staticPosts) {
+          const link = `${BASE_URL}/blog/${row.slug}`;
+          items.push(
+            [
+              `    <item>`,
+              `      <title>${escapeXml(row.title)}</title>`,
+              `      <link>${link}</link>`,
+              `      <guid isPermaLink="true">${link}</guid>`,
+              `      <description>${escapeXml(row.excerpt)}</description>`,
+              `      <pubDate>${new Date(row.published_at).toUTCString()}</pubDate>`,
+            ].join("\n") + `\n    </item>`,
+          );
+        }
+
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { CANNIBAL_REDIRECT_SLUGS, isOffTopicFootball } = await import("@/lib/blog.functions");

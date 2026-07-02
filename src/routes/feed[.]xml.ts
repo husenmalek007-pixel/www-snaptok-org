@@ -3,6 +3,14 @@ import type {} from "@tanstack/react-start";
 
 const BASE_URL = "https://snaptok.org";
 
+const STATIC_POST_IMAGES: Record<string, { url: string; type: string; length: number }> = {
+  "how-to-download-tiktok-videos-without-watermark-2026": {
+    url: `${BASE_URL}/assets/blog/tiktok-no-watermark-2026.jpg`,
+    type: "image/jpeg",
+    length: 150000,
+  },
+};
+
 function escapeXml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
@@ -29,6 +37,7 @@ export const Route = createFileRoute("/feed.xml")({
         ];
         for (const row of staticPosts) {
           const link = `${BASE_URL}/blog/${row.slug}`;
+          const img = STATIC_POST_IMAGES[row.slug];
           items.push(
             [
               `    <item>`,
@@ -37,6 +46,13 @@ export const Route = createFileRoute("/feed.xml")({
               `      <guid isPermaLink="true">${link}</guid>`,
               `      <description>${escapeXml(row.excerpt)}</description>`,
               `      <pubDate>${new Date(row.published_at).toUTCString()}</pubDate>`,
+              ...(img
+                ? [
+                    `      <enclosure url="${img.url}" length="${img.length}" type="${img.type}" />`,
+                    `      <media:content xmlns:media="http://search.yahoo.com/mrss/" url="${img.url}" medium="image" type="${img.type}" />`,
+                    `      <media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="${img.url}" />`,
+                  ]
+                : []),
             ].join("\n") + `\n    </item>`,
           );
         }
@@ -76,7 +92,7 @@ export const Route = createFileRoute("/feed.xml")({
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">`,
+          `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">`,
           `  <channel>`,
           `    <title>SnapTok Blog</title>`,
           `    <link>${BASE_URL}/blog</link>`,

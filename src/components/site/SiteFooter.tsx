@@ -6,6 +6,9 @@ const LANGUAGES = [
   { label: "Español", to: "/es" },
   { label: "Bahasa Indonesia", to: "/id" },
   { label: "Português", to: "/pt" },
+  { label: "Tiếng Việt", to: "/vn" },
+  { label: "ไทย", to: "/th" },
+  { label: "Deutsch", to: "/de" },
 ] as const;
 
 export function SiteFooter() {

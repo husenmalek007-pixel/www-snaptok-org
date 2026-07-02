@@ -51,13 +51,13 @@ export const PLATFORMS: PlatformConfig[] = [
     slug: "tiktok",
     path: "/tiktok-downloader",
     brand: "TikTok",
-    name: "TikTok Downloader",
+    name: "TikTok Video Downloader",
     shortName: "TikTok",
     tagline: "Download TikTok videos in HD. No watermark, no app, free.",
     title: "TikTok Video Downloader — HD MP4, No Watermark | SnapTok",
     ogTitle: "TikTok Downloader Without Watermark — HD MP4 Free",
     description:
-      "Free TikTok video downloader without watermark — popular ssstik and ssstiktok alternative. Download HD MP4 free in under 2 seconds. No app, no signup, works on iPhone and Android.",
+      "Free TikTok video downloader without watermark. Save HD MP4 in under 2 seconds — no app, no signup. Works on iPhone, Android and desktop.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
     extraKeywords: [
       "ssstiktok",

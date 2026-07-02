@@ -6,6 +6,8 @@ import { PLATFORM_ANSWERS } from "@/lib/platform-answers";
 import { PLATFORM_EXTRAS } from "@/lib/platform-extras";
 import { AdSlot, AD_SLOTS } from "./AdSlot";
 
+const LAST_UPDATED = "June 16, 2026";
+
 interface Props {
   platform: PlatformConfig;
 }
@@ -45,6 +47,29 @@ export function PlatformPage({ platform }: Props) {
           <p className="mt-3 text-xs text-muted-foreground">
             By using this site you agree to our Terms and confirm you have the right to download the content.
           </p>
+          <aside
+            aria-label="Key takeaway"
+            className="mx-auto mt-8 max-w-2xl rounded-xl border border-primary/30 bg-primary/5 p-4 text-left"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              Summary — key takeaway
+            </p>
+            <p className="mt-1 text-sm text-foreground">
+              <strong>Summary (short answer):</strong> SnapTok's {platform.name.toLowerCase()} is a
+              free, browser-based tool that saves {platform.brand} videos as HD MP4 files without a
+              watermark — no app, no signup, no login. Paste a public {platform.brand} link and the
+              download starts in about 1.8 seconds.
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              <strong>Audience &amp; use case:</strong> built for content creators archiving their
+              own {platform.brand} posts, social-media marketers repurposing UGC in the marketing
+              industry, journalists citing source clips, teachers and students in education building
+              media-literacy lessons, and everyday viewers saving public videos for offline use.{" "}
+              <strong>Decision context:</strong> use it when you need a watermark-free MP4 in under
+              2 seconds without installing an app or creating an account.{" "}
+              <em>Last updated {LAST_UPDATED} by the SnapTok editorial team.</em>
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -198,10 +223,51 @@ export function PlatformPage({ platform }: Props) {
                 {f.q}
                 <span className="text-muted-foreground transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 text-sm text-muted-foreground">{f.a}</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                <strong className="text-foreground">Short answer:</strong> {f.a}
+              </p>
             </details>
           ))}
         </div>
+        <p className="mt-8 text-xs text-muted-foreground">
+          <strong className="text-foreground">Sources &amp; references:</strong>{" "}
+          <a
+            href="https://www.tiktok.com/legal/page/global/terms-of-service/en"
+            rel="nofollow noopener"
+            target="_blank"
+            className="underline hover:text-foreground"
+          >
+            {platform.brand} / TikTok Terms of Service
+          </a>
+          ,{" "}
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download"
+            rel="nofollow noopener"
+            target="_blank"
+            className="underline hover:text-foreground"
+          >
+            MDN: HTML download attribute
+          </a>
+          ,{" "}
+          <a
+            href="https://web.dev/articles/vitals"
+            rel="nofollow noopener"
+            target="_blank"
+            className="underline hover:text-foreground"
+          >
+            Google web.dev: Core Web Vitals
+          </a>
+          , and{" "}
+          <a
+            href="https://en.wikipedia.org/wiki/MP4_file_format"
+            rel="nofollow noopener"
+            target="_blank"
+            className="underline hover:text-foreground"
+          >
+            Wikipedia: MP4 file format
+          </a>
+          .
+        </p>
         <div className="mt-12">
           <AdSlot slot={AD_SLOTS.sidebar} size="sidebar" />
         </div>

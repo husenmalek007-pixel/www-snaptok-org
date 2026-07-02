@@ -286,22 +286,35 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
     ],
   },
   youtube: {
-    howToTitle: "How to Download YouTube Videos Free",
+    howToTitle: "How to Download YouTube Videos, Shorts & MP3 Audio",
     howToSteps: [
-      { title: "Copy the YouTube video URL", body: "From youtube.com, m.youtube.com or the YouTube app, tap Share → Copy link. Both full and youtu.be short links work, plus YouTube Shorts URLs." },
-      { title: "Paste it into snaptok.org", body: "Drop the link in the box above. SnapTok detects whether it's a standard video, a Short or a public unlisted video." },
-      { title: "Pick MP4 or MP3", body: "Choose your preferred resolution (up to 1080p depending on the upload) or extract the audio as a clean MP3 for podcasts, interviews and music." },
+      {
+        title: "Copy the YouTube video URL",
+        body: "From youtube.com, m.youtube.com or the YouTube mobile app, tap Share → Copy link. SnapTok supports every YouTube URL format: full watch URLs (youtube.com/watch?v=…), youtu.be short links, YouTube Shorts (youtube.com/shorts/…), embedded player URLs, and public unlisted video links.",
+      },
+      {
+        title: "Paste it into snaptok.org",
+        body: "Drop the link into the box above. SnapTok auto-detects whether it's a standard video, a Short, a Music video or an unlisted upload, and fetches the highest-quality stream from YouTube's public CDN in about 1.8 seconds median.",
+      },
+      {
+        title: "Pick MP4 video or MP3 audio",
+        body: "Choose your resolution — 360p, 720p HD or 1080p Full HD depending on the upload — or extract the audio as a clean 128–320 kbps MP3 for podcasts, lectures, interviews and music playlists. The file saves directly to iOS Photos/Files, Android Downloads, or your desktop Downloads folder without any watermark added by SnapTok.",
+      },
     ],
     whyTitle: "Why Use SnapTok for YouTube?",
     whyBullets: [
-      { title: "Shorts + long-form", body: "One tool for both YouTube Shorts and full long-form videos." },
-      { title: "MP3 audio extraction", body: "Save lectures, podcasts and music as MP3 for offline listening — no YouTube Premium needed." },
-      { title: "Subtitle download", body: "When a video has public captions, SnapTok lets you grab them as a separate SRT file for translation or accessibility work." },
+      { title: "Shorts + long-form + Live replays", body: "One tool handles YouTube Shorts, full long-form videos, Music uploads and finished Live-stream replays — no separate downloader per format." },
+      { title: "MP3 audio extraction up to 320 kbps", body: "Save lectures, podcasts and music as clean MP3s for offline listening — no YouTube Premium subscription needed." },
+      { title: "Subtitle & caption download", body: "When a video has public captions, SnapTok lets you grab them as a separate .srt file for translation, accessibility work, or content-repurposing." },
+      { title: "Works on iPhone Safari", body: "Direct .mp4 download opens in Safari on iOS 17 and iOS 18 — save to Photos in one tap, no shortcut app required." },
     ],
     extraFaqs: [
-      { q: "Can SnapTok download age-restricted or private YouTube videos?", a: "No. Age-restricted, private and members-only YouTube videos cannot be downloaded." },
-      { q: "Is downloading from YouTube against the terms of service?", a: "YouTube's ToS restrict downloading without permission outside its own offline feature. Use SnapTok only for personal use, content you own, or content licensed for download (Creative Commons, public domain)." },
-      { q: "Do I need YouTube Premium?", a: "No. SnapTok works without a YouTube account or Premium subscription. Premium gives you official offline playback inside YouTube's own apps." },
+      { q: "Can SnapTok download age-restricted or private YouTube videos?", a: "No. Age-restricted (18+), private, unlisted-without-link and members-only YouTube videos cannot be downloaded through SnapTok." },
+      { q: "Is downloading from YouTube against the terms of service?", a: "YouTube's ToS restrict downloading outside its own offline feature without permission. Use SnapTok only for content you own, content licensed for download (Creative Commons, public domain), fair-use citation, or personal offline viewing." },
+      { q: "Do I need YouTube Premium?", a: "No. SnapTok works without a YouTube account or Premium subscription. Premium gives you official offline playback inside YouTube's own apps; SnapTok gives you a portable MP4 or MP3 file you can play anywhere." },
+      { q: "What is the maximum video length SnapTok can handle?", a: "SnapTok reliably processes YouTube videos up to about 4 hours. Longer lectures and full-day live-stream replays may time out — split them into chapters using YouTube's chapter timestamps and download each segment." },
+      { q: "What resolutions are available?", a: "Whatever the uploader published — commonly 360p, 720p HD and 1080p Full HD. Some music videos also expose 1440p or 4K variants; SnapTok always lists every resolution YouTube publicly serves." },
+      { q: "Does the YouTube downloader work with YouTube Music?", a: "You can paste standard YouTube Music watch URLs and extract the audio as MP3. DRM-protected premium tracks and paid content are not supported." },
     ],
   },
 };

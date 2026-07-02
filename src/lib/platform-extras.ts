@@ -73,6 +73,38 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       { q: "Which devices does the Instagram downloader support?", a: "Any device with a modern browser: iPhone (Safari), Android (Chrome), iPad, Windows, macOS, Linux and Chromebook. No app install required." },
     ],
   },
+  twitter: {
+    howToTitle: "How to Download X (Twitter) Videos & GIFs Free",
+    howToSteps: [
+      {
+        title: "Copy the tweet link",
+        body: "On x.com, twitter.com or the X mobile app, tap the Share icon under the tweet that contains the video or GIF and choose Copy link. Both x.com/user/status/… and legacy twitter.com/… URLs are supported, plus t.co short links.",
+      },
+      {
+        title: "Paste it into snaptok.org",
+        body: "Drop the URL into the box above. SnapTok pulls the underlying MP4 straight from X's video CDN (video.twimg.com), automatically converting tweet GIFs to true MP4 (X stores GIFs as silent MP4 internally). Median processing time is around 1.8 seconds.",
+      },
+      {
+        title: "Save HD MP4 or MP3 audio",
+        body: "Choose the highest resolution the tweet exposes — usually 720p or 1080p depending on the uploader — or extract MP3 audio for podcast clips and quotes. The file saves directly to your iPhone Camera Roll, Android Gallery or desktop Downloads folder, with no watermark added by SnapTok.",
+      },
+    ],
+    whyTitle: "Why Use SnapTok for X (Twitter)?",
+    whyBullets: [
+      { title: "Videos and GIFs in one tool", body: "Native tweet videos and animated GIFs both save as playable MP4 — no conversion step needed." },
+      { title: "Original tweet quality", body: "SnapTok requests the highest bitrate variant X publishes so saved clips are sharper than screen recordings." },
+      { title: "x.com and twitter.com aware", body: "URL migration is handled transparently; both old and new domains resolve to the same source video." },
+      { title: "No X Premium required", body: "Works without an X (Twitter) Premium / Blue subscription and without logging in to any account." },
+    ],
+    extraFaqs: [
+      { q: "Will the tweet author know I downloaded their video?", a: "No. X does not notify users when their public tweet videos are downloaded via snaptok.org, and we do not touch their account or analytics." },
+      { q: "Can SnapTok download videos from protected (private) tweets?", a: "No. Only public tweets can be downloaded — protected accounts require an approved follow and stay private." },
+      { q: "How do I download a tweet GIF as an actual .gif file?", a: "X stores 'GIFs' as silent MP4s, so SnapTok returns MP4. To get a true .gif, save the MP4 first and convert it with any free MP4-to-GIF converter." },
+      { q: "What video quality does SnapTok deliver?", a: "Whatever the tweet uploader published — usually 720p, often 1080p on newer posts. SnapTok never re-encodes downwards." },
+      { q: "Does it work on iPhone Safari?", a: "Yes. On iOS, the download is delivered as a direct .mp4 that Safari opens and saves via Save to Files → Photos. Tested on iOS 17 and iOS 18." },
+      { q: "Can I download Twitter Spaces or live broadcasts?", a: "No. SnapTok covers public tweet videos and GIFs only. Live Twitter Spaces audio and X Live broadcasts are not supported." },
+    ],
+  },
   dailymotion: {
     howToTitle: "How to Download Dailymotion Videos Free",
     howToSteps: [

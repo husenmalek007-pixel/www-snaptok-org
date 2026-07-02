@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
+import coverImage from "@/assets/blog/tiktok-no-watermark-2026.jpg";
 
 const URL = "https://snaptok.org/blog/how-to-download-tiktok-videos-without-watermark-2026";
 const TITLE = "How to Download TikTok Videos Without Watermark in 2026 — Full Guide";
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/blog/how-to-download-tiktok-videos-withou
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC, faqs: FAQS,
     articleHeadline: "How to Download TikTok Videos Without Watermark in 2026",
+    image: coverImage,
     breadcrumb: [
       { name: "Home", url: "https://snaptok.org/" },
       { name: "Blog", url: "https://snaptok.org/blog" },

@@ -276,16 +276,19 @@ function Index() {
             aria-label="Key takeaway"
             className="mx-auto mt-8 max-w-2xl rounded-xl border border-primary/30 bg-primary/5 p-4 text-left"
           >
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Key takeaway</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Summary — key takeaway</p>
             <p className="mt-1 text-sm text-foreground">
-              <strong>Short answer:</strong> SnapTok is a free web tool that saves TikTok, Instagram,
+              <strong>Summary (short answer):</strong> SnapTok is a free web tool that saves TikTok, Instagram,
               Facebook, X and Pinterest videos as HD MP4 files without a watermark — no app, no signup,
               no login. Paste a public video link and the download starts in about 1.8 seconds.
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
-              <strong>Best for:</strong> creators archiving their own posts, marketers repurposing UGC,
-              journalists citing source clips, teachers building lessons, and viewers saving public
-              videos for offline viewing.
+              <strong>Audience &amp; use case:</strong> built for content creators archiving their own
+              posts, social-media marketers repurposing UGC, journalists citing source clips, teachers
+              and students in the education industry building media-literacy lessons, and everyday
+              viewers saving public videos for offline viewing. <strong>Decision context:</strong> use
+              SnapTok when you need a watermark-free MP4 in under 2 seconds without installing an app
+              or creating an account. <em>Last updated {LAST_UPDATED} by {AUTHOR_NAME}, {AUTHOR_ROLE}.</em>
             </p>
           </aside>
         </div>

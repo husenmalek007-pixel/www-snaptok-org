@@ -42,6 +42,9 @@ export type BlogPostSummary = {
   title: string;
   excerpt: string | null;
   cover_url: string | null;
+  /** Optional aliases some callers use for the cover image. */
+  image?: string | null;
+  cover?: string | null;
   category: string | null;
   published_at: string | null;
 };

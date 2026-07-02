@@ -630,12 +630,11 @@ function FormatLink({ to, title, desc }: { to: string; title: string; desc: stri
 
 function Faq({ q, children }: { q: string; children: React.ReactNode }) {
   return (
-    <details className="group rounded-xl border border-border/60 bg-card p-4 [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex cursor-pointer items-start justify-between gap-4">
-        <h3 className="font-medium">{q}</h3>
-        <span className="mt-1 text-muted-foreground transition-transform group-open:rotate-45">+</span>
-      </summary>
-      <p className="mt-3 text-sm text-muted-foreground">{children}</p>
-    </details>
+    <div className="rounded-xl border border-border/60 bg-card p-4">
+      <h3 className="font-medium">{q}</h3>
+      <p className="mt-2 text-sm text-muted-foreground">
+        <strong className="text-foreground">Short answer:</strong> {children}
+      </p>
+    </div>
   );
 }

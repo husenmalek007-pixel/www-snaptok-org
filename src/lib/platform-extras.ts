@@ -9,6 +9,70 @@ export interface PlatformExtra {
 }
 
 export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
+  tiktok: {
+    howToTitle: "How to Download TikTok Videos Without Watermark",
+    howToSteps: [
+      {
+        title: "Copy the TikTok video link",
+        body: "Open the TikTok app or tiktok.com in a browser, tap the Share arrow on any public video and choose Copy link. Both full tiktok.com/@user/video/… URLs and vm.tiktok.com short links are supported, as well as TikTok Photo Mode slideshows and TikTok Stories from public creators.",
+      },
+      {
+        title: "Paste it into snaptok.org",
+        body: "Return to this page and paste the URL in the download box above. SnapTok reaches TikTok's public CDN, strips the visible TikTok logo watermark, and returns the original HD MP4 — usually 720p or 1080p depending on how the creator uploaded the clip. The whole round-trip finishes in around 1.8 seconds on median connections.",
+      },
+      {
+        title: "Save HD MP4 or MP3 audio",
+        body: "Pick HD MP4 for the full video, SD MP4 for a smaller file on slow data, or MP3 to extract just the trending sound. The file saves directly to your iPhone Camera Roll, Android Gallery or desktop Downloads folder — no TikTok account, no installer, and no watermark added by SnapTok.",
+      },
+    ],
+    whyTitle: "Why Use SnapTok for TikTok?",
+    whyBullets: [
+      { title: "True no-watermark output", body: "We remove the moving TikTok logo and username overlay, not just crop them — so nothing pops back in at the edges." },
+      { title: "HD 1080p when available", body: "SnapTok always requests the highest resolution TikTok has published for that clip, up to 1080p." },
+      { title: "Works on iPhone Safari", body: "Direct .mp4 download via Save to Files → Photos, tested on iOS 17 and iOS 18." },
+      { title: "Photo Mode + Stories", body: "Not just videos — SnapTok also handles TikTok Photo Mode carousels and public TikTok Stories." },
+    ],
+    extraFaqs: [
+      { q: "Will the TikTok creator know I downloaded their video?", a: "No. TikTok does not notify creators when their public videos are downloaded via snaptok.org, and we do not interact with their account or analytics." },
+      { q: "Can SnapTok remove the watermark from someone else's TikTok?", a: "Technically yes for any public video — but you should only republish content you have rights to. Use watermark-free downloads for personal archives, allowed remix workflows, journalistic citation, or your own uploads." },
+      { q: "Does it work with TikTok Live replays?", a: "Only once the Live has ended and the replay is saved to the creator's public profile as a normal video. Ongoing Live streams cannot be downloaded." },
+      { q: "What TikTok URL formats are supported?", a: "Full desktop URLs (tiktok.com/@handle/video/id), mobile share links (vm.tiktok.com/…), TikTok Shorts, Photo Mode posts and TikTok Stories from public creators." },
+      { q: "Is there a daily download limit?", a: "SnapTok is free with no hard daily cap for normal personal use. Automated scraping is rate-limited to keep the service fast for everyone." },
+      { q: "Which countries is SnapTok available in?", a: "SnapTok works globally wherever TikTok itself is reachable, including the US, UK, EU, India (via web), Southeast Asia and LATAM. All processing runs on 24 edge regions for low latency." },
+    ],
+  },
+  instagram: {
+    howToTitle: "How to Download Instagram Videos, Reels & Stories",
+    howToSteps: [
+      {
+        title: "Copy the Instagram link",
+        body: "Open instagram.com or the Instagram app, tap the paper-plane / share icon on any public Reel, feed video, IGTV post or Story, then choose Copy link. SnapTok supports instagram.com/reel/…, /p/…, /tv/… and /stories/… URLs from public accounts.",
+      },
+      {
+        title: "Paste it into snaptok.org",
+        body: "Return to this page and paste the link in the box above. SnapTok fetches the underlying MP4 directly from Instagram's CDN (scontent.cdninstagram.com), keeping the original bitrate and aspect ratio — no re-encoding, no logo overlay added.",
+      },
+      {
+        title: "Save HD MP4 or MP3 audio",
+        body: "Choose HD MP4 to keep the full 1080×1920 Reel, standard MP4 to save on data, or MP3 to grab just the trending audio. The file downloads straight to iOS Photos, Android Gallery or your desktop Downloads folder — no Instagram login and no watermark added by SnapTok.",
+      },
+    ],
+    whyTitle: "Why Use SnapTok for Instagram?",
+    whyBullets: [
+      { title: "Reels + feed + Stories + IGTV", body: "One tool handles every public Instagram video format, including 90-second Reels and longer IGTV uploads." },
+      { title: "Original 1080p quality", body: "Instagram compresses on auto-play; SnapTok pulls the source MP4 before that compression so saved files look sharper than screen recordings." },
+      { title: "Carousel-aware", body: "Paste a carousel post and each image or video slide can be saved individually at full resolution." },
+      { title: "No Instagram login needed", body: "Save public Reels and Stories without ever handing over your account credentials — safer than any Chrome extension." },
+    ],
+    extraFaqs: [
+      { q: "Can SnapTok download private Instagram accounts?", a: "No. Only publicly visible Instagram Reels, posts and Stories can be downloaded. Private accounts require a follow approval and stay private." },
+      { q: "Will the Instagram user know I saved their Reel or Story?", a: "No. Instagram only notifies for screenshots of disappearing DMs — not for downloads of public Reels, feed posts or public Stories saved through snaptok.org." },
+      { q: "How long are Instagram Stories available to download?", a: "Public Stories are downloadable for their normal 24-hour window. After that, only Story Highlights pinned to the profile remain accessible." },
+      { q: "Does it work with Instagram Photo carousels?", a: "Yes. Paste the carousel post URL and you can save each slide — photo or video — one at a time at full 1080p resolution." },
+      { q: "Is downloading Reels legal?", a: "Instagram's Terms restrict republishing others' content without permission. Downloading for personal offline viewing, fair-use citation, or content you own is generally accepted; commercial reuse requires the creator's permission." },
+      { q: "Which devices does the Instagram downloader support?", a: "Any device with a modern browser: iPhone (Safari), Android (Chrome), iPad, Windows, macOS, Linux and Chromebook. No app install required." },
+    ],
+  },
   dailymotion: {
     howToTitle: "How to Download Dailymotion Videos Free",
     howToSteps: [

@@ -312,6 +312,13 @@ function Index() {
           teacher building a media-literacy lesson, or a parent saving a family clip before it
           disappears.
         </p>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Sources &amp; references:{" "}
+          <a href="https://www.tiktok.com/legal/page/global/terms-of-service/en" rel="nofollow noopener" target="_blank" className="underline hover:text-foreground">TikTok Terms of Service</a>,{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download" rel="nofollow noopener" target="_blank" className="underline hover:text-foreground">MDN: HTML download attribute</a>,{" "}
+          <a href="https://web.dev/articles/vitals" rel="nofollow noopener" target="_blank" className="underline hover:text-foreground">Google web.dev: Core Web Vitals</a>, and{" "}
+          <a href="https://en.wikipedia.org/wiki/MP4_file_format" rel="nofollow noopener" target="_blank" className="underline hover:text-foreground">Wikipedia: MP4 file format</a>.
+        </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <FeatureCard icon={<ShieldCheck className="h-5 w-5" />} title="HD without watermark">

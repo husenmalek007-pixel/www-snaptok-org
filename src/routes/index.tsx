@@ -268,6 +268,22 @@ function Index() {
           <div className="mt-8 min-h-[88px]">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
           </div>
+          <aside
+            aria-label="Key takeaway"
+            className="mx-auto mt-8 max-w-2xl rounded-xl border border-primary/30 bg-primary/5 p-4 text-left"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Key takeaway</p>
+            <p className="mt-1 text-sm text-foreground">
+              <strong>Short answer:</strong> SnapTok is a free web tool that saves TikTok, Instagram,
+              Facebook, X and Pinterest videos as HD MP4 files without a watermark — no app, no signup,
+              no login. Paste a public video link and the download starts in about 1.8 seconds.
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              <strong>Best for:</strong> creators archiving their own posts, marketers repurposing UGC,
+              journalists citing source clips, teachers building lessons, and viewers saving public
+              videos for offline viewing.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -614,12 +630,11 @@ function FormatLink({ to, title, desc }: { to: string; title: string; desc: stri
 
 function Faq({ q, children }: { q: string; children: React.ReactNode }) {
   return (
-    <details className="group rounded-xl border border-border/60 bg-card p-4 [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex cursor-pointer items-start justify-between gap-4">
-        <h3 className="font-medium">{q}</h3>
-        <span className="mt-1 text-muted-foreground transition-transform group-open:rotate-45">+</span>
-      </summary>
-      <p className="mt-3 text-sm text-muted-foreground">{children}</p>
-    </details>
+    <div className="rounded-xl border border-border/60 bg-card p-4">
+      <h3 className="font-medium">{q}</h3>
+      <p className="mt-2 text-sm text-muted-foreground">
+        <strong className="text-foreground">Short answer:</strong> {children}
+      </p>
+    </div>
   );
 }

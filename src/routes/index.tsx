@@ -288,7 +288,7 @@ function Index() {
               and students in the education industry building media-literacy lessons, and everyday
               viewers saving public videos for offline viewing. <strong>Decision context:</strong> use
               SnapTok when you need a watermark-free MP4 in under 2 seconds without installing an app
-              or creating an account. <em>Last updated {LAST_UPDATED} by {AUTHOR_NAME}, {AUTHOR_ROLE}.</em>
+              or creating an account.
             </p>
           </aside>
         </div>

@@ -129,9 +129,10 @@ export const Route = createFileRoute("/blog/category/$slug")({
         { property: "og:description", content: description },
         { property: "og:url", content: url },
         { property: "og:type", content: "website" },
-        ...(offTopic || page > 1
-          ? [{ name: "robots", content: "noindex, follow" }]
-          : []),
+        // All category pages are noindex,follow — thin aggregation pages that
+        // dilute crawl budget; individual posts remain the indexable canonical.
+        { name: "robots", content: "noindex, follow" },
+        ...(offTopic || page > 1 ? [] : []),
       ],
       links: [{ rel: "canonical", href: url }],
     };

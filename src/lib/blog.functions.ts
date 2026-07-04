@@ -10,6 +10,12 @@ export const CANNIBAL_REDIRECT_SLUGS: ReadonlySet<string> = new Set([
   "how-to-download-instagram-videos-without-watermark",
   "instagram-downloader-hd-no-watermark-guide",
   "can-i-download-instagram-reels-complete-guide",
+  // Duplicate-content consolidations (blog→blog canonicals)
+  "download-tiktok-sound-as-mp3",
+  "download-tiktok-sounds-as-mp3-tutorial",
+  "ssstik-alternative-free-tiktok-downloader",
+  "tiktok-story-download-anonymous",
+  "download-tiktok-story-anonymously",
 ]);
 
 // Off-topic football opinion/meme/reaction posts dilute the site's

@@ -24,6 +24,12 @@ const CANNIBAL_REDIRECTS: Record<string, string> = {
   "how-to-download-instagram-videos-without-watermark": "/instagram-downloader",
   "instagram-downloader-hd-no-watermark-guide": "/instagram-downloader",
   "can-i-download-instagram-reels-complete-guide": "/instagram-downloader",
+  // Duplicate-content consolidations (blog→blog canonicals)
+  "download-tiktok-sound-as-mp3": "/blog/tiktok-mp3-download-guide",
+  "download-tiktok-sounds-as-mp3-tutorial": "/blog/tiktok-mp3-download-guide",
+  "ssstik-alternative-free-tiktok-downloader": "/blog/ssstik-alternative",
+  "tiktok-story-download-anonymous": "/blog/tiktok-story-downloader-guide",
+  "download-tiktok-story-anonymously": "/blog/tiktok-story-downloader-guide",
 };
 
 export const Route = createFileRoute("/blog/$slug")({

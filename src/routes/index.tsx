@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { createIsomorphicFn } from "@tanstack/react-start";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
 import { PLATFORMS } from "@/lib/platforms";
 import { LazyAdSlot, LAZY_AD_SLOTS } from "@/components/site/LazyAdSlot";
@@ -11,23 +10,7 @@ const LAST_UPDATED = "June 16, 2026";
 const AUTHOR_NAME = "Priya Anand";
 const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
 
-// Edge cache homepage HTML at Cloudflare: fresh 1h, SWR 24h.
-// Turns ~3.3s SSR TTFB into ~50-100ms edge HIT for most visitors.
-const setHomepageEdgeCache = createIsomorphicFn()
-  .client(() => {})
-  .server(() => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { setResponseHeader } = require("@tanstack/react-start/server");
-    setResponseHeader(
-      "Cache-Control",
-      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
-    );
-  });
-
 export const Route = createFileRoute("/")({
-  loader: () => {
-    setHomepageEdgeCache();
-  },
   head: () => ({
     meta: [
       { title: "TikTok Downloader Without Watermark — Free HD MP4 | SnapTok" },

@@ -103,10 +103,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "shortcut icon", href: "/favicon.ico" },
-      { rel: "preconnect", href: "https://pagead2.googlesyndication.com", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://googleads.g.doubleclick.net", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://fundingchoicesmessages.google.com", crossOrigin: "anonymous" },
-      { rel: "dns-prefetch", href: "https://pagead2.googlesyndication.com" },
       {
         rel: "alternate",
         type: "application/rss+xml",
@@ -124,15 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "alternate", hrefLang: "de", href: `${BASE}/de${path}` },
       { rel: "alternate", hrefLang: "x-default", href: `${BASE}${path || "/"}` },
     ],
-    scripts: [
-      // Google Analytics (gtag.js) — placed in <head> so Google can verify site
-      // ownership via the analytics snippet. Loads async; no LCP impact.
-      { src: "https://www.googletagmanager.com/gtag/js?id=G-RBZTR9L91Z", async: true },
-      {
-        children:
-          "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBZTR9L91Z');",
-      },
-    ],
+    scripts: [],
     });
   },
   shellComponent: RootShell,
@@ -176,7 +164,15 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
-        <link rel="stylesheet" href={appCss} />
+        <link rel="preload" as="style" href={appCss} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `!function(){var h=${JSON.stringify(appCss)},l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}();`,
+          }}
+        />
+        <noscript>
+          <link rel="stylesheet" href={appCss} />
+        </noscript>
       </head>
       <body>
         <noscript>
@@ -206,7 +202,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
-          <ThirdPartyScripts />
+        <ThirdPartyScripts />
       </div>
     </QueryClientProvider>
   );

@@ -1,6 +1,57 @@
 import { useEffect, useRef } from "react";
 
 const ADSENSE_CLIENT = "ca-pub-6690601935118649";
+const ADSENSE_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+let adsensePromise: Promise<void> | null = null;
+
+function addHint(rel: "preconnect" | "dns-prefetch", href: string) {
+  if (document.querySelector(`link[rel="${rel}"][href="${href}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = rel;
+  link.href = href;
+  if (rel === "preconnect") link.crossOrigin = "anonymous";
+  document.head.appendChild(link);
+}
+
+function loadAdSense() {
+  if (adsensePromise) return adsensePromise;
+  adsensePromise = new Promise((resolve, reject) => {
+    addHint("preconnect", "https://pagead2.googlesyndication.com");
+    addHint("preconnect", "https://googleads.g.doubleclick.net");
+    addHint("dns-prefetch", "https://fundingchoicesmessages.google.com");
+
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${ADSENSE_SRC}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === "true") resolve();
+      else {
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => reject(new Error("AdSense failed to load")), { once: true });
+      }
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = ADSENSE_SRC;
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.onload = () => {
+      script.dataset.loaded = "true";
+      resolve();
+    };
+    script.onerror = () => reject(new Error("AdSense failed to load"));
+    document.head.appendChild(script);
+  });
+  return adsensePromise;
+}
+
+function scheduleIdle(task: () => void) {
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+  if (w.requestIdleCallback) {
+    w.requestIdleCallback(task, { timeout: 3000 });
+  } else {
+    window.setTimeout(task, 1200);
+  }
+}
 
 interface Props {
   /**
@@ -45,17 +96,48 @@ export function AdSlot({
   size = "rectangle",
 }: Props) {
   const pushed = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (pushed.current) return;
-    pushed.current = true;
-    try {
-      // @ts-expect-error - adsbygoogle is injected by the AdSense script
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (err) {
-      // Ignore — most often a missing/blocked AdSense script in dev.
-      console.warn("AdSense push failed", err);
+    const node = rootRef.current;
+    if (!node || pushed.current) return;
+
+    const pushAd = () => {
+      if (pushed.current) return;
+      pushed.current = true;
+      scheduleIdle(() => {
+        loadAdSense()
+          .then(() => {
+            try {
+              // @ts-expect-error - adsbygoogle is injected by the AdSense script
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (err) {
+              // Ignore — most often a missing/blocked AdSense script in dev.
+              console.warn("AdSense push failed", err);
+            }
+          })
+          .catch(() => {
+            // Ad blockers commonly reject this request; keep the reserved slot stable.
+          });
+      });
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      const timeout = setTimeout(pushAd, 5000);
+      return () => clearTimeout(timeout);
     }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          pushAd();
+        }
+      },
+      { rootMargin: "500px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   const { minHeight, width } = SIZE_DIMENSIONS[size];
@@ -65,6 +147,7 @@ export function AdSlot({
   if (isInArticle) {
     return (
       <div
+        ref={rootRef}
         className={className}
         aria-label="Advertisement"
         style={{ minHeight, background: "#f3f4f6" }}
@@ -83,6 +166,7 @@ export function AdSlot({
 
   return (
     <div
+      ref={rootRef}
       className={className}
       aria-label="Advertisement"
       style={{

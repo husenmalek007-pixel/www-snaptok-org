@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 
-const ADSENSE_CLIENT = "ca-pub-6690601935118649";
 const GA_MEASUREMENT_ID = "G-RBZTR9L91Z";
 const GOOGLE_ADS_ID = "AW-16884727081";
 const GTM_ID = "GTM-W8HVQ7RF";
@@ -12,13 +11,6 @@ function addScript(src: string, attrs: Record<string, string> = {}) {
   s.async = true;
   for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
   document.head.appendChild(s);
-}
-
-function loadAdSense() {
-  addScript(
-    `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
-    { crossorigin: "anonymous" },
-  );
 }
 
 function loadGA() {
@@ -45,23 +37,14 @@ function loadGTM() {
 }
 
 /**
- * Defers third-party scripts (GA, Google Ads, AdSense) until the browser is
- * idle or the user interacts, drastically reducing TBT and improving LCP.
+ * Defers analytics/marketing scripts until after the critical rendering path.
+ * AdSense is loaded by visible ad slots, not globally on initial page load.
  */
 export function ThirdPartyScripts() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // AdSense: defer until after full page load so it never competes with LCP.
-    const adsLoader = () => loadAdSense();
-    if (document.readyState === "complete") {
-      setTimeout(adsLoader, 0);
-    } else {
-      window.addEventListener("load", adsLoader, { once: true });
-    }
-
-    // GA: load only after first user interaction. 10s fallback so bounced
-    // sessions still report.
+    // GA/GTM: load after first interaction, with a delayed fallback for bounces.
     let gaFired = false;
     const fireGA = () => {
       if (gaFired) return;
@@ -82,10 +65,9 @@ export function ThirdPartyScripts() {
       clearTimeout(gaTimeout);
     };
     gaEvents.forEach((e) => window.addEventListener(e, fireGA, { passive: true, once: true }));
-    const gaTimeout = setTimeout(fireGA, 10000);
+    const gaTimeout = setTimeout(fireGA, 15000);
 
     return () => {
-      window.removeEventListener("load", adsLoader);
       cleanupGA();
     };
   }, []);

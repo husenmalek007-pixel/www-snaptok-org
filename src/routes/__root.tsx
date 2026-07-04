@@ -169,15 +169,14 @@ function RootShell({ children }: { children: ReactNode }) {
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
-        {/* Load stylesheet non-blocking: preload + swap to stylesheet on load.
-            Critical CSS above covers first paint; this promotes to full CSS
-            without blocking the parser (better FCP on slow 4G). */}
-        <link
-          rel="preload"
-          as="style"
-          href={appCss}
-          // @ts-expect-error onLoad on <link> is valid at runtime
-          onLoad="this.onload=null;this.rel='stylesheet'"
+        {/* Non-blocking CSS: preload, then a tiny inline script promotes it
+            to a real stylesheet. A JSX `onLoad="..."` string is stripped by
+            React during SSR, so we must inject the swap script ourselves. */}
+        <link rel="preload" as="style" href={appCss} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `!function(){var h=${JSON.stringify(appCss)},l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}();`,
+          }}
         />
         <noscript>
           <link rel="stylesheet" href={appCss} />

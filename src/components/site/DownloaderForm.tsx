@@ -201,41 +201,16 @@ function DownloadButton({ link }: { link: DownloadLink }) {
     if (!isIOSDevice()) return; // default browser behaviour everywhere else
     e.preventDefault();
     if (busy) return;
-    // iOS Safari blocks window.open() unless it runs synchronously inside a
-    // user gesture. Open the tab FIRST, then decide what to load into it —
-    // this guarantees the "new window + download prompt" flow the user wants.
-    const win = window.open("about:blank", "_blank", "noopener,noreferrer");
-    setBusy(true);
-    const ext = link.type === "audio" ? "mp3" : link.type === "image" ? "jpg" : "mp4";
-    const filename = `snaptok-${Date.now()}.${ext}`;
-    try {
-      const res = await fetch(link.url, { mode: "cors" });
-      if (!res.ok) throw new Error("fetch failed");
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      // Navigate the pre-opened tab to the blob. iOS Safari renders the
-      // media there and shows its native share/download sheet on long-press
-      // (or via the toolbar's download button on iOS 17+).
-      if (win) {
-        win.location.href = blobUrl;
-      } else {
-        // Popup was blocked — fall back to a same-tab download attribute click.
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      }
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-    } catch {
-      // CORS or network blocked — send the pre-opened tab straight to the
-      // source URL so the user can long-press → "Save to Photos" / "Download
-      // Linked File". Same fallback if the popup was never granted.
-      if (win) win.location.href = link.url;
-      else window.open(link.url, "_blank", "noopener,noreferrer");
-    } finally {
-      setBusy(false);
+    // iOS Safari ignores the `download` attribute on cross-origin URLs and
+    // usually blocks blob downloads too. The most reliable flow is to open
+    // the media in a fresh Safari tab synchronously inside the tap gesture:
+    // Safari shows its native download button in the toolbar, and the user
+    // can also long-press → "Save to Photos" / "Download Linked File".
+    const win = window.open(link.url, "_blank", "noopener,noreferrer");
+    if (!win) {
+      // Popup was blocked — fall back to same-tab navigation so the user
+      // still gets to the file.
+      window.location.href = link.url;
     }
   }
 

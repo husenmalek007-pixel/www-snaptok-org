@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
 import { PLATFORMS } from "@/lib/platforms";
-import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
+import { LazyAdSlot, LAZY_AD_SLOTS } from "@/components/site/LazyAdSlot";
 import { hreflangLinks } from "@/lib/hreflang";
 import { ShieldCheck, Zap, Music2, Smartphone, Lock, Globe2, Check, X } from "lucide-react";
 
@@ -328,7 +328,7 @@ function Index() {
           ))}
         </div>
         <div className="mt-12">
-          <AdSlot slot={AD_SLOTS.inContent} />
+          <LazyAdSlot slot={LAZY_AD_SLOTS.inContent} />
         </div>
       </section>
 

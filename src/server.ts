@@ -37,18 +37,13 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
-function applyPageCacheHeaders(request: Request, response: Response) {
-  if (response.status !== 200) return response;
-  const url = new URL(request.url);
-  if (url.pathname !== "/") return response;
-
-  const headers = new Headers(response.headers);
-  headers.set("Cache-Control", "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
+function applyPageCacheHeaders(_request: Request, response: Response) {
+  // HTML responses reference hashed JS/CSS chunks that change on every deploy.
+  // Caching the HTML at the edge causes the first post-deploy hit to load
+  // stale HTML pointing at chunk names that no longer exist, producing an
+  // unstyled/broken page until a manual refresh. Keep HTML uncached; static
+  // assets under /assets/* are already immutable-hashed and cached separately.
+  return response;
 }
 
 // Baseline security headers applied to every response. Addresses Lighthouse

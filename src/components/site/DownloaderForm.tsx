@@ -196,6 +196,10 @@ function ResultCard({ media }: { media: MediaInfo }) {
 function DownloadButton({ link }: { link: DownloadLink }) {
   const Icon = link.type === "audio" ? Music : link.type === "image" ? ImageIcon : Video;
   const [busy, setBusy] = useState(false);
+  const [isIOS, setIsIOS] = useState(false);
+  useEffect(() => {
+    if (isIOSDevice()) setIsIOS(true);
+  }, []);
 
   async function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (!isIOSDevice()) return; // default browser behaviour everywhere else
@@ -215,16 +219,23 @@ function DownloadButton({ link }: { link: DownloadLink }) {
   }
 
   return (
-    <a
-      href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      download
-      onClick={handleClick}
-      className="inline-flex items-center gap-2 rounded-lg border border-border/60 bg-background px-3 py-2 text-sm font-medium transition-colors hover:border-primary/50 hover:bg-accent"
-    >
-      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Icon className="h-4 w-4" />}
-      {busy ? "Preparing…" : link.label}
-    </a>
+    <div className="flex flex-col gap-1">
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        download
+        onClick={handleClick}
+        className="inline-flex items-center gap-2 rounded-lg border border-border/60 bg-background px-3 py-2 text-sm font-medium transition-colors hover:border-primary/50 hover:bg-accent"
+      >
+        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Icon className="h-4 w-4" />}
+        {busy ? "Preparing…" : link.label}
+      </a>
+      {isIOS && (
+        <p className="text-[11px] leading-tight text-muted-foreground">
+          📱 Opens in a new Safari tab — tap the <strong>share/download icon</strong> in Safari, then <strong>Save to Photos</strong>.
+        </p>
+      )}
+    </div>
   );
 }

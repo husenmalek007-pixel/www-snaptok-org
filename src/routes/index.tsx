@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { createIsomorphicFn } from "@tanstack/react-start";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
 import { PLATFORMS } from "@/lib/platforms";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
@@ -16,7 +17,6 @@ const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
 const setHomepageEdgeCache = createIsomorphicFn()
   .client(() => {})
   .server(() => {
-    const { setResponseHeader } = require("@tanstack/react-start/server");
     setResponseHeader(
       "Cache-Control",
       "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",

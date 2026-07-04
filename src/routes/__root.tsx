@@ -152,9 +152,9 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang={htmlLang}>
       <head>
         <HeadContent />
-        {/* Warm connections to third-party origins used above-the-fold on mobile. */}
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
+        {/* AdSense/GTM are loaded lazily on interaction; only warm DNS so the
+            initial connection cost is lower without wasting an unused TCP+TLS
+            handshake that Lighthouse flags as "unused preconnect". */}
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />

@@ -66,8 +66,7 @@ export function PlatformPage({ platform }: Props) {
               industry, journalists citing source clips, teachers and students in education building
               media-literacy lessons, and everyday viewers saving public videos for offline use.{" "}
               <strong>Decision context:</strong> use it when you need a watermark-free MP4 in under
-              2 seconds without installing an app or creating an account.{" "}
-              <em>Last updated {LAST_UPDATED} by the SnapTok editorial team.</em>
+              2 seconds without installing an app or creating an account.
             </p>
           </aside>
         </div>

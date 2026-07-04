@@ -163,12 +163,21 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang={htmlLang}>
       <head>
         <HeadContent />
+        {/* Warm connections to third-party origins used above-the-fold on mobile. */}
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
-        <link rel="preload" as="style" href={appCss} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `!function(){var h=${JSON.stringify(appCss)},l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}();`,
-          }}
+        {/* Load stylesheet non-blocking: preload + swap to stylesheet on load.
+            Critical CSS above covers first paint; this promotes to full CSS
+            without blocking the parser (better FCP on slow 4G). */}
+        <link
+          rel="preload"
+          as="style"
+          href={appCss}
+          // @ts-expect-error onLoad on <link> is valid at runtime
+          onLoad="this.onload=null;this.rel='stylesheet'"
         />
         <noscript>
           <link rel="stylesheet" href={appCss} />

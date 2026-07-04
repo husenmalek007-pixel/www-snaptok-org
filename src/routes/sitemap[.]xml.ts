@@ -4,9 +4,6 @@ import type {} from "@tanstack/react-start";
 const BASE_URL = "https://snaptok.org";
 const STATIC_LASTMOD = "2026-06-15";
 
-// Category slugs intentionally excluded from sitemap (low value / no inbound links)
-const EXCLUDED_CATEGORY_SLUGS = new Set(["how-it-works", "sports"]);
-
 interface SitemapEntry {
   path: string;
   lastmod?: string;
@@ -148,7 +145,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-          const { CANNIBAL_REDIRECT_SLUGS, isOffTopicFootball, OFF_TOPIC_CATEGORIES } = await import("@/lib/blog.functions");
+          const { CANNIBAL_REDIRECT_SLUGS, isOffTopicFootball } = await import("@/lib/blog.functions");
           const { data } = await supabaseAdmin
             .from("blog_posts")
             .select("slug,category,published_at")
@@ -161,30 +158,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             entries.push({ path: `/blog/${row.slug}`, lastmod: row.published_at?.slice(0, 10), changefreq: "monthly", priority: "0.7" });
           }
 
-          const { data: catRows } = await supabaseAdmin
-            .from("blog_posts")
-            .select("category,published_at")
-            .eq("status", "published")
-            .not("category", "is", null);
-          const catMap = new Map<string, string>();
-          for (const row of catRows ?? []) {
-            const name = (row as { category: string | null }).category;
-            if (!name) continue;
-            if (OFF_TOPIC_CATEGORIES.has(name)) continue;
-            const slug = name
-              .toLowerCase()
-              .replace(/&/g, "and")
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/(^-|-$)/g, "");
-            if (!slug) continue;
-            const lastmod = (row as { published_at: string | null }).published_at?.slice(0, 10) ?? STATIC_LASTMOD;
-            const prev = catMap.get(slug);
-            if (!prev || lastmod > prev) catMap.set(slug, lastmod);
-          }
-          for (const [slug, lastmod] of catMap) {
-            if (EXCLUDED_CATEGORY_SLUGS.has(slug)) continue;
-            entries.push({ path: `/blog/category/${slug}`, lastmod, changefreq: "weekly", priority: "0.6" });
-          }
+          // Blog category pages are noindex,follow (thin aggregation) — excluded from sitemap.
         } catch {
           // sitemap stays valid even if DB read fails
         }

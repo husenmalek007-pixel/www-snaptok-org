@@ -77,12 +77,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: (ctx: { match?: { pathname?: string } }) => {
-    const raw = ctx?.match?.pathname || "/";
-    // strip locale prefix to get the canonical path
-    const stripped = raw.replace(/^\/(es|pt|id|vn|th|de)(?=\/|$)/, "") || "/";
-    const path = stripped === "/" ? "" : stripped.replace(/\/$/, "");
-    const BASE = "https://snaptok.org";
+  head: () => {
     return ({
     meta: [
       { charSet: "utf-8" },
@@ -109,16 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         title: "SnapTok Blog",
         href: "https://snaptok.org/feed.xml",
       },
-      // hreflang — locale landing pages. Per-page hreflang lives on each
-      // localized route's head() when a translation exists.
-      { rel: "alternate", hrefLang: "en", href: `${BASE}${path || "/"}` },
-      { rel: "alternate", hrefLang: "es", href: `${BASE}/es${path}` },
-      { rel: "alternate", hrefLang: "pt-br", href: `${BASE}/pt${path}` },
-      { rel: "alternate", hrefLang: "id", href: `${BASE}/id${path}` },
-      { rel: "alternate", hrefLang: "vi", href: `${BASE}/vn${path}` },
-      { rel: "alternate", hrefLang: "th", href: `${BASE}/th${path}` },
-      { rel: "alternate", hrefLang: "de", href: `${BASE}/de${path}` },
-      { rel: "alternate", hrefLang: "x-default", href: `${BASE}${path || "/"}` },
+      // Per-page hreflang lives on each localized route's head() when a
+      // translation actually exists. Emitting a blanket set for every path
+      // here produced hreflang URLs that either 404 or canonical elsewhere,
+      // which Google flags as "canonical points to a different page".
     ],
     scripts: [],
     });

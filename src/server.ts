@@ -51,13 +51,66 @@ function applyPageCacheHeaders(request: Request, response: Response) {
   });
 }
 
+// Baseline security headers applied to every response. Addresses Lighthouse
+// findings: HSTS, COOP, XFO/frame-ancestors, and an enforcing CSP.
+function applySecurityHeaders(response: Response) {
+  const headers = new Headers(response.headers);
+
+  if (!headers.has("Strict-Transport-Security")) {
+    headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+  }
+  if (!headers.has("Cross-Origin-Opener-Policy")) {
+    headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  }
+  if (!headers.has("X-Frame-Options")) {
+    headers.set("X-Frame-Options", "SAMEORIGIN");
+  }
+  if (!headers.has("X-Content-Type-Options")) {
+    headers.set("X-Content-Type-Options", "nosniff");
+  }
+  if (!headers.has("Referrer-Policy")) {
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  }
+  if (!headers.has("Content-Security-Policy")) {
+    // Enforcing CSP. `frame-ancestors 'self'` = clickjacking protection.
+    // Broad script/img/connect/frame allowances cover Google Ads, GTM,
+    // Analytics, and Supabase which the site already loads.
+    headers.set(
+      "Content-Security-Policy",
+      [
+        "default-src 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "frame-ancestors 'self'",
+        "form-action 'self'",
+        "img-src 'self' data: blob: https:",
+        "font-src 'self' data: https:",
+        "style-src 'self' 'unsafe-inline' https:",
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
+        "connect-src 'self' https: wss:",
+        "frame-src 'self' https:",
+        "media-src 'self' blob: https:",
+        "worker-src 'self' blob:",
+        "upgrade-insecure-requests",
+      ].join("; "),
+    );
+  }
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
-      return applyPageCacheHeaders(request, normalized);
+      const cached = applyPageCacheHeaders(request, normalized);
+      return applySecurityHeaders(cached);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

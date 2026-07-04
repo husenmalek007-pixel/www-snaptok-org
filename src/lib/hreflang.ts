@@ -11,7 +11,7 @@ export const HREFLANG_ALTERNATES = [
 export function hreflangLinks() {
   return HREFLANG_ALTERNATES.map((a) => ({
     rel: "alternate" as const,
-    hreflang: a.hreflang,
+    hrefLang: a.hreflang,
     href: `${BASE}${a.path}`,
   }));
 }

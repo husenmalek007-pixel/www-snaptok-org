@@ -35,7 +35,7 @@ export function LazyAdSlot(props: AdSlotProps) {
       fallback={
         <div
           className={props.className}
-          aria-label="Advertisement"
+          role="complementary" aria-label="Advertisement"
           style={{ minHeight, background: "#f3f4f6", ...props.style }}
         />
       }

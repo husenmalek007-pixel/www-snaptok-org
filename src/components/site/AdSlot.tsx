@@ -123,8 +123,8 @@ export function AdSlot({
     };
 
     if (!("IntersectionObserver" in window)) {
-      const timeout = window.setTimeout(pushAd, 5000);
-      return () => window.clearTimeout(timeout);
+      const timeout = setTimeout(pushAd, 5000);
+      return () => clearTimeout(timeout);
     }
 
     const observer = new IntersectionObserver(

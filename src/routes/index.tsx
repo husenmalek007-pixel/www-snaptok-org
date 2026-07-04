@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
 import { PLATFORMS } from "@/lib/platforms";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
@@ -10,21 +12,20 @@ const LAST_UPDATED = "June 16, 2026";
 const AUTHOR_NAME = "Priya Anand";
 const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
 
+// Edge cache homepage HTML at Cloudflare: fresh 1h, SWR 24h.
+// Turns ~3.3s SSR TTFB into ~50-100ms edge HIT for most visitors.
+const setHomepageEdgeCache = createIsomorphicFn()
+  .client(() => {})
+  .server(() => {
+    setResponseHeader(
+      "Cache-Control",
+      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+    );
+  });
+
 export const Route = createFileRoute("/")({
-  loader: async () => {
-    // Edge cache the homepage HTML: fresh for 1h, serve stale up to 24h
-    // while regenerating in the background. Homepage is fully static —
-    // no per-user data — so a shared cache is safe. Turns the ~3.3s SSR
-    // TTFB into ~50-100ms edge HIT for most visitors.
-    if (typeof window === "undefined") {
-      const { setResponseHeader } = await import(
-        "@tanstack/react-start/server"
-      );
-      setResponseHeader(
-        "Cache-Control",
-        "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
-      );
-    }
+  loader: () => {
+    setHomepageEdgeCache();
   },
   head: () => ({
     meta: [

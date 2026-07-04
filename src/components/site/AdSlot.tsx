@@ -149,7 +149,7 @@ export function AdSlot({
       <div
         ref={rootRef}
         className={className}
-        aria-label="Advertisement"
+        role="complementary" aria-label="Advertisement"
         style={{ minHeight, background: "#f3f4f6" }}
       >
         <ins
@@ -168,7 +168,7 @@ export function AdSlot({
     <div
       ref={rootRef}
       className={className}
-      aria-label="Advertisement"
+      role="complementary" aria-label="Advertisement"
       style={{
         minHeight,
         width,

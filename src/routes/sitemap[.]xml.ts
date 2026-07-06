@@ -25,7 +25,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/reels-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/story-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/photo-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
-          { path: "/tiktok-to-mp3", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/tiktok-to-mp3", lastmod: "2026-07-06", changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-story-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/bulk-video-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/youtube-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },

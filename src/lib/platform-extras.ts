@@ -41,6 +41,68 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       { q: "Which countries is SnapTok available in?", a: "SnapTok works globally wherever TikTok itself is reachable, including the US, UK, EU, India (via web), Southeast Asia and LATAM. All processing runs on 24 edge regions for low latency." },
     ],
   },
+  "tiktok-mp3": {
+    howToTitle: "How to Convert TikTok Videos to MP3 Audio",
+    howToSteps: [
+      {
+        title: "Copy the TikTok video or sound link",
+        body: "Open TikTok, tap Share on the public video that contains the sound you want, and choose Copy link. SnapTok accepts normal tiktok.com/@handle/video/... URLs plus mobile vm.tiktok.com short links and resolves them before extracting the audio track.",
+      },
+      {
+        title: "Paste the link into the TikTok MP3 converter",
+        body: "Paste the TikTok URL into the converter box at the top of this page. SnapTok reads the source media, separates the audio stream from the video, and prepares a clean MP3 without adding a watermark, voice tag, signup wall, or software installer.",
+      },
+      {
+        title: "Download the MP3 to your device",
+        body: "Choose the MP3 option and save the audio file to iPhone Files, Android Downloads, Mac, Windows, Chromebook, or any browser-based device. Use the audio only for personal listening, allowed editing workflows, or content you own or have permission to reuse.",
+      },
+    ],
+    whyTitle: "Why Use SnapTok for TikTok Audio?",
+    whyBullets: [
+      {
+        title: "Audio-first extraction",
+        body: "This page is tuned for TikTok sounds, voiceovers, remixes, podcast clips, classroom examples, and creator reference audio — not just a video download button with a renamed file.",
+      },
+      {
+        title: "Clean MP3 files",
+        body: "SnapTok returns a standard MP3 that opens in music players, CapCut, Premiere Pro, GarageBand, Audacity, Google Drive, and messaging apps without a TikTok watermark overlay or extra intro audio.",
+      },
+      {
+        title: "Mobile-friendly saving",
+        body: "On iPhone and Android, the converter works in Safari or Chrome with no app install. Save the MP3 to Files or Downloads, then import it into your editor or offline playlist.",
+      },
+      {
+        title: "Privacy-conscious conversion",
+        body: "SnapTok does not require a TikTok login and does not publish, store, or display the links you paste. Only public TikTok videos can be converted.",
+      },
+    ],
+    extraFaqs: [
+      {
+        q: "Can I download only the sound from a TikTok video?",
+        a: "Yes. Paste a public TikTok video link and choose MP3. SnapTok extracts the audio track so you do not need to download the full MP4 first.",
+      },
+      {
+        q: "Does TikTok to MP3 work on iPhone?",
+        a: "Yes. Open snaptok.org/tiktok-to-mp3 in Safari, paste the link, convert, then save the MP3 to the Files app or share it into an audio editor.",
+      },
+      {
+        q: "What TikTok audio quality does SnapTok save?",
+        a: "SnapTok requests the best audio stream TikTok exposes for that public video and packages it as a standard MP3 suitable for offline listening and editing.",
+      },
+      {
+        q: "Can I convert private TikTok videos to MP3?",
+        a: "No. Private videos, friends-only videos, deleted posts, and content behind login permissions cannot be converted. SnapTok supports public TikTok URLs only.",
+      },
+      {
+        q: "Is TikTok MP3 download legal?",
+        a: "Only download or reuse TikTok audio when you own the content, have permission, or are using it in a lawful personal, educational, editorial, or fair-use context.",
+      },
+      {
+        q: "Do I need an app or browser extension?",
+        a: "No. The TikTok to MP3 converter runs in your browser on iPhone, Android, Windows, macOS, Linux, and Chromebook with no extension or account signup.",
+      },
+    ],
+  },
   instagram: {
     howToTitle: "How to Download Instagram Videos, Reels & Stories",
     howToSteps: [

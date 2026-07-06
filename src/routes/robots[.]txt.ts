@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-// Canonical host (always use apex over lovable preview / www to avoid duplicate
-// sitemap submissions across hostnames).
-const CANONICAL_ORIGIN = "https://snaptok.org";
+// Canonical host: use www (the apex 302-redirects to www at the CDN edge).
+// Pointing directly at the 200-serving hostname avoids GSC "Unknown error"
+// when it tries to fetch the sitemap through a redirect.
+const CANONICAL_ORIGIN = "https://www.snaptok.org";
 
 export const Route = createFileRoute("/robots.txt")({
   server: {

@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+// Post-publish sitemap check for snaptok.org.
+// Verifies:
+//  1. Pruned URLs are absent from sitemap.xml
+//  2. Canonical (merged) URLs are present
+//  3. Every pruned URL returns HTTP 301 to its canonical target
+// Usage: node scripts/verify-sitemap.mjs [https://www.snaptok.org]
+
+const BASE = (process.argv[2] || "https://www.snaptok.org").replace(/\/$/, "");
+
+// 11 downloader variants -> parent
+const VARIANT_REDIRECTS = {
+  "/tiktok-downloader-android": "/tiktok-downloader",
+  "/tiktok-downloader-iphone": "/tiktok-downloader",
+  "/tiktok-video-downloader-hd": "/tiktok-downloader",
+  "/instagram-downloader-android": "/instagram-downloader",
+  "/instagram-downloader-iphone": "/instagram-downloader",
+  "/facebook-video-downloader-android": "/facebook-video-downloader",
+  "/facebook-video-downloader-iphone": "/facebook-video-downloader",
+  "/twitter-video-downloader-android": "/twitter-video-downloader",
+  "/twitter-video-downloader-iphone": "/twitter-video-downloader",
+  "/pinterest-video-downloader-android": "/pinterest-downloader",
+  "/pinterest-video-downloader-iphone": "/pinterest-downloader",
+};
+
+// 21 blog duplicates -> canonical
+const BLOG_REDIRECTS = {
+  "/blog/how-to-download-tiktok-without-watermark": "/blog/how-to-download-tiktok-videos-without-watermark-2026",
+  "/blog/remove-tiktok-watermark": "/blog/how-to-download-tiktok-videos-without-watermark-2026",
+  "/blog/what-is-tiktok-watermark": "/blog/how-to-download-tiktok-videos-without-watermark-2026",
+  "/blog/how-to-download-tiktok-videos": "/blog/how-to-save-tiktok-videos",
+  "/blog/how-to-save-tiktok-to-camera-roll": "/blog/how-to-save-tiktok-videos",
+  "/blog/why-cant-save-tiktoks": "/blog/how-to-save-tiktok-videos",
+  "/blog/download-tiktok-sound-as-mp3": "/blog/tiktok-to-mp3-converter-free-2026",
+  "/blog/download-tiktok-sound-mp3": "/blog/tiktok-to-mp3-converter-free-2026",
+  "/blog/how-to-download-tiktok-audio": "/blog/tiktok-to-mp3-converter-free-2026",
+  "/blog/tiktok-mp3-download-guide": "/blog/tiktok-to-mp3-converter-free-2026",
+  "/blog/tiktok-audio-downloader-guide": "/blog/tiktok-to-mp3-converter-free-2026",
+  "/blog/download-tiktok-story-anonymously": "/blog/tiktok-story-downloader-guide",
+  "/blog/tiktok-story-download-anonymous": "/blog/tiktok-story-downloader-guide",
+  "/blog/ssstik-alternative": "/blog/ssstik-alternative-free-tiktok-downloader",
+  "/blog/is-ssstik-safe": "/blog/ssstik-alternative-free-tiktok-downloader",
+  "/blog/snaptok-vs-ssstik": "/blog/ssstik-alternative-free-tiktok-downloader",
+  "/blog/copy-tiktok-video-link": "/blog/tiktok-caption-copy-guide",
+  "/blog/download-video-android": "/blog/download-videos-from-websites",
+  "/blog/download-video-iphone": "/blog/download-videos-from-websites",
+  "/blog/download-youtube-videos-android": "/blog/download-youtube-videos-free",
+  "/blog/download-youtube-videos-iphone": "/blog/download-youtube-videos-free",
+};
+
+const ALL_REDIRECTS = { ...VARIANT_REDIRECTS, ...BLOG_REDIRECTS };
+const CANONICALS = [...new Set(Object.values(ALL_REDIRECTS))];
+
+let failed = 0;
+const fail = (msg) => { console.error("❌", msg); failed++; };
+const pass = (msg) => console.log("✅", msg);
+
+console.log(`Verifying sitemap + redirects on ${BASE}\n`);
+
+// 1 + 2: sitemap
+const sitemapRes = await fetch(`${BASE}/sitemap.xml`);
+if (!sitemapRes.ok) {
+  fail(`sitemap.xml returned HTTP ${sitemapRes.status}`);
+  process.exit(1);
+}
+const sitemap = await sitemapRes.text();
+const urls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(BASE, "")));
+console.log(`  sitemap.xml contains ${urls.size} URLs\n`);
+
+for (const p of Object.keys(ALL_REDIRECTS)) {
+  urls.has(p) ? fail(`sitemap still lists pruned URL: ${p}`) : null;
+}
+pass(`no pruned URLs found in sitemap (${Object.keys(ALL_REDIRECTS).length} checked)`);
+
+for (const p of CANONICALS) {
+  urls.has(p) ? null : fail(`sitemap missing canonical URL: ${p}`);
+}
+if (failed === 0) pass(`all ${CANONICALS.length} canonical URLs present in sitemap`);
+
+// 3: redirects
+console.log(`\nChecking ${Object.keys(ALL_REDIRECTS).length} 301 redirects...`);
+const results = await Promise.all(
+  Object.entries(ALL_REDIRECTS).map(async ([from, to]) => {
+    const r = await fetch(`${BASE}${from}`, { redirect: "manual" });
+    const loc = r.headers.get("location") || "";
+    const ok = r.status === 301 && loc.replace(BASE, "").replace(/\/$/, "") === to.replace(/\/$/, "");
+    return { from, to, status: r.status, loc, ok };
+  })
+);
+for (const r of results) {
+  r.ok
+    ? null
+    : fail(`${r.from} → expected 301 to ${r.to}, got ${r.status} ${r.loc || "(no Location)"}`);
+}
+const okCount = results.filter(r => r.ok).length;
+pass(`${okCount}/${results.length} redirects correct`);
+
+console.log(failed === 0 ? "\n🎉 All checks passed.\n" : `\n💥 ${failed} check(s) failed.\n`);
+process.exit(failed === 0 ? 0 : 1);

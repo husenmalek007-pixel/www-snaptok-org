@@ -9,7 +9,9 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "verify:sitemap": "node scripts/verify-sitemap.mjs",
+    "verify:sitemap:preview": "node scripts/verify-sitemap.mjs https://www-snaptok-org.lovable.app"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

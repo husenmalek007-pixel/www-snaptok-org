@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { setResponseHeader } from "@tanstack/react-start/server";
+import { createIsomorphicFn } from "@tanstack/react-start";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
 import { PLATFORMS } from "@/lib/platforms";
 import { LazyAdSlot, LAZY_AD_SLOTS } from "@/components/site/LazyAdSlot";
@@ -9,6 +9,18 @@ import { ShieldCheck, Zap, Music2, Smartphone, Lock, Globe2, Check, X } from "lu
 import { HOME_FEATURED_GUIDES } from "@/lib/related-guides";
 
 const LAST_UPDATED = "June 16, 2026";
+
+const setEdgeCacheHeader = createIsomorphicFn()
+  .client(() => {})
+  .server(() => {
+    // Dynamic import keeps the server-only module out of the client bundle.
+    return import("@tanstack/react-start/server").then(({ setResponseHeader }) => {
+      setResponseHeader(
+        "cache-control",
+        "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+      );
+    });
+  });
 const AUTHOR_NAME = "Priya Anand";
 const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
 
@@ -17,10 +29,7 @@ export const Route = createFileRoute("/")({
   // the same HTML from Cloudflare's cache eliminates the ~3s TTFB from
   // re-rendering the full React tree + JSON-LD on every hit.
   loader: () => {
-    setResponseHeader(
-      "cache-control",
-      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
-    );
+    setEdgeCacheHeader();
     return null;
   },
   head: () => ({

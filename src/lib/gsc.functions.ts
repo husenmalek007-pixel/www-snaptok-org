@@ -148,7 +148,24 @@ export const listSitemaps = createServerFn({ method: "POST" })
     return { sitemaps: json.sitemap ?? [] };
   });
 
-/** Submit a single URL to the Google Indexing API (URL_UPDATED). */
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Call w/ exponential backoff on 429 / 5xx. Returns null if quota terminal. */
+async function withRetry<T>(fn: () => Promise<T>, tries = 3): Promise<T> {
+  let lastErr: unknown;
+  for (let i = 0; i < tries; i++) {
+    try {
+      return await fn();
+    } catch (e: any) {
+      lastErr = e;
+      const msg = String(e?.message ?? e);
+      if (!/429|rateLimit|quota|5\d\d/i.test(msg)) throw e;
+      await sleep(1000 * 2 ** i);
+    }
+  }
+  throw lastErr;
+}
+
 async function publishIndexing(url: string) {
   return gscFetch(`/v3/urlNotifications:publish`, {
     method: "POST",
@@ -158,9 +175,7 @@ async function publishIndexing(url: string) {
 
 const BulkInput = z.object({
   siteUrl: z.string().url(),
-  sitemapUrl: z.string().url().default("https://snaptok.org/sitemap.xml"),
-  max: z.number().int().min(1).max(200).default(50),
-  offset: z.number().int().min(0).default(0),
+  urls: z.array(z.string().url()).min(1).max(25),
   skipIndexed: z.boolean().default(true),
 });
 
@@ -176,27 +191,21 @@ export type BulkRow = {
  * Bulk indexing workflow: fetch sitemap → dedupe → inspect → submit non-indexed
  * URLs to the Indexing API. Google's daily quota is 200 publish requests.
  */
-export const bulkSubmitFromSitemap = createServerFn({ method: "POST" })
+/**
+ * Process a small batch of URLs. Client loops chunks to build live progress.
+ * Per-URL retry with exponential backoff on 429 / 5xx.
+ */
+export const bulkSubmitUrls = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => BulkInput.parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
-
-    // 1. Fetch + parse sitemap
-    const smRes = await fetch(data.sitemapUrl);
-    if (!smRes.ok) throw new Error(`Sitemap fetch failed: HTTP ${smRes.status}`);
-    const xml = await smRes.text();
-    const all = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
-    const urls = [...new Set(all)].slice(data.offset, data.offset + data.max);
-
     const rows: BulkRow[] = [];
-    let submittedCount = 0;
     let quotaHit = false;
 
-    for (const url of urls) {
+    for (const url of data.urls) {
       const row: BulkRow = { url, httpStatus: null, indexStatus: "unknown", submitted: "No", notes: "" };
       try {
-        // HTTP 200 check
         const head = await fetch(url, { method: "HEAD", redirect: "follow" });
         row.httpStatus = head.status;
         if (head.status !== 200) {
@@ -205,23 +214,13 @@ export const bulkSubmitFromSitemap = createServerFn({ method: "POST" })
           continue;
         }
 
-        // Inspect
-        const encoded = encodeURIComponent(data.siteUrl);
-        const insp = await gscFetch(
-          `/v1/urlInspection/index:inspect`,
-          {
+        const insp = await withRetry(() =>
+          gscFetch(`/v1/urlInspection/index:inspect`, {
             method: "POST",
             body: JSON.stringify({ inspectionUrl: url, siteUrl: data.siteUrl }),
-          },
-        ).catch((e) => ({ __err: String(e) }));
-
-        if ((insp as any).__err) {
-          row.notes = `Inspect error: ${(insp as any).__err.slice(0, 120)}`;
-          rows.push(row);
-          continue;
-        }
-
-        const idx = (insp as any).inspectionResult?.indexStatusResult ?? {};
+          }),
+        );
+        const idx = insp?.inspectionResult?.indexStatusResult ?? {};
         row.indexStatus = idx.coverageState ?? idx.verdict ?? "unknown";
 
         const robots = idx.robotsTxtState;
@@ -238,35 +237,25 @@ export const bulkSubmitFromSitemap = createServerFn({ method: "POST" })
           continue;
         }
 
-        // Submit to Indexing API
         try {
-          await publishIndexing(url);
+          await withRetry(() => publishIndexing(url));
           row.submitted = "Yes";
           row.notes = "Submitted to Indexing API";
-          submittedCount++;
         } catch (e: any) {
           const msg = String(e.message ?? e);
           if (/429|quota|rateLimit/i.test(msg)) {
-            row.notes = "Quota / rate limit hit — stopping";
+            row.notes = "Quota / rate limit hit — stopping batch";
             rows.push(row);
             quotaHit = true;
             break;
           }
           row.notes = `Publish error: ${msg.slice(0, 140)}`;
         }
-
-        // Encoded var used only above to avoid unused warning
-        void encoded;
       } catch (e: any) {
         row.notes = `Error: ${String(e.message ?? e).slice(0, 140)}`;
       }
       rows.push(row);
     }
 
-    return {
-      total: urls.length,
-      submitted: submittedCount,
-      quotaHit,
-      rows,
-    };
+    return { rows, quotaHit };
   });

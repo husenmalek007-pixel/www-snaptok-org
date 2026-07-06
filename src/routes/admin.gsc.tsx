@@ -14,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { listSites, getPerformance, inspectUrl, listSitemaps, bulkSubmitFromSitemap, type BulkRow } from "@/lib/gsc.functions";
+import { listSites, getPerformance, inspectUrl, listSitemaps, bulkSubmitUrls, type BulkRow } from "@/lib/gsc.functions";
 
 export const Route = createFileRoute("/admin/gsc")({
   ssr: false,
@@ -73,7 +73,7 @@ function Dashboard() {
   const runPerf = useServerFn(getPerformance);
   const runInspect = useServerFn(inspectUrl);
   const runSitemaps = useServerFn(listSitemaps);
-  const runBulk = useServerFn(bulkSubmitFromSitemap);
+  const runBulk = useServerFn(bulkSubmitUrls);
 
   const [sites, setSites] = React.useState<{ siteUrl: string; permissionLevel: string }[]>([]);
   const [site, setSite] = React.useState<string>("");
@@ -92,11 +92,12 @@ function Dashboard() {
   const [loadingSitemaps, setLoadingSitemaps] = React.useState(false);
 
   const [bulkSitemap, setBulkSitemap] = React.useState("https://snaptok.org/sitemap.xml");
-  const [bulkMax, setBulkMax] = React.useState(50);
-  const [bulkOffset, setBulkOffset] = React.useState(0);
+  const [bulkList, setBulkList] = React.useState("");
+  const [bulkMax, setBulkMax] = React.useState(200);
   const [bulkRows, setBulkRows] = React.useState<BulkRow[]>([]);
-  const [bulkSummary, setBulkSummary] = React.useState<{ total: number; submitted: number; quotaHit: boolean } | null>(null);
+  const [bulkProgress, setBulkProgress] = React.useState<{ done: number; total: number } | null>(null);
   const [loadingBulk, setLoadingBulk] = React.useState(false);
+  const bulkAbortRef = React.useRef(false);
 
   React.useEffect(() => {
     (async () => {
@@ -157,24 +158,61 @@ function Dashboard() {
     }
   };
 
+  const collectUrls = async (): Promise<string[]> => {
+    const pasted = bulkList
+      .split(/\s+/)
+      .map((s) => s.trim())
+      .filter((s) => /^https?:\/\//.test(s));
+    if (pasted.length) return [...new Set(pasted)];
+    if (!bulkSitemap) return [];
+    const res = await fetch(bulkSitemap);
+    if (!res.ok) throw new Error(`Sitemap fetch failed: HTTP ${res.status}`);
+    const xml = await res.text();
+    const found = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+    return [...new Set(found)];
+  };
+
   const runBulkSubmit = async () => {
     if (!site) return;
     setLoadingBulk(true);
     setBulkRows([]);
-    setBulkSummary(null);
+    bulkAbortRef.current = false;
     try {
-      const res = await runBulk({
-        data: { siteUrl: site, sitemapUrl: bulkSitemap, max: bulkMax, offset: bulkOffset, skipIndexed: true },
-      });
-      setBulkRows(res.rows);
-      setBulkSummary({ total: res.total, submitted: res.submitted, quotaHit: res.quotaHit });
-      toast.success(`Processed ${res.rows.length} URLs · submitted ${res.submitted}${res.quotaHit ? " (quota hit)" : ""}`);
+      const all = (await collectUrls()).slice(0, bulkMax);
+      if (!all.length) {
+        toast.error("No URLs found");
+        setLoadingBulk(false);
+        return;
+      }
+      setBulkProgress({ done: 0, total: all.length });
+      const CHUNK = 5;
+      for (let i = 0; i < all.length; i += CHUNK) {
+        if (bulkAbortRef.current) break;
+        const chunk = all.slice(i, i + CHUNK);
+        try {
+          const res = await runBulk({ data: { siteUrl: site, urls: chunk, skipIndexed: true } });
+          setBulkRows((prev) => [...prev, ...res.rows]);
+          setBulkProgress({ done: Math.min(i + chunk.length, all.length), total: all.length });
+          if (res.quotaHit) {
+            toast.warning("Google quota / rate limit hit — stopping.");
+            break;
+          }
+        } catch (e: any) {
+          setBulkRows((prev) => [
+            ...prev,
+            ...chunk.map((u) => ({ url: u, httpStatus: null, indexStatus: "error", submitted: "No" as const, notes: String(e.message ?? e).slice(0, 140) })),
+          ]);
+        }
+      }
+      toast.success("Bulk indexing finished");
     } catch (e: any) {
       toast.error(e.message ?? "Bulk submit failed");
     } finally {
       setLoadingBulk(false);
     }
   };
+
+  const cancelBulk = () => { bulkAbortRef.current = true; };
 
   const downloadCsv = () => {
     const header = "URL,HTTP Status,Index Status,Request Submitted,Notes\n";
@@ -382,35 +420,42 @@ function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="grid gap-3 sm:grid-cols-4">
+              <div className="grid gap-3 sm:grid-cols-3">
                 <div className="sm:col-span-2">
-                  <Label>Sitemap URL</Label>
-                  <Input value={bulkSitemap} onChange={(e) => setBulkSitemap(e.target.value)} />
+                  <Label>Sitemap URL (used when URL list below is empty)</Label>
+                  <Input value={bulkSitemap} onChange={(e) => setBulkSitemap(e.target.value)} placeholder="https://snaptok.org/sitemap.xml" />
                 </div>
                 <div>
-                  <Label>Batch size (max 200)</Label>
+                  <Label>Max URLs (≤200/day)</Label>
                   <Input type="number" min={1} max={200} value={bulkMax} onChange={(e) => setBulkMax(Number(e.target.value))} />
                 </div>
-                <div>
-                  <Label>Offset</Label>
-                  <Input type="number" min={0} value={bulkOffset} onChange={(e) => setBulkOffset(Number(e.target.value))} />
+                <div className="sm:col-span-3">
+                  <Label>Or paste URLs (one per line — overrides sitemap)</Label>
+                  <textarea
+                    className="min-h-[100px] w-full rounded-md border bg-background p-2 text-sm"
+                    value={bulkList}
+                    onChange={(e) => setBulkList(e.target.value)}
+                    placeholder="https://snaptok.org/page-1&#10;https://snaptok.org/page-2"
+                  />
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2">
                 <Button onClick={runBulkSubmit} disabled={loadingBulk || !site}>
                   {loadingBulk ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
                   Run
                 </Button>
+                {loadingBulk && (
+                  <Button variant="outline" onClick={cancelBulk}>Stop</Button>
+                )}
                 <Button variant="outline" onClick={downloadCsv} disabled={bulkRows.length === 0}>
                   Download CSV
                 </Button>
+                {bulkProgress && (
+                  <span className="ml-2 text-sm text-muted-foreground">
+                    {bulkProgress.done} / {bulkProgress.total} processed
+                  </span>
+                )}
               </div>
-              {bulkSummary && (
-                <div className="rounded border p-3 text-sm">
-                  Processed <strong>{bulkSummary.total}</strong> URLs · Submitted <strong>{bulkSummary.submitted}</strong>
-                  {bulkSummary.quotaHit && <span className="ml-2 text-destructive">Quota hit — retry tomorrow with a higher offset.</span>}
-                </div>
-              )}
               {bulkRows.length > 0 && (
                 <div className="max-h-[500px] overflow-auto rounded border">
                   <Table>

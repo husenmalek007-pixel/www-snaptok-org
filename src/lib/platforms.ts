@@ -408,9 +408,9 @@ export const PLATFORMS: PlatformConfig[] = [
     shortName: "TikTok MP3",
     tagline: "Convert TikTok videos to MP3 audio — free, fast, no signup.",
     title: "TikTok to MP3 — Download TikTok Audio MP3 Free | SnapTok",
-    ogTitle: "TikTok to MP3 — Free Audio Downloader",
+    ogTitle: "TikTok to MP3 Converter — Download TikTok Audio",
     description:
-      "Free TikTok to MP3 converter — extract TikTok audio to clean 128 kbps MP3. No app, no signup, works on iPhone, Android and desktop.",
+      "Convert public TikTok videos to clean MP3 audio online. Save TikTok sounds, songs and voiceovers — no app, no signup, works on iPhone and Android.",
     urlExample: "https://www.tiktok.com/@username/video/1234567890",
     extraKeywords: [
       "tiktok mp3",
@@ -421,6 +421,9 @@ export const PLATFORMS: PlatformConfig[] = [
       "tiktok audio downloader",
       "tiktok sound downloader",
       "download tiktok audio",
+      "tiktok sound to mp3",
+      "save tiktok sound",
+      "convert tiktok video to mp3",
       "ssstiktok mp3",
       "ssstiktok download mp3",
     ],

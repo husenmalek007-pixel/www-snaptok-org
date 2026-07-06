@@ -48,6 +48,7 @@ import { Route as PinterestVideoDownloaderIphoneRouteImport } from './routes/pin
 import { Route as PinterestVideoDownloaderAndroidRouteImport } from './routes/pinterest-video-downloader-android'
 import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-downloader'
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as LinkedinVideoDownloaderRouteImport } from './routes/linkedin-video-downloader'
 import { Route as IsSnaptokSafeRouteImport } from './routes/is-snaptok-safe'
 import { Route as InstagramDownloaderIphoneRouteImport } from './routes/instagram-downloader-iphone'
@@ -138,12 +139,15 @@ import { Route as BlogCopyTiktokVideoLinkRouteImport } from './routes/blog.copy-
 import { Route as BlogBestTiktokDownloader2026RouteImport } from './routes/blog.best-tiktok-downloader-2026'
 import { Route as BlogArchiveTiktokVideosRouteImport } from './routes/blog.archive-tiktok-videos'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as BlogPtBaixarVideoTiktokRouteImport } from './routes/blog.pt.baixar-video-tiktok'
 import { Route as BlogEsDescargarVideosTiktokRouteImport } from './routes/blog.es.descargar-videos-tiktok'
 import { Route as BlogEsDescargarVideosInstagramRouteImport } from './routes/blog.es.descargar-videos-instagram'
 import { Route as BlogEsDescargarTiktokSinMarcaAguaRouteImport } from './routes/blog.es.descargar-tiktok-sin-marca-agua'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 
 const YoutubeShortsDownloaderRoute = YoutubeShortsDownloaderRouteImport.update({
   id: '/youtube-shorts-downloader',
@@ -346,6 +350,11 @@ const PinterestDownloaderRoute = PinterestDownloaderRouteImport.update({
 const PhotoDownloaderRoute = PhotoDownloaderRouteImport.update({
   id: '/photo-downloader',
   path: '/photo-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LinkedinVideoDownloaderRoute = LinkedinVideoDownloaderRouteImport.update({
@@ -849,6 +858,18 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogPtBaixarVideoTiktokRoute = BlogPtBaixarVideoTiktokRouteImport.update({
   id: '/pt/baixar-video-tiktok',
   path: '/pt/baixar-video-tiktok',
@@ -882,6 +903,12 @@ const ApiPublicIndexnowRoute = ApiPublicIndexnowRouteImport.update({
   path: '/api/public/indexnow',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -904,6 +931,7 @@ export interface FileRoutesByFullPath {
   '/instagram-downloader-iphone': typeof InstagramDownloaderIphoneRoute
   '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/linkedin-video-downloader': typeof LinkedinVideoDownloaderRoute
+  '/mcp': typeof McpRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pinterest-video-downloader-android': typeof PinterestVideoDownloaderAndroidRoute
@@ -943,6 +971,8 @@ export interface FileRoutesByFullPath {
   '/vn': typeof VnRouteWithChildren
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1013,6 +1043,7 @@ export interface FileRoutesByFullPath {
   '/vn/tiktok-downloader': typeof VnTiktokDownloaderRoute
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog/': typeof BlogIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1040,6 +1071,7 @@ export interface FileRoutesByTo {
   '/instagram-downloader-iphone': typeof InstagramDownloaderIphoneRoute
   '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/linkedin-video-downloader': typeof LinkedinVideoDownloaderRoute
+  '/mcp': typeof McpRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pinterest-video-downloader-android': typeof PinterestVideoDownloaderAndroidRoute
@@ -1079,6 +1111,8 @@ export interface FileRoutesByTo {
   '/vn': typeof VnRouteWithChildren
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1149,6 +1183,7 @@ export interface FileRoutesByTo {
   '/vn/tiktok-downloader': typeof VnTiktokDownloaderRoute
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog': typeof BlogIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1178,6 +1213,7 @@ export interface FileRoutesById {
   '/instagram-downloader-iphone': typeof InstagramDownloaderIphoneRoute
   '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/linkedin-video-downloader': typeof LinkedinVideoDownloaderRoute
+  '/mcp': typeof McpRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pinterest-video-downloader-android': typeof PinterestVideoDownloaderAndroidRoute
@@ -1217,6 +1253,8 @@ export interface FileRoutesById {
   '/vn': typeof VnRouteWithChildren
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1287,6 +1325,7 @@ export interface FileRoutesById {
   '/vn/tiktok-downloader': typeof VnTiktokDownloaderRoute
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog/': typeof BlogIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1317,6 +1356,7 @@ export interface FileRouteTypes {
     | '/instagram-downloader-iphone'
     | '/is-snaptok-safe'
     | '/linkedin-video-downloader'
+    | '/mcp'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pinterest-video-downloader-android'
@@ -1356,6 +1396,8 @@ export interface FileRouteTypes {
     | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -1426,6 +1468,7 @@ export interface FileRouteTypes {
     | '/vn/tiktok-downloader'
     | '/vn/to-mp3'
     | '/blog/'
+    | '/.mcp/invoke-tool/$tool'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -1453,6 +1496,7 @@ export interface FileRouteTypes {
     | '/instagram-downloader-iphone'
     | '/is-snaptok-safe'
     | '/linkedin-video-downloader'
+    | '/mcp'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pinterest-video-downloader-android'
@@ -1492,6 +1536,8 @@ export interface FileRouteTypes {
     | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -1562,6 +1608,7 @@ export interface FileRouteTypes {
     | '/vn/tiktok-downloader'
     | '/vn/to-mp3'
     | '/blog'
+    | '/.mcp/invoke-tool/$tool'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -1590,6 +1637,7 @@ export interface FileRouteTypes {
     | '/instagram-downloader-iphone'
     | '/is-snaptok-safe'
     | '/linkedin-video-downloader'
+    | '/mcp'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pinterest-video-downloader-android'
@@ -1629,6 +1677,8 @@ export interface FileRouteTypes {
     | '/vn'
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -1699,6 +1749,7 @@ export interface FileRouteTypes {
     | '/vn/tiktok-downloader'
     | '/vn/to-mp3'
     | '/blog/'
+    | '/.mcp/invoke-tool/$tool'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -1728,6 +1779,7 @@ export interface RootRouteChildren {
   InstagramDownloaderIphoneRoute: typeof InstagramDownloaderIphoneRoute
   IsSnaptokSafeRoute: typeof IsSnaptokSafeRoute
   LinkedinVideoDownloaderRoute: typeof LinkedinVideoDownloaderRoute
+  McpRoute: typeof McpRoute
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
   PinterestDownloaderRoute: typeof PinterestDownloaderRoute
   PinterestVideoDownloaderAndroidRoute: typeof PinterestVideoDownloaderAndroidRoute
@@ -1767,12 +1819,15 @@ export interface RootRouteChildren {
   VnRoute: typeof VnRouteWithChildren
   YoutubeDownloaderRoute: typeof YoutubeDownloaderRoute
   YoutubeShortsDownloaderRoute: typeof YoutubeShortsDownloaderRoute
+  Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   FaqBestFreeVideoDownloaderRoute: typeof FaqBestFreeVideoDownloaderRoute
   FaqHowToDownloadInstagramReelsRoute: typeof FaqHowToDownloadInstagramReelsRoute
   FaqHowToSaveTiktokVideoRoute: typeof FaqHowToSaveTiktokVideoRoute
   FaqIsItLegalToDownloadTiktokRoute: typeof FaqIsItLegalToDownloadTiktokRoute
   FaqTiktokDownloaderWithoutWatermarkRoute: typeof FaqTiktokDownloaderWithoutWatermarkRoute
   ResearchTiktokDownloaderSpeedTest2026Route: typeof ResearchTiktokDownloaderSpeedTest2026Route
+  Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
 }
 
@@ -2049,6 +2104,13 @@ declare module '@tanstack/react-router' {
       path: '/photo-downloader'
       fullPath: '/photo-downloader'
       preLoaderRoute: typeof PhotoDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/linkedin-video-downloader': {
@@ -2681,6 +2743,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/pt/baixar-video-tiktok': {
       id: '/blog/pt/baixar-video-tiktok'
       path: '/pt/baixar-video-tiktok'
@@ -2721,6 +2797,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/indexnow'
       fullPath: '/api/public/indexnow'
       preLoaderRoute: typeof ApiPublicIndexnowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -2926,6 +3009,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstagramDownloaderIphoneRoute: InstagramDownloaderIphoneRoute,
   IsSnaptokSafeRoute: IsSnaptokSafeRoute,
   LinkedinVideoDownloaderRoute: LinkedinVideoDownloaderRoute,
+  McpRoute: McpRoute,
   PhotoDownloaderRoute: PhotoDownloaderRoute,
   PinterestDownloaderRoute: PinterestDownloaderRoute,
   PinterestVideoDownloaderAndroidRoute: PinterestVideoDownloaderAndroidRoute,
@@ -2965,6 +3049,9 @@ const rootRouteChildren: RootRouteChildren = {
   VnRoute: VnRouteWithChildren,
   YoutubeDownloaderRoute: YoutubeDownloaderRoute,
   YoutubeShortsDownloaderRoute: YoutubeShortsDownloaderRoute,
+  Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   FaqBestFreeVideoDownloaderRoute: FaqBestFreeVideoDownloaderRoute,
   FaqHowToDownloadInstagramReelsRoute: FaqHowToDownloadInstagramReelsRoute,
   FaqHowToSaveTiktokVideoRoute: FaqHowToSaveTiktokVideoRoute,
@@ -2973,8 +3060,19 @@ const rootRouteChildren: RootRouteChildren = {
     FaqTiktokDownloaderWithoutWatermarkRoute,
   ResearchTiktokDownloaderSpeedTest2026Route:
     ResearchTiktokDownloaderSpeedTest2026Route,
+  Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

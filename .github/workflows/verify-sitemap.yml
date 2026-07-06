@@ -1,13 +1,37 @@
-name: Verify sitemap + redirects
+name: Verify sitemap + redirects (publish gate)
+
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
-    - cron: "0 * * * *"  # hourly — catches any post-publish drift
+    - cron: "0 * * * *"  # hourly drift check
+
+# Fail-fast: if this job fails, branch protection blocks the merge/publish.
 jobs:
-  verify:
+  verify-preview:
+    name: Preview build (pre-publish gate)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node scripts/verify-sitemap.mjs https://www.snaptok.org
+      # Wait up to 3 min for Lovable to rebuild the preview after the push.
+      - name: Wait for preview to update
+        if: github.event_name == 'push'
+        run: sleep 90
+      - name: Verify preview sitemap
+        run: node scripts/verify-sitemap.mjs https://www-snaptok-org.lovable.app
+
+  verify-production:
+    name: Production (post-publish drift check)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Verify production sitemap
+        run: node scripts/verify-sitemap.mjs https://www.snaptok.org

@@ -5,6 +5,7 @@ import { PLATFORMS } from "@/lib/platforms";
 import { LazyAdSlot, LAZY_AD_SLOTS } from "@/components/site/LazyAdSlot";
 import { hreflangLinks } from "@/lib/hreflang";
 import { ShieldCheck, Zap, Music2, Smartphone, Lock, Globe2, Check, X } from "lucide-react";
+import { HOME_FEATURED_GUIDES } from "@/lib/related-guides";
 
 const LAST_UPDATED = "June 16, 2026";
 const AUTHOR_NAME = "Priya Anand";
@@ -494,6 +495,27 @@ function Index() {
           <Link to="/dmca" className="underline">DMCA policy</Link> explains how to file a
           takedown — we typically respond within 24 hours.
         </p>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <h2 className="text-3xl font-semibold tracking-tight">Popular guides</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          Hand-picked tutorials from the SnapTok editorial team — covering
+          watermark removal, MP3 extraction, Stories, and cross-platform
+          downloads.
+        </p>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {HOME_FEATURED_GUIDES.map((g) => (
+            <Link
+              key={g.to}
+              to={g.to}
+              className="rounded-xl border border-border/60 bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent"
+            >
+              <p className="font-medium">{g.title}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{g.desc}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-4 pb-20">

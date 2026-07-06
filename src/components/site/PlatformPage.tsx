@@ -5,6 +5,7 @@ import { PLATFORMS, type PlatformConfig } from "@/lib/platforms";
 import { PLATFORM_ANSWERS } from "@/lib/platform-answers";
 import { PLATFORM_EXTRAS } from "@/lib/platform-extras";
 import { AdSlot, AD_SLOTS } from "./AdSlot";
+import { RELATED_GUIDES_BY_PLATFORM } from "@/lib/related-guides";
 
 const LAST_UPDATED = "June 16, 2026";
 
@@ -17,6 +18,7 @@ export function PlatformPage({ platform }: Props) {
   const others = PLATFORMS.filter((p) => p.slug !== platform.slug);
   const answer = PLATFORM_ANSWERS[platform.slug];
   const extra = PLATFORM_EXTRAS[platform.slug];
+  const guides = RELATED_GUIDES_BY_PLATFORM[platform.slug] ?? [];
   return (
     <div className="bg-background">
       {/* Hero */}
@@ -290,6 +292,31 @@ export function PlatformPage({ platform }: Props) {
           </div>
         </div>
       </section>
+
+      {guides.length > 0 && (
+        <section className="border-t border-border/60">
+          <div className="mx-auto max-w-6xl px-4 py-16">
+            <h2 className="text-center text-2xl font-semibold tracking-tight">
+              Related {platform.shortName} guides
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
+              Deep-dive tutorials and troubleshooting from the SnapTok editorial team.
+            </p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {guides.map((g) => (
+                <Link
+                  key={g.to}
+                  to={g.to}
+                  className="rounded-xl border border-border/60 bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent"
+                >
+                  <p className="font-medium">{g.title}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{g.desc}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {extra && (
         <section className="border-t border-border/60">

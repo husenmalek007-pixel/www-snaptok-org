@@ -147,3 +147,126 @@ export const listSitemaps = createServerFn({ method: "POST" })
     const json = await gscFetch(`/webmasters/v3/sites/${encoded}/sitemaps`);
     return { sitemaps: json.sitemap ?? [] };
   });
+
+/** Submit a single URL to the Google Indexing API (URL_UPDATED). */
+async function publishIndexing(url: string) {
+  return gscFetch(`/v3/urlNotifications:publish`, {
+    method: "POST",
+    body: JSON.stringify({ url, type: "URL_UPDATED" }),
+  });
+}
+
+const BulkInput = z.object({
+  siteUrl: z.string().url(),
+  sitemapUrl: z.string().url().default("https://snaptok.org/sitemap.xml"),
+  max: z.number().int().min(1).max(200).default(50),
+  offset: z.number().int().min(0).default(0),
+  skipIndexed: z.boolean().default(true),
+});
+
+export type BulkRow = {
+  url: string;
+  httpStatus: number | null;
+  indexStatus: string;
+  submitted: "Yes" | "No";
+  notes: string;
+};
+
+/**
+ * Bulk indexing workflow: fetch sitemap → dedupe → inspect → submit non-indexed
+ * URLs to the Indexing API. Google's daily quota is 200 publish requests.
+ */
+export const bulkSubmitFromSitemap = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => BulkInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+
+    // 1. Fetch + parse sitemap
+    const smRes = await fetch(data.sitemapUrl);
+    if (!smRes.ok) throw new Error(`Sitemap fetch failed: HTTP ${smRes.status}`);
+    const xml = await smRes.text();
+    const all = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+    const urls = [...new Set(all)].slice(data.offset, data.offset + data.max);
+
+    const rows: BulkRow[] = [];
+    let submittedCount = 0;
+    let quotaHit = false;
+
+    for (const url of urls) {
+      const row: BulkRow = { url, httpStatus: null, indexStatus: "unknown", submitted: "No", notes: "" };
+      try {
+        // HTTP 200 check
+        const head = await fetch(url, { method: "HEAD", redirect: "follow" });
+        row.httpStatus = head.status;
+        if (head.status !== 200) {
+          row.notes = `Skipped (HTTP ${head.status})`;
+          rows.push(row);
+          continue;
+        }
+
+        // Inspect
+        const encoded = encodeURIComponent(data.siteUrl);
+        const insp = await gscFetch(
+          `/v1/urlInspection/index:inspect`,
+          {
+            method: "POST",
+            body: JSON.stringify({ inspectionUrl: url, siteUrl: data.siteUrl }),
+          },
+        ).catch((e) => ({ __err: String(e) }));
+
+        if ((insp as any).__err) {
+          row.notes = `Inspect error: ${(insp as any).__err.slice(0, 120)}`;
+          rows.push(row);
+          continue;
+        }
+
+        const idx = (insp as any).inspectionResult?.indexStatusResult ?? {};
+        row.indexStatus = idx.coverageState ?? idx.verdict ?? "unknown";
+
+        const robots = idx.robotsTxtState;
+        if (robots && robots !== "ALLOWED") {
+          row.notes = `Blocked by robots (${robots})`;
+          rows.push(row);
+          continue;
+        }
+
+        const alreadyIndexed = /Submitted and indexed|Indexed/i.test(row.indexStatus);
+        if (data.skipIndexed && alreadyIndexed) {
+          row.notes = "Already indexed";
+          rows.push(row);
+          continue;
+        }
+
+        // Submit to Indexing API
+        try {
+          await publishIndexing(url);
+          row.submitted = "Yes";
+          row.notes = "Submitted to Indexing API";
+          submittedCount++;
+        } catch (e: any) {
+          const msg = String(e.message ?? e);
+          if (/429|quota|rateLimit/i.test(msg)) {
+            row.notes = "Quota / rate limit hit — stopping";
+            rows.push(row);
+            quotaHit = true;
+            break;
+          }
+          row.notes = `Publish error: ${msg.slice(0, 140)}`;
+        }
+
+        // Encoded var used only above to avoid unused warning
+        void encoded;
+      } catch (e: any) {
+        row.notes = `Error: ${String(e.message ?? e).slice(0, 140)}`;
+      }
+      rows.push(row);
+    }
+
+    return {
+      total: urls.length,
+      submitted: submittedCount,
+      quotaHit,
+      rows,
+    };
+  });

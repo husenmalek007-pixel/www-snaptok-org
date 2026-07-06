@@ -14,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { listSites, getPerformance, inspectUrl, listSitemaps } from "@/lib/gsc.functions";
+import { listSites, getPerformance, inspectUrl, listSitemaps, bulkSubmitFromSitemap, type BulkRow } from "@/lib/gsc.functions";
 
 export const Route = createFileRoute("/admin/gsc")({
   ssr: false,
@@ -73,6 +73,7 @@ function Dashboard() {
   const runPerf = useServerFn(getPerformance);
   const runInspect = useServerFn(inspectUrl);
   const runSitemaps = useServerFn(listSitemaps);
+  const runBulk = useServerFn(bulkSubmitFromSitemap);
 
   const [sites, setSites] = React.useState<{ siteUrl: string; permissionLevel: string }[]>([]);
   const [site, setSite] = React.useState<string>("");
@@ -89,6 +90,13 @@ function Dashboard() {
 
   const [sitemaps, setSitemaps] = React.useState<any[]>([]);
   const [loadingSitemaps, setLoadingSitemaps] = React.useState(false);
+
+  const [bulkSitemap, setBulkSitemap] = React.useState("https://snaptok.org/sitemap.xml");
+  const [bulkMax, setBulkMax] = React.useState(50);
+  const [bulkOffset, setBulkOffset] = React.useState(0);
+  const [bulkRows, setBulkRows] = React.useState<BulkRow[]>([]);
+  const [bulkSummary, setBulkSummary] = React.useState<{ total: number; submitted: number; quotaHit: boolean } | null>(null);
+  const [loadingBulk, setLoadingBulk] = React.useState(false);
 
   React.useEffect(() => {
     (async () => {
@@ -149,6 +157,39 @@ function Dashboard() {
     }
   };
 
+  const runBulkSubmit = async () => {
+    if (!site) return;
+    setLoadingBulk(true);
+    setBulkRows([]);
+    setBulkSummary(null);
+    try {
+      const res = await runBulk({
+        data: { siteUrl: site, sitemapUrl: bulkSitemap, max: bulkMax, offset: bulkOffset, skipIndexed: true },
+      });
+      setBulkRows(res.rows);
+      setBulkSummary({ total: res.total, submitted: res.submitted, quotaHit: res.quotaHit });
+      toast.success(`Processed ${res.rows.length} URLs · submitted ${res.submitted}${res.quotaHit ? " (quota hit)" : ""}`);
+    } catch (e: any) {
+      toast.error(e.message ?? "Bulk submit failed");
+    } finally {
+      setLoadingBulk(false);
+    }
+  };
+
+  const downloadCsv = () => {
+    const header = "URL,HTTP Status,Index Status,Request Submitted,Notes\n";
+    const esc = (v: string) => `"${(v ?? "").replace(/"/g, '""')}"`;
+    const body = bulkRows
+      .map((r) => [esc(r.url), r.httpStatus ?? "", esc(r.indexStatus), r.submitted, esc(r.notes)].join(","))
+      .join("\n");
+    const blob = new Blob([header + body], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `gsc-indexing-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <div>
@@ -183,6 +224,7 @@ function Dashboard() {
           <TabsTrigger value="performance">Performance</TabsTrigger>
           <TabsTrigger value="inspect">URL Inspection</TabsTrigger>
           <TabsTrigger value="sitemaps">Sitemaps</TabsTrigger>
+          <TabsTrigger value="bulk">Bulk Indexing</TabsTrigger>
         </TabsList>
 
         <TabsContent value="performance" className="space-y-4">
@@ -326,6 +368,77 @@ function Dashboard() {
                   )}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="bulk" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Bulk submit sitemap URLs to Indexing API</CardTitle>
+              <CardDescription>
+                Fetches sitemap → dedupes → skips non-200 / robots-blocked / already-indexed → submits the rest.
+                Google's daily quota is <strong>200 URLs/day</strong>. Indexing API is officially for JobPosting &amp; BroadcastEvent but works for other pages too.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-4">
+                <div className="sm:col-span-2">
+                  <Label>Sitemap URL</Label>
+                  <Input value={bulkSitemap} onChange={(e) => setBulkSitemap(e.target.value)} />
+                </div>
+                <div>
+                  <Label>Batch size (max 200)</Label>
+                  <Input type="number" min={1} max={200} value={bulkMax} onChange={(e) => setBulkMax(Number(e.target.value))} />
+                </div>
+                <div>
+                  <Label>Offset</Label>
+                  <Input type="number" min={0} value={bulkOffset} onChange={(e) => setBulkOffset(Number(e.target.value))} />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <Button onClick={runBulkSubmit} disabled={loadingBulk || !site}>
+                  {loadingBulk ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
+                  Run
+                </Button>
+                <Button variant="outline" onClick={downloadCsv} disabled={bulkRows.length === 0}>
+                  Download CSV
+                </Button>
+              </div>
+              {bulkSummary && (
+                <div className="rounded border p-3 text-sm">
+                  Processed <strong>{bulkSummary.total}</strong> URLs · Submitted <strong>{bulkSummary.submitted}</strong>
+                  {bulkSummary.quotaHit && <span className="ml-2 text-destructive">Quota hit — retry tomorrow with a higher offset.</span>}
+                </div>
+              )}
+              {bulkRows.length > 0 && (
+                <div className="max-h-[500px] overflow-auto rounded border">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>URL</TableHead>
+                        <TableHead>HTTP</TableHead>
+                        <TableHead>Index Status</TableHead>
+                        <TableHead>Submitted</TableHead>
+                        <TableHead>Notes</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {bulkRows.map((r, i) => (
+                        <TableRow key={i}>
+                          <TableCell className="max-w-[280px] truncate text-xs">{r.url}</TableCell>
+                          <TableCell>{r.httpStatus ?? "—"}</TableCell>
+                          <TableCell className="text-xs">{r.indexStatus}</TableCell>
+                          <TableCell>
+                            <Badge variant={r.submitted === "Yes" ? "default" : "secondary"}>{r.submitted}</Badge>
+                          </TableCell>
+                          <TableCell className="text-xs">{r.notes}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>

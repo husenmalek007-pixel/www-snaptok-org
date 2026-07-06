@@ -141,6 +141,7 @@ import { Route as BlogCopyTiktokVideoLinkRouteImport } from './routes/blog.copy-
 import { Route as BlogBestTiktokDownloader2026RouteImport } from './routes/blog.best-tiktok-downloader-2026'
 import { Route as BlogArchiveTiktokVideosRouteImport } from './routes/blog.archive-tiktok-videos'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as AdminGscRouteImport } from './routes/admin.gsc'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as BlogPtBaixarVideoTiktokRouteImport } from './routes/blog.pt.baixar-video-tiktok'
@@ -871,6 +872,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
+const AdminGscRoute = AdminGscRouteImport.update({
+  id: '/admin/gsc',
+  path: '/admin/gsc',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
     id: '/.well-known/oauth-protected-resource',
@@ -987,6 +993,7 @@ export interface FileRoutesByFullPath {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1129,6 +1136,7 @@ export interface FileRoutesByTo {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1273,6 +1281,7 @@ export interface FileRoutesById {
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1418,6 +1427,7 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/admin/gsc'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -1560,6 +1570,7 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/admin/gsc'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -1703,6 +1714,7 @@ export interface FileRouteTypes {
     | '/youtube-shorts-downloader'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/admin/gsc'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -1847,6 +1859,7 @@ export interface RootRouteChildren {
   YoutubeShortsDownloaderRoute: typeof YoutubeShortsDownloaderRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  AdminGscRoute: typeof AdminGscRoute
   FaqBestFreeVideoDownloaderRoute: typeof FaqBestFreeVideoDownloaderRoute
   FaqHowToDownloadInstagramReelsRoute: typeof FaqHowToDownloadInstagramReelsRoute
   FaqHowToSaveTiktokVideoRoute: typeof FaqHowToSaveTiktokVideoRoute
@@ -2783,6 +2796,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/admin/gsc': {
+      id: '/admin/gsc'
+      path: '/admin/gsc'
+      fullPath: '/admin/gsc'
+      preLoaderRoute: typeof AdminGscRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
       path: '/.well-known/oauth-protected-resource'
@@ -3095,6 +3115,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  AdminGscRoute: AdminGscRoute,
   FaqBestFreeVideoDownloaderRoute: FaqBestFreeVideoDownloaderRoute,
   FaqHowToDownloadInstagramReelsRoute: FaqHowToDownloadInstagramReelsRoute,
   FaqHowToSaveTiktokVideoRoute: FaqHowToSaveTiktokVideoRoute,

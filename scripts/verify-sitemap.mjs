@@ -64,7 +64,12 @@ if (!sitemapRes.ok) {
   process.exit(1);
 }
 const sitemap = await sitemapRes.text();
-const urls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(BASE, "")));
+// Normalize any host (apex or www) to a path so the comparison works
+// regardless of which origin the sitemap emits.
+const toPath = (u) => u.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "") || "/";
+const urls = new Set(
+  [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => toPath(m[1])),
+);
 console.log(`  sitemap.xml contains ${urls.size} URLs\n`);
 
 for (const p of Object.keys(ALL_REDIRECTS)) {

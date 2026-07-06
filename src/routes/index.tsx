@@ -5,6 +5,7 @@ import { PLATFORMS } from "@/lib/platforms";
 import { LazyAdSlot, LAZY_AD_SLOTS } from "@/components/site/LazyAdSlot";
 import { hreflangLinks } from "@/lib/hreflang";
 import { ShieldCheck, Zap, Music2, Smartphone, Lock, Globe2, Check, X } from "lucide-react";
+import { HOME_FEATURED_GUIDES } from "@/lib/related-guides";
 
 const LAST_UPDATED = "June 16, 2026";
 const AUTHOR_NAME = "Priya Anand";

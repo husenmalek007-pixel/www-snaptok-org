@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
 import { PLATFORMS } from "@/lib/platforms";
 import { LazyAdSlot, LAZY_AD_SLOTS } from "@/components/site/LazyAdSlot";
@@ -12,6 +13,16 @@ const AUTHOR_NAME = "Priya Anand";
 const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
 
 export const Route = createFileRoute("/")({
+  // Edge-cache the SSR HTML. Homepage has no per-request data, so serving
+  // the same HTML from Cloudflare's cache eliminates the ~3s TTFB from
+  // re-rendering the full React tree + JSON-LD on every hit.
+  loader: () => {
+    setResponseHeader(
+      "cache-control",
+      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+    );
+    return null;
+  },
   head: () => ({
     meta: [
       { title: "TikTok Downloader Without Watermark — Free HD MP4 | SnapTok" },

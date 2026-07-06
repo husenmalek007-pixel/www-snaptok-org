@@ -1,10 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { DevicePageView, buildDevicePageHead } from "@/components/site/DevicePage";
-import { DEVICE_PAGES } from "@/lib/device-pages";
-
-const d = DEVICE_PAGES["pinterest-iphone"];
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/pinterest-video-downloader-iphone")({
-  head: () => buildDevicePageHead(d),
-  component: () => <DevicePageView d={d} />,
+  beforeLoad: () => {
+    throw redirect({ to: "/pinterest-downloader", statusCode: 301 });
+  },
 });

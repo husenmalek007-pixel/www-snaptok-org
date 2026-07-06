@@ -40,6 +40,7 @@ import { Route as SoundcloudDownloaderRouteImport } from './routes/soundcloud-do
 import { Route as SnapchatDownloaderRouteImport } from './routes/snapchat-downloader'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SeoToolsRouteImport } from './routes/seo-tools'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ReelsDownloaderRouteImport } from './routes/reels-downloader'
 import { Route as RedditVideoDownloaderRouteImport } from './routes/reddit-video-downloader'
 import { Route as PtRouteImport } from './routes/pt'
@@ -308,6 +309,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SeoToolsRoute = SeoToolsRouteImport.update({
   id: '/seo-tools',
   path: '/seo-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReelsDownloaderRoute = ReelsDownloaderRouteImport.update({
@@ -940,6 +946,7 @@ export interface FileRoutesByFullPath {
   '/pt': typeof PtRoute
   '/reddit-video-downloader': typeof RedditVideoDownloaderRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
@@ -1080,6 +1087,7 @@ export interface FileRoutesByTo {
   '/pt': typeof PtRoute
   '/reddit-video-downloader': typeof RedditVideoDownloaderRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
@@ -1222,6 +1230,7 @@ export interface FileRoutesById {
   '/pt': typeof PtRoute
   '/reddit-video-downloader': typeof RedditVideoDownloaderRoute
   '/reels-downloader': typeof ReelsDownloaderRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
@@ -1365,6 +1374,7 @@ export interface FileRouteTypes {
     | '/pt'
     | '/reddit-video-downloader'
     | '/reels-downloader'
+    | '/robots.txt'
     | '/seo-tools'
     | '/sitemap.xml'
     | '/snapchat-downloader'
@@ -1505,6 +1515,7 @@ export interface FileRouteTypes {
     | '/pt'
     | '/reddit-video-downloader'
     | '/reels-downloader'
+    | '/robots.txt'
     | '/seo-tools'
     | '/sitemap.xml'
     | '/snapchat-downloader'
@@ -1646,6 +1657,7 @@ export interface FileRouteTypes {
     | '/pt'
     | '/reddit-video-downloader'
     | '/reels-downloader'
+    | '/robots.txt'
     | '/seo-tools'
     | '/sitemap.xml'
     | '/snapchat-downloader'
@@ -1788,6 +1800,7 @@ export interface RootRouteChildren {
   PtRoute: typeof PtRoute
   RedditVideoDownloaderRoute: typeof RedditVideoDownloaderRoute
   ReelsDownloaderRoute: typeof ReelsDownloaderRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SeoToolsRoute: typeof SeoToolsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SnapchatDownloaderRoute: typeof SnapchatDownloaderRoute
@@ -2048,6 +2061,13 @@ declare module '@tanstack/react-router' {
       path: '/seo-tools'
       fullPath: '/seo-tools'
       preLoaderRoute: typeof SeoToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reels-downloader': {
@@ -3018,6 +3038,7 @@ const rootRouteChildren: RootRouteChildren = {
   PtRoute: PtRoute,
   RedditVideoDownloaderRoute: RedditVideoDownloaderRoute,
   ReelsDownloaderRoute: ReelsDownloaderRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SeoToolsRoute: SeoToolsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SnapchatDownloaderRoute: SnapchatDownloaderRoute,

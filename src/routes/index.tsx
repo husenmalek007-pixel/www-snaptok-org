@@ -18,8 +18,8 @@ export const Route = createFileRoute("/")({
   // re-rendering the full React tree + JSON-LD on every hit.
   loader: () => {
     setResponseHeaders({
-      "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
-    });
+      "cache-control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+    } as Record<string, string>);
     return null;
   },
   head: () => ({

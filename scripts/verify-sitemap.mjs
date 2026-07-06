@@ -19,8 +19,8 @@ const VARIANT_REDIRECTS = {
   "/facebook-video-downloader-iphone": "/facebook-video-downloader",
   "/twitter-video-downloader-android": "/twitter-video-downloader",
   "/twitter-video-downloader-iphone": "/twitter-video-downloader",
-  "/pinterest-video-downloader-android": "/pinterest-video-downloader",
-  "/pinterest-video-downloader-iphone": "/pinterest-video-downloader",
+  "/pinterest-video-downloader-android": "/pinterest-downloader",
+  "/pinterest-video-downloader-iphone": "/pinterest-downloader",
 };
 
 // 21 blog duplicates -> canonical

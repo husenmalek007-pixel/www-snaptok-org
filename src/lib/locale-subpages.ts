@@ -327,6 +327,213 @@ const DE_STORY: LocaleSubPageContent = {
   backTo: "/de",
 };
 
+const ES_TIKTOK: LocaleSubPageContent = {
+  locale: "es",
+  htmlLang: "es",
+  path: "/es/descargar-tiktok",
+  title: "Descargar TikTok sin marca de agua — MP4 HD gratis | SnapTok",
+  description:
+    "Descarga vídeos de TikTok sin marca de agua, MP4 HD y totalmente gratis. Sin app, sin registro. Funciona en iPhone, Android y PC en 2 segundos.",
+  h1: "Descargar TikTok sin marca de agua",
+  subtitle:
+    "Pega cualquier enlace de TikTok y guarda el vídeo MP4 en HD sin logo. Sin instalar apps, sin iniciar sesión.",
+  placeholder: "Pega aquí el enlace de TikTok",
+  ctaLabel: "Descargar",
+  intro:
+    "SnapTok es el descargador de TikTok más rápido y seguro de 2026. Eliminamos la marca de agua y guardamos el MP4 original en HD directamente en tu dispositivo, sin apps ni registro.",
+  features: [
+    { title: "Sin marca de agua", body: "El vídeo se guarda limpio, sin el logo de TikTok." },
+    { title: "Calidad HD", body: "Resolución original hasta 1080p y 4K cuando está disponible." },
+    { title: "Gratis para siempre", body: "Descargas ilimitadas sin registro ni suscripción." },
+    { title: "Todos los dispositivos", body: "Funciona en iPhone, Android, Windows y macOS." },
+  ],
+  steps: [
+    { title: "Copia el enlace", body: "Toca Compartir en TikTok y elige Copiar enlace." },
+    { title: "Pega el enlace", body: "Vuelve a SnapTok y pégalo en el campo de arriba." },
+    { title: "Descarga el MP4", body: "Pulsa Descargar y guarda el archivo en tu dispositivo." },
+  ],
+  faqs: [
+    { q: "¿Es gratis descargar TikTok sin marca de agua?", a: "Sí, SnapTok es 100% gratis y sin límites." },
+    { q: "¿Necesito instalar una app?", a: "No, SnapTok funciona directamente en el navegador." },
+    { q: "¿Se pierde calidad al descargar?", a: "No, mantenemos la resolución original del vídeo de TikTok." },
+    { q: "¿El creador recibe una notificación?", a: "No, TikTok no notifica a nadie cuando descargas un vídeo." },
+  ],
+  backLabel: "← Inicio en español",
+  backTo: "/es",
+};
+
+const ES_MP3: LocaleSubPageContent = {
+  locale: "es",
+  htmlLang: "es",
+  path: "/es/a-mp3",
+  title: "TikTok a MP3 — Descarga música de TikTok gratis | SnapTok",
+  description:
+    "Convierte cualquier vídeo de TikTok en MP3 gratis a 320 kbps. Descarga sonidos y canciones de TikTok directamente al móvil o al PC.",
+  h1: "TikTok a MP3 — descarga música gratis",
+  subtitle: "Extrae el audio de cualquier TikTok y guárdalo como MP3 con calidad de 320 kbps.",
+  placeholder: "Pega el enlace de TikTok para convertir a MP3",
+  ctaLabel: "Convertir a MP3",
+  intro:
+    "Con la herramienta TikTok a MP3 de SnapTok puedes guardar tus sonidos favoritos como archivo MP3 de alta calidad, gratis y sin registro.",
+  features: [
+    { title: "Audio 320 kbps", body: "La máxima calidad MP3 sin compresión adicional." },
+    { title: "Conversión instantánea", body: "Menos de 3 segundos por archivo." },
+    { title: "Gratis y sin límites", body: "Convierte todos los vídeos que quieras." },
+    { title: "Seguro", body: "Los enlaces no se guardan en nuestros servidores." },
+  ],
+  steps: [
+    { title: "Copia el enlace de TikTok", body: "Pulsa Compartir > Copiar enlace en el vídeo." },
+    { title: "Pega el enlace", body: "Introdúcelo en el campo de arriba." },
+    { title: "Descarga el MP3", body: "Toca Convertir y guarda el archivo en tu dispositivo." },
+  ],
+  faqs: [
+    { q: "¿Qué calidad tiene el MP3?", a: "Hasta 320 kbps según la fuente original de TikTok." },
+    { q: "¿Hay algún límite?", a: "No, puedes convertir sin límite." },
+    { q: "¿Es legal descargar audio de TikTok?", a: "Para uso personal está permitido; respeta los derechos de autor si lo reutilizas." },
+    { q: "¿Funciona en iPhone?", a: "Sí, funciona en Safari iOS y en cualquier navegador." },
+  ],
+  backLabel: "← Inicio en español",
+  backTo: "/es",
+};
+
+const ES_STORY: LocaleSubPageContent = {
+  locale: "es",
+  htmlLang: "es",
+  path: "/es/story-downloader",
+  title: "Descargar Stories de Instagram anónimamente | SnapTok",
+  description:
+    "Ve y descarga Stories de Instagram de forma anónima, sin iniciar sesión y sin app. El dueño de la cuenta no sabrá que las viste.",
+  h1: "Descargar Stories de Instagram anónimamente",
+  subtitle:
+    "Mira y guarda las Stories de cualquier cuenta pública de Instagram sin iniciar sesión, completamente anónimo.",
+  placeholder: "Introduce el @usuario o el enlace de Instagram",
+  ctaLabel: "Ver Stories",
+  intro:
+    "El descargador anónimo de Stories de SnapTok te permite ver y guardar las Stories de cualquier cuenta pública sin que el propietario se entere.",
+  features: [
+    { title: "Totalmente anónimo", body: "No apareces en la lista de espectadores." },
+    { title: "Sin iniciar sesión", body: "No necesitas cuenta de Instagram." },
+    { title: "Descarga HD", body: "Guarda las Stories en su calidad original." },
+    { title: "Cuentas públicas", body: "Solo funciona con perfiles no privados." },
+  ],
+  steps: [
+    { title: "Introduce el usuario", body: "Escribe el @usuario en el campo de arriba." },
+    { title: "Mira las Stories", body: "Se mostrarán todas las Stories de las últimas 24 horas." },
+    { title: "Descarga", body: "Toca una Story para guardarla como MP4 o JPG." },
+  ],
+  faqs: [
+    { q: "¿El dueño de la cuenta sabrá que vi su Story?", a: "No, es completamente anónimo." },
+    { q: "¿Puedo ver cuentas privadas?", a: "No, solo funciona con cuentas públicas." },
+    { q: "¿Es gratis?", a: "Sí, 100% gratis y sin límites." },
+    { q: "¿Necesito instalar una app?", a: "No, solo necesitas un navegador." },
+  ],
+  backLabel: "← Inicio en español",
+  backTo: "/es",
+};
+
+const ID_TIKTOK: LocaleSubPageContent = {
+  locale: "id",
+  htmlLang: "id",
+  path: "/id/download-tiktok",
+  title: "Download TikTok Tanpa Watermark — MP4 HD Gratis | SnapTok",
+  description:
+    "Download video TikTok tanpa watermark, MP4 HD, gratis. Tanpa aplikasi, tanpa daftar. Bekerja di iPhone, Android, dan PC hanya dalam 2 detik.",
+  h1: "Download TikTok tanpa watermark — MP4 HD",
+  subtitle:
+    "Tempel link TikTok apa saja dan simpan video MP4 HD tanpa logo. Tanpa login, tanpa aplikasi.",
+  placeholder: "Tempel link TikTok di sini",
+  ctaLabel: "Download",
+  intro:
+    "SnapTok adalah downloader TikTok tercepat dan teraman di 2026. Kami menghapus watermark TikTok dan menyimpan file MP4 HD asli langsung ke perangkat Anda, tanpa aplikasi atau pendaftaran.",
+  features: [
+    { title: "Tanpa watermark TikTok", body: "Video tersimpan bersih tanpa logo TikTok." },
+    { title: "Kualitas HD", body: "Resolusi asli hingga 1080p dan 4K bila tersedia." },
+    { title: "Gratis selamanya", body: "Download tanpa batas, tanpa pendaftaran." },
+    { title: "Semua perangkat", body: "Berfungsi di iPhone, Android, Windows, dan macOS." },
+  ],
+  steps: [
+    { title: "Salin link", body: "Buka aplikasi TikTok, tap Bagikan lalu Salin Link." },
+    { title: "Tempel link", body: "Kembali ke SnapTok dan tempel URL di kolom atas." },
+    { title: "Download MP4", body: "Tap tombol Download dan simpan file MP4 ke perangkat." },
+  ],
+  faqs: [
+    { q: "Apakah download TikTok tanpa watermark gratis?", a: "Ya, SnapTok 100% gratis dan tanpa batas." },
+    { q: "Apakah saya perlu menginstal aplikasi?", a: "Tidak, SnapTok berjalan langsung di browser." },
+    { q: "Apakah kualitas berkurang?", a: "Tidak, kami menyimpan resolusi asli TikTok." },
+    { q: "Apakah pembuat video mendapat notifikasi?", a: "Tidak, TikTok tidak memberi tahu siapa pun saat video di-download." },
+  ],
+  backLabel: "← Beranda Bahasa Indonesia",
+  backTo: "/id",
+};
+
+const ID_MP3: LocaleSubPageContent = {
+  locale: "id",
+  htmlLang: "id",
+  path: "/id/ke-mp3",
+  title: "TikTok ke MP3 — Download Musik TikTok Gratis | SnapTok",
+  description:
+    "Konversi video TikTok ke MP3 gratis dengan kualitas 320 kbps. Download suara dan lagu TikTok langsung ke HP atau PC.",
+  h1: "TikTok ke MP3 — download musik gratis",
+  subtitle: "Ekstrak audio dari video TikTok apa saja dan simpan sebagai MP3 kualitas 320 kbps.",
+  placeholder: "Tempel link TikTok untuk konversi ke MP3",
+  ctaLabel: "Konversi ke MP3",
+  intro:
+    "Alat TikTok ke MP3 dari SnapTok memungkinkan Anda menyimpan suara favorit sebagai file MP3 berkualitas tinggi, gratis, tanpa pendaftaran.",
+  features: [
+    { title: "Audio 320 kbps", body: "Kualitas MP3 maksimum tanpa kompresi tambahan." },
+    { title: "Konversi instan", body: "Selesai dalam beberapa detik." },
+    { title: "Gratis tanpa batas", body: "Konversi sebanyak yang Anda mau." },
+    { title: "Aman", body: "Link tidak disimpan di server kami." },
+  ],
+  steps: [
+    { title: "Salin link TikTok", body: "Tap Bagikan > Salin Link pada video." },
+    { title: "Tempel URL", body: "Masukkan ke kolom di atas." },
+    { title: "Download MP3", body: "Tap tombol dan simpan file MP3 ke perangkat." },
+  ],
+  faqs: [
+    { q: "Berapa kualitas MP3?", a: "Hingga 320 kbps tergantung sumber TikTok asli." },
+    { q: "Apakah ada batas?", a: "Tidak, gunakan tanpa batas." },
+    { q: "Apakah legal?", a: "Untuk penggunaan pribadi diperbolehkan, hormati hak cipta." },
+    { q: "Berfungsi di iPhone?", a: "Ya, berfungsi di Safari iOS dan semua browser." },
+  ],
+  backLabel: "← Beranda Bahasa Indonesia",
+  backTo: "/id",
+};
+
+const ID_STORY: LocaleSubPageContent = {
+  locale: "id",
+  htmlLang: "id",
+  path: "/id/story-downloader",
+  title: "Download Story Instagram Anonim — Tanpa Login | SnapTok",
+  description:
+    "Lihat dan download Story Instagram secara anonim, tanpa login, tanpa aplikasi. Pemilik akun tidak akan tahu Anda melihatnya.",
+  h1: "Download Story Instagram anonim",
+  subtitle: "Lihat dan simpan Story Instagram dari akun publik mana saja tanpa login — sepenuhnya anonim.",
+  placeholder: "Masukkan @username atau link Instagram",
+  ctaLabel: "Lihat Story",
+  intro:
+    "Downloader Story Instagram anonim dari SnapTok memungkinkan Anda melihat dan menyimpan story dari akun publik tanpa pemiliknya mengetahuinya.",
+  features: [
+    { title: "Sepenuhnya anonim", body: "Anda tidak muncul di daftar penonton." },
+    { title: "Tanpa login", body: "Tidak perlu akun Instagram." },
+    { title: "Download HD", body: "Simpan story dalam kualitas asli." },
+    { title: "Akun publik", body: "Hanya berfungsi untuk akun tidak-privat." },
+  ],
+  steps: [
+    { title: "Masukkan username", body: "Ketik @username Instagram di kolom." },
+    { title: "Lihat story", body: "Semua story 24 jam akan ditampilkan." },
+    { title: "Download", body: "Tap sebuah story untuk menyimpan MP4 atau JPG." },
+  ],
+  faqs: [
+    { q: "Apakah pemilik tahu saya melihat?", a: "Tidak, sepenuhnya anonim." },
+    { q: "Bisakah melihat akun privat?", a: "Tidak, hanya berfungsi untuk akun publik." },
+    { q: "Apakah gratis?", a: "Ya, 100% gratis dan tanpa batas." },
+    { q: "Perlu instal aplikasi?", a: "Tidak, hanya perlu browser." },
+  ],
+  backLabel: "← Beranda Bahasa Indonesia",
+  backTo: "/id",
+};
+
 export const LOCALE_SUBPAGES = {
   "/vn/tiktok-downloader": VN_TIKTOK,
   "/vn/to-mp3": VN_MP3,
@@ -337,4 +544,10 @@ export const LOCALE_SUBPAGES = {
   "/de/tiktok-wasserzeichen-entfernen": DE_TIKTOK,
   "/de/zu-mp3": DE_MP3,
   "/de/story-downloader": DE_STORY,
+  "/es/descargar-tiktok": ES_TIKTOK,
+  "/es/a-mp3": ES_MP3,
+  "/es/story-downloader": ES_STORY,
+  "/id/download-tiktok": ID_TIKTOK,
+  "/id/ke-mp3": ID_MP3,
+  "/id/story-downloader": ID_STORY,
 } as const;

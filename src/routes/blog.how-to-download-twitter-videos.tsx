@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/how-to-download-twitter-videos";
+const URL = "https://www.snaptok.org/blog/how-to-download-twitter-videos";
 const TITLE = "How to Download X (Twitter) Videos in HD — SnapTok 2026";
 const DESC = "Save any public X (Twitter) video or GIF in HD MP4 — free, no app, works on iPhone, Android and PC.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/how-to-download-twitter-videos")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to download X / Twitter videos",
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Download Twitter videos", url: URL },
     ],
   }),

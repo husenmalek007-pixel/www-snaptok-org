@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/faq/tiktok-downloader-without-watermark";
+const URL = "https://www.snaptok.org/faq/tiktok-downloader-without-watermark";
 const TITLE = "Best TikTok Downloader Without Watermark (2026) — SnapTok";
 const DESC = "The best free TikTok downloader without watermark in 2026 — SnapTok returns HD MP4 in under 2 seconds. No app, no signup, no daily limit.";
 const FAQS = [
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/faq/tiktok-downloader-without-watermark")
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Home", url: "https://www.snaptok.org/" },
       { name: "Best TikTok downloader without watermark", url: URL },
     ],
     faqs: FAQS,

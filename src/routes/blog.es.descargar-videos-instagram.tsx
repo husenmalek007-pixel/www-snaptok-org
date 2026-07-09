@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/es/descargar-videos-instagram";
+const URL = "https://www.snaptok.org/blog/es/descargar-videos-instagram";
 const TITLE = "Cómo Descargar Videos de Instagram (Reels, Stories, Posts) — 2026";
 const DESC = "Descarga videos de Instagram, Reels, Stories y fotos en HD. Gratis, sin login, funciona en iPhone, Android y PC. Guía 2026 en español.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/es/descargar-videos-instagram")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "Cómo descargar videos de Instagram",
     breadcrumb: [
-      { name: "Inicio", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Inicio", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Descargar videos de Instagram", url: URL },
     ],
   }),

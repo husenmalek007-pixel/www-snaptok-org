@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 import coverAsset from "@/assets/blog/ultimate-downloader-guide.jpg.asset.json";
 
-const URL = "https://snaptok.org/blog/ultimate-guide-tiktok-instagram-youtube-downloaders";
+const URL = "https://www.snaptok.org/blog/ultimate-guide-tiktok-instagram-youtube-downloaders";
 const TITLE = "Ultimate Guide: TikTok, Instagram & YouTube Downloaders";
 const DESC =
   "The complete 2026 guide to downloading TikTok, Instagram and YouTube videos — no watermark, HD MP4, works on iPhone, Android and PC.";
-const COVER = `https://snaptok.org${coverAsset.url}`;
+const COVER = `https://www.snaptok.org${coverAsset.url}`;
 
 export const Route = createFileRoute("/blog/ultimate-guide-tiktok-instagram-youtube-downloaders")({
   head: () => {
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/blog/ultimate-guide-tiktok-instagram-yout
       description: DESC,
       articleHeadline: "Ultimate Guide to TikTok, Instagram, and YouTube Video Downloaders",
       breadcrumb: [
-        { name: "Home", url: "https://snaptok.org/" },
-        { name: "Blog", url: "https://snaptok.org/blog" },
+        { name: "Home", url: "https://www.snaptok.org/" },
+        { name: "Blog", url: "https://www.snaptok.org/blog" },
         { name: "Ultimate Downloader Guide", url: URL },
       ],
       faqs: [

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://snaptok.org";
+const BASE_URL = "https://www.snaptok.org";
 
 const STATIC_POST_IMAGES: Record<string, { url: string; type: string; length: number }> = {
   "how-to-download-tiktok-videos-without-watermark-2026": {

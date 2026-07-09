@@ -6,9 +6,9 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms of Service — SnapTok" },
       { name: "description", content: "SnapTok terms of service: acceptable use, disclaimers, and user responsibilities." },
       { property: "og:title", content: "Terms of Service — SnapTok" },
-      { property: "og:url", content: "https://snaptok.org/terms" },
+      { property: "og:url", content: "https://www.snaptok.org/terms" },
     ],
-    links: [{ rel: "canonical", href: "https://snaptok.org/terms" }],
+    links: [{ rel: "canonical", href: "https://www.snaptok.org/terms" }],
   }),
   component: TermsPage,
 });

@@ -6,9 +6,9 @@ export const Route = createFileRoute("/privacy")({
       { title: "Privacy Policy — SnapTok" },
       { name: "description", content: "SnapTok privacy policy: what we collect, how we use it, your rights, and contact info." },
       { property: "og:title", content: "Privacy Policy — SnapTok" },
-      { property: "og:url", content: "https://snaptok.org/privacy" },
+      { property: "og:url", content: "https://www.snaptok.org/privacy" },
     ],
-    links: [{ rel: "canonical", href: "https://snaptok.org/privacy" }],
+    links: [{ rel: "canonical", href: "https://www.snaptok.org/privacy" }],
   }),
   component: PrivacyPage,
 });

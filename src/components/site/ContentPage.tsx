@@ -164,7 +164,7 @@ export function buildContentHead(opts: {
         publisher: {
           "@type": "Organization",
           name: "SnapTok",
-          logo: { "@type": "ImageObject", url: "https://snaptok.org/assets/snaptok-logo.png" },
+          logo: { "@type": "ImageObject", url: "https://www.snaptok.org/assets/snaptok-logo.png" },
         },
         mainEntityOfPage: opts.url,
         datePublished: "2026-01-15",
@@ -175,7 +175,7 @@ export function buildContentHead(opts: {
   const absImage = opts.image
     ? opts.image.startsWith("http")
       ? opts.image
-      : `https://snaptok.org${opts.image.startsWith("/") ? "" : "/"}${opts.image}`
+      : `https://www.snaptok.org${opts.image.startsWith("/") ? "" : "/"}${opts.image}`
     : undefined;
   return {
     meta: [

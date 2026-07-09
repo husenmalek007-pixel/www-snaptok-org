@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/how-to-download-pinterest-videos";
+const URL = "https://www.snaptok.org/blog/how-to-download-pinterest-videos";
 const TITLE = "How to Download Pinterest Videos & Idea Pins — SnapTok 2026";
 const DESC = "Save Pinterest videos, Idea Pins and full-resolution images in HD — free, no app, works on every device.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/how-to-download-pinterest-videos")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "How to download Pinterest videos",
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Download Pinterest videos", url: URL },
     ],
   }),

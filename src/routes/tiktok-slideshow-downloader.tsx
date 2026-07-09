@@ -4,7 +4,7 @@ import { DownloaderForm } from "@/components/site/DownloaderForm";
 const TITLE = "TikTok Slideshow Downloader — Save Photo Slides + Music";
 const DESCRIPTION =
   "Free TikTok slideshow downloader. Save every image from a TikTok photo slideshow in HD, plus the background song. No watermark, no signup.";
-const URL = "https://snaptok.org/tiktok-slideshow-downloader";
+const URL = "https://www.snaptok.org/tiktok-slideshow-downloader";
 
 export const Route = createFileRoute("/tiktok-slideshow-downloader")({
   head: () => ({

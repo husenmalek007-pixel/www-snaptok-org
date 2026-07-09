@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 import coverImage from "@/assets/blog/tiktok-no-watermark-2026.jpg";
 
-const URL = "https://snaptok.org/blog/how-to-download-tiktok-videos-without-watermark-2026";
+const URL = "https://www.snaptok.org/blog/how-to-download-tiktok-videos-without-watermark-2026";
 const TITLE = "How to Download TikTok Videos Without Watermark in 2026 — Full Guide";
 const DESC = "Complete 2026 guide to downloading TikTok videos without watermark in HD MP4 — free, no app, works on iPhone, Android, Windows and Mac.";
 
@@ -19,8 +19,8 @@ export const Route = createFileRoute("/blog/how-to-download-tiktok-videos-withou
     articleHeadline: "How to Download TikTok Videos Without Watermark in 2026",
     image: coverImage,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Download TikTok Without Watermark 2026", url: URL },
     ],
   }),

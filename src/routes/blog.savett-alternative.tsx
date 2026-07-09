@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/savett-alternative";
+const URL = "https://www.snaptok.org/blog/savett-alternative";
 const TITLE = "Best SaveTT Alternative in 2026 — SnapTok vs SaveTT";
 const DESC = "Looking for a SaveTT alternative? SnapTok downloads TikTok and four more platforms in HD without watermark, with no signup and no popup ads.";
 
@@ -15,8 +15,8 @@ export const Route = createFileRoute("/blog/savett-alternative")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC, articleHeadline: TITLE,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Home", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "SaveTT Alternative", url: URL },
     ],
     faqs: FAQS,

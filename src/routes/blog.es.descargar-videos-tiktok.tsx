@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/blog/es/descargar-videos-tiktok";
+const URL = "https://www.snaptok.org/blog/es/descargar-videos-tiktok";
 const TITLE = "Cómo Descargar Videos de TikTok Gratis (Guía 2026)";
 const DESC = "Descarga videos de TikTok en HD MP4 sin marca de agua. Gratis, sin app, funciona en iPhone, Android y PC. Guía paso a paso 2026.";
 const STEPS = [
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/blog/es/descargar-videos-tiktok")({
     url: URL, title: TITLE, description: DESC, steps: STEPS, faqs: FAQS,
     articleHeadline: "Cómo descargar videos de TikTok",
     breadcrumb: [
-      { name: "Inicio", url: "https://snaptok.org/" },
-      { name: "Blog", url: "https://snaptok.org/blog" },
+      { name: "Inicio", url: "https://www.snaptok.org/" },
+      { name: "Blog", url: "https://www.snaptok.org/blog" },
       { name: "Descargar videos de TikTok", url: URL },
     ],
   }),

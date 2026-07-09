@@ -90,7 +90,7 @@ function Page() {
           "Try one Instagram Reel and one Pinterest video to confirm the wider platform coverage works for your use case",
         ] },
         { h2: "Verdict", body: <p>If you have been using SnapTik out of habit, SnapTok replaces it cleanly: same TikTok output, no watermark, faster response, better audio, and four more platforms bundled in. Nothing you currently use in SnapTik disappears; you just stop needing three other tabs.</p> },
-        { h3: "Also known as: snap tik, snap tiktok, snaptik hd", body: <p>People search for this tool under many spellings — <strong>snap tik</strong>, <strong>snap tiktok</strong>, <strong>snap tik tok</strong>, <strong>snaptik hd</strong>, <strong>snap tiktok downloader</strong>, <strong>snap tiktok video download</strong> and <strong>snap tiktok mp4</strong>. All of them describe the same job: pulling a TikTok video down as an HD MP4 with no watermark. SnapTok does that job in about 1.8 seconds and, unlike snaptik hd, also handles Instagram, Facebook, X and Pinterest from the same paste box.</p> },
+        { h2: "Also known as: snap tik, snap tiktok, snaptik hd", body: <p>People search for this tool under many spellings — <strong>snap tik</strong>, <strong>snap tiktok</strong>, <strong>snap tik tok</strong>, <strong>snaptik hd</strong>, <strong>snap tiktok downloader</strong>, <strong>snap tiktok video download</strong> and <strong>snap tiktok mp4</strong>. All of them describe the same job: pulling a TikTok video down as an HD MP4 with no watermark. SnapTok does that job in about 1.8 seconds and, unlike snaptik hd, also handles Instagram, Facebook, X and Pinterest from the same paste box.</p> },
       ]}
       faqs={FAQS}
       relatedLinks={[

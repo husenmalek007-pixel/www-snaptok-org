@@ -34,17 +34,17 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "TikTok Downloader Without Watermark — Free HD MP4 | SnapTok" },
+      { title: "Snap TikTok Downloader — Free HD MP4, No Watermark | SnapTok" },
       {
         name: "description",
         content:
-          "Free HD video downloader for TikTok, Instagram Reels, Facebook, X & Pinterest. No watermark, no app, no signup — paste a link and save in MP4.",
+          "SnapTok is the free snap TikTok downloader — paste a TikTok link and save HD MP4 videos without watermark in ~1.8s. Also supports Instagram, Facebook, X & Pinterest.",
       },
-      { property: "og:title", content: "TikTok Downloader Without Watermark — HD Video Download | SnapTok" },
+      { property: "og:title", content: "Snap TikTok Downloader — Free HD MP4, No Watermark | SnapTok" },
       {
         property: "og:description",
         content:
-          "Paste any TikTok, Instagram, Facebook, X or Pinterest link to download HD videos and photos — free, fast, no watermark.",
+          "The free snap TikTok downloader. Paste any TikTok link to save HD MP4 without watermark — no app, no signup. Instagram, Facebook, X & Pinterest supported.",
       },
       { property: "og:url", content: "https://snaptok.org/" },
       { property: "og:type", content: "website" },
@@ -285,10 +285,10 @@ function Index() {
             Trusted by 10M+ downloads · Tested June 2026 · 1.8s median speed
           </p>
           <h1 className="mt-5 text-5xl font-bold tracking-tight md:text-6xl min-h-[120px] md:min-h-[144px]">
-            TikTok Downloader Without Watermark Free HD MP4
+            Snap TikTok Downloader — Free HD MP4, No Watermark
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground min-h-[56px] md:min-h-[28px]">
-            Also downloads Instagram Reels, Facebook videos, X clips and Pinterest pins. No app, no signup. Paste any link and save HD MP4 videos in seconds.
+            SnapTok is the free snap TikTok downloader that saves any TikTok video as an HD MP4 without watermark. Paste a link, tap Download, and get your file in about 1.8 seconds — no app, no signup. Instagram Reels, Facebook, X and Pinterest links work too.
           </p>
           <div className="mt-8 min-h-[88px]">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
@@ -299,9 +299,7 @@ function Index() {
           >
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">Summary — key takeaway</p>
             <p className="mt-1 text-sm text-foreground">
-              <strong>Summary (short answer):</strong> SnapTok is a free web tool that saves TikTok, Instagram,
-              Facebook, X and Pinterest videos as HD MP4 files without a watermark — no app, no signup,
-              no login. Paste a public video link and the download starts in about 1.8 seconds.
+              <strong>Summary (short answer):</strong> SnapTok is the free snap TikTok downloader — a browser tool that saves any public TikTok as a watermark-free HD MP4 in about 1.8 seconds. It also handles Instagram, Facebook, X and Pinterest links. No app install, no signup, no login required.
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               <strong>Audience &amp; use case:</strong> built for content creators archiving their own

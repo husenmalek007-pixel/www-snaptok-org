@@ -17,7 +17,7 @@ const setEdgeCacheHeader = createIsomorphicFn()
     return import("@tanstack/react-start/server").then(({ setResponseHeader }) => {
       setResponseHeader(
         "cache-control",
-        "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+        "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
       );
     });
   });

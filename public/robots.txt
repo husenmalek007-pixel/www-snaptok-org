@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 
+# Content Signals (contentsignals.org) — AI usage preferences
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 User-agent: bingbot
 Allow: /
 

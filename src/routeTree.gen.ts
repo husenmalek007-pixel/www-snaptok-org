@@ -158,6 +158,7 @@ import { Route as BlogBestTiktokDownloader2026RouteImport } from './routes/blog.
 import { Route as BlogArchiveTiktokVideosRouteImport } from './routes/blog.archive-tiktok-videos'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminGscRouteImport } from './routes/admin.gsc'
+import { Route as AdminBacklinksRouteImport } from './routes/admin.backlinks'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotwellKnownChar93ApiCatalogRouteImport } from './routes/[.well-known]/api-catalog'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -980,6 +981,11 @@ const AdminGscRoute = AdminGscRouteImport.update({
   path: '/admin/gsc',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminBacklinksRoute = AdminBacklinksRouteImport.update({
+  id: '/admin/backlinks',
+  path: '/admin/backlinks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
     id: '/.well-known/oauth-protected-resource',
@@ -1123,6 +1129,7 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/admin/backlinks': typeof AdminBacklinksRoute
   '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
@@ -1285,6 +1292,7 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/admin/backlinks': typeof AdminBacklinksRoute
   '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
@@ -1449,6 +1457,7 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/admin/backlinks': typeof AdminBacklinksRoute
   '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
@@ -1614,6 +1623,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
+    | '/admin/backlinks'
     | '/admin/gsc'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
@@ -1776,6 +1786,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
+    | '/admin/backlinks'
     | '/admin/gsc'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
@@ -1939,6 +1950,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
+    | '/admin/backlinks'
     | '/admin/gsc'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
@@ -2103,6 +2115,7 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93ApiCatalogRoute: typeof Char91DotwellKnownChar93ApiCatalogRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  AdminBacklinksRoute: typeof AdminBacklinksRoute
   AdminGscRoute: typeof AdminGscRoute
   ResearchTiktokDownloaderSpeedTest2026Route: typeof ResearchTiktokDownloaderSpeedTest2026Route
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -3156,6 +3169,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminGscRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/backlinks': {
+      id: '/admin/backlinks'
+      path: '/admin/backlinks'
+      fullPath: '/admin/backlinks'
+      preLoaderRoute: typeof AdminBacklinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
       path: '/.well-known/oauth-protected-resource'
@@ -3554,6 +3574,7 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93ApiCatalogRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  AdminBacklinksRoute: AdminBacklinksRoute,
   AdminGscRoute: AdminGscRoute,
   ResearchTiktokDownloaderSpeedTest2026Route:
     ResearchTiktokDownloaderSpeedTest2026Route,

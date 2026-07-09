@@ -34,17 +34,17 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Snap TikTok Downloader — Free HD MP4, No Watermark | SnapTok" },
+      { title: "Snap TikTok Downloader, Free HD MP4, No Watermark | SnapTok" },
       {
         name: "description",
         content:
-          "SnapTok is the free snap TikTok downloader — paste a TikTok link and save HD MP4 videos without watermark in ~1.8s. Also supports Instagram, Facebook, X & Pinterest.",
+          "SnapTok is the free snap TikTok downloader, paste a TikTok link and save HD MP4 videos without watermark in ~1.8s. Also supports Instagram, Facebook, X & Pinterest.",
       },
-      { property: "og:title", content: "Snap TikTok Downloader — Free HD MP4, No Watermark | SnapTok" },
+      { property: "og:title", content: "Snap TikTok Downloader, Free HD MP4, No Watermark | SnapTok" },
       {
         property: "og:description",
         content:
-          "The free snap TikTok downloader. Paste any TikTok link to save HD MP4 without watermark — no app, no signup. Instagram, Facebook, X & Pinterest supported.",
+          "The free snap TikTok downloader. Paste any TikTok link to save HD MP4 without watermark, no app, no signup. Instagram, Facebook, X & Pinterest supported.",
       },
       { property: "og:url", content: "https://snaptok.org/" },
       { property: "og:type", content: "website" },
@@ -83,7 +83,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "SnapTok — TikTok & Social Media Downloader",
+          name: "SnapTok, TikTok & Social Media Downloader",
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Web, Android, iOS, Windows, macOS",
           offers: {
@@ -110,7 +110,7 @@ export const Route = createFileRoute("/")({
             {
               "@type": "Question",
               name: "Is SnapTok really free to download TikTok videos without watermark?",
-              acceptedAnswer: { "@type": "Answer", text: "Yes. SnapTok is 100% free with unlimited downloads — no signup, no app install, no hidden fees. Just paste the TikTok link and download the HD MP4." },
+              acceptedAnswer: { "@type": "Answer", text: "Yes. SnapTok is 100% free with unlimited downloads, no signup, no app install, no hidden fees. Just paste the TikTok link and download the HD MP4." },
             },
             {
               "@type": "Question",
@@ -120,7 +120,7 @@ export const Route = createFileRoute("/")({
             {
               "@type": "Question",
               name: "Does SnapTok work on iPhone and Android?",
-              acceptedAnswer: { "@type": "Answer", text: "Yes. Paste any TikTok, Instagram, Facebook, X or Pinterest link in your mobile browser and tap Download — the video saves to your gallery." },
+              acceptedAnswer: { "@type": "Answer", text: "Yes. Paste any TikTok, Instagram, Facebook, X or Pinterest link in your mobile browser and tap Download, the video saves to your gallery." },
             },
             {
               "@type": "Question",
@@ -130,7 +130,7 @@ export const Route = createFileRoute("/")({
             {
               "@type": "Question",
               name: "Do I need to install an app or sign up?",
-              acceptedAnswer: { "@type": "Answer", text: "No. SnapTok is a fully online tool — no app, no account, no login required." },
+              acceptedAnswer: { "@type": "Answer", text: "No. SnapTok is a fully online tool, no app, no account, no login required." },
             },
             {
               "@type": "Question",
@@ -156,7 +156,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Product",
-          name: "SnapTok — TikTok Downloader Without Watermark",
+          name: "SnapTok, TikTok Downloader Without Watermark",
           description: "Free online downloader for TikTok, Instagram, Facebook, X and Pinterest in HD MP4 without watermark.",
           brand: { "@type": "Brand", name: "SnapTok" },
           image: "https://snaptok.org/assets/snaptok-logo.png",
@@ -188,7 +188,7 @@ export const Route = createFileRoute("/")({
               },
               name: "5",
               reviewBody:
-                "Fastest TikTok downloader I've found — saved 50 clips for my media class in 10 minutes.",
+                "Fastest TikTok downloader I've found, saved 50 clips for my media class in 10 minutes.",
             },
             {
               "@type": "Review",
@@ -216,7 +216,7 @@ export const Route = createFileRoute("/")({
               },
               name: "5",
               reviewBody:
-                "No signup, no app — just paste and download. Easiest TikTok saver I've tried.",
+                "No signup, no app, just paste and download. Easiest TikTok saver I've tried.",
             },
           ],
         }),
@@ -233,7 +233,7 @@ export const Route = createFileRoute("/")({
           datePublished: "2024-02-10",
           dateModified: "2026-06-16",
           description:
-            "Summary: SnapTok is a free web-based HD video downloader for TikTok, Instagram, Facebook, X and Pinterest — no watermark, no app, no signup. Best for creators, marketers, journalists, teachers and everyday viewers who need to save public social videos as MP4 files.",
+            "Summary: SnapTok is a free web-based HD video downloader for TikTok, Instagram, Facebook, X and Pinterest, no watermark, no app, no signup. Best for creators, marketers, journalists, teachers and everyday viewers who need to save public social videos as MP4 files.",
           speakable: {
             "@type": "SpeakableSpecification",
             cssSelector: ["h1", "h2", ".speakable"],
@@ -246,9 +246,9 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: "TikTok Downloader Without Watermark — Free HD MP4 Guide",
+          headline: "TikTok Downloader Without Watermark, Free HD MP4 Guide",
           description:
-            "How to download TikTok, Instagram, Facebook, X and Pinterest videos in HD without watermark using SnapTok — first-hand tested on iPhone, Android and desktop.",
+            "How to download TikTok, Instagram, Facebook, X and Pinterest videos in HD without watermark using SnapTok, first-hand tested on iPhone, Android and desktop.",
           author: {
             "@type": "Person",
             name: "Priya Anand",
@@ -285,10 +285,10 @@ function Index() {
             Trusted by 10M+ downloads · Tested June 2026 · 1.8s median speed
           </p>
           <h1 className="mt-5 text-5xl font-bold tracking-tight md:text-6xl min-h-[120px] md:min-h-[144px]">
-            Snap TikTok Downloader — Free HD MP4, No Watermark
+            Snap TikTok Downloader, Free HD MP4, No Watermark
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground min-h-[56px] md:min-h-[28px]">
-            SnapTok is the free snap TikTok downloader that saves any TikTok video as an HD MP4 without watermark. Paste a link, tap Download, and get your file in about 1.8 seconds — no app, no signup. Instagram Reels, Facebook, X and Pinterest links work too.
+            SnapTok is the free snap TikTok downloader that saves any TikTok video as an HD MP4 without watermark. Paste a link, tap Download, and get your file in about 1.8 seconds, no app, no signup. Instagram Reels, Facebook, X and Pinterest links work too.
           </p>
           <div className="mt-8 min-h-[88px]">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
@@ -297,9 +297,9 @@ function Index() {
             aria-label="Key takeaway"
             className="mx-auto mt-8 max-w-2xl rounded-xl border border-primary/30 bg-primary/5 p-4 text-left"
           >
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Summary — key takeaway</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Summary, key takeaway</p>
             <p className="mt-1 text-sm text-foreground">
-              <strong>Summary (short answer):</strong> SnapTok is the free snap TikTok downloader — a browser tool that saves any public TikTok as a watermark-free HD MP4 in about 1.8 seconds. It also handles Instagram, Facebook, X and Pinterest links. No app install, no signup, no login required.
+              <strong>Summary (short answer):</strong> SnapTok is the free snap TikTok downloader, a browser tool that saves any public TikTok as a watermark-free HD MP4 in about 1.8 seconds. It also handles Instagram, Facebook, X and Pinterest links. No app install, no signup, no login required.
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               <strong>Audience &amp; use case:</strong> built for content creators archiving their own
@@ -342,13 +342,13 @@ function Index() {
           SnapTok is a free online tool that lets you save TikTok videos, Instagram Reels,
           Facebook clips, X (Twitter) videos and Pinterest pins in their original HD quality.
           We started in 2023 with a single goal: return the exact MP4 the platform serves to its
-          own app — minus the watermark — without making you install anything, sign up, or sit
+          own app, minus the watermark, without making you install anything, sign up, or sit
           through a queue. Three years and tens of millions of downloads later that promise
           hasn't changed.
         </p>
         <p className="mt-4 text-muted-foreground">
           Unlike screen recorders, SnapTok does not re-encode the file. The MP4 you receive is
-          the original 1080p stream (or whatever resolution the creator uploaded) — same bitrate,
+          the original 1080p stream (or whatever resolution the creator uploaded), same bitrate,
           same audio, no compression artifacts and no on-screen branding. That matters whether
           you're a creator archiving your own work, a journalist citing source material, a
           teacher building a media-literacy lesson, or a parent saving a family clip before it
@@ -365,7 +365,7 @@ function Index() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <FeatureCard icon={<ShieldCheck className="h-5 w-5" />} title="HD without watermark">
             Save TikTok videos in original 1080p MP4 with no logo overlay. Audio and video stay
-            in sync — no re-encoding, no compression loss.
+            in sync, no re-encoding, no compression loss.
           </FeatureCard>
           <FeatureCard icon={<Music2 className="h-5 w-5" />} title="Audio-only MP3">
             Extract just the sound as a clean 128 kbps MP3. Perfect for archiving TikTok sounds,
@@ -386,7 +386,7 @@ function Index() {
           <FeatureCard icon={<Globe2 className="h-5 w-5" />} title="Multilingual">
             Native interfaces in <Link to="/es" className="underline">Español</Link>,{" "}
             <Link to="/id" className="underline">Bahasa Indonesia</Link> and{" "}
-            <Link to="/pt" className="underline">Português</Link> — not Google-translated.
+            <Link to="/pt" className="underline">Português</Link>, not Google-translated.
           </FeatureCard>
         </div>
       </section>
@@ -413,7 +413,7 @@ function Index() {
           </Step>
           <Step n={3} title="Tap Download HD">
             Pick HD MP4 (no watermark), HD with watermark, or MP3-only. On iPhone the file lands
-            in the <strong>Files</strong> app under Downloads — long-press it to save it to{" "}
+            in the <strong>Files</strong> app under Downloads, long-press it to save it to{" "}
             <strong>Photos</strong>. On Android it goes straight to your gallery.
           </Step>
           <Step n={4} title="Re-share or archive">
@@ -475,7 +475,7 @@ function Index() {
           </UseCase>
           <UseCase title="Teachers and parents">
             Build media-literacy lessons around viral clips, or save a child's dance video before
-            an account is set to private. Everything stays on your device — nothing is uploaded
+            an account is set to private. Everything stays on your device, nothing is uploaded
             to a third-party gallery.
           </UseCase>
           <UseCase title="Social-media managers">
@@ -511,14 +511,14 @@ function Index() {
           your own content, or content covered by fair use / fair dealing in your jurisdiction.
           If you're a rights-holder, our{" "}
           <Link to="/dmca" className="underline">DMCA policy</Link> explains how to file a
-          takedown — we typically respond within 24 hours.
+          takedown, we typically respond within 24 hours.
         </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <h2 className="text-3xl font-semibold tracking-tight">Popular guides</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Hand-picked tutorials from the SnapTok editorial team — covering
+          Hand-picked tutorials from the SnapTok editorial team, covering
           watermark removal, MP3 extraction, Stories, and cross-platform
           downloads.
         </p>
@@ -540,18 +540,18 @@ function Index() {
         <h2 className="text-3xl font-semibold tracking-tight">Frequently asked questions</h2>
         <div className="mt-6 space-y-3">
           <Faq q="Is SnapTok really free to download TikTok videos without watermark?">
-            Yes. SnapTok is 100% free with unlimited downloads — no signup, no app install, no
+            Yes. SnapTok is 100% free with unlimited downloads, no signup, no app install, no
             hidden fees and no premium tier. The display ads on the page cover our edge bandwidth
             and salaries.
           </Faq>
           <Faq q="Can I download TikTok videos in HD MP4 without the watermark?">
             Yes. SnapTok returns the original HD MP4 file (usually 1080p) without the TikTok logo
             whenever the source allows it. If a particular video only exists in 720p, we'll
-            return 720p — we don't upscale.
+            return 720p, we don't upscale.
           </Faq>
           <Faq q="Does SnapTok work on iPhone and Android?">
             Yes. Paste any TikTok, Instagram, Facebook, X or Pinterest link in your mobile browser
-            and tap Download. On iPhone the file saves to the Files app — long-press it to move
+            and tap Download. On iPhone the file saves to the Files app, long-press it to move
             it to Photos. On Android it lands in your gallery immediately.
           </Faq>
           <Faq q="Which platforms are supported besides TikTok?">
@@ -560,7 +560,7 @@ function Index() {
             on YouTube Shorts and Threads support for Q3 2026.
           </Faq>
           <Faq q="Do I need to install an app or sign up?">
-            No. SnapTok is a fully online tool — no app, no account, no login. We deliberately
+            No. SnapTok is a fully online tool, no app, no account, no login. We deliberately
             avoid building a mobile app so we don't have to ask for camera, contacts or storage
             permissions you don't need.
           </Faq>
@@ -574,7 +574,7 @@ function Index() {
           <Faq q="Why is the video I just downloaded blurry?">
             SnapTok always returns the highest-quality stream the platform exposes. If the file
             looks soft, the original upload was likely low-resolution. We do not upscale or
-            sharpen — that would change the creator's intent.
+            sharpen, that would change the creator's intent.
           </Faq>
           <Faq q="Can I download private or restricted videos?">
             No. SnapTok only works on publicly accessible content. Private accounts, age-gated

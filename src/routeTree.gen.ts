@@ -87,6 +87,7 @@ import { Route as FaqTiktokDownloaderWithoutWatermarkRouteImport } from './route
 import { Route as FaqIsItLegalToDownloadTiktokRouteImport } from './routes/faq.is-it-legal-to-download-tiktok'
 import { Route as FaqHowToSaveTiktokVideoRouteImport } from './routes/faq.how-to-save-tiktok-video'
 import { Route as FaqHowToDownloadInstagramReelsRouteImport } from './routes/faq.how-to-download-instagram-reels'
+import { Route as FaqDoesTiktokNotifyScreenRecordingRouteImport } from './routes/faq.does-tiktok-notify-screen-recording'
 import { Route as FaqBestFreeVideoDownloaderRouteImport } from './routes/faq.best-free-video-downloader'
 import { Route as DeZuMp3RouteImport } from './routes/de.zu-mp3'
 import { Route as DeTiktokWasserzeichenEntfernenRouteImport } from './routes/de.tiktok-wasserzeichen-entfernen'
@@ -561,6 +562,12 @@ const FaqHowToDownloadInstagramReelsRoute =
   FaqHowToDownloadInstagramReelsRouteImport.update({
     id: '/how-to-download-instagram-reels',
     path: '/how-to-download-instagram-reels',
+    getParentRoute: () => FaqRoute,
+  } as any)
+const FaqDoesTiktokNotifyScreenRecordingRoute =
+  FaqDoesTiktokNotifyScreenRecordingRouteImport.update({
+    id: '/does-tiktok-notify-screen-recording',
+    path: '/does-tiktok-notify-screen-recording',
     getParentRoute: () => FaqRoute,
   } as any)
 const FaqBestFreeVideoDownloaderRoute =
@@ -1088,6 +1095,7 @@ export interface FileRoutesByFullPath {
   '/de/tiktok-wasserzeichen-entfernen': typeof DeTiktokWasserzeichenEntfernenRoute
   '/de/zu-mp3': typeof DeZuMp3Route
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
+  '/faq/does-tiktok-notify-screen-recording': typeof FaqDoesTiktokNotifyScreenRecordingRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
@@ -1236,6 +1244,7 @@ export interface FileRoutesByTo {
   '/de/tiktok-wasserzeichen-entfernen': typeof DeTiktokWasserzeichenEntfernenRoute
   '/de/zu-mp3': typeof DeZuMp3Route
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
+  '/faq/does-tiktok-notify-screen-recording': typeof FaqDoesTiktokNotifyScreenRecordingRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
@@ -1386,6 +1395,7 @@ export interface FileRoutesById {
   '/de/tiktok-wasserzeichen-entfernen': typeof DeTiktokWasserzeichenEntfernenRoute
   '/de/zu-mp3': typeof DeZuMp3Route
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
+  '/faq/does-tiktok-notify-screen-recording': typeof FaqDoesTiktokNotifyScreenRecordingRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
@@ -1537,6 +1547,7 @@ export interface FileRouteTypes {
     | '/de/tiktok-wasserzeichen-entfernen'
     | '/de/zu-mp3'
     | '/faq/best-free-video-downloader'
+    | '/faq/does-tiktok-notify-screen-recording'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
@@ -1685,6 +1696,7 @@ export interface FileRouteTypes {
     | '/de/tiktok-wasserzeichen-entfernen'
     | '/de/zu-mp3'
     | '/faq/best-free-video-downloader'
+    | '/faq/does-tiktok-notify-screen-recording'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
@@ -1834,6 +1846,7 @@ export interface FileRouteTypes {
     | '/de/tiktok-wasserzeichen-entfernen'
     | '/de/zu-mp3'
     | '/faq/best-free-video-downloader'
+    | '/faq/does-tiktok-notify-screen-recording'
     | '/faq/how-to-download-instagram-reels'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
@@ -2478,6 +2491,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqHowToDownloadInstagramReelsRouteImport
       parentRoute: typeof FaqRoute
     }
+    '/faq/does-tiktok-notify-screen-recording': {
+      id: '/faq/does-tiktok-notify-screen-recording'
+      path: '/does-tiktok-notify-screen-recording'
+      fullPath: '/faq/does-tiktok-notify-screen-recording'
+      preLoaderRoute: typeof FaqDoesTiktokNotifyScreenRecordingRouteImport
+      parentRoute: typeof FaqRoute
+    }
     '/faq/best-free-video-downloader': {
       id: '/faq/best-free-video-downloader'
       path: '/best-free-video-downloader'
@@ -3119,6 +3139,7 @@ const DeRouteWithChildren = DeRoute._addFileChildren(DeRouteChildren)
 
 interface FaqRouteChildren {
   FaqBestFreeVideoDownloaderRoute: typeof FaqBestFreeVideoDownloaderRoute
+  FaqDoesTiktokNotifyScreenRecordingRoute: typeof FaqDoesTiktokNotifyScreenRecordingRoute
   FaqHowToDownloadInstagramReelsRoute: typeof FaqHowToDownloadInstagramReelsRoute
   FaqHowToSaveTiktokVideoRoute: typeof FaqHowToSaveTiktokVideoRoute
   FaqIsItLegalToDownloadTiktokRoute: typeof FaqIsItLegalToDownloadTiktokRoute
@@ -3127,6 +3148,8 @@ interface FaqRouteChildren {
 
 const FaqRouteChildren: FaqRouteChildren = {
   FaqBestFreeVideoDownloaderRoute: FaqBestFreeVideoDownloaderRoute,
+  FaqDoesTiktokNotifyScreenRecordingRoute:
+    FaqDoesTiktokNotifyScreenRecordingRoute,
   FaqHowToDownloadInstagramReelsRoute: FaqHowToDownloadInstagramReelsRoute,
   FaqHowToSaveTiktokVideoRoute: FaqHowToSaveTiktokVideoRoute,
   FaqIsItLegalToDownloadTiktokRoute: FaqIsItLegalToDownloadTiktokRoute,

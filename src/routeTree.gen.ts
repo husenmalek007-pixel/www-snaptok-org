@@ -35,8 +35,10 @@ import { Route as ThreadsDownloaderRouteImport } from './routes/threads-download
 import { Route as ThRouteImport } from './routes/th'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StoryDownloaderRouteImport } from './routes/story-downloader'
+import { Route as SsstikAlternativeRouteImport } from './routes/ssstik-alternative'
 import { Route as SpotifyDownloaderRouteImport } from './routes/spotify-downloader'
 import { Route as SoundcloudDownloaderRouteImport } from './routes/soundcloud-downloader'
+import { Route as SnaptikAlternativeRouteImport } from './routes/snaptik-alternative'
 import { Route as SnapchatDownloaderRouteImport } from './routes/snapchat-downloader'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SeoToolsRouteImport } from './routes/seo-tools'
@@ -288,6 +290,11 @@ const StoryDownloaderRoute = StoryDownloaderRouteImport.update({
   path: '/story-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SsstikAlternativeRoute = SsstikAlternativeRouteImport.update({
+  id: '/ssstik-alternative',
+  path: '/ssstik-alternative',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SpotifyDownloaderRoute = SpotifyDownloaderRouteImport.update({
   id: '/spotify-downloader',
   path: '/spotify-downloader',
@@ -296,6 +303,11 @@ const SpotifyDownloaderRoute = SpotifyDownloaderRouteImport.update({
 const SoundcloudDownloaderRoute = SoundcloudDownloaderRouteImport.update({
   id: '/soundcloud-downloader',
   path: '/soundcloud-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SnaptikAlternativeRoute = SnaptikAlternativeRouteImport.update({
+  id: '/snaptik-alternative',
+  path: '/snaptik-alternative',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SnapchatDownloaderRoute = SnapchatDownloaderRouteImport.update({
@@ -963,8 +975,10 @@ export interface FileRoutesByFullPath {
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
+  '/snaptik-alternative': typeof SnaptikAlternativeRoute
   '/soundcloud-downloader': typeof SoundcloudDownloaderRoute
   '/spotify-downloader': typeof SpotifyDownloaderRoute
+  '/ssstik-alternative': typeof SsstikAlternativeRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
   '/th': typeof ThRouteWithChildren
@@ -1106,8 +1120,10 @@ export interface FileRoutesByTo {
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
+  '/snaptik-alternative': typeof SnaptikAlternativeRoute
   '/soundcloud-downloader': typeof SoundcloudDownloaderRoute
   '/spotify-downloader': typeof SpotifyDownloaderRoute
+  '/ssstik-alternative': typeof SsstikAlternativeRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
   '/th': typeof ThRouteWithChildren
@@ -1251,8 +1267,10 @@ export interface FileRoutesById {
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
+  '/snaptik-alternative': typeof SnaptikAlternativeRoute
   '/soundcloud-downloader': typeof SoundcloudDownloaderRoute
   '/spotify-downloader': typeof SpotifyDownloaderRoute
+  '/ssstik-alternative': typeof SsstikAlternativeRoute
   '/story-downloader': typeof StoryDownloaderRoute
   '/terms': typeof TermsRoute
   '/th': typeof ThRouteWithChildren
@@ -1397,8 +1415,10 @@ export interface FileRouteTypes {
     | '/seo-tools'
     | '/sitemap.xml'
     | '/snapchat-downloader'
+    | '/snaptik-alternative'
     | '/soundcloud-downloader'
     | '/spotify-downloader'
+    | '/ssstik-alternative'
     | '/story-downloader'
     | '/terms'
     | '/th'
@@ -1540,8 +1560,10 @@ export interface FileRouteTypes {
     | '/seo-tools'
     | '/sitemap.xml'
     | '/snapchat-downloader'
+    | '/snaptik-alternative'
     | '/soundcloud-downloader'
     | '/spotify-downloader'
+    | '/ssstik-alternative'
     | '/story-downloader'
     | '/terms'
     | '/th'
@@ -1684,8 +1706,10 @@ export interface FileRouteTypes {
     | '/seo-tools'
     | '/sitemap.xml'
     | '/snapchat-downloader'
+    | '/snaptik-alternative'
     | '/soundcloud-downloader'
     | '/spotify-downloader'
+    | '/ssstik-alternative'
     | '/story-downloader'
     | '/terms'
     | '/th'
@@ -1829,8 +1853,10 @@ export interface RootRouteChildren {
   SeoToolsRoute: typeof SeoToolsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SnapchatDownloaderRoute: typeof SnapchatDownloaderRoute
+  SnaptikAlternativeRoute: typeof SnaptikAlternativeRoute
   SoundcloudDownloaderRoute: typeof SoundcloudDownloaderRoute
   SpotifyDownloaderRoute: typeof SpotifyDownloaderRoute
+  SsstikAlternativeRoute: typeof SsstikAlternativeRoute
   StoryDownloaderRoute: typeof StoryDownloaderRoute
   TermsRoute: typeof TermsRoute
   ThRoute: typeof ThRouteWithChildren
@@ -2054,6 +2080,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoryDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ssstik-alternative': {
+      id: '/ssstik-alternative'
+      path: '/ssstik-alternative'
+      fullPath: '/ssstik-alternative'
+      preLoaderRoute: typeof SsstikAlternativeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spotify-downloader': {
       id: '/spotify-downloader'
       path: '/spotify-downloader'
@@ -2066,6 +2099,13 @@ declare module '@tanstack/react-router' {
       path: '/soundcloud-downloader'
       fullPath: '/soundcloud-downloader'
       preLoaderRoute: typeof SoundcloudDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/snaptik-alternative': {
+      id: '/snaptik-alternative'
+      path: '/snaptik-alternative'
+      fullPath: '/snaptik-alternative'
+      preLoaderRoute: typeof SnaptikAlternativeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/snapchat-downloader': {
@@ -3084,8 +3124,10 @@ const rootRouteChildren: RootRouteChildren = {
   SeoToolsRoute: SeoToolsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SnapchatDownloaderRoute: SnapchatDownloaderRoute,
+  SnaptikAlternativeRoute: SnaptikAlternativeRoute,
   SoundcloudDownloaderRoute: SoundcloudDownloaderRoute,
   SpotifyDownloaderRoute: SpotifyDownloaderRoute,
+  SsstikAlternativeRoute: SsstikAlternativeRoute,
   StoryDownloaderRoute: StoryDownloaderRoute,
   TermsRoute: TermsRoute,
   ThRoute: ThRouteWithChildren,

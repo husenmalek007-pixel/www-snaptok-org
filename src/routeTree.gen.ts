@@ -173,6 +173,7 @@ import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/index
 import { Route as Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRouteImport } from './routes/[.well-known]/mcp.server-card[.]json'
 import { Route as Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRouteImport } from './routes/[.well-known]/agent-skills.index[.]json'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 
 const YoutubeShortsDownloaderRoute = YoutubeShortsDownloaderRouteImport.update({
   id: '/youtube-shorts-downloader',
@@ -1069,6 +1070,12 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1235,6 +1242,7 @@ export interface FileRoutesByFullPath {
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
   '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1400,6 +1408,7 @@ export interface FileRoutesByTo {
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
   '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1567,6 +1576,7 @@ export interface FileRoutesById {
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
   '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1735,6 +1745,7 @@ export interface FileRouteTypes {
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
     | '/blog/pt/baixar-video-tiktok'
+    | '/lovable/email/queue/process'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1900,6 +1911,7 @@ export interface FileRouteTypes {
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
     | '/blog/pt/baixar-video-tiktok'
+    | '/lovable/email/queue/process'
   id:
     | '__root__'
     | '/'
@@ -2066,6 +2078,7 @@ export interface FileRouteTypes {
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
     | '/blog/pt/baixar-video-tiktok'
+    | '/lovable/email/queue/process'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -2148,6 +2161,7 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute: typeof Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute
   Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute: typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
+  LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -3300,6 +3314,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/queue/process': {
+      id: '/lovable/email/queue/process'
+      path: '/lovable/email/queue/process'
+      fullPath: '/lovable/email/queue/process'
+      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -3626,6 +3647,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute:
     Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
+  LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

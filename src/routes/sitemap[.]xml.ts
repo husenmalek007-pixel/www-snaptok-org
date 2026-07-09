@@ -70,6 +70,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/de/zu-mp3", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/de/story-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/blog", lastmod: STATIC_LASTMOD, changefreq: "daily", priority: "0.8" },
+          // Agent / machine-readable endpoints (advertised for AI crawlers)
+          { path: "/feed.xml", lastmod: STATIC_LASTMOD, changefreq: "daily", priority: "0.5" },
+          { path: "/auth.md", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
+          { path: "/mcp", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
+          { path: "/.mcp/list-tools", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
+          { path: "/.well-known/api-catalog", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
           { path: "/tiktok-profile-picture-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-pfp-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-thumbnail-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },

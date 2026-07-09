@@ -4,9 +4,9 @@ type Topic = "tiktok" | "instagram" | "facebook" | "twitter" | "pinterest" | "ge
 
 const CTAS: Record<Topic, { to: string; label: string; body: string }> = {
   tiktok: {
-    to: "/tiktok-downloader",
-    label: "TikTok downloader without watermark",
-    body: "Need to save the videos from this guide? Use our free",
+    to: "/",
+    label: "snap TikTok downloader",
+    body: "Need to save the videos from this guide? Use SnapTok — the free",
   },
   instagram: {
     to: "/instagram-downloader",
@@ -30,8 +30,8 @@ const CTAS: Record<Topic, { to: string; label: string; body: string }> = {
   },
   generic: {
     to: "/",
-    label: "SnapTok video downloader",
-    body: "Save any video from TikTok, Instagram, Facebook, X and Pinterest with our free",
+    label: "snap TikTok downloader",
+    body: "Save any video from TikTok, Instagram, Facebook, X and Pinterest with SnapTok — the free",
   },
 };
 

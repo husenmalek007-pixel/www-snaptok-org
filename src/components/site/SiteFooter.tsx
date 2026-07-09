@@ -18,7 +18,11 @@ export function SiteFooter() {
         <div>
           <p className="font-semibold">SnapTok</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Free social media downloader for TikTok, Instagram, Facebook, X and more.
+            SnapTok is the free{" "}
+            <Link to="/" className="font-medium text-foreground hover:text-primary">
+              snap TikTok downloader
+            </Link>
+            {" "}— HD MP4, no watermark. Also saves Instagram, Facebook, X and Pinterest.
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
             Powered by{" "}

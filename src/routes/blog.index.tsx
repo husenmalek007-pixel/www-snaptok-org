@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PLATFORMS } from "@/lib/platforms";
 import {
   listPublishedPosts,
   OFF_TOPIC_CATEGORIES,
@@ -101,6 +102,28 @@ function BlogIndex() {
           </Link>
         ))}
       </nav>
+
+      <section aria-label="Downloader tools" className="mb-10">
+        <div className="mb-3 flex items-baseline justify-between">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Popular downloaders
+          </h2>
+          <Link to="/" className="text-xs text-primary hover:underline">See all tools →</Link>
+        </div>
+        <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {PLATFORMS.map((p) => (
+            <li key={p.slug}>
+              <Link
+                to={p.path}
+                className="block rounded-xl border border-border/60 bg-white px-4 py-3 transition-colors hover:border-primary/50 hover:bg-accent"
+              >
+                <p className="text-sm font-semibold">{p.shortName}</p>
+                <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{p.tagline}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div className="mb-10">
         <AdSlot slot={AD_SLOTS.blogTop} size="leaderboard" />

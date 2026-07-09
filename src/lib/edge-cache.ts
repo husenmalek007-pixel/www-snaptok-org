@@ -13,5 +13,19 @@ export const setStaticEdgeCache = createIsomorphicFn()
         "cache-control",
         "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
       );
+      // RFC 8288 Link headers — advertise agent-discovery resources so
+      // AI crawlers can find the API catalog, MCP server card, skills
+      // index, and OAuth metadata without parsing HTML.
+      setResponseHeader(
+        "link",
+        [
+          '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+          '</.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"',
+          '</.well-known/agent-skills/index.json>; rel="agent-skills"; type="application/json"',
+          '</.well-known/oauth-protected-resource>; rel="oauth-protected-resource"; type="application/json"',
+          '</auth.md>; rel="auth-md"; type="text/markdown"',
+          '</mcp>; rel="mcp"',
+        ].join(", "),
+      );
     });
   });

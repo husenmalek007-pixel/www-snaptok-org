@@ -73,6 +73,7 @@ import { Route as DailymotionDownloaderRouteImport } from './routes/dailymotion-
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BulkVideoDownloaderRouteImport } from './routes/bulk-video-downloader'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AuthDotmdRouteImport } from './routes/auth[.]md'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -158,6 +159,7 @@ import { Route as BlogArchiveTiktokVideosRouteImport } from './routes/blog.archi
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminGscRouteImport } from './routes/admin.gsc'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as Char91DotwellKnownChar93ApiCatalogRouteImport } from './routes/[.well-known]/api-catalog'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as BlogPtBaixarVideoTiktokRouteImport } from './routes/blog.pt.baixar-video-tiktok'
 import { Route as BlogEsDescargarVideosTiktokRouteImport } from './routes/blog.es.descargar-videos-tiktok'
@@ -165,6 +167,8 @@ import { Route as BlogEsDescargarVideosInstagramRouteImport } from './routes/blo
 import { Route as BlogEsDescargarTiktokSinMarcaAguaRouteImport } from './routes/blog.es.descargar-tiktok-sin-marca-agua'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
+import { Route as Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRouteImport } from './routes/[.well-known]/mcp.server-card[.]json'
+import { Route as Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRouteImport } from './routes/[.well-known]/agent-skills.index[.]json'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 
 const YoutubeShortsDownloaderRoute = YoutubeShortsDownloaderRouteImport.update({
@@ -497,6 +501,11 @@ const BulkVideoDownloaderRoute = BulkVideoDownloaderRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthDotmdRoute = AuthDotmdRouteImport.update({
+  id: '/auth.md',
+  path: '/auth.md',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -977,6 +986,12 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const Char91DotwellKnownChar93ApiCatalogRoute =
+  Char91DotwellKnownChar93ApiCatalogRouteImport.update({
+    id: '/.well-known/api-catalog',
+    path: '/.well-known/api-catalog',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const Char91DotmcpChar93ListToolsRoute =
   Char91DotmcpChar93ListToolsRouteImport.update({
     id: '/.mcp/list-tools',
@@ -1016,6 +1031,20 @@ const ApiPublicIndexnowRoute = ApiPublicIndexnowRouteImport.update({
   path: '/api/public/indexnow',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute =
+  Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRouteImport.update({
+    id: '/.well-known/mcp/server-card.json',
+    path: '/.well-known/mcp/server-card.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute =
+  Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRouteImport.update(
+    {
+      id: '/.well-known/agent-skills/index.json',
+      path: '/.well-known/agent-skills/index.json',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const Char91DotmcpChar93InvokeToolToolRoute =
   Char91DotmcpChar93InvokeToolToolRouteImport.update({
     id: '/.mcp/invoke-tool/$tool',
@@ -1026,6 +1055,7 @@ const Char91DotmcpChar93InvokeToolToolRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth.md': typeof AuthDotmdRoute
   '/blog': typeof BlogRouteWithChildren
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
@@ -1091,6 +1121,7 @@ export interface FileRoutesByFullPath {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1175,6 +1206,8 @@ export interface FileRoutesByFullPath {
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog/': typeof BlogIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/.well-known/agent-skills/index.json': typeof Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute
+  '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1185,6 +1218,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth.md': typeof AuthDotmdRoute
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
@@ -1249,6 +1283,7 @@ export interface FileRoutesByTo {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1333,6 +1368,8 @@ export interface FileRoutesByTo {
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog': typeof BlogIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/.well-known/agent-skills/index.json': typeof Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute
+  '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1344,6 +1381,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth.md': typeof AuthDotmdRoute
   '/blog': typeof BlogRouteWithChildren
   '/bulk-video-downloader': typeof BulkVideoDownloaderRoute
   '/contact': typeof ContactRoute
@@ -1409,6 +1447,7 @@ export interface FileRoutesById {
   '/youtube-downloader': typeof YoutubeDownloaderRoute
   '/youtube-shorts-downloader': typeof YoutubeShortsDownloaderRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/gsc': typeof AdminGscRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1493,6 +1532,8 @@ export interface FileRoutesById {
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog/': typeof BlogIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/.well-known/agent-skills/index.json': typeof Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute
+  '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1505,6 +1546,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/auth.md'
     | '/blog'
     | '/bulk-video-downloader'
     | '/contact'
@@ -1570,6 +1612,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/.mcp/list-tools'
+    | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
     | '/admin/gsc'
     | '/blog/$slug'
@@ -1654,6 +1697,8 @@ export interface FileRouteTypes {
     | '/vn/to-mp3'
     | '/blog/'
     | '/.mcp/invoke-tool/$tool'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -1664,6 +1709,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/auth.md'
     | '/bulk-video-downloader'
     | '/contact'
     | '/dailymotion-downloader'
@@ -1728,6 +1774,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/.mcp/list-tools'
+    | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
     | '/admin/gsc'
     | '/blog/$slug'
@@ -1812,6 +1859,8 @@ export interface FileRouteTypes {
     | '/vn/to-mp3'
     | '/blog'
     | '/.mcp/invoke-tool/$tool'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -1822,6 +1871,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/auth.md'
     | '/blog'
     | '/bulk-video-downloader'
     | '/contact'
@@ -1887,6 +1937,7 @@ export interface FileRouteTypes {
     | '/youtube-downloader'
     | '/youtube-shorts-downloader'
     | '/.mcp/list-tools'
+    | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
     | '/admin/gsc'
     | '/blog/$slug'
@@ -1971,6 +2022,8 @@ export interface FileRouteTypes {
     | '/vn/to-mp3'
     | '/blog/'
     | '/.mcp/invoke-tool/$tool'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -1982,6 +2035,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AuthDotmdRoute: typeof AuthDotmdRoute
   BlogRoute: typeof BlogRouteWithChildren
   BulkVideoDownloaderRoute: typeof BulkVideoDownloaderRoute
   ContactRoute: typeof ContactRoute
@@ -2047,10 +2101,13 @@ export interface RootRouteChildren {
   YoutubeDownloaderRoute: typeof YoutubeDownloaderRoute
   YoutubeShortsDownloaderRoute: typeof YoutubeShortsDownloaderRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
+  Char91DotwellKnownChar93ApiCatalogRoute: typeof Char91DotwellKnownChar93ApiCatalogRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AdminGscRoute: typeof AdminGscRoute
   ResearchTiktokDownloaderSpeedTest2026Route: typeof ResearchTiktokDownloaderSpeedTest2026Route
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute: typeof Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute
+  Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute: typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
 }
 
@@ -2502,6 +2559,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth.md': {
+      id: '/auth.md'
+      path: '/auth.md'
+      fullPath: '/auth.md'
+      preLoaderRoute: typeof AuthDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -3099,6 +3163,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/api-catalog': {
+      id: '/.well-known/api-catalog'
+      path: '/.well-known/api-catalog'
+      fullPath: '/.well-known/api-catalog'
+      preLoaderRoute: typeof Char91DotwellKnownChar93ApiCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.mcp/list-tools': {
       id: '/.mcp/list-tools'
       path: '/.mcp/list-tools'
@@ -3146,6 +3217,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/indexnow'
       fullPath: '/api/public/indexnow'
       preLoaderRoute: typeof ApiPublicIndexnowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/mcp/server-card.json': {
+      id: '/.well-known/mcp/server-card.json'
+      path: '/.well-known/mcp/server-card.json'
+      fullPath: '/.well-known/mcp/server-card.json'
+      preLoaderRoute: typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/agent-skills/index.json': {
+      id: '/.well-known/agent-skills/index.json'
+      path: '/.well-known/agent-skills/index.json'
+      fullPath: '/.well-known/agent-skills/index.json'
+      preLoaderRoute: typeof Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/invoke-tool/$tool': {
@@ -3399,6 +3484,7 @@ const VnRouteWithChildren = VnRoute._addFileChildren(VnRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AuthDotmdRoute: AuthDotmdRoute,
   BlogRoute: BlogRouteWithChildren,
   BulkVideoDownloaderRoute: BulkVideoDownloaderRoute,
   ContactRoute: ContactRoute,
@@ -3464,12 +3550,18 @@ const rootRouteChildren: RootRouteChildren = {
   YoutubeDownloaderRoute: YoutubeDownloaderRoute,
   YoutubeShortsDownloaderRoute: YoutubeShortsDownloaderRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
+  Char91DotwellKnownChar93ApiCatalogRoute:
+    Char91DotwellKnownChar93ApiCatalogRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   AdminGscRoute: AdminGscRoute,
   ResearchTiktokDownloaderSpeedTest2026Route:
     ResearchTiktokDownloaderSpeedTest2026Route,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute:
+    Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute,
+  Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute:
+    Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
 }
 export const routeTree = rootRouteImport

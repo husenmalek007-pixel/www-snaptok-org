@@ -157,10 +157,6 @@ import { Route as BlogCopyTiktokVideoLinkRouteImport } from './routes/blog.copy-
 import { Route as BlogBestTiktokDownloader2026RouteImport } from './routes/blog.best-tiktok-downloader-2026'
 import { Route as BlogArchiveTiktokVideosRouteImport } from './routes/blog.archive-tiktok-videos'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
-import { Route as AdminSeoDashboardRouteImport } from './routes/admin.seo-dashboard'
-import { Route as AdminInternalLinksRouteImport } from './routes/admin.internal-links'
-import { Route as AdminGscRouteImport } from './routes/admin.gsc'
-import { Route as AdminBacklinksRouteImport } from './routes/admin.backlinks'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotwellKnownChar93ApiCatalogRouteImport } from './routes/[.well-known]/api-catalog'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -979,26 +975,6 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
-const AdminSeoDashboardRoute = AdminSeoDashboardRouteImport.update({
-  id: '/admin/seo-dashboard',
-  path: '/admin/seo-dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminInternalLinksRoute = AdminInternalLinksRouteImport.update({
-  id: '/admin/internal-links',
-  path: '/admin/internal-links',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminGscRoute = AdminGscRouteImport.update({
-  id: '/admin/gsc',
-  path: '/admin/gsc',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminBacklinksRoute = AdminBacklinksRouteImport.update({
-  id: '/admin/backlinks',
-  path: '/admin/backlinks',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
     id: '/.well-known/oauth-protected-resource',
@@ -1148,10 +1124,6 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/admin/backlinks': typeof AdminBacklinksRoute
-  '/admin/gsc': typeof AdminGscRoute
-  '/admin/internal-links': typeof AdminInternalLinksRoute
-  '/admin/seo-dashboard': typeof AdminSeoDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1314,10 +1286,6 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/admin/backlinks': typeof AdminBacklinksRoute
-  '/admin/gsc': typeof AdminGscRoute
-  '/admin/internal-links': typeof AdminInternalLinksRoute
-  '/admin/seo-dashboard': typeof AdminSeoDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1482,10 +1450,6 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/api-catalog': typeof Char91DotwellKnownChar93ApiCatalogRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/admin/backlinks': typeof AdminBacklinksRoute
-  '/admin/gsc': typeof AdminGscRoute
-  '/admin/internal-links': typeof AdminInternalLinksRoute
-  '/admin/seo-dashboard': typeof AdminSeoDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/archive-tiktok-videos': typeof BlogArchiveTiktokVideosRoute
   '/blog/best-tiktok-downloader-2026': typeof BlogBestTiktokDownloader2026Route
@@ -1651,10 +1615,6 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
-    | '/admin/backlinks'
-    | '/admin/gsc'
-    | '/admin/internal-links'
-    | '/admin/seo-dashboard'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -1817,10 +1777,6 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
-    | '/admin/backlinks'
-    | '/admin/gsc'
-    | '/admin/internal-links'
-    | '/admin/seo-dashboard'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -1984,10 +1940,6 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/api-catalog'
     | '/.well-known/oauth-protected-resource'
-    | '/admin/backlinks'
-    | '/admin/gsc'
-    | '/admin/internal-links'
-    | '/admin/seo-dashboard'
     | '/blog/$slug'
     | '/blog/archive-tiktok-videos'
     | '/blog/best-tiktok-downloader-2026'
@@ -2152,10 +2104,6 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93ApiCatalogRoute: typeof Char91DotwellKnownChar93ApiCatalogRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  AdminBacklinksRoute: typeof AdminBacklinksRoute
-  AdminGscRoute: typeof AdminGscRoute
-  AdminInternalLinksRoute: typeof AdminInternalLinksRoute
-  AdminSeoDashboardRoute: typeof AdminSeoDashboardRoute
   ResearchTiktokDownloaderSpeedTest2026Route: typeof ResearchTiktokDownloaderSpeedTest2026Route
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute: typeof Char91DotwellKnownChar93AgentSkillsIndexChar91DotChar93jsonRoute
@@ -3202,34 +3150,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
-    '/admin/seo-dashboard': {
-      id: '/admin/seo-dashboard'
-      path: '/admin/seo-dashboard'
-      fullPath: '/admin/seo-dashboard'
-      preLoaderRoute: typeof AdminSeoDashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/internal-links': {
-      id: '/admin/internal-links'
-      path: '/admin/internal-links'
-      fullPath: '/admin/internal-links'
-      preLoaderRoute: typeof AdminInternalLinksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/gsc': {
-      id: '/admin/gsc'
-      path: '/admin/gsc'
-      fullPath: '/admin/gsc'
-      preLoaderRoute: typeof AdminGscRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/backlinks': {
-      id: '/admin/backlinks'
-      path: '/admin/backlinks'
-      fullPath: '/admin/backlinks'
-      preLoaderRoute: typeof AdminBacklinksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
       path: '/.well-known/oauth-protected-resource'
@@ -3635,10 +3555,6 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93ApiCatalogRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
-  AdminBacklinksRoute: AdminBacklinksRoute,
-  AdminGscRoute: AdminGscRoute,
-  AdminInternalLinksRoute: AdminInternalLinksRoute,
-  AdminSeoDashboardRoute: AdminSeoDashboardRoute,
   ResearchTiktokDownloaderSpeedTest2026Route:
     ResearchTiktokDownloaderSpeedTest2026Route,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,

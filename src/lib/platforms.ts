@@ -106,7 +106,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "Instagram Downloader",
     shortName: "Instagram",
     tagline: "Instagram downloader. Download Instagram videos, Reels & photos in HD.",
-    title: "Instagram Downloader — Download Instagram Videos HD | SnapTok",
+    title: "Instagram Downloader — HD Videos & Reels | SnapTok",
     ogTitle: "Instagram Downloader — Download Instagram Videos Free",
     description:
       "Free Instagram downloader — save Instagram videos, Reels, IGTV, photos & Stories in HD. No login, no app — works on iPhone, Android & PC.",
@@ -207,7 +207,7 @@ export const PLATFORMS: PlatformConfig[] = [
     name: "X (Twitter) Video Downloader",
     shortName: "X / Twitter",
     tagline: "Download videos and GIFs from X (formerly Twitter) in seconds.",
-    title: "X (Twitter) Video Downloader — Save Tweet Videos & GIFs HD | SnapTok",
+    title: "X (Twitter) Video Downloader — Tweet MP4 & GIF | SnapTok",
     description:
       "Free Twitter / X video downloader — save X (Twitter) videos and tweet GIFs as HD MP4. No signup, works on iPhone, Android, Mac and Windows.",
     urlExample: "https://x.com/username/status/1234567890",

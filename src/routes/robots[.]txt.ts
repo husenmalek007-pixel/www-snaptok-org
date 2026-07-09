@@ -30,6 +30,9 @@ export const Route = createFileRoute("/robots.txt")({
           "User-agent: Googlebot-Image",
           "Allow: /",
           "",
+          "User-agent: bingbot",
+          "Allow: /",
+          "",
           `Sitemap: ${CANONICAL_ORIGIN}/sitemap.xml`,
           "",
         ].join("\n");

@@ -19,7 +19,7 @@ const PUBLISHER = {
   logo: { "@type": "ImageObject", url: `${BASE}/assets/snaptok-logo.png` },
 };
 
-const TODAY = "2026-06-22";
+const TODAY = "2026-07-09";
 
 export function platformHead(p: PlatformConfig) {
   const ogTitle = p.ogTitle ?? p.title;

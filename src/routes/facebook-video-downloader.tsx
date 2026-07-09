@@ -7,6 +7,7 @@ import { platformHead } from "@/lib/platform-head";
 const platform = PLATFORMS_BY_SLUG.facebook;
 
 export const Route = createFileRoute("/facebook-video-downloader")({
+  loader: () => { setStaticEdgeCache(); return null; },
   head: () => platformHead(platform),
   component: FacebookPage,
 });

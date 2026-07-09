@@ -7,6 +7,7 @@ import { platformHead } from "@/lib/platform-head";
 const platform = PLATFORMS_BY_SLUG.instagram;
 
 export const Route = createFileRoute("/instagram-downloader")({
+  loader: () => { setStaticEdgeCache(); return null; },
   head: () => platformHead(platform),
   component: InstagramPage,
 });

@@ -46,7 +46,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Meet the SnapTok team behind the #1 free TikTok downloader. Learn our mission, editorial standards, privacy stance and how we handle copyright on video and photo downloads.",
+          "Meet the SnapTok team behind the free TikTok downloader. Our mission, editorial standards, privacy stance and copyright policy.",
       },
       { property: "og:title", content: "About SnapTok — Team, Mission & Editorial Standards" },
       {

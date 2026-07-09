@@ -86,6 +86,7 @@ import { Route as ResearchTiktokDownloaderSpeedTest2026RouteImport } from './rou
 import { Route as FaqTiktokDownloaderWithoutWatermarkRouteImport } from './routes/faq.tiktok-downloader-without-watermark'
 import { Route as FaqIsItLegalToDownloadTiktokRouteImport } from './routes/faq.is-it-legal-to-download-tiktok'
 import { Route as FaqHowToSaveTiktokVideoRouteImport } from './routes/faq.how-to-save-tiktok-video'
+import { Route as FaqHowToDownloadTiktokSoundRouteImport } from './routes/faq.how-to-download-tiktok-sound'
 import { Route as FaqHowToDownloadInstagramReelsRouteImport } from './routes/faq.how-to-download-instagram-reels'
 import { Route as FaqDoesTiktokNotifyScreenRecordingRouteImport } from './routes/faq.does-tiktok-notify-screen-recording'
 import { Route as FaqBestFreeVideoDownloaderRouteImport } from './routes/faq.best-free-video-downloader'
@@ -558,6 +559,12 @@ const FaqHowToSaveTiktokVideoRoute = FaqHowToSaveTiktokVideoRouteImport.update({
   path: '/how-to-save-tiktok-video',
   getParentRoute: () => FaqRoute,
 } as any)
+const FaqHowToDownloadTiktokSoundRoute =
+  FaqHowToDownloadTiktokSoundRouteImport.update({
+    id: '/how-to-download-tiktok-sound',
+    path: '/how-to-download-tiktok-sound',
+    getParentRoute: () => FaqRoute,
+  } as any)
 const FaqHowToDownloadInstagramReelsRoute =
   FaqHowToDownloadInstagramReelsRouteImport.update({
     id: '/how-to-download-instagram-reels',
@@ -1097,6 +1104,7 @@ export interface FileRoutesByFullPath {
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/does-tiktok-notify-screen-recording': typeof FaqDoesTiktokNotifyScreenRecordingRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
+  '/faq/how-to-download-tiktok-sound': typeof FaqHowToDownloadTiktokSoundRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
@@ -1246,6 +1254,7 @@ export interface FileRoutesByTo {
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/does-tiktok-notify-screen-recording': typeof FaqDoesTiktokNotifyScreenRecordingRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
+  '/faq/how-to-download-tiktok-sound': typeof FaqHowToDownloadTiktokSoundRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
@@ -1397,6 +1406,7 @@ export interface FileRoutesById {
   '/faq/best-free-video-downloader': typeof FaqBestFreeVideoDownloaderRoute
   '/faq/does-tiktok-notify-screen-recording': typeof FaqDoesTiktokNotifyScreenRecordingRoute
   '/faq/how-to-download-instagram-reels': typeof FaqHowToDownloadInstagramReelsRoute
+  '/faq/how-to-download-tiktok-sound': typeof FaqHowToDownloadTiktokSoundRoute
   '/faq/how-to-save-tiktok-video': typeof FaqHowToSaveTiktokVideoRoute
   '/faq/is-it-legal-to-download-tiktok': typeof FaqIsItLegalToDownloadTiktokRoute
   '/faq/tiktok-downloader-without-watermark': typeof FaqTiktokDownloaderWithoutWatermarkRoute
@@ -1549,6 +1559,7 @@ export interface FileRouteTypes {
     | '/faq/best-free-video-downloader'
     | '/faq/does-tiktok-notify-screen-recording'
     | '/faq/how-to-download-instagram-reels'
+    | '/faq/how-to-download-tiktok-sound'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
@@ -1698,6 +1709,7 @@ export interface FileRouteTypes {
     | '/faq/best-free-video-downloader'
     | '/faq/does-tiktok-notify-screen-recording'
     | '/faq/how-to-download-instagram-reels'
+    | '/faq/how-to-download-tiktok-sound'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
@@ -1848,6 +1860,7 @@ export interface FileRouteTypes {
     | '/faq/best-free-video-downloader'
     | '/faq/does-tiktok-notify-screen-recording'
     | '/faq/how-to-download-instagram-reels'
+    | '/faq/how-to-download-tiktok-sound'
     | '/faq/how-to-save-tiktok-video'
     | '/faq/is-it-legal-to-download-tiktok'
     | '/faq/tiktok-downloader-without-watermark'
@@ -2482,6 +2495,13 @@ declare module '@tanstack/react-router' {
       path: '/how-to-save-tiktok-video'
       fullPath: '/faq/how-to-save-tiktok-video'
       preLoaderRoute: typeof FaqHowToSaveTiktokVideoRouteImport
+      parentRoute: typeof FaqRoute
+    }
+    '/faq/how-to-download-tiktok-sound': {
+      id: '/faq/how-to-download-tiktok-sound'
+      path: '/how-to-download-tiktok-sound'
+      fullPath: '/faq/how-to-download-tiktok-sound'
+      preLoaderRoute: typeof FaqHowToDownloadTiktokSoundRouteImport
       parentRoute: typeof FaqRoute
     }
     '/faq/how-to-download-instagram-reels': {
@@ -3141,6 +3161,7 @@ interface FaqRouteChildren {
   FaqBestFreeVideoDownloaderRoute: typeof FaqBestFreeVideoDownloaderRoute
   FaqDoesTiktokNotifyScreenRecordingRoute: typeof FaqDoesTiktokNotifyScreenRecordingRoute
   FaqHowToDownloadInstagramReelsRoute: typeof FaqHowToDownloadInstagramReelsRoute
+  FaqHowToDownloadTiktokSoundRoute: typeof FaqHowToDownloadTiktokSoundRoute
   FaqHowToSaveTiktokVideoRoute: typeof FaqHowToSaveTiktokVideoRoute
   FaqIsItLegalToDownloadTiktokRoute: typeof FaqIsItLegalToDownloadTiktokRoute
   FaqTiktokDownloaderWithoutWatermarkRoute: typeof FaqTiktokDownloaderWithoutWatermarkRoute
@@ -3151,6 +3172,7 @@ const FaqRouteChildren: FaqRouteChildren = {
   FaqDoesTiktokNotifyScreenRecordingRoute:
     FaqDoesTiktokNotifyScreenRecordingRoute,
   FaqHowToDownloadInstagramReelsRoute: FaqHowToDownloadInstagramReelsRoute,
+  FaqHowToDownloadTiktokSoundRoute: FaqHowToDownloadTiktokSoundRoute,
   FaqHowToSaveTiktokVideoRoute: FaqHowToSaveTiktokVideoRoute,
   FaqIsItLegalToDownloadTiktokRoute: FaqIsItLegalToDownloadTiktokRoute,
   FaqTiktokDownloaderWithoutWatermarkRoute:

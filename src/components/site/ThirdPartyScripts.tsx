@@ -3,6 +3,7 @@ import { useEffect } from "react";
 const GA_MEASUREMENT_ID = "G-RBZTR9L91Z";
 const GOOGLE_ADS_ID = "AW-16884727081";
 const GTM_ID = "GTM-W8HVQ7RF";
+const GTM_ID_2 = "GTM-TCRHQP6C";
 
 function addScript(src: string, attrs: Record<string, string> = {}) {
   if (document.querySelector(`script[src="${src}"]`)) return;
@@ -34,6 +35,7 @@ function loadGTM() {
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
   addScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
+  addScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID_2}`);
 }
 
 /**

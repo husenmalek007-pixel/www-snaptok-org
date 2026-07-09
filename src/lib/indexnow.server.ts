@@ -4,7 +4,7 @@
 // Key file: public/947aab197a3907100c26098e5f293a1b.txt — must equal the key.
 
 export const INDEXNOW_KEY = "947aab197a3907100c26098e5f293a1b";
-export const INDEXNOW_HOST = "snaptok.org";
+export const INDEXNOW_HOST = "www.snaptok.org";
 export const INDEXNOW_KEY_LOCATION = `https://${INDEXNOW_HOST}/${INDEXNOW_KEY}.txt`;
 
 export async function submitToIndexNow(urls: string[]): Promise<{

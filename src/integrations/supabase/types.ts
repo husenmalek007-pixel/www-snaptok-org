@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      backlink_scans: {
+        Row: {
+          authority_score: number | null
+          flagged_count: number
+          id: string
+          notes: string | null
+          scanned_at: string
+          scanned_by: string | null
+          target_domain: string
+          total_backlinks: number
+          total_ref_domains: number
+        }
+        Insert: {
+          authority_score?: number | null
+          flagged_count?: number
+          id?: string
+          notes?: string | null
+          scanned_at?: string
+          scanned_by?: string | null
+          target_domain: string
+          total_backlinks?: number
+          total_ref_domains?: number
+        }
+        Update: {
+          authority_score?: number | null
+          flagged_count?: number
+          id?: string
+          notes?: string | null
+          scanned_at?: string
+          scanned_by?: string | null
+          target_domain?: string
+          total_backlinks?: number
+          total_ref_domains?: number
+        }
+        Relationships: []
+      }
       blog_posts: {
         Row: {
           author_id: string | null
@@ -121,6 +157,50 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
+      }
+      flagged_backlinks: {
+        Row: {
+          authority_score: number | null
+          backlinks_count: number
+          created_at: string
+          disavow_line: string
+          id: string
+          reasons: string[]
+          risk_score: number
+          scan_id: string
+          source_domain: string
+        }
+        Insert: {
+          authority_score?: number | null
+          backlinks_count?: number
+          created_at?: string
+          disavow_line: string
+          id?: string
+          reasons?: string[]
+          risk_score?: number
+          scan_id: string
+          source_domain: string
+        }
+        Update: {
+          authority_score?: number | null
+          backlinks_count?: number
+          created_at?: string
+          disavow_line?: string
+          id?: string
+          reasons?: string[]
+          risk_score?: number
+          scan_id?: string
+          source_domain?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "flagged_backlinks_scan_id_fkey"
+            columns: ["scan_id"]
+            isOneToOne: false
+            referencedRelation: "backlink_scans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {

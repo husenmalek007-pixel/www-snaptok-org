@@ -52,6 +52,7 @@ import { Route as PinterestVideoDownloaderIphoneRouteImport } from './routes/pin
 import { Route as PinterestVideoDownloaderAndroidRouteImport } from './routes/pinterest-video-downloader-android'
 import { Route as PinterestDownloaderRouteImport } from './routes/pinterest-downloader'
 import { Route as PhotoDownloaderRouteImport } from './routes/photo-downloader'
+import { Route as MusicaldownAlternativeRouteImport } from './routes/musicaldown-alternative'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as LinkedinVideoDownloaderRouteImport } from './routes/linkedin-video-downloader'
 import { Route as IsSnaptokSafeRouteImport } from './routes/is-snaptok-safe'
@@ -376,6 +377,11 @@ const PinterestDownloaderRoute = PinterestDownloaderRouteImport.update({
 const PhotoDownloaderRoute = PhotoDownloaderRouteImport.update({
   id: '/photo-downloader',
   path: '/photo-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusicaldownAlternativeRoute = MusicaldownAlternativeRouteImport.update({
+  id: '/musicaldown-alternative',
+  path: '/musicaldown-alternative',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -969,6 +975,7 @@ export interface FileRoutesByFullPath {
   '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/linkedin-video-downloader': typeof LinkedinVideoDownloaderRoute
   '/mcp': typeof McpRoute
+  '/musicaldown-alternative': typeof MusicaldownAlternativeRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pinterest-video-downloader-android': typeof PinterestVideoDownloaderAndroidRoute
@@ -1115,6 +1122,7 @@ export interface FileRoutesByTo {
   '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/linkedin-video-downloader': typeof LinkedinVideoDownloaderRoute
   '/mcp': typeof McpRoute
+  '/musicaldown-alternative': typeof MusicaldownAlternativeRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pinterest-video-downloader-android': typeof PinterestVideoDownloaderAndroidRoute
@@ -1263,6 +1271,7 @@ export interface FileRoutesById {
   '/is-snaptok-safe': typeof IsSnaptokSafeRoute
   '/linkedin-video-downloader': typeof LinkedinVideoDownloaderRoute
   '/mcp': typeof McpRoute
+  '/musicaldown-alternative': typeof MusicaldownAlternativeRoute
   '/photo-downloader': typeof PhotoDownloaderRoute
   '/pinterest-downloader': typeof PinterestDownloaderRoute
   '/pinterest-video-downloader-android': typeof PinterestVideoDownloaderAndroidRoute
@@ -1412,6 +1421,7 @@ export interface FileRouteTypes {
     | '/is-snaptok-safe'
     | '/linkedin-video-downloader'
     | '/mcp'
+    | '/musicaldown-alternative'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pinterest-video-downloader-android'
@@ -1558,6 +1568,7 @@ export interface FileRouteTypes {
     | '/is-snaptok-safe'
     | '/linkedin-video-downloader'
     | '/mcp'
+    | '/musicaldown-alternative'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pinterest-video-downloader-android'
@@ -1705,6 +1716,7 @@ export interface FileRouteTypes {
     | '/is-snaptok-safe'
     | '/linkedin-video-downloader'
     | '/mcp'
+    | '/musicaldown-alternative'
     | '/photo-downloader'
     | '/pinterest-downloader'
     | '/pinterest-video-downloader-android'
@@ -1853,6 +1865,7 @@ export interface RootRouteChildren {
   IsSnaptokSafeRoute: typeof IsSnaptokSafeRoute
   LinkedinVideoDownloaderRoute: typeof LinkedinVideoDownloaderRoute
   McpRoute: typeof McpRoute
+  MusicaldownAlternativeRoute: typeof MusicaldownAlternativeRoute
   PhotoDownloaderRoute: typeof PhotoDownloaderRoute
   PinterestDownloaderRoute: typeof PinterestDownloaderRoute
   PinterestVideoDownloaderAndroidRoute: typeof PinterestVideoDownloaderAndroidRoute
@@ -2210,6 +2223,13 @@ declare module '@tanstack/react-router' {
       path: '/photo-downloader'
       fullPath: '/photo-downloader'
       preLoaderRoute: typeof PhotoDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/musicaldown-alternative': {
+      id: '/musicaldown-alternative'
+      path: '/musicaldown-alternative'
+      fullPath: '/musicaldown-alternative'
+      preLoaderRoute: typeof MusicaldownAlternativeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -3132,6 +3152,7 @@ const rootRouteChildren: RootRouteChildren = {
   IsSnaptokSafeRoute: IsSnaptokSafeRoute,
   LinkedinVideoDownloaderRoute: LinkedinVideoDownloaderRoute,
   McpRoute: McpRoute,
+  MusicaldownAlternativeRoute: MusicaldownAlternativeRoute,
   PhotoDownloaderRoute: PhotoDownloaderRoute,
   PinterestDownloaderRoute: PinterestDownloaderRoute,
   PinterestVideoDownloaderAndroidRoute: PinterestVideoDownloaderAndroidRoute,

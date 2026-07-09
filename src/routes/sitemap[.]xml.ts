@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://snaptok.org";
+const BASE_URL = "https://www.snaptok.org";
 const STATIC_LASTMOD = "2026-06-15";
 
 interface SitemapEntry {

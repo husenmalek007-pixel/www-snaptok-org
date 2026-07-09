@@ -118,7 +118,7 @@ export const Route = createFileRoute("/blog/category/$slug")({
     const total = data?.result.total ?? 0;
     const title = `${name} guides — SnapTok Blog`;
     const description = `Browse ${total} ${name} tutorials and tips for downloading and saving social media content.`;
-    const url = `https://snaptok.org/blog/category/${params.slug}`;
+    const url = `https://www.snaptok.org/blog/category/${params.slug}`;
     const page = data?.result.page ?? 1;
     const offTopic = data?.offTopic ?? false;
     return {

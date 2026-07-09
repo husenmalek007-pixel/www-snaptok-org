@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "alternate",
         type: "application/rss+xml",
         title: "SnapTok Blog",
-        href: "https://snaptok.org/feed.xml",
+        href: "https://www.snaptok.org/feed.xml",
       },
       // Per-page hreflang lives on each localized route's head() when a
       // translation actually exists. Emitting a blanket set for every path

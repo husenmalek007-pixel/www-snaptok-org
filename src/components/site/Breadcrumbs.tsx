@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
 
-const BASE = "https://snaptok.org";
+const BASE = "https://www.snaptok.org";
 
 export interface BreadcrumbItem {
   name: string;

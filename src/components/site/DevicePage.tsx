@@ -1,7 +1,7 @@
 import { ContentPage, buildContentHead } from "./ContentPage";
 import type { DevicePageData } from "@/lib/device-pages";
 
-const BASE = "https://snaptok.org";
+const BASE = "https://www.snaptok.org";
 
 export function buildDevicePageHead(d: DevicePageData) {
   const url = `${BASE}/${d.slug}`;

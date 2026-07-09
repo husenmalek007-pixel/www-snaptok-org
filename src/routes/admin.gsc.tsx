@@ -91,7 +91,7 @@ function Dashboard() {
   const [sitemaps, setSitemaps] = React.useState<any[]>([]);
   const [loadingSitemaps, setLoadingSitemaps] = React.useState(false);
 
-  const [bulkSitemap, setBulkSitemap] = React.useState("https://snaptok.org/sitemap.xml");
+  const [bulkSitemap, setBulkSitemap] = React.useState("https://www.snaptok.org/sitemap.xml");
   const [bulkList, setBulkList] = React.useState("");
   const [bulkMax, setBulkMax] = React.useState(200);
   const [bulkRows, setBulkRows] = React.useState<BulkRow[]>([]);
@@ -342,7 +342,7 @@ function Dashboard() {
             <CardContent className="space-y-3">
               <div className="flex gap-2">
                 <Input
-                  placeholder="https://snaptok.org/some-page"
+                  placeholder="https://www.snaptok.org/some-page"
                   value={inspectInput}
                   onChange={(e) => setInspectInput(e.target.value)}
                 />
@@ -423,7 +423,7 @@ function Dashboard() {
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <Label>Sitemap URL (used when URL list below is empty)</Label>
-                  <Input value={bulkSitemap} onChange={(e) => setBulkSitemap(e.target.value)} placeholder="https://snaptok.org/sitemap.xml" />
+                  <Input value={bulkSitemap} onChange={(e) => setBulkSitemap(e.target.value)} placeholder="https://www.snaptok.org/sitemap.xml" />
                 </div>
                 <div>
                   <Label>Max URLs (≤200/day)</Label>
@@ -435,7 +435,7 @@ function Dashboard() {
                     className="min-h-[100px] w-full rounded-md border bg-background p-2 text-sm"
                     value={bulkList}
                     onChange={(e) => setBulkList(e.target.value)}
-                    placeholder="https://snaptok.org/page-1&#10;https://snaptok.org/page-2"
+                    placeholder="https://www.snaptok.org/page-1&#10;https://www.snaptok.org/page-2"
                   />
                 </div>
               </div>

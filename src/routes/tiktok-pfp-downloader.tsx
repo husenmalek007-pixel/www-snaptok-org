@@ -4,7 +4,7 @@ import { DownloaderForm } from "@/components/site/DownloaderForm";
 const TITLE = "TikTok PFP Downloader — Save Profile Pictures in HD (Free)";
 const DESCRIPTION =
   "Download any TikTok PFP in full HD. Free TikTok profile picture saver — no login, no app, works on iPhone, Android and desktop.";
-const URL = "https://snaptok.org/tiktok-pfp-downloader";
+const URL = "https://www.snaptok.org/tiktok-pfp-downloader";
 
 export const Route = createFileRoute("/tiktok-pfp-downloader")({
   head: () => ({

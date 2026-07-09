@@ -59,10 +59,10 @@ export const Route = createFileRoute("/blog/")({
         content:
           "How-to guides for saving social media content from TikTok, Instagram, Facebook, X and Pinterest.",
       },
-      { property: "og:url", content: "https://snaptok.org/blog" },
+      { property: "og:url", content: "https://www.snaptok.org/blog" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://snaptok.org/blog" }],
+    links: [{ rel: "canonical", href: "https://www.snaptok.org/blog" }],
   }),
   loader: () => listPublishedPosts(),
   errorComponent: ({ error }) => (

@@ -1,7 +1,7 @@
 import type { LocaleContent } from "./locales";
 import { hreflangLinks } from "./hreflang";
 
-const BASE = "https://snaptok.org";
+const BASE = "https://www.snaptok.org";
 
 export function localeHead(c: LocaleContent) {
   const url = `${BASE}${c.path}`;

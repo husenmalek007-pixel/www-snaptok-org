@@ -1,9 +1,9 @@
-// Auto-link a small set of brand-relevant keywords to https://snaptok.org
+// Auto-link a small set of brand-relevant keywords to https://www.snaptok.org
 // in markdown content. Each keyword is linked at most ONCE per document,
 // case-insensitive, word-bounded, and never inside existing links, code
 // spans, code fences, headings, or HTML attributes.
 
-export const SNAPTOK_URL = "https://snaptok.org";
+export const SNAPTOK_URL = "https://www.snaptok.org";
 
 export const SNAPTOK_KEYWORDS: { phrase: string; anchor?: string }[] = [
   { phrase: "tiktok video downloader", anchor: "TikTok video downloader" },

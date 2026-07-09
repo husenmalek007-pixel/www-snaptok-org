@@ -6,11 +6,11 @@ import { createFileRoute } from "@tanstack/react-router";
 //
 // Usage:
 //   POST /api/public/indexnow            -> submit ALL known URLs (bulk)
-//   POST /api/public/indexnow            -> with JSON { urls: ["https://snaptok.org/..."] }
+//   POST /api/public/indexnow            -> with JSON { urls: ["https://www.snaptok.org/..."] }
 //                                          submits just those URLs.
 //
 // Also accepts GET for a single URL (mirrors IndexNow's GET ping shape):
-//   GET /api/public/indexnow?url=https://snaptok.org/blog/foo
+//   GET /api/public/indexnow?url=https://www.snaptok.org/blog/foo
 
 export const Route = createFileRoute("/api/public/indexnow")({
   server: {
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/api/public/indexnow")({
               .eq("status", "published");
             for (const row of data ?? []) {
               const slug = (row as { slug: string }).slug;
-              if (slug) urls.push(`https://snaptok.org/blog/${slug}`);
+              if (slug) urls.push(`https://www.snaptok.org/blog/${slug}`);
             }
           } catch (e) {
             console.error("[indexnow] failed to list blog posts", e);

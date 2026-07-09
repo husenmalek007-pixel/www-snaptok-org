@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
-const URL = "https://snaptok.org/is-snaptok-safe";
+const URL = "https://www.snaptok.org/is-snaptok-safe";
 const TITLE = "Is SnapTok Safe? Security, Privacy & Trust (2026)";
 const DESC = "Is SnapTok safe to use? SnapTok runs over HTTPS, does not store your videos, does not require accounts, and only downloads public content. Full trust report.";
 const FAQS = [
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/is-snaptok-safe")({
   head: () => buildContentHead({
     url: URL, title: TITLE, description: DESC,
     breadcrumb: [
-      { name: "Home", url: "https://snaptok.org/" },
+      { name: "Home", url: "https://www.snaptok.org/" },
       { name: "Is SnapTok safe?", url: URL },
     ],
     faqs: FAQS,

@@ -27,7 +27,7 @@ export function SiteFooter() {
           <p className="mt-3 text-sm text-muted-foreground">
             Powered by{" "}
             <a
-              href="https://snaptok.org"
+              href="https://www.snaptok.org"
               rel="dofollow"
               className="font-medium text-foreground hover:text-primary"
             >
@@ -35,7 +35,7 @@ export function SiteFooter() {
             </a>
             {" "}— the{" "}
             <a
-              href="https://snaptok.org"
+              href="https://www.snaptok.org"
               rel="dofollow"
               className="hover:text-foreground"
             >
@@ -107,7 +107,7 @@ export function SiteFooter() {
       <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground">
         © {new Date().getFullYear()} SnapTok. Not affiliated with TikTok, Meta, X or Pinterest.{" "}
         <a
-          href="https://snaptok.org"
+          href="https://www.snaptok.org"
           rel="dofollow"
           className="underline-offset-4 hover:text-foreground hover:underline"
         >

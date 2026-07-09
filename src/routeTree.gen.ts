@@ -166,6 +166,7 @@ import { Route as BlogEsDescargarVideosInstagramRouteImport } from './routes/blo
 import { Route as BlogEsDescargarTiktokSinMarcaAguaRouteImport } from './routes/blog.es.descargar-tiktok-sin-marca-agua'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
+import { Route as Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRouteImport } from './routes/[.well-known]/mcp.server-card[.]json'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 
 const YoutubeShortsDownloaderRoute = YoutubeShortsDownloaderRouteImport.update({
@@ -1023,6 +1024,12 @@ const ApiPublicIndexnowRoute = ApiPublicIndexnowRouteImport.update({
   path: '/api/public/indexnow',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute =
+  Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRouteImport.update({
+    id: '/.well-known/mcp/server-card.json',
+    path: '/.well-known/mcp/server-card.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
   Char91DotmcpChar93InvokeToolToolRouteImport.update({
     id: '/.mcp/invoke-tool/$tool',
@@ -1183,6 +1190,7 @@ export interface FileRoutesByFullPath {
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog/': typeof BlogIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1342,6 +1350,7 @@ export interface FileRoutesByTo {
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog': typeof BlogIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1503,6 +1512,7 @@ export interface FileRoutesById {
   '/vn/to-mp3': typeof VnToMp3Route
   '/blog/': typeof BlogIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
@@ -1665,6 +1675,7 @@ export interface FileRouteTypes {
     | '/vn/to-mp3'
     | '/blog/'
     | '/.mcp/invoke-tool/$tool'
+    | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -1824,6 +1835,7 @@ export interface FileRouteTypes {
     | '/vn/to-mp3'
     | '/blog'
     | '/.mcp/invoke-tool/$tool'
+    | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -1984,6 +1996,7 @@ export interface FileRouteTypes {
     | '/vn/to-mp3'
     | '/blog/'
     | '/.mcp/invoke-tool/$tool'
+    | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
@@ -2065,6 +2078,7 @@ export interface RootRouteChildren {
   AdminGscRoute: typeof AdminGscRoute
   ResearchTiktokDownloaderSpeedTest2026Route: typeof ResearchTiktokDownloaderSpeedTest2026Route
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute: typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
 }
 
@@ -3169,6 +3183,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicIndexnowRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/mcp/server-card.json': {
+      id: '/.well-known/mcp/server-card.json'
+      path: '/.well-known/mcp/server-card.json'
+      fullPath: '/.well-known/mcp/server-card.json'
+      preLoaderRoute: typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.mcp/invoke-tool/$tool': {
       id: '/.mcp/invoke-tool/$tool'
       path: '/.mcp/invoke-tool/$tool'
@@ -3493,6 +3514,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchTiktokDownloaderSpeedTest2026Route:
     ResearchTiktokDownloaderSpeedTest2026Route,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute:
+    Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
 }
 export const routeTree = rootRouteImport

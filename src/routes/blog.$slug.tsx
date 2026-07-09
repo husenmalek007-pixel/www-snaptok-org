@@ -73,7 +73,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const offTopic = data?.offTopic ?? false;
     const url = `https://www.snaptok.org/blog/${post.slug}`;
     const SUFFIX = " — SnapTok";
-    const MAX = 70;
+    const MAX = 60;
     const titlePart =
       post.title.length + SUFFIX.length <= MAX
         ? post.title

@@ -15,6 +15,11 @@ export const RELATED_GUIDES_BY_PLATFORM: Record<string, Guide[]> = {
       desc: "Step-by-step HD MP4 saves on iPhone, Android and desktop.",
     },
     {
+      to: "/blog/best-tiktok-downloader-2026",
+      title: "Best TikTok downloader in 2026",
+      desc: "Side-by-side ranking of the top free TikTok savers.",
+    },
+    {
       to: "/blog/how-to-save-tiktok-videos",
       title: "How to save TikTok videos to your camera roll",
       desc: "The fastest way to keep TikToks offline, watermark-free.",
@@ -118,6 +123,11 @@ export const HOME_FEATURED_GUIDES: Guide[] = [
     to: "/blog/how-to-download-tiktok-videos-without-watermark-2026",
     title: "TikTok without watermark (2026)",
     desc: "The definitive guide to watermark-free HD downloads.",
+  },
+  {
+    to: "/blog/best-tiktok-downloader-2026",
+    title: "Best TikTok downloader 2026",
+    desc: "Ranked comparison of the top free tools.",
   },
   {
     to: "/blog/how-to-save-tiktok-videos",

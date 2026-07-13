@@ -123,6 +123,7 @@ import { Route as BlogSsstikAlternativeRouteImport } from './routes/blog.ssstik-
 import { Route as BlogSnaptokVsSsstikRouteImport } from './routes/blog.snaptok-vs-ssstik'
 import { Route as BlogSnaptokVsSnaptikRouteImport } from './routes/blog.snaptok-vs-snaptik'
 import { Route as BlogSnaptikShopeeVideoRouteImport } from './routes/blog.snaptik-shopee-video'
+import { Route as BlogSnaptikApkDownloadRouteImport } from './routes/blog.snaptik-apk-download'
 import { Route as BlogSnaptikAlternativeRouteImport } from './routes/blog.snaptik-alternative'
 import { Route as BlogSavettAlternativeRouteImport } from './routes/blog.savett-alternative'
 import { Route as BlogSaveInstagramStoriesRouteImport } from './routes/blog.save-instagram-stories'
@@ -783,6 +784,11 @@ const BlogSnaptikShopeeVideoRoute = BlogSnaptikShopeeVideoRouteImport.update({
   path: '/snaptik-shopee-video',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogSnaptikApkDownloadRoute = BlogSnaptikApkDownloadRouteImport.update({
+  id: '/snaptik-apk-download',
+  path: '/snaptik-apk-download',
+  getParentRoute: () => BlogRoute,
+} as any)
 const BlogSnaptikAlternativeRoute = BlogSnaptikAlternativeRouteImport.update({
   id: '/snaptik-alternative',
   path: '/snaptik-alternative',
@@ -1193,6 +1199,7 @@ export interface FileRoutesByFullPath {
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptik-apk-download': typeof BlogSnaptikApkDownloadRoute
   '/blog/snaptik-shopee-video': typeof BlogSnaptikShopeeVideoRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
@@ -1360,6 +1367,7 @@ export interface FileRoutesByTo {
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptik-apk-download': typeof BlogSnaptikApkDownloadRoute
   '/blog/snaptik-shopee-video': typeof BlogSnaptikShopeeVideoRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
@@ -1529,6 +1537,7 @@ export interface FileRoutesById {
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptik-apk-download': typeof BlogSnaptikApkDownloadRoute
   '/blog/snaptik-shopee-video': typeof BlogSnaptikShopeeVideoRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
@@ -1699,6 +1708,7 @@ export interface FileRouteTypes {
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
+    | '/blog/snaptik-apk-download'
     | '/blog/snaptik-shopee-video'
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
@@ -1866,6 +1876,7 @@ export interface FileRouteTypes {
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
+    | '/blog/snaptik-apk-download'
     | '/blog/snaptik-shopee-video'
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
@@ -2034,6 +2045,7 @@ export interface FileRouteTypes {
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
+    | '/blog/snaptik-apk-download'
     | '/blog/snaptik-shopee-video'
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
@@ -2976,6 +2988,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSnaptikShopeeVideoRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/snaptik-apk-download': {
+      id: '/blog/snaptik-apk-download'
+      path: '/snaptik-apk-download'
+      fullPath: '/blog/snaptik-apk-download'
+      preLoaderRoute: typeof BlogSnaptikApkDownloadRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/snaptik-alternative': {
       id: '/blog/snaptik-alternative'
       path: '/snaptik-alternative'
@@ -3379,6 +3398,7 @@ interface BlogRouteChildren {
   BlogSaveInstagramStoriesRoute: typeof BlogSaveInstagramStoriesRoute
   BlogSavettAlternativeRoute: typeof BlogSavettAlternativeRoute
   BlogSnaptikAlternativeRoute: typeof BlogSnaptikAlternativeRoute
+  BlogSnaptikApkDownloadRoute: typeof BlogSnaptikApkDownloadRoute
   BlogSnaptikShopeeVideoRoute: typeof BlogSnaptikShopeeVideoRoute
   BlogSnaptokVsSnaptikRoute: typeof BlogSnaptokVsSnaptikRoute
   BlogSnaptokVsSsstikRoute: typeof BlogSnaptokVsSsstikRoute
@@ -3454,6 +3474,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogSaveInstagramStoriesRoute: BlogSaveInstagramStoriesRoute,
   BlogSavettAlternativeRoute: BlogSavettAlternativeRoute,
   BlogSnaptikAlternativeRoute: BlogSnaptikAlternativeRoute,
+  BlogSnaptikApkDownloadRoute: BlogSnaptikApkDownloadRoute,
   BlogSnaptikShopeeVideoRoute: BlogSnaptikShopeeVideoRoute,
   BlogSnaptokVsSnaptikRoute: BlogSnaptokVsSnaptikRoute,
   BlogSnaptokVsSsstikRoute: BlogSnaptokVsSsstikRoute,

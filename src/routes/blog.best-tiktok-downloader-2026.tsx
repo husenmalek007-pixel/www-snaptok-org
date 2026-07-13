@@ -74,8 +74,45 @@ function Page() {
           "ttsave — 5.9s median speed, redirect chain before download",
           "Any tool requiring TikTok login or APK install — unnecessary for public video download and a credential risk",
         ] },
+        { h2: "Full scorecard — what each tool got right and wrong", body: (
+          <>
+            <p><strong>SnapTok</strong> — winner across every rubric. Median 1.8s paste-to-file, zero popup ads, no redirect chain, HD 1080p MP4 preserved bit-for-bit, and the widest platform coverage of any tool tested. The only nit: no native desktop app, but the browser flow is fast enough that it does not matter.</p>
+            <p><strong>SnapTik</strong> — the closest challenger. Speed is competitive at 2.6s, the UI is clean, and downloads are reliable. Two popup ads per download is the main friction. TikTok-only, which is a hard limit if you also work in Instagram or YouTube.</p>
+            <p><strong>ssstik.io</strong> — the legacy incumbent. Still works reliably but shows its age: 3.4s median speed, three popup ads including at least one full-page redirect, and TikTok-only. It got here first, which explains the traffic; it is no longer the best.</p>
+            <p><strong>savett.cc</strong> — decent Reddit support is the standout feature. TikTok downloads are slow (4.1s) and the interface is cluttered. Worth considering only if Reddit is your primary use case.</p>
+            <p><strong>musicallydown, sssTikTok, tikmate, ttsave</strong> — legacy tools we tested for completeness. All have working downloads, all have significant ad load, and none of them justify choosing them over SnapTok, SnapTik or ssstik.</p>
+          </>
+        ) },
+        { h2: "What we did not measure (and why)", body: (
+          <>
+            <p>We did not score MP3 extraction quality because every tool produced identical 128 kbps AAC output — the ceiling TikTok's servers expose. We did not score slideshow handling separately because only SnapTok returned individual images as a proper zip; the others returned a single stitched MP4 with music, which is arguably wrong. We did not score UI aesthetics because that is subjective and does not affect the download itself.</p>
+            <p>We did not test paid TikTok downloaders (4K Video Downloader, Snaptube Pro) because the tools in this ranking are all free — a paid app can outperform a free one on features (queue, background download, subscription-tier support) but rarely on the core "paste-and-download" flow, and the audience for a "best free TikTok downloader" article does not want to spend $30 upfront.</p>
+          </>
+        ) },
+        { h2: "Which tool should you use in 2026?", body: (
+          <>
+            <p><strong>If you download from TikTok only, occasionally:</strong> SnapTik is a solid pick. It is fast enough and reliable.</p>
+            <p><strong>If you download from TikTok and other platforms (Instagram, Facebook, YouTube, X, Pinterest, Reddit):</strong> use <a href="/tiktok-downloader" className="text-primary underline">SnapTok</a>. One URL, one paste flow, seven platforms.</p>
+            <p><strong>If you download in bulk (5+ videos at a time):</strong> use the <a href="/bulk-video-downloader" className="text-primary underline">SnapTok bulk downloader</a> — it queues up to 50 URLs and processes them in parallel. None of the other tools support this natively.</p>
+            <p><strong>If you only need the audio:</strong> the <a href="/tiktok-to-mp3" className="text-primary underline">TikTok to MP3 converter</a> is faster than downloading the full video and stripping audio locally.</p>
+          </>
+        ) },
+        { h2: "How TikTok downloaders actually work (the 30-second explainer)", body: (
+          <>
+            <p>Every public TikTok is stored on TikTok's CDN as an unencrypted MP4 with a signed URL. When you tap "Save video" in the app, TikTok's server composites the watermark into a fresh export and serves that. When a third-party downloader like SnapTok receives a link, it hits TikTok's public API endpoint that mobile browsers use, reads the JSON response containing the original pre-watermark CDN URL, and streams that file to your browser. There is no jailbreak, no scraping, no credential theft — it is the same URL your phone's browser could resolve if you knew where to look.</p>
+            <p>This is why speed differences matter: a slow downloader is not doing more work, it is either running on cheap shared hosting, serving through an ad network's redirect chain, or intentionally slowing you down to serve more impressions. Speed is a direct proxy for "how much respect does this tool have for your time".</p>
+          </>
+        ) },
       ]}
       faqs={FAQS}
+      relatedLinks={[
+        { to: "/tiktok-downloader", label: "TikTok Downloader — HD MP4 no watermark" },
+        { to: "/tiktok-to-mp3", label: "TikTok to MP3 converter" },
+        { to: "/bulk-video-downloader", label: "Bulk video downloader" },
+        { to: "/blog/how-to-download-tiktok-videos-without-watermark-2026", label: "How to download TikTok without watermark (2026 guide)" },
+        { to: "/blog/ssstik-alternative-free-tiktok-downloader", label: "ssstik alternative — free TikTok downloader" },
+        { to: "/blog/snaptik-alternative", label: "SnapTik alternative" },
+      ]}
     />
   );
 }

@@ -161,9 +161,13 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as Char91DotwellKnownChar93ApiCatalogRouteImport } from './routes/[.well-known]/api-catalog'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as BlogPtBaixarVideoTiktokRouteImport } from './routes/blog.pt.baixar-video-tiktok'
+import { Route as BlogPtBaixarStoriesInstagramRouteImport } from './routes/blog.pt.baixar-stories-instagram'
+import { Route as BlogPtBaixarAudioTiktokMp3RouteImport } from './routes/blog.pt.baixar-audio-tiktok-mp3'
 import { Route as BlogEsDescargarVideosTiktokRouteImport } from './routes/blog.es.descargar-videos-tiktok'
 import { Route as BlogEsDescargarVideosInstagramRouteImport } from './routes/blog.es.descargar-videos-instagram'
 import { Route as BlogEsDescargarTiktokSinMarcaAguaRouteImport } from './routes/blog.es.descargar-tiktok-sin-marca-agua'
+import { Route as BlogEsDescargarHistoriasInstagramRouteImport } from './routes/blog.es.descargar-historias-instagram'
+import { Route as BlogEsDescargarAudioTiktokMp3RouteImport } from './routes/blog.es.descargar-audio-tiktok-mp3'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
 import { Route as Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRouteImport } from './routes/[.well-known]/mcp.server-card[.]json'
@@ -998,6 +1002,18 @@ const BlogPtBaixarVideoTiktokRoute = BlogPtBaixarVideoTiktokRouteImport.update({
   path: '/pt/baixar-video-tiktok',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogPtBaixarStoriesInstagramRoute =
+  BlogPtBaixarStoriesInstagramRouteImport.update({
+    id: '/pt/baixar-stories-instagram',
+    path: '/pt/baixar-stories-instagram',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogPtBaixarAudioTiktokMp3Route =
+  BlogPtBaixarAudioTiktokMp3RouteImport.update({
+    id: '/pt/baixar-audio-tiktok-mp3',
+    path: '/pt/baixar-audio-tiktok-mp3',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogEsDescargarVideosTiktokRoute =
   BlogEsDescargarVideosTiktokRouteImport.update({
     id: '/es/descargar-videos-tiktok',
@@ -1014,6 +1030,18 @@ const BlogEsDescargarTiktokSinMarcaAguaRoute =
   BlogEsDescargarTiktokSinMarcaAguaRouteImport.update({
     id: '/es/descargar-tiktok-sin-marca-agua',
     path: '/es/descargar-tiktok-sin-marca-agua',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogEsDescargarHistoriasInstagramRoute =
+  BlogEsDescargarHistoriasInstagramRouteImport.update({
+    id: '/es/descargar-historias-instagram',
+    path: '/es/descargar-historias-instagram',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogEsDescargarAudioTiktokMp3Route =
+  BlogEsDescargarAudioTiktokMp3RouteImport.update({
+    id: '/es/descargar-audio-tiktok-mp3',
+    path: '/es/descargar-audio-tiktok-mp3',
     getParentRoute: () => BlogRoute,
   } as any)
 const BlogCategorySlugRoute = BlogCategorySlugRouteImport.update({
@@ -1210,9 +1238,13 @@ export interface FileRoutesByFullPath {
   '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/blog/es/descargar-audio-tiktok-mp3': typeof BlogEsDescargarAudioTiktokMp3Route
+  '/blog/es/descargar-historias-instagram': typeof BlogEsDescargarHistoriasInstagramRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
+  '/blog/pt/baixar-audio-tiktok-mp3': typeof BlogPtBaixarAudioTiktokMp3Route
+  '/blog/pt/baixar-stories-instagram': typeof BlogPtBaixarStoriesInstagramRoute
   '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
@@ -1372,9 +1404,13 @@ export interface FileRoutesByTo {
   '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/blog/es/descargar-audio-tiktok-mp3': typeof BlogEsDescargarAudioTiktokMp3Route
+  '/blog/es/descargar-historias-instagram': typeof BlogEsDescargarHistoriasInstagramRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
+  '/blog/pt/baixar-audio-tiktok-mp3': typeof BlogPtBaixarAudioTiktokMp3Route
+  '/blog/pt/baixar-stories-instagram': typeof BlogPtBaixarStoriesInstagramRoute
   '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
@@ -1536,9 +1572,13 @@ export interface FileRoutesById {
   '/.well-known/mcp/server-card.json': typeof Char91DotwellKnownChar93McpServerCardChar91DotChar93jsonRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/blog/es/descargar-audio-tiktok-mp3': typeof BlogEsDescargarAudioTiktokMp3Route
+  '/blog/es/descargar-historias-instagram': typeof BlogEsDescargarHistoriasInstagramRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
+  '/blog/pt/baixar-audio-tiktok-mp3': typeof BlogPtBaixarAudioTiktokMp3Route
+  '/blog/pt/baixar-stories-instagram': typeof BlogPtBaixarStoriesInstagramRoute
   '/blog/pt/baixar-video-tiktok': typeof BlogPtBaixarVideoTiktokRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
@@ -1701,9 +1741,13 @@ export interface FileRouteTypes {
     | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
+    | '/blog/es/descargar-audio-tiktok-mp3'
+    | '/blog/es/descargar-historias-instagram'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
+    | '/blog/pt/baixar-audio-tiktok-mp3'
+    | '/blog/pt/baixar-stories-instagram'
     | '/blog/pt/baixar-video-tiktok'
     | '/lovable/email/queue/process'
   fileRoutesByTo: FileRoutesByTo
@@ -1863,9 +1907,13 @@ export interface FileRouteTypes {
     | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
+    | '/blog/es/descargar-audio-tiktok-mp3'
+    | '/blog/es/descargar-historias-instagram'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
+    | '/blog/pt/baixar-audio-tiktok-mp3'
+    | '/blog/pt/baixar-stories-instagram'
     | '/blog/pt/baixar-video-tiktok'
     | '/lovable/email/queue/process'
   id:
@@ -2026,9 +2074,13 @@ export interface FileRouteTypes {
     | '/.well-known/mcp/server-card.json'
     | '/api/public/indexnow'
     | '/blog/category/$slug'
+    | '/blog/es/descargar-audio-tiktok-mp3'
+    | '/blog/es/descargar-historias-instagram'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
+    | '/blog/pt/baixar-audio-tiktok-mp3'
+    | '/blog/pt/baixar-stories-instagram'
     | '/blog/pt/baixar-video-tiktok'
     | '/lovable/email/queue/process'
   fileRoutesById: FileRoutesById
@@ -3178,6 +3230,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogPtBaixarVideoTiktokRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/pt/baixar-stories-instagram': {
+      id: '/blog/pt/baixar-stories-instagram'
+      path: '/pt/baixar-stories-instagram'
+      fullPath: '/blog/pt/baixar-stories-instagram'
+      preLoaderRoute: typeof BlogPtBaixarStoriesInstagramRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/pt/baixar-audio-tiktok-mp3': {
+      id: '/blog/pt/baixar-audio-tiktok-mp3'
+      path: '/pt/baixar-audio-tiktok-mp3'
+      fullPath: '/blog/pt/baixar-audio-tiktok-mp3'
+      preLoaderRoute: typeof BlogPtBaixarAudioTiktokMp3RouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/es/descargar-videos-tiktok': {
       id: '/blog/es/descargar-videos-tiktok'
       path: '/es/descargar-videos-tiktok'
@@ -3197,6 +3263,20 @@ declare module '@tanstack/react-router' {
       path: '/es/descargar-tiktok-sin-marca-agua'
       fullPath: '/blog/es/descargar-tiktok-sin-marca-agua'
       preLoaderRoute: typeof BlogEsDescargarTiktokSinMarcaAguaRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/es/descargar-historias-instagram': {
+      id: '/blog/es/descargar-historias-instagram'
+      path: '/es/descargar-historias-instagram'
+      fullPath: '/blog/es/descargar-historias-instagram'
+      preLoaderRoute: typeof BlogEsDescargarHistoriasInstagramRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/es/descargar-audio-tiktok-mp3': {
+      id: '/blog/es/descargar-audio-tiktok-mp3'
+      path: '/es/descargar-audio-tiktok-mp3'
+      fullPath: '/blog/es/descargar-audio-tiktok-mp3'
+      preLoaderRoute: typeof BlogEsDescargarAudioTiktokMp3RouteImport
       parentRoute: typeof BlogRoute
     }
     '/blog/category/$slug': {
@@ -3302,9 +3382,13 @@ interface BlogRouteChildren {
   BlogWhyCantSaveTiktoksRoute: typeof BlogWhyCantSaveTiktoksRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
+  BlogEsDescargarAudioTiktokMp3Route: typeof BlogEsDescargarAudioTiktokMp3Route
+  BlogEsDescargarHistoriasInstagramRoute: typeof BlogEsDescargarHistoriasInstagramRoute
   BlogEsDescargarTiktokSinMarcaAguaRoute: typeof BlogEsDescargarTiktokSinMarcaAguaRoute
   BlogEsDescargarVideosInstagramRoute: typeof BlogEsDescargarVideosInstagramRoute
   BlogEsDescargarVideosTiktokRoute: typeof BlogEsDescargarVideosTiktokRoute
+  BlogPtBaixarAudioTiktokMp3Route: typeof BlogPtBaixarAudioTiktokMp3Route
+  BlogPtBaixarStoriesInstagramRoute: typeof BlogPtBaixarStoriesInstagramRoute
   BlogPtBaixarVideoTiktokRoute: typeof BlogPtBaixarVideoTiktokRoute
 }
 
@@ -3374,10 +3458,15 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogWhyCantSaveTiktoksRoute: BlogWhyCantSaveTiktoksRoute,
   BlogIndexRoute: BlogIndexRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
+  BlogEsDescargarAudioTiktokMp3Route: BlogEsDescargarAudioTiktokMp3Route,
+  BlogEsDescargarHistoriasInstagramRoute:
+    BlogEsDescargarHistoriasInstagramRoute,
   BlogEsDescargarTiktokSinMarcaAguaRoute:
     BlogEsDescargarTiktokSinMarcaAguaRoute,
   BlogEsDescargarVideosInstagramRoute: BlogEsDescargarVideosInstagramRoute,
   BlogEsDescargarVideosTiktokRoute: BlogEsDescargarVideosTiktokRoute,
+  BlogPtBaixarAudioTiktokMp3Route: BlogPtBaixarAudioTiktokMp3Route,
+  BlogPtBaixarStoriesInstagramRoute: BlogPtBaixarStoriesInstagramRoute,
   BlogPtBaixarVideoTiktokRoute: BlogPtBaixarVideoTiktokRoute,
 }
 

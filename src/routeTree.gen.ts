@@ -164,6 +164,7 @@ import { Route as BlogPtBaixarVideoTiktokRouteImport } from './routes/blog.pt.ba
 import { Route as BlogEsDescargarVideosTiktokRouteImport } from './routes/blog.es.descargar-videos-tiktok'
 import { Route as BlogEsDescargarVideosInstagramRouteImport } from './routes/blog.es.descargar-videos-instagram'
 import { Route as BlogEsDescargarTiktokSinMarcaAguaRouteImport } from './routes/blog.es.descargar-tiktok-sin-marca-agua'
+import { Route as BlogEsDescargarHistoriasInstagramRouteImport } from './routes/blog.es.descargar-historias-instagram'
 import { Route as BlogEsDescargarAudioTiktokMp3RouteImport } from './routes/blog.es.descargar-audio-tiktok-mp3'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
@@ -1017,6 +1018,12 @@ const BlogEsDescargarTiktokSinMarcaAguaRoute =
     path: '/es/descargar-tiktok-sin-marca-agua',
     getParentRoute: () => BlogRoute,
   } as any)
+const BlogEsDescargarHistoriasInstagramRoute =
+  BlogEsDescargarHistoriasInstagramRouteImport.update({
+    id: '/es/descargar-historias-instagram',
+    path: '/es/descargar-historias-instagram',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const BlogEsDescargarAudioTiktokMp3Route =
   BlogEsDescargarAudioTiktokMp3RouteImport.update({
     id: '/es/descargar-audio-tiktok-mp3',
@@ -1218,6 +1225,7 @@ export interface FileRoutesByFullPath {
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-audio-tiktok-mp3': typeof BlogEsDescargarAudioTiktokMp3Route
+  '/blog/es/descargar-historias-instagram': typeof BlogEsDescargarHistoriasInstagramRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
@@ -1381,6 +1389,7 @@ export interface FileRoutesByTo {
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-audio-tiktok-mp3': typeof BlogEsDescargarAudioTiktokMp3Route
+  '/blog/es/descargar-historias-instagram': typeof BlogEsDescargarHistoriasInstagramRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
@@ -1546,6 +1555,7 @@ export interface FileRoutesById {
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/blog/es/descargar-audio-tiktok-mp3': typeof BlogEsDescargarAudioTiktokMp3Route
+  '/blog/es/descargar-historias-instagram': typeof BlogEsDescargarHistoriasInstagramRoute
   '/blog/es/descargar-tiktok-sin-marca-agua': typeof BlogEsDescargarTiktokSinMarcaAguaRoute
   '/blog/es/descargar-videos-instagram': typeof BlogEsDescargarVideosInstagramRoute
   '/blog/es/descargar-videos-tiktok': typeof BlogEsDescargarVideosTiktokRoute
@@ -1712,6 +1722,7 @@ export interface FileRouteTypes {
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-audio-tiktok-mp3'
+    | '/blog/es/descargar-historias-instagram'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
@@ -1875,6 +1886,7 @@ export interface FileRouteTypes {
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-audio-tiktok-mp3'
+    | '/blog/es/descargar-historias-instagram'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
@@ -2039,6 +2051,7 @@ export interface FileRouteTypes {
     | '/api/public/indexnow'
     | '/blog/category/$slug'
     | '/blog/es/descargar-audio-tiktok-mp3'
+    | '/blog/es/descargar-historias-instagram'
     | '/blog/es/descargar-tiktok-sin-marca-agua'
     | '/blog/es/descargar-videos-instagram'
     | '/blog/es/descargar-videos-tiktok'
@@ -3212,6 +3225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogEsDescargarTiktokSinMarcaAguaRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/es/descargar-historias-instagram': {
+      id: '/blog/es/descargar-historias-instagram'
+      path: '/es/descargar-historias-instagram'
+      fullPath: '/blog/es/descargar-historias-instagram'
+      preLoaderRoute: typeof BlogEsDescargarHistoriasInstagramRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/es/descargar-audio-tiktok-mp3': {
       id: '/blog/es/descargar-audio-tiktok-mp3'
       path: '/es/descargar-audio-tiktok-mp3'
@@ -3323,6 +3343,7 @@ interface BlogRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
   BlogEsDescargarAudioTiktokMp3Route: typeof BlogEsDescargarAudioTiktokMp3Route
+  BlogEsDescargarHistoriasInstagramRoute: typeof BlogEsDescargarHistoriasInstagramRoute
   BlogEsDescargarTiktokSinMarcaAguaRoute: typeof BlogEsDescargarTiktokSinMarcaAguaRoute
   BlogEsDescargarVideosInstagramRoute: typeof BlogEsDescargarVideosInstagramRoute
   BlogEsDescargarVideosTiktokRoute: typeof BlogEsDescargarVideosTiktokRoute
@@ -3396,6 +3417,8 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
   BlogEsDescargarAudioTiktokMp3Route: BlogEsDescargarAudioTiktokMp3Route,
+  BlogEsDescargarHistoriasInstagramRoute:
+    BlogEsDescargarHistoriasInstagramRoute,
   BlogEsDescargarTiktokSinMarcaAguaRoute:
     BlogEsDescargarTiktokSinMarcaAguaRoute,
   BlogEsDescargarVideosInstagramRoute: BlogEsDescargarVideosInstagramRoute,

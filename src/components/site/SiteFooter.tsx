@@ -11,10 +11,33 @@ const LANGUAGES = [
   { label: "Deutsch", to: "/de" },
 ] as const;
 
+const FOOTER_GUIDES = [
+  {
+    to: "/blog/how-to-download-tiktok-videos-without-watermark-2026",
+    label: "TikTok without watermark",
+  },
+  {
+    to: "/blog/best-tiktok-downloader-2026",
+    label: "Best TikTok downloader",
+  },
+  {
+    to: "/blog/tiktok-to-mp3-converter-free-2026",
+    label: "TikTok to MP3",
+  },
+  {
+    to: "/blog/ssstik-alternative-free-tiktok-downloader",
+    label: "Best ssstik alternative",
+  },
+  {
+    to: "/blog/snaptik-alternative",
+    label: "SnapTik alternative",
+  },
+] as const;
+
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border/60 bg-muted/30">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-5">
         <div>
           <p className="font-semibold">SnapTok</p>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -63,6 +86,18 @@ export function SiteFooter() {
               <li key={p.slug}>
                 <Link to={p.path} className="text-muted-foreground hover:text-foreground">
                   {p.shortName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-medium">Guides</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {FOOTER_GUIDES.map((g) => (
+              <li key={g.to}>
+                <Link to={g.to} className="text-muted-foreground hover:text-foreground">
+                  {g.label}
                 </Link>
               </li>
             ))}

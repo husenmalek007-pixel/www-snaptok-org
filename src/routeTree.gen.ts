@@ -131,6 +131,7 @@ import { Route as BlogSavettAlternativeRouteImport } from './routes/blog.savett-
 import { Route as BlogSaveInstagramStoriesRouteImport } from './routes/blog.save-instagram-stories'
 import { Route as BlogRemoveTiktokWatermarkRouteImport } from './routes/blog.remove-tiktok-watermark'
 import { Route as BlogIsSsstikSafeRouteImport } from './routes/blog.is-ssstik-safe'
+import { Route as BlogIsSnaptikSafeRouteImport } from './routes/blog.is-snaptik-safe'
 import { Route as BlogHowToSaveTiktokVideosRouteImport } from './routes/blog.how-to-save-tiktok-videos'
 import { Route as BlogHowToSaveTiktokToCameraRollRouteImport } from './routes/blog.how-to-save-tiktok-to-camera-roll'
 import { Route as BlogHowToSaveInstagramReelsRouteImport } from './routes/blog.how-to-save-instagram-reels'
@@ -831,6 +832,11 @@ const BlogIsSsstikSafeRoute = BlogIsSsstikSafeRouteImport.update({
   path: '/is-ssstik-safe',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogIsSnaptikSafeRoute = BlogIsSnaptikSafeRouteImport.update({
+  id: '/is-snaptik-safe',
+  path: '/is-snaptik-safe',
+  getParentRoute: () => BlogRoute,
+} as any)
 const BlogHowToSaveTiktokVideosRoute =
   BlogHowToSaveTiktokVideosRouteImport.update({
     id: '/how-to-save-tiktok-videos',
@@ -1216,6 +1222,7 @@ export interface FileRoutesByFullPath {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/is-snaptik-safe': typeof BlogIsSnaptikSafeRoute
   '/blog/is-ssstik-safe': typeof BlogIsSsstikSafeRoute
   '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
@@ -1387,6 +1394,7 @@ export interface FileRoutesByTo {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/is-snaptik-safe': typeof BlogIsSnaptikSafeRoute
   '/blog/is-ssstik-safe': typeof BlogIsSsstikSafeRoute
   '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
@@ -1560,6 +1568,7 @@ export interface FileRoutesById {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/is-snaptik-safe': typeof BlogIsSnaptikSafeRoute
   '/blog/is-ssstik-safe': typeof BlogIsSsstikSafeRoute
   '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
@@ -1734,6 +1743,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/is-snaptik-safe'
     | '/blog/is-ssstik-safe'
     | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
@@ -1905,6 +1915,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/is-snaptik-safe'
     | '/blog/is-ssstik-safe'
     | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
@@ -2077,6 +2088,7 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/is-snaptik-safe'
     | '/blog/is-ssstik-safe'
     | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
@@ -3083,6 +3095,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIsSsstikSafeRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/is-snaptik-safe': {
+      id: '/blog/is-snaptik-safe'
+      path: '/is-snaptik-safe'
+      fullPath: '/blog/is-snaptik-safe'
+      preLoaderRoute: typeof BlogIsSnaptikSafeRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/how-to-save-tiktok-videos': {
       id: '/blog/how-to-save-tiktok-videos'
       path: '/how-to-save-tiktok-videos'
@@ -3454,6 +3473,7 @@ interface BlogRouteChildren {
   BlogHowToSaveInstagramReelsRoute: typeof BlogHowToSaveInstagramReelsRoute
   BlogHowToSaveTiktokToCameraRollRoute: typeof BlogHowToSaveTiktokToCameraRollRoute
   BlogHowToSaveTiktokVideosRoute: typeof BlogHowToSaveTiktokVideosRoute
+  BlogIsSnaptikSafeRoute: typeof BlogIsSnaptikSafeRoute
   BlogIsSsstikSafeRoute: typeof BlogIsSsstikSafeRoute
   BlogRemoveTiktokWatermarkRoute: typeof BlogRemoveTiktokWatermarkRoute
   BlogSaveInstagramStoriesRoute: typeof BlogSaveInstagramStoriesRoute
@@ -3533,6 +3553,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogHowToSaveInstagramReelsRoute: BlogHowToSaveInstagramReelsRoute,
   BlogHowToSaveTiktokToCameraRollRoute: BlogHowToSaveTiktokToCameraRollRoute,
   BlogHowToSaveTiktokVideosRoute: BlogHowToSaveTiktokVideosRoute,
+  BlogIsSnaptikSafeRoute: BlogIsSnaptikSafeRoute,
   BlogIsSsstikSafeRoute: BlogIsSsstikSafeRoute,
   BlogRemoveTiktokWatermarkRoute: BlogRemoveTiktokWatermarkRoute,
   BlogSaveInstagramStoriesRoute: BlogSaveInstagramStoriesRoute,

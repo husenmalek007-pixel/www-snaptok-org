@@ -85,7 +85,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "SnapTok" },
       { name: "google-site-verification", content: "pY8GJK8EXCiGncIuL2txtJcX9ZY9Mu42wT56rOuZUec" },
       { name: "google-site-verification", content: "jrUEXFvOoZmhPLfCQwkOCgTTaFtU3Nj-l79ALr7tVLs" },
-      { name: "google-site-verification", content: "pY8GJK8EXCiGncIuL2txtJcX9ZY9Mu42wT56rOuZUec" },
       { name: "yandex-verification", content: "3badaee68e74d3f1" },
       { property: "og:site_name", content: "SnapTok" },
       { name: "twitter:card", content: "summary_large_image" },

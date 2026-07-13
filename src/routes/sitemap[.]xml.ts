@@ -140,6 +140,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog/es/descargar-videos-instagram", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/pt/baixar-video-tiktok", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/best-tiktok-downloader-2026", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.9" },
+          // SnapTik keyword cluster
+          { path: "/blog/snaptik-shopee-video", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/snaptik-apk-download", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/snaptik-watermark-remover", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
+          { path: "/blog/download-tiktok-by-username", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
+          { path: "/blog/snaptik-douyin-downloader", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/is-snaptik-safe", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/how-to-download-tiktok-videos-without-watermark-2026", lastmod: "2026-07-02", changefreq: "monthly", priority: "0.8" },
           { path: "/blog/ssstik-alternative-free-tiktok-downloader", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           { path: "/dmca", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },

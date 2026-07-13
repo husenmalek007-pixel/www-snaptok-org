@@ -122,11 +122,16 @@ import { Route as BlogSsstikAlternativeFreeTiktokDownloaderRouteImport } from '.
 import { Route as BlogSsstikAlternativeRouteImport } from './routes/blog.ssstik-alternative'
 import { Route as BlogSnaptokVsSsstikRouteImport } from './routes/blog.snaptok-vs-ssstik'
 import { Route as BlogSnaptokVsSnaptikRouteImport } from './routes/blog.snaptok-vs-snaptik'
+import { Route as BlogSnaptikWatermarkRemoverRouteImport } from './routes/blog.snaptik-watermark-remover'
+import { Route as BlogSnaptikShopeeVideoRouteImport } from './routes/blog.snaptik-shopee-video'
+import { Route as BlogSnaptikDouyinDownloaderRouteImport } from './routes/blog.snaptik-douyin-downloader'
+import { Route as BlogSnaptikApkDownloadRouteImport } from './routes/blog.snaptik-apk-download'
 import { Route as BlogSnaptikAlternativeRouteImport } from './routes/blog.snaptik-alternative'
 import { Route as BlogSavettAlternativeRouteImport } from './routes/blog.savett-alternative'
 import { Route as BlogSaveInstagramStoriesRouteImport } from './routes/blog.save-instagram-stories'
 import { Route as BlogRemoveTiktokWatermarkRouteImport } from './routes/blog.remove-tiktok-watermark'
 import { Route as BlogIsSsstikSafeRouteImport } from './routes/blog.is-ssstik-safe'
+import { Route as BlogIsSnaptikSafeRouteImport } from './routes/blog.is-snaptik-safe'
 import { Route as BlogHowToSaveTiktokVideosRouteImport } from './routes/blog.how-to-save-tiktok-videos'
 import { Route as BlogHowToSaveTiktokToCameraRollRouteImport } from './routes/blog.how-to-save-tiktok-to-camera-roll'
 import { Route as BlogHowToSaveInstagramReelsRouteImport } from './routes/blog.how-to-save-instagram-reels'
@@ -149,6 +154,7 @@ import { Route as BlogDownloadVideoAndroidRouteImport } from './routes/blog.down
 import { Route as BlogDownloadTiktokStoryAnonymouslyRouteImport } from './routes/blog.download-tiktok-story-anonymously'
 import { Route as BlogDownloadTiktokSoundMp3RouteImport } from './routes/blog.download-tiktok-sound-mp3'
 import { Route as BlogDownloadTiktokSoundAsMp3RouteImport } from './routes/blog.download-tiktok-sound-as-mp3'
+import { Route as BlogDownloadTiktokByUsernameRouteImport } from './routes/blog.download-tiktok-by-username'
 import { Route as BlogDownloadFacebookVideosRouteImport } from './routes/blog.download-facebook-videos'
 import { Route as BlogDouyinVsTiktokRouteImport } from './routes/blog.douyin-vs-tiktok'
 import { Route as BlogDouyinDownloaderGuideRouteImport } from './routes/blog.douyin-downloader-guide'
@@ -777,6 +783,28 @@ const BlogSnaptokVsSnaptikRoute = BlogSnaptokVsSnaptikRouteImport.update({
   path: '/snaptok-vs-snaptik',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogSnaptikWatermarkRemoverRoute =
+  BlogSnaptikWatermarkRemoverRouteImport.update({
+    id: '/snaptik-watermark-remover',
+    path: '/snaptik-watermark-remover',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogSnaptikShopeeVideoRoute = BlogSnaptikShopeeVideoRouteImport.update({
+  id: '/snaptik-shopee-video',
+  path: '/snaptik-shopee-video',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogSnaptikDouyinDownloaderRoute =
+  BlogSnaptikDouyinDownloaderRouteImport.update({
+    id: '/snaptik-douyin-downloader',
+    path: '/snaptik-douyin-downloader',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogSnaptikApkDownloadRoute = BlogSnaptikApkDownloadRouteImport.update({
+  id: '/snaptik-apk-download',
+  path: '/snaptik-apk-download',
+  getParentRoute: () => BlogRoute,
+} as any)
 const BlogSnaptikAlternativeRoute = BlogSnaptikAlternativeRouteImport.update({
   id: '/snaptik-alternative',
   path: '/snaptik-alternative',
@@ -802,6 +830,11 @@ const BlogRemoveTiktokWatermarkRoute =
 const BlogIsSsstikSafeRoute = BlogIsSsstikSafeRouteImport.update({
   id: '/is-ssstik-safe',
   path: '/is-ssstik-safe',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogIsSnaptikSafeRoute = BlogIsSnaptikSafeRouteImport.update({
+  id: '/is-snaptik-safe',
+  path: '/is-snaptik-safe',
   getParentRoute: () => BlogRoute,
 } as any)
 const BlogHowToSaveTiktokVideosRoute =
@@ -933,6 +966,12 @@ const BlogDownloadTiktokSoundAsMp3Route =
   BlogDownloadTiktokSoundAsMp3RouteImport.update({
     id: '/download-tiktok-sound-as-mp3',
     path: '/download-tiktok-sound-as-mp3',
+    getParentRoute: () => BlogRoute,
+  } as any)
+const BlogDownloadTiktokByUsernameRoute =
+  BlogDownloadTiktokByUsernameRouteImport.update({
+    id: '/download-tiktok-by-username',
+    path: '/download-tiktok-by-username',
     getParentRoute: () => BlogRoute,
   } as any)
 const BlogDownloadFacebookVideosRoute =
@@ -1160,6 +1199,7 @@ export interface FileRoutesByFullPath {
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/douyin-vs-tiktok': typeof BlogDouyinVsTiktokRoute
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
+  '/blog/download-tiktok-by-username': typeof BlogDownloadTiktokByUsernameRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
   '/blog/download-tiktok-story-anonymously': typeof BlogDownloadTiktokStoryAnonymouslyRoute
@@ -1182,11 +1222,16 @@ export interface FileRoutesByFullPath {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/is-snaptik-safe': typeof BlogIsSnaptikSafeRoute
   '/blog/is-ssstik-safe': typeof BlogIsSsstikSafeRoute
   '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptik-apk-download': typeof BlogSnaptikApkDownloadRoute
+  '/blog/snaptik-douyin-downloader': typeof BlogSnaptikDouyinDownloaderRoute
+  '/blog/snaptik-shopee-video': typeof BlogSnaptikShopeeVideoRoute
+  '/blog/snaptik-watermark-remover': typeof BlogSnaptikWatermarkRemoverRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
@@ -1326,6 +1371,7 @@ export interface FileRoutesByTo {
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/douyin-vs-tiktok': typeof BlogDouyinVsTiktokRoute
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
+  '/blog/download-tiktok-by-username': typeof BlogDownloadTiktokByUsernameRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
   '/blog/download-tiktok-story-anonymously': typeof BlogDownloadTiktokStoryAnonymouslyRoute
@@ -1348,11 +1394,16 @@ export interface FileRoutesByTo {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/is-snaptik-safe': typeof BlogIsSnaptikSafeRoute
   '/blog/is-ssstik-safe': typeof BlogIsSsstikSafeRoute
   '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptik-apk-download': typeof BlogSnaptikApkDownloadRoute
+  '/blog/snaptik-douyin-downloader': typeof BlogSnaptikDouyinDownloaderRoute
+  '/blog/snaptik-shopee-video': typeof BlogSnaptikShopeeVideoRoute
+  '/blog/snaptik-watermark-remover': typeof BlogSnaptikWatermarkRemoverRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
@@ -1494,6 +1545,7 @@ export interface FileRoutesById {
   '/blog/douyin-downloader-guide': typeof BlogDouyinDownloaderGuideRoute
   '/blog/douyin-vs-tiktok': typeof BlogDouyinVsTiktokRoute
   '/blog/download-facebook-videos': typeof BlogDownloadFacebookVideosRoute
+  '/blog/download-tiktok-by-username': typeof BlogDownloadTiktokByUsernameRoute
   '/blog/download-tiktok-sound-as-mp3': typeof BlogDownloadTiktokSoundAsMp3Route
   '/blog/download-tiktok-sound-mp3': typeof BlogDownloadTiktokSoundMp3Route
   '/blog/download-tiktok-story-anonymously': typeof BlogDownloadTiktokStoryAnonymouslyRoute
@@ -1516,11 +1568,16 @@ export interface FileRoutesById {
   '/blog/how-to-save-instagram-reels': typeof BlogHowToSaveInstagramReelsRoute
   '/blog/how-to-save-tiktok-to-camera-roll': typeof BlogHowToSaveTiktokToCameraRollRoute
   '/blog/how-to-save-tiktok-videos': typeof BlogHowToSaveTiktokVideosRoute
+  '/blog/is-snaptik-safe': typeof BlogIsSnaptikSafeRoute
   '/blog/is-ssstik-safe': typeof BlogIsSsstikSafeRoute
   '/blog/remove-tiktok-watermark': typeof BlogRemoveTiktokWatermarkRoute
   '/blog/save-instagram-stories': typeof BlogSaveInstagramStoriesRoute
   '/blog/savett-alternative': typeof BlogSavettAlternativeRoute
   '/blog/snaptik-alternative': typeof BlogSnaptikAlternativeRoute
+  '/blog/snaptik-apk-download': typeof BlogSnaptikApkDownloadRoute
+  '/blog/snaptik-douyin-downloader': typeof BlogSnaptikDouyinDownloaderRoute
+  '/blog/snaptik-shopee-video': typeof BlogSnaptikShopeeVideoRoute
+  '/blog/snaptik-watermark-remover': typeof BlogSnaptikWatermarkRemoverRoute
   '/blog/snaptok-vs-snaptik': typeof BlogSnaptokVsSnaptikRoute
   '/blog/snaptok-vs-ssstik': typeof BlogSnaptokVsSsstikRoute
   '/blog/ssstik-alternative': typeof BlogSsstikAlternativeRoute
@@ -1663,6 +1720,7 @@ export interface FileRouteTypes {
     | '/blog/douyin-downloader-guide'
     | '/blog/douyin-vs-tiktok'
     | '/blog/download-facebook-videos'
+    | '/blog/download-tiktok-by-username'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
     | '/blog/download-tiktok-story-anonymously'
@@ -1685,11 +1743,16 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/is-snaptik-safe'
     | '/blog/is-ssstik-safe'
     | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
+    | '/blog/snaptik-apk-download'
+    | '/blog/snaptik-douyin-downloader'
+    | '/blog/snaptik-shopee-video'
+    | '/blog/snaptik-watermark-remover'
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
@@ -1829,6 +1892,7 @@ export interface FileRouteTypes {
     | '/blog/douyin-downloader-guide'
     | '/blog/douyin-vs-tiktok'
     | '/blog/download-facebook-videos'
+    | '/blog/download-tiktok-by-username'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
     | '/blog/download-tiktok-story-anonymously'
@@ -1851,11 +1915,16 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/is-snaptik-safe'
     | '/blog/is-ssstik-safe'
     | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
+    | '/blog/snaptik-apk-download'
+    | '/blog/snaptik-douyin-downloader'
+    | '/blog/snaptik-shopee-video'
+    | '/blog/snaptik-watermark-remover'
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
@@ -1996,6 +2065,7 @@ export interface FileRouteTypes {
     | '/blog/douyin-downloader-guide'
     | '/blog/douyin-vs-tiktok'
     | '/blog/download-facebook-videos'
+    | '/blog/download-tiktok-by-username'
     | '/blog/download-tiktok-sound-as-mp3'
     | '/blog/download-tiktok-sound-mp3'
     | '/blog/download-tiktok-story-anonymously'
@@ -2018,11 +2088,16 @@ export interface FileRouteTypes {
     | '/blog/how-to-save-instagram-reels'
     | '/blog/how-to-save-tiktok-to-camera-roll'
     | '/blog/how-to-save-tiktok-videos'
+    | '/blog/is-snaptik-safe'
     | '/blog/is-ssstik-safe'
     | '/blog/remove-tiktok-watermark'
     | '/blog/save-instagram-stories'
     | '/blog/savett-alternative'
     | '/blog/snaptik-alternative'
+    | '/blog/snaptik-apk-download'
+    | '/blog/snaptik-douyin-downloader'
+    | '/blog/snaptik-shopee-video'
+    | '/blog/snaptik-watermark-remover'
     | '/blog/snaptok-vs-snaptik'
     | '/blog/snaptok-vs-ssstik'
     | '/blog/ssstik-alternative'
@@ -2957,6 +3032,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSnaptokVsSnaptikRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blog/snaptik-watermark-remover': {
+      id: '/blog/snaptik-watermark-remover'
+      path: '/snaptik-watermark-remover'
+      fullPath: '/blog/snaptik-watermark-remover'
+      preLoaderRoute: typeof BlogSnaptikWatermarkRemoverRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/snaptik-shopee-video': {
+      id: '/blog/snaptik-shopee-video'
+      path: '/snaptik-shopee-video'
+      fullPath: '/blog/snaptik-shopee-video'
+      preLoaderRoute: typeof BlogSnaptikShopeeVideoRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/snaptik-douyin-downloader': {
+      id: '/blog/snaptik-douyin-downloader'
+      path: '/snaptik-douyin-downloader'
+      fullPath: '/blog/snaptik-douyin-downloader'
+      preLoaderRoute: typeof BlogSnaptikDouyinDownloaderRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/snaptik-apk-download': {
+      id: '/blog/snaptik-apk-download'
+      path: '/snaptik-apk-download'
+      fullPath: '/blog/snaptik-apk-download'
+      preLoaderRoute: typeof BlogSnaptikApkDownloadRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/snaptik-alternative': {
       id: '/blog/snaptik-alternative'
       path: '/snaptik-alternative'
@@ -2990,6 +3093,13 @@ declare module '@tanstack/react-router' {
       path: '/is-ssstik-safe'
       fullPath: '/blog/is-ssstik-safe'
       preLoaderRoute: typeof BlogIsSsstikSafeRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/is-snaptik-safe': {
+      id: '/blog/is-snaptik-safe'
+      path: '/is-snaptik-safe'
+      fullPath: '/blog/is-snaptik-safe'
+      preLoaderRoute: typeof BlogIsSnaptikSafeRouteImport
       parentRoute: typeof BlogRoute
     }
     '/blog/how-to-save-tiktok-videos': {
@@ -3144,6 +3254,13 @@ declare module '@tanstack/react-router' {
       path: '/download-tiktok-sound-as-mp3'
       fullPath: '/blog/download-tiktok-sound-as-mp3'
       preLoaderRoute: typeof BlogDownloadTiktokSoundAsMp3RouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/download-tiktok-by-username': {
+      id: '/blog/download-tiktok-by-username'
+      path: '/download-tiktok-by-username'
+      fullPath: '/blog/download-tiktok-by-username'
+      preLoaderRoute: typeof BlogDownloadTiktokByUsernameRouteImport
       parentRoute: typeof BlogRoute
     }
     '/blog/download-facebook-videos': {
@@ -3333,6 +3450,7 @@ interface BlogRouteChildren {
   BlogDouyinDownloaderGuideRoute: typeof BlogDouyinDownloaderGuideRoute
   BlogDouyinVsTiktokRoute: typeof BlogDouyinVsTiktokRoute
   BlogDownloadFacebookVideosRoute: typeof BlogDownloadFacebookVideosRoute
+  BlogDownloadTiktokByUsernameRoute: typeof BlogDownloadTiktokByUsernameRoute
   BlogDownloadTiktokSoundAsMp3Route: typeof BlogDownloadTiktokSoundAsMp3Route
   BlogDownloadTiktokSoundMp3Route: typeof BlogDownloadTiktokSoundMp3Route
   BlogDownloadTiktokStoryAnonymouslyRoute: typeof BlogDownloadTiktokStoryAnonymouslyRoute
@@ -3355,11 +3473,16 @@ interface BlogRouteChildren {
   BlogHowToSaveInstagramReelsRoute: typeof BlogHowToSaveInstagramReelsRoute
   BlogHowToSaveTiktokToCameraRollRoute: typeof BlogHowToSaveTiktokToCameraRollRoute
   BlogHowToSaveTiktokVideosRoute: typeof BlogHowToSaveTiktokVideosRoute
+  BlogIsSnaptikSafeRoute: typeof BlogIsSnaptikSafeRoute
   BlogIsSsstikSafeRoute: typeof BlogIsSsstikSafeRoute
   BlogRemoveTiktokWatermarkRoute: typeof BlogRemoveTiktokWatermarkRoute
   BlogSaveInstagramStoriesRoute: typeof BlogSaveInstagramStoriesRoute
   BlogSavettAlternativeRoute: typeof BlogSavettAlternativeRoute
   BlogSnaptikAlternativeRoute: typeof BlogSnaptikAlternativeRoute
+  BlogSnaptikApkDownloadRoute: typeof BlogSnaptikApkDownloadRoute
+  BlogSnaptikDouyinDownloaderRoute: typeof BlogSnaptikDouyinDownloaderRoute
+  BlogSnaptikShopeeVideoRoute: typeof BlogSnaptikShopeeVideoRoute
+  BlogSnaptikWatermarkRemoverRoute: typeof BlogSnaptikWatermarkRemoverRoute
   BlogSnaptokVsSnaptikRoute: typeof BlogSnaptokVsSnaptikRoute
   BlogSnaptokVsSsstikRoute: typeof BlogSnaptokVsSsstikRoute
   BlogSsstikAlternativeRoute: typeof BlogSsstikAlternativeRoute
@@ -3401,6 +3524,7 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogDouyinDownloaderGuideRoute: BlogDouyinDownloaderGuideRoute,
   BlogDouyinVsTiktokRoute: BlogDouyinVsTiktokRoute,
   BlogDownloadFacebookVideosRoute: BlogDownloadFacebookVideosRoute,
+  BlogDownloadTiktokByUsernameRoute: BlogDownloadTiktokByUsernameRoute,
   BlogDownloadTiktokSoundAsMp3Route: BlogDownloadTiktokSoundAsMp3Route,
   BlogDownloadTiktokSoundMp3Route: BlogDownloadTiktokSoundMp3Route,
   BlogDownloadTiktokStoryAnonymouslyRoute:
@@ -3429,11 +3553,16 @@ const BlogRouteChildren: BlogRouteChildren = {
   BlogHowToSaveInstagramReelsRoute: BlogHowToSaveInstagramReelsRoute,
   BlogHowToSaveTiktokToCameraRollRoute: BlogHowToSaveTiktokToCameraRollRoute,
   BlogHowToSaveTiktokVideosRoute: BlogHowToSaveTiktokVideosRoute,
+  BlogIsSnaptikSafeRoute: BlogIsSnaptikSafeRoute,
   BlogIsSsstikSafeRoute: BlogIsSsstikSafeRoute,
   BlogRemoveTiktokWatermarkRoute: BlogRemoveTiktokWatermarkRoute,
   BlogSaveInstagramStoriesRoute: BlogSaveInstagramStoriesRoute,
   BlogSavettAlternativeRoute: BlogSavettAlternativeRoute,
   BlogSnaptikAlternativeRoute: BlogSnaptikAlternativeRoute,
+  BlogSnaptikApkDownloadRoute: BlogSnaptikApkDownloadRoute,
+  BlogSnaptikDouyinDownloaderRoute: BlogSnaptikDouyinDownloaderRoute,
+  BlogSnaptikShopeeVideoRoute: BlogSnaptikShopeeVideoRoute,
+  BlogSnaptikWatermarkRemoverRoute: BlogSnaptikWatermarkRemoverRoute,
   BlogSnaptokVsSnaptikRoute: BlogSnaptokVsSnaptikRoute,
   BlogSnaptokVsSsstikRoute: BlogSnaptokVsSsstikRoute,
   BlogSsstikAlternativeRoute: BlogSsstikAlternativeRoute,

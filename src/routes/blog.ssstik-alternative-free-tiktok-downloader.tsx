@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
 const URL = "https://www.snaptok.org/blog/ssstik-alternative-free-tiktok-downloader";
-const TITLE = "ssstik Alternative — Free TikTok Downloader Without Watermark (2026)";
+const TITLE = "SSSTik Alternative — Free TikTok Downloader";
 const DESC = "Looking for ssstik, ssstiktok or sstik alternative? SnapTok downloads TikTok videos free in HD without watermark — faster, no popups, no signup.";
 
 const STEPS = [

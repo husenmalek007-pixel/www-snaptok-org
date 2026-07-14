@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
 const URL = "https://www.snaptok.org/blog/best-tiktok-downloader-2026";
-const TITLE = "Best TikTok Downloader 2026 — 8 Tools Compared (Speed, HD, Watermark)";
+const TITLE = "Best TikTok Downloader 2026 — 8 Tools Compared";
 const DESC = "We tested 8 popular TikTok downloaders in June 2026 for speed, HD quality, watermark removal, ads and platform support. See which free tool wins.";
 
 const FAQS = [

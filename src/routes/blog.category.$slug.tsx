@@ -106,7 +106,7 @@ export const Route = createFileRoute("/blog/category/$slug")({
         : undefined);
     if (!match) throw notFound();
     const result = await listPostsByCategory({
-      data: { category: match.category, page: deps.page, pageSize: 12 },
+      data: { category: match.category, page: deps.page ?? 1, pageSize: 12 },
     });
     return { result, categories: cats, offTopic: offTopicCategoryName !== null };
   },

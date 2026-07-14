@@ -1,0 +1,1 @@
+UPDATE public.blog_posts SET title='Why TikTok Videos Have Watermarks (and How to Remove Them)' WHERE slug='why-tiktok-videos-have-watermarks-and-how-downloaders-work';

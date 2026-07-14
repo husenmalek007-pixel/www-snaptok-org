@@ -326,7 +326,7 @@ export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleCont
     path: "/de",
     htmlLang: "de",
     badge: "TikTok Downloader Nr. 1 — ohne Wasserzeichen",
-    title: "TikTok Downloader - Videos ohne Wasserzeichen herunterladen | SnapTok",
+    title: "TikTok Downloader ohne Wasserzeichen | SnapTok",
     description:
       "TikTok Videos kostenlos ohne Wasserzeichen herunterladen. Auch Instagram Reels, Facebook, X und Pinterest in HD MP4 — keine App, keine Anmeldung.",
     h1: "TikTok Videos kostenlos downloaden — Ohne Wasserzeichen, keine Registrierung",

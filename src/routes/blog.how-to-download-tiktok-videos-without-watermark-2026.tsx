@@ -3,7 +3,7 @@ import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 import coverImage from "@/assets/blog/tiktok-no-watermark-2026.jpg";
 
 const URL = "https://www.snaptok.org/blog/how-to-download-tiktok-videos-without-watermark-2026";
-const TITLE = "How to Download TikTok Videos Without Watermark in 2026 — Full Guide";
+const TITLE = "Download TikTok Videos Without Watermark (2026)";
 const DESC = "Complete 2026 guide to downloading TikTok videos without watermark in HD MP4 — free, no app, works on iPhone, Android, Windows and Mac.";
 
 const FAQS = [

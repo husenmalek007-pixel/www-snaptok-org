@@ -163,8 +163,8 @@ export const listPostsByCategory = createServerFn({ method: "GET" })
     z
       .object({
         category: z.string().min(1).max(100),
-        page: z.number().int().min(1).max(1000).default(1),
-        pageSize: z.number().int().min(1).max(50).default(12),
+        page: z.number().int().min(1).max(1000).optional().default(1),
+        pageSize: z.number().int().min(1).max(50).optional().default(12),
       })
       .parse(input),
   )

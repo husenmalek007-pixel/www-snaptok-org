@@ -279,9 +279,6 @@ function Index() {
           <p className="speakable mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
             SnapTok lets you download any public TikTok video as an HD MP4 without a watermark in about 1.8 seconds — no app, no signup, no login. Paste the TikTok link, choose HD MP4, HD with watermark, or MP3-only, and the file saves directly to your device. SnapTok also supports Instagram Reels, Facebook, X (Twitter) and Pinterest links. The tool doesn't store your videos or links, and it never re-encodes files, so quality matches the original upload.
           </p>
-          <p className="mx-auto mt-3 max-w-2xl text-xs text-muted-foreground">
-            Last updated {LAST_UPDATED} · Written by <Link to="/about" className="underline hover:text-foreground">{AUTHOR_NAME}</Link>, {AUTHOR_ROLE}
-          </p>
           <div className="mt-8 min-h-[88px]">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
           </div>

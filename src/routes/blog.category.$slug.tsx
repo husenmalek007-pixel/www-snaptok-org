@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import { zodValidator } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import {
   listCategories,
@@ -80,8 +80,12 @@ function getCategoryIntro(category: string): string[] {
   );
 }
 
+// Coerce string query params to numbers; `.catch` swallows invalid input
+// (e.g. `?page=abc`) instead of 500'ing. In Zod v4, `fallback(...optional(), undefined)`
+// paradoxically rejects missing keys with "expected nonoptional", which broke
+// every category page — this pattern accepts missing, undefined, or bad values.
 const searchSchema = z.object({
-  page: fallback(z.number().int().min(1).max(1000).optional(), undefined),
+  page: z.coerce.number().int().min(1).max(1000).optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/blog/category/$slug")({

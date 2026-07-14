@@ -74,11 +74,14 @@ export const Route = createFileRoute("/blog/$slug")({
     const url = `https://www.snaptok.org/blog/${post.slug}`;
     const SUFFIX = " — SnapTok";
     const MAX = 60;
-    const titlePart =
+    // Rule: append brand suffix only if it fits within MAX. Otherwise drop
+    // the suffix so the full title stays intact (og:title already carries brand).
+    const metaTitle =
       post.title.length + SUFFIX.length <= MAX
-        ? post.title
-        : `${post.title.slice(0, MAX - SUFFIX.length - 1).trimEnd()}…`;
-    const metaTitle = `${titlePart}${SUFFIX}`;
+        ? `${post.title}${SUFFIX}`
+        : post.title.length <= MAX
+          ? post.title
+          : `${post.title.slice(0, MAX - 1).trimEnd()}…`;
     const ogImage = post.cover_url
       ? (post.cover_url.startsWith("http")
           ? post.cover_url

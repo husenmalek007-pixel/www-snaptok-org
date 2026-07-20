@@ -67,6 +67,7 @@ import { Route as FacebookVideoDownloaderIphoneRouteImport } from './routes/face
 import { Route as FacebookVideoDownloaderAndroidRouteImport } from './routes/facebook-video-downloader-android'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
 import { Route as EsRouteImport } from './routes/es'
+import { Route as DownloadRouteImport } from './routes/download'
 import { Route as DmcaRouteImport } from './routes/dmca'
 import { Route as DeRouteImport } from './routes/de'
 import { Route as DailymotionDownloaderRouteImport } from './routes/dailymotion-downloader'
@@ -481,6 +482,11 @@ const FacebookVideoDownloaderRoute = FacebookVideoDownloaderRouteImport.update({
 const EsRoute = EsRouteImport.update({
   id: '/es',
   path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadRoute = DownloadRouteImport.update({
+  id: '/download',
+  path: '/download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DmcaRoute = DmcaRouteImport.update({
@@ -1130,6 +1136,7 @@ export interface FileRoutesByFullPath {
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
+  '/download': typeof DownloadRoute
   '/es': typeof EsRouteWithChildren
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1302,6 +1309,7 @@ export interface FileRoutesByTo {
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
+  '/download': typeof DownloadRoute
   '/es': typeof EsRouteWithChildren
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1476,6 +1484,7 @@ export interface FileRoutesById {
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
+  '/download': typeof DownloadRoute
   '/es': typeof EsRouteWithChildren
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1651,6 +1660,7 @@ export interface FileRouteTypes {
     | '/dailymotion-downloader'
     | '/de'
     | '/dmca'
+    | '/download'
     | '/es'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -1823,6 +1833,7 @@ export interface FileRouteTypes {
     | '/dailymotion-downloader'
     | '/de'
     | '/dmca'
+    | '/download'
     | '/es'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -1996,6 +2007,7 @@ export interface FileRouteTypes {
     | '/dailymotion-downloader'
     | '/de'
     | '/dmca'
+    | '/download'
     | '/es'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -2170,6 +2182,7 @@ export interface RootRouteChildren {
   DailymotionDownloaderRoute: typeof DailymotionDownloaderRoute
   DeRoute: typeof DeRouteWithChildren
   DmcaRoute: typeof DmcaRoute
+  DownloadRoute: typeof DownloadRoute
   EsRoute: typeof EsRouteWithChildren
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
   FacebookVideoDownloaderAndroidRoute: typeof FacebookVideoDownloaderAndroidRoute
@@ -2645,6 +2658,13 @@ declare module '@tanstack/react-router' {
       path: '/es'
       fullPath: '/es'
       preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/download': {
+      id: '/download'
+      path: '/download'
+      fullPath: '/download'
+      preLoaderRoute: typeof DownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dmca': {
@@ -3710,6 +3730,7 @@ const rootRouteChildren: RootRouteChildren = {
   DailymotionDownloaderRoute: DailymotionDownloaderRoute,
   DeRoute: DeRouteWithChildren,
   DmcaRoute: DmcaRoute,
+  DownloadRoute: DownloadRoute,
   EsRoute: EsRouteWithChildren,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
   FacebookVideoDownloaderAndroidRoute: FacebookVideoDownloaderAndroidRoute,

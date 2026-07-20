@@ -60,6 +60,7 @@ import { Route as InstagramDownloaderIphoneRouteImport } from './routes/instagra
 import { Route as InstagramDownloaderAndroidRouteImport } from './routes/instagram-downloader-android'
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
 import { Route as IdRouteImport } from './routes/id'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as FreeTiktokDownloaderMp4RouteImport } from './routes/free-tiktok-downloader-mp4'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -445,6 +446,11 @@ const InstagramDownloaderRoute = InstagramDownloaderRouteImport.update({
 const IdRoute = IdRouteImport.update({
   id: '/id',
   path: '/id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreeTiktokDownloaderMp4Route = FreeTiktokDownloaderMp4RouteImport.update({
@@ -1144,6 +1150,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRouteWithChildren
   '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
+  '/help': typeof HelpRoute
   '/id': typeof IdRouteWithChildren
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/instagram-downloader-android': typeof InstagramDownloaderAndroidRoute
@@ -1317,6 +1324,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRouteWithChildren
   '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
+  '/help': typeof HelpRoute
   '/id': typeof IdRouteWithChildren
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/instagram-downloader-android': typeof InstagramDownloaderAndroidRoute
@@ -1492,6 +1500,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRouteWithChildren
   '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
+  '/help': typeof HelpRoute
   '/id': typeof IdRouteWithChildren
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/instagram-downloader-android': typeof InstagramDownloaderAndroidRoute
@@ -1668,6 +1677,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
+    | '/help'
     | '/id'
     | '/instagram-downloader'
     | '/instagram-downloader-android'
@@ -1841,6 +1851,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
+    | '/help'
     | '/id'
     | '/instagram-downloader'
     | '/instagram-downloader-android'
@@ -2015,6 +2026,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
+    | '/help'
     | '/id'
     | '/instagram-downloader'
     | '/instagram-downloader-android'
@@ -2190,6 +2202,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRouteWithChildren
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   FreeTiktokDownloaderMp4Route: typeof FreeTiktokDownloaderMp4Route
+  HelpRoute: typeof HelpRoute
   IdRoute: typeof IdRouteWithChildren
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
   InstagramDownloaderAndroidRoute: typeof InstagramDownloaderAndroidRoute
@@ -2609,6 +2622,13 @@ declare module '@tanstack/react-router' {
       path: '/id'
       fullPath: '/id'
       preLoaderRoute: typeof IdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/free-tiktok-downloader-mp4': {
@@ -3738,6 +3758,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRouteWithChildren,
   FeedDotxmlRoute: FeedDotxmlRoute,
   FreeTiktokDownloaderMp4Route: FreeTiktokDownloaderMp4Route,
+  HelpRoute: HelpRoute,
   IdRoute: IdRouteWithChildren,
   InstagramDownloaderRoute: InstagramDownloaderRoute,
   InstagramDownloaderAndroidRoute: InstagramDownloaderAndroidRoute,

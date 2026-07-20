@@ -60,6 +60,7 @@ import { Route as InstagramDownloaderIphoneRouteImport } from './routes/instagra
 import { Route as InstagramDownloaderAndroidRouteImport } from './routes/instagram-downloader-android'
 import { Route as InstagramDownloaderRouteImport } from './routes/instagram-downloader'
 import { Route as IdRouteImport } from './routes/id'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as FreeTiktokDownloaderMp4RouteImport } from './routes/free-tiktok-downloader-mp4'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -67,6 +68,7 @@ import { Route as FacebookVideoDownloaderIphoneRouteImport } from './routes/face
 import { Route as FacebookVideoDownloaderAndroidRouteImport } from './routes/facebook-video-downloader-android'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
 import { Route as EsRouteImport } from './routes/es'
+import { Route as DownloadRouteImport } from './routes/download'
 import { Route as DmcaRouteImport } from './routes/dmca'
 import { Route as DeRouteImport } from './routes/de'
 import { Route as DailymotionDownloaderRouteImport } from './routes/dailymotion-downloader'
@@ -446,6 +448,11 @@ const IdRoute = IdRouteImport.update({
   path: '/id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FreeTiktokDownloaderMp4Route = FreeTiktokDownloaderMp4RouteImport.update({
   id: '/free-tiktok-downloader-mp4',
   path: '/free-tiktok-downloader-mp4',
@@ -481,6 +488,11 @@ const FacebookVideoDownloaderRoute = FacebookVideoDownloaderRouteImport.update({
 const EsRoute = EsRouteImport.update({
   id: '/es',
   path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadRoute = DownloadRouteImport.update({
+  id: '/download',
+  path: '/download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DmcaRoute = DmcaRouteImport.update({
@@ -1130,6 +1142,7 @@ export interface FileRoutesByFullPath {
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
+  '/download': typeof DownloadRoute
   '/es': typeof EsRouteWithChildren
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1137,6 +1150,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRouteWithChildren
   '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
+  '/help': typeof HelpRoute
   '/id': typeof IdRouteWithChildren
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/instagram-downloader-android': typeof InstagramDownloaderAndroidRoute
@@ -1302,6 +1316,7 @@ export interface FileRoutesByTo {
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
+  '/download': typeof DownloadRoute
   '/es': typeof EsRouteWithChildren
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1309,6 +1324,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRouteWithChildren
   '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
+  '/help': typeof HelpRoute
   '/id': typeof IdRouteWithChildren
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/instagram-downloader-android': typeof InstagramDownloaderAndroidRoute
@@ -1476,6 +1492,7 @@ export interface FileRoutesById {
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/de': typeof DeRouteWithChildren
   '/dmca': typeof DmcaRoute
+  '/download': typeof DownloadRoute
   '/es': typeof EsRouteWithChildren
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1483,6 +1500,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRouteWithChildren
   '/feed.xml': typeof FeedDotxmlRoute
   '/free-tiktok-downloader-mp4': typeof FreeTiktokDownloaderMp4Route
+  '/help': typeof HelpRoute
   '/id': typeof IdRouteWithChildren
   '/instagram-downloader': typeof InstagramDownloaderRoute
   '/instagram-downloader-android': typeof InstagramDownloaderAndroidRoute
@@ -1651,6 +1669,7 @@ export interface FileRouteTypes {
     | '/dailymotion-downloader'
     | '/de'
     | '/dmca'
+    | '/download'
     | '/es'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -1658,6 +1677,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
+    | '/help'
     | '/id'
     | '/instagram-downloader'
     | '/instagram-downloader-android'
@@ -1823,6 +1843,7 @@ export interface FileRouteTypes {
     | '/dailymotion-downloader'
     | '/de'
     | '/dmca'
+    | '/download'
     | '/es'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -1830,6 +1851,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
+    | '/help'
     | '/id'
     | '/instagram-downloader'
     | '/instagram-downloader-android'
@@ -1996,6 +2018,7 @@ export interface FileRouteTypes {
     | '/dailymotion-downloader'
     | '/de'
     | '/dmca'
+    | '/download'
     | '/es'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -2003,6 +2026,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/feed.xml'
     | '/free-tiktok-downloader-mp4'
+    | '/help'
     | '/id'
     | '/instagram-downloader'
     | '/instagram-downloader-android'
@@ -2170,6 +2194,7 @@ export interface RootRouteChildren {
   DailymotionDownloaderRoute: typeof DailymotionDownloaderRoute
   DeRoute: typeof DeRouteWithChildren
   DmcaRoute: typeof DmcaRoute
+  DownloadRoute: typeof DownloadRoute
   EsRoute: typeof EsRouteWithChildren
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
   FacebookVideoDownloaderAndroidRoute: typeof FacebookVideoDownloaderAndroidRoute
@@ -2177,6 +2202,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRouteWithChildren
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   FreeTiktokDownloaderMp4Route: typeof FreeTiktokDownloaderMp4Route
+  HelpRoute: typeof HelpRoute
   IdRoute: typeof IdRouteWithChildren
   InstagramDownloaderRoute: typeof InstagramDownloaderRoute
   InstagramDownloaderAndroidRoute: typeof InstagramDownloaderAndroidRoute
@@ -2598,6 +2624,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/free-tiktok-downloader-mp4': {
       id: '/free-tiktok-downloader-mp4'
       path: '/free-tiktok-downloader-mp4'
@@ -2645,6 +2678,13 @@ declare module '@tanstack/react-router' {
       path: '/es'
       fullPath: '/es'
       preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/download': {
+      id: '/download'
+      path: '/download'
+      fullPath: '/download'
+      preLoaderRoute: typeof DownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dmca': {
@@ -3710,6 +3750,7 @@ const rootRouteChildren: RootRouteChildren = {
   DailymotionDownloaderRoute: DailymotionDownloaderRoute,
   DeRoute: DeRouteWithChildren,
   DmcaRoute: DmcaRoute,
+  DownloadRoute: DownloadRoute,
   EsRoute: EsRouteWithChildren,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
   FacebookVideoDownloaderAndroidRoute: FacebookVideoDownloaderAndroidRoute,
@@ -3717,6 +3758,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRouteWithChildren,
   FeedDotxmlRoute: FeedDotxmlRoute,
   FreeTiktokDownloaderMp4Route: FreeTiktokDownloaderMp4Route,
+  HelpRoute: HelpRoute,
   IdRoute: IdRouteWithChildren,
   InstagramDownloaderRoute: InstagramDownloaderRoute,
   InstagramDownloaderAndroidRoute: InstagramDownloaderAndroidRoute,

@@ -40,6 +40,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/dailymotion-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/tiktok-to-mp4", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-caption-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
+          { path: "/snap-tiktok-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           // Device / platform-specific downloader pages
           { path: "/tiktok-downloader-android", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
           { path: "/tiktok-downloader-iphone", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },

@@ -41,6 +41,7 @@ import { Route as SpotifyDownloaderRouteImport } from './routes/spotify-download
 import { Route as SoundcloudDownloaderRouteImport } from './routes/soundcloud-downloader'
 import { Route as SnaptikAlternativeRouteImport } from './routes/snaptik-alternative'
 import { Route as SnapchatDownloaderRouteImport } from './routes/snapchat-downloader'
+import { Route as SnapTiktokDownloaderRouteImport } from './routes/snap-tiktok-downloader'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SeoToolsRouteImport } from './routes/seo-tools'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -347,6 +348,11 @@ const SnaptikAlternativeRoute = SnaptikAlternativeRouteImport.update({
 const SnapchatDownloaderRoute = SnapchatDownloaderRouteImport.update({
   id: '/snapchat-downloader',
   path: '/snapchat-downloader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SnapTiktokDownloaderRoute = SnapTiktokDownloaderRouteImport.update({
+  id: '/snap-tiktok-downloader',
+  path: '/snap-tiktok-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -1170,6 +1176,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/snap-tiktok-downloader': typeof SnapTiktokDownloaderRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
   '/snaptik-alternative': typeof SnaptikAlternativeRoute
   '/soundcloud-downloader': typeof SoundcloudDownloaderRoute
@@ -1344,6 +1351,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/snap-tiktok-downloader': typeof SnapTiktokDownloaderRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
   '/snaptik-alternative': typeof SnaptikAlternativeRoute
   '/soundcloud-downloader': typeof SoundcloudDownloaderRoute
@@ -1520,6 +1528,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/seo-tools': typeof SeoToolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/snap-tiktok-downloader': typeof SnapTiktokDownloaderRoute
   '/snapchat-downloader': typeof SnapchatDownloaderRoute
   '/snaptik-alternative': typeof SnaptikAlternativeRoute
   '/soundcloud-downloader': typeof SoundcloudDownloaderRoute
@@ -1697,6 +1706,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/seo-tools'
     | '/sitemap.xml'
+    | '/snap-tiktok-downloader'
     | '/snapchat-downloader'
     | '/snaptik-alternative'
     | '/soundcloud-downloader'
@@ -1871,6 +1881,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/seo-tools'
     | '/sitemap.xml'
+    | '/snap-tiktok-downloader'
     | '/snapchat-downloader'
     | '/snaptik-alternative'
     | '/soundcloud-downloader'
@@ -2046,6 +2057,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/seo-tools'
     | '/sitemap.xml'
+    | '/snap-tiktok-downloader'
     | '/snapchat-downloader'
     | '/snaptik-alternative'
     | '/soundcloud-downloader'
@@ -2222,6 +2234,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SeoToolsRoute: typeof SeoToolsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SnapTiktokDownloaderRoute: typeof SnapTiktokDownloaderRoute
   SnapchatDownloaderRoute: typeof SnapchatDownloaderRoute
   SnaptikAlternativeRoute: typeof SnaptikAlternativeRoute
   SoundcloudDownloaderRoute: typeof SoundcloudDownloaderRoute
@@ -2489,6 +2502,13 @@ declare module '@tanstack/react-router' {
       path: '/snapchat-downloader'
       fullPath: '/snapchat-downloader'
       preLoaderRoute: typeof SnapchatDownloaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/snap-tiktok-downloader': {
+      id: '/snap-tiktok-downloader'
+      path: '/snap-tiktok-downloader'
+      fullPath: '/snap-tiktok-downloader'
+      preLoaderRoute: typeof SnapTiktokDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -3778,6 +3798,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SeoToolsRoute: SeoToolsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SnapTiktokDownloaderRoute: SnapTiktokDownloaderRoute,
   SnapchatDownloaderRoute: SnapchatDownloaderRoute,
   SnaptikAlternativeRoute: SnaptikAlternativeRoute,
   SoundcloudDownloaderRoute: SoundcloudDownloaderRoute,

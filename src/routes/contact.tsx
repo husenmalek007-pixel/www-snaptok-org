@@ -7,9 +7,25 @@ export const Route = createFileRoute("/contact")({
       { title: "Contact SnapTok — Support, Feedback, Partnerships" },
       { name: "description", content: "Get in touch with the SnapTok team for support, feedback, DMCA, or partnerships." },
       { property: "og:title", content: "Contact SnapTok" },
+      { property: "og:type", content: "website" },
+      { property: "og:description", content: "Get in touch with the SnapTok team for support, feedback, DMCA, or partnerships." },
       { property: "og:url", content: "https://www.snaptok.org/contact" },
     ],
+    
     links: [{ rel: "canonical", href: "https://www.snaptok.org/contact" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Contact SnapTok — Support, Feedback, Partnerships",
+          description: "Get in touch with the SnapTok team for support, feedback, DMCA, or partnerships.",
+          url: "https://www.snaptok.org/contact",
+          isPartOf: { "@type": "WebSite", name: "SnapTok", url: "https://www.snaptok.org/" },
+        }),
+      },
+    ],
   }),
   component: ContactPage,
 });

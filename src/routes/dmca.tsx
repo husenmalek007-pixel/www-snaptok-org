@@ -15,6 +15,19 @@ export const Route = createFileRoute("/dmca")({
       { property: "og:type", content: "article" },
     ],
     links: [{ rel: "canonical", href: "https://www.snaptok.org/dmca" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "DMCA Policy & Copyright Takedown — SnapTok",
+          description: "SnapTok's DMCA policy. Submit a copyright takedown notice or counter-notice for content downloaded via our tools.",
+          url: "https://www.snaptok.org/dmca",
+          isPartOf: { "@type": "WebSite", name: "SnapTok", url: "https://www.snaptok.org/" },
+        }),
+      },
+    ],
   }),
   component: DmcaPage,
 });

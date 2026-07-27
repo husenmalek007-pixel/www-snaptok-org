@@ -6,9 +6,25 @@ export const Route = createFileRoute("/privacy")({
       { title: "Privacy Policy — SnapTok" },
       { name: "description", content: "SnapTok privacy policy: what we collect, how we use it, your rights, and contact info." },
       { property: "og:title", content: "Privacy Policy — SnapTok" },
+      { property: "og:type", content: "website" },
+      { property: "og:description", content: "SnapTok privacy policy: what we collect, how we use it, your rights, and contact info." },
       { property: "og:url", content: "https://www.snaptok.org/privacy" },
     ],
+    
     links: [{ rel: "canonical", href: "https://www.snaptok.org/privacy" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Privacy Policy — SnapTok",
+          description: "SnapTok privacy policy: what we collect, how we use it, your rights, and contact info.",
+          url: "https://www.snaptok.org/privacy",
+          isPartOf: { "@type": "WebSite", name: "SnapTok", url: "https://www.snaptok.org/" },
+        }),
+      },
+    ],
   }),
   component: PrivacyPage,
 });

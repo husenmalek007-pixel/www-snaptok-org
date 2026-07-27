@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://www.snaptok.org";
+import { SITE_URL } from "@/lib/site-url";
+
+const BASE_URL = SITE_URL;
 const STATIC_LASTMOD = "2026-07-09";
 
 interface SitemapEntry {
@@ -62,8 +64,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           // Agent / machine-readable endpoints (advertised for AI crawlers)
           { path: "/feed.xml", lastmod: STATIC_LASTMOD, changefreq: "daily", priority: "0.5" },
           { path: "/auth.md", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
-          { path: "/mcp", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
-          { path: "/.mcp/list-tools", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
           { path: "/.well-known/api-catalog", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
           { path: "/tiktok-profile-picture-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-pfp-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
@@ -90,8 +90,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/id/ke-mp3", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/id/story-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/blog/snaptik-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
-          { path: "/snaptik-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
-          { path: "/ssstik-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           { path: "/tiktokio-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           { path: "/musicaldown-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           { path: "/blog/savett-alternative", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.6" },

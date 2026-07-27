@@ -6,6 +6,7 @@ import {
   type BlogPostSummary,
 } from "@/lib/blog.functions";
 import { AdSlot, AD_SLOTS } from "@/components/site/AdSlot";
+import { siteUrl } from "@/lib/site-url";
 
 const FEATURED_CATEGORIES: { slug: string; label: string }[] = [
   { slug: "instagram", label: "Instagram" },
@@ -60,10 +61,38 @@ export const Route = createFileRoute("/blog/")({
         content:
           "How-to guides for saving social media content from TikTok, Instagram, Facebook, X and Pinterest.",
       },
-      { property: "og:url", content: "https://www.snaptok.org/blog" },
+      { property: "og:url", content: siteUrl("/blog") },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://www.snaptok.org/blog" }],
+    links: [{ rel: "canonical", href: siteUrl("/blog") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
+                { "@type": "ListItem", position: 2, name: "Blog", item: siteUrl("/blog") },
+              ],
+            },
+            {
+              "@type": "CollectionPage",
+              "@id": siteUrl("/blog"),
+              url: siteUrl("/blog"),
+              name: "SnapTok Blog",
+              description:
+                "Tutorials and tips for downloading videos, Reels, Stories and photos from TikTok, Instagram, Facebook, X and Pinterest in HD.",
+              inLanguage: "en",
+              isPartOf: { "@type": "WebSite", name: "SnapTok", url: siteUrl("/") },
+              about: { "@type": "Thing", name: "Social media video downloading" },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   loader: () => listPublishedPosts(),
   errorComponent: ({ error }) => (

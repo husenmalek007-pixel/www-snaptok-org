@@ -1,7 +1,8 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { PlatformConfig } from "./platforms";
 import { PLATFORM_ANSWERS } from "./platform-answers";
 
-const BASE = "https://www.snaptok.org";
+const BASE = SITE_URL;
 
 const AUTHOR = {
   "@type": "Person",

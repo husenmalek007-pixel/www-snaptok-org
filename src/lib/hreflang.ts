@@ -1,4 +1,5 @@
-const BASE = "https://www.snaptok.org";
+import { SITE_URL } from "@/lib/site-url";
+const BASE = SITE_URL;
 
 export const HREFLANG_ALTERNATES = [
   { hreflang: "en", path: "/" },

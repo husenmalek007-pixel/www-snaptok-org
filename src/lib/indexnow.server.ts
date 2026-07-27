@@ -1,10 +1,11 @@
+import { SITE_HOST, siteUrl } from "@/lib/site-url";
 // IndexNow ping helper. Notifies Bing, Yandex, Naver, Seznam and other
 // participating engines when URLs change. Google does NOT use IndexNow.
 //
 // Key file: public/947aab197a3907100c26098e5f293a1b.txt — must equal the key.
 
 export const INDEXNOW_KEY = "947aab197a3907100c26098e5f293a1b";
-export const INDEXNOW_HOST = "www.snaptok.org";
+export const INDEXNOW_HOST = SITE_HOST;
 export const INDEXNOW_KEY_LOCATION = `https://${INDEXNOW_HOST}/${INDEXNOW_KEY}.txt`;
 
 export async function submitToIndexNow(urls: string[]): Promise<{
@@ -39,33 +40,33 @@ export async function submitToIndexNow(urls: string[]): Promise<{
 // All canonical, indexable URLs on snaptok.org. Keep in sync with the
 // sitemap when adding new public routes.
 export const ALL_KNOWN_URLS: readonly string[] = [
-  "https://www.snaptok.org/",
-  "https://www.snaptok.org/tiktok-downloader",
-  "https://www.snaptok.org/instagram-downloader",
-  "https://www.snaptok.org/facebook-video-downloader",
-  "https://www.snaptok.org/twitter-video-downloader",
-  "https://www.snaptok.org/pinterest-downloader",
-  "https://www.snaptok.org/youtube-downloader",
-  "https://www.snaptok.org/youtube-shorts-downloader",
-  "https://www.snaptok.org/reddit-video-downloader",
-  "https://www.snaptok.org/reels-downloader",
-  "https://www.snaptok.org/story-downloader",
-  "https://www.snaptok.org/photo-downloader",
-  "https://www.snaptok.org/tiktok-to-mp3",
-  "https://www.snaptok.org/tiktok-story-downloader",
-  "https://www.snaptok.org/tiktok-slideshow-downloader",
-  "https://www.snaptok.org/tiktok-thumbnail-downloader",
-  "https://www.snaptok.org/tiktok-profile-downloader",
-  "https://www.snaptok.org/tiktok-profile-picture-downloader",
-  "https://www.snaptok.org/tiktok-pfp-downloader",
-  "https://www.snaptok.org/bulk-video-downloader",
-  "https://www.snaptok.org/snapchat-downloader",
-  "https://www.snaptok.org/vimeo-downloader",
-  "https://www.snaptok.org/twitch-downloader",
-  "https://www.snaptok.org/linkedin-video-downloader",
-  "https://www.snaptok.org/soundcloud-downloader",
-  "https://www.snaptok.org/spotify-downloader",
-  "https://www.snaptok.org/threads-downloader",
-  "https://www.snaptok.org/dailymotion-downloader",
-  "https://www.snaptok.org/blog",
+  siteUrl("/"),
+  siteUrl("/tiktok-downloader"),
+  siteUrl("/instagram-downloader"),
+  siteUrl("/facebook-video-downloader"),
+  siteUrl("/twitter-video-downloader"),
+  siteUrl("/pinterest-downloader"),
+  siteUrl("/youtube-downloader"),
+  siteUrl("/youtube-shorts-downloader"),
+  siteUrl("/reddit-video-downloader"),
+  siteUrl("/reels-downloader"),
+  siteUrl("/story-downloader"),
+  siteUrl("/photo-downloader"),
+  siteUrl("/tiktok-to-mp3"),
+  siteUrl("/tiktok-story-downloader"),
+  siteUrl("/tiktok-slideshow-downloader"),
+  siteUrl("/tiktok-thumbnail-downloader"),
+  siteUrl("/tiktok-profile-downloader"),
+  siteUrl("/tiktok-profile-picture-downloader"),
+  siteUrl("/tiktok-pfp-downloader"),
+  siteUrl("/bulk-video-downloader"),
+  siteUrl("/snapchat-downloader"),
+  siteUrl("/vimeo-downloader"),
+  siteUrl("/twitch-downloader"),
+  siteUrl("/linkedin-video-downloader"),
+  siteUrl("/soundcloud-downloader"),
+  siteUrl("/spotify-downloader"),
+  siteUrl("/threads-downloader"),
+  siteUrl("/dailymotion-downloader"),
+  siteUrl("/blog"),
 ];

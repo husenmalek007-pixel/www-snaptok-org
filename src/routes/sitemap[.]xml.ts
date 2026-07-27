@@ -41,20 +41,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/tiktok-to-mp4", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-caption-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
           { path: "/snap-tiktok-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
-          // Device / platform-specific downloader pages
-          { path: "/tiktok-downloader-android", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/tiktok-downloader-iphone", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/tiktok-downloader-chrome-extension", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
-          { path: "/tiktok-video-downloader-hd", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/free-tiktok-downloader-mp4", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/instagram-downloader-android", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/instagram-downloader-iphone", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/facebook-video-downloader-android", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/facebook-video-downloader-iphone", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/twitter-video-downloader-android", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/twitter-video-downloader-iphone", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/pinterest-video-downloader-android", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
-          { path: "/pinterest-video-downloader-iphone", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
+          // Device / platform-specific downloader routes 301-redirect to their
+          // canonical pages, so they are intentionally excluded from the sitemap.
           { path: "/es", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
           { path: "/id", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },
           { path: "/pt", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.8" },

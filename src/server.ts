@@ -67,9 +67,40 @@ function applySecurityHeaders(response: Response) {
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   }
   if (!headers.has("Content-Security-Policy")) {
-    // Enforcing CSP. `frame-ancestors 'self'` = clickjacking protection.
-    // Broad script/img/connect/frame allowances cover Google Ads, GTM,
-    // Analytics, and Supabase which the site already loads.
+    // Enforcing CSP with explicitly enumerated third-party origins.
+    // No `https:` wildcard on script/connect/frame, and no 'unsafe-eval'.
+    const GOOGLE_SCRIPTS = [
+      "https://www.googletagmanager.com",
+      "https://www.google-analytics.com",
+      "https://pagead2.googlesyndication.com",
+      "https://tpc.googlesyndication.com",
+      "https://partner.googleadservices.com",
+      "https://googleads.g.doubleclick.net",
+      "https://adservice.google.com",
+      "https://fundingchoicesmessages.google.com",
+      "https://ep2.adtrafficquality.google",
+    ].join(" ");
+    const CONNECT = [
+      "https://*.supabase.co",
+      "wss://*.supabase.co",
+      "https://www.google-analytics.com",
+      "https://region1.google-analytics.com",
+      "https://analytics.google.com",
+      "https://stats.g.doubleclick.net",
+      "https://www.googletagmanager.com",
+      "https://pagead2.googlesyndication.com",
+      "https://googleads.g.doubleclick.net",
+      "https://ep1.adtrafficquality.google",
+      "https://ep2.adtrafficquality.google",
+      "https://csi.gstatic.com",
+    ].join(" ");
+    const FRAMES = [
+      "https://googleads.g.doubleclick.net",
+      "https://tpc.googlesyndication.com",
+      "https://www.googletagmanager.com",
+      "https://ep2.adtrafficquality.google",
+      "https://www.google.com",
+    ].join(" ");
     headers.set(
       "Content-Security-Policy",
       [
@@ -81,9 +112,10 @@ function applySecurityHeaders(response: Response) {
         "img-src 'self' data: blob: https:",
         "font-src 'self' data: https:",
         "style-src 'self' 'unsafe-inline' https:",
-        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
-        "connect-src 'self' https: wss:",
-        "frame-src 'self' https:",
+        `script-src 'self' 'unsafe-inline' ${GOOGLE_SCRIPTS}`,
+        `script-src-elem 'self' 'unsafe-inline' ${GOOGLE_SCRIPTS}`,
+        `connect-src 'self' ${CONNECT}`,
+        `frame-src 'self' ${FRAMES}`,
         "media-src 'self' blob: https:",
         "worker-src 'self' blob:",
         "upgrade-insecure-requests",

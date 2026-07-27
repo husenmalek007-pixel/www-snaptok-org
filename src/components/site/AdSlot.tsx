@@ -150,11 +150,11 @@ export function AdSlot({
         ref={rootRef}
         className={className}
         role="complementary" aria-label="Advertisement"
-        style={{ minHeight, background: "#f3f4f6" }}
+        style={{ minHeight, background: "#f3f4f6", maxWidth: "100%", overflow: "hidden" }}
       >
         <ins
           className="adsbygoogle"
-          style={{ display: "block", textAlign: "center", minHeight, ...style }}
+          style={{ display: "block", textAlign: "center", minHeight, maxWidth: "100%", ...style }}
           data-ad-layout="in-article"
           data-ad-format="fluid"
           data-ad-client={ADSENSE_CLIENT}
@@ -172,12 +172,14 @@ export function AdSlot({
       style={{
         minHeight,
         width,
+        maxWidth: "100%",
+        overflow: "hidden",
         background: "#f3f4f6",
       }}
     >
       <ins
         className="adsbygoogle"
-        style={{ display: "block", minHeight, width, ...style }}
+        style={{ display: "block", minHeight, width, maxWidth: "100%", ...style }}
         data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={slot}
         data-ad-format={format}

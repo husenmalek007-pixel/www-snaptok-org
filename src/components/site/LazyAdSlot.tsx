@@ -36,7 +36,7 @@ export function LazyAdSlot(props: AdSlotProps) {
         <div
           className={props.className}
           role="complementary" aria-label="Advertisement"
-          style={{ minHeight, background: "#f3f4f6", ...props.style }}
+          style={{ minHeight, background: "#f3f4f6", maxWidth: "100%", overflow: "hidden", ...props.style }}
         />
       }
     >

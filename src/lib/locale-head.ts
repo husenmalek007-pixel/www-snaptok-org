@@ -1,7 +1,8 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { LocaleContent } from "./locales";
 import { hreflangLinks } from "./hreflang";
 
-const BASE = "https://www.snaptok.org";
+const BASE = SITE_URL;
 
 export function localeHead(c: LocaleContent) {
   const url = `${BASE}${c.path}`;

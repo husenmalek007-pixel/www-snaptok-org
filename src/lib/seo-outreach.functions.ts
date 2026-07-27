@@ -142,3 +142,11 @@ Write a high-value reply (180-280 words) that:
     );
     return { reply: content };
   });
+
+/** Route gate: resolves only for admins; throws otherwise. */
+export const assertSeoToolsAccess = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context);
+    return { ok: true as const };
+  });

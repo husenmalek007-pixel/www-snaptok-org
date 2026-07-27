@@ -51,7 +51,6 @@ function Page() {
                 <tr><td>HD MP4 without watermark</td><td>Yes, source resolution</td><td>Yes</td></tr>
                 <tr><td>Video + audio from same paste</td><td>Yes</td><td>No, separate flows</td></tr>
                 <tr><td>Ad interstitial between steps</td><td>None</td><td>Yes</td></tr>
-                <tr><td>Median response time*</td><td>~1.8s</td><td>~3.7s</td></tr>
                 <tr><td>Slideshow photo posts</td><td>ZIP of originals + MP3</td><td>Not supported</td></tr>
                 <tr><td>Bulk mode</td><td>Up to 20 URLs</td><td>No</td></tr>
                 <tr><td>Signup / app install</td><td>None</td><td>None</td></tr>

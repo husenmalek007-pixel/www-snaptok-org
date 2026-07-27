@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Free snap TikTok downloader. Paste a TikTok link to save HD MP4 videos without watermark in ~1.8s. Instagram, Facebook, X & Pinterest supported.",
+          "Free snap TikTok downloader. Paste a TikTok link to save HD MP4 videos without watermark, free and with no signup. Instagram, Facebook, X & Pinterest supported.",
       },
       { property: "og:title", content: "Snap TikTok Downloader, Free HD MP4, No Watermark | SnapTok" },
       {

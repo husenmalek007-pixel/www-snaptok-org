@@ -60,7 +60,7 @@ export function PlatformPage({ platform }: Props) {
               <strong>Summary (short answer):</strong> SnapTok's {platform.name.toLowerCase()} is a
               free, browser-based tool that saves {platform.brand} videos as HD MP4 files without a
               watermark — no app, no signup, no login. Paste a public {platform.brand} link and the
-              download starts in about 1.8 seconds.
+              download starts right away — no conversion queue.
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               <strong>Audience &amp; use case:</strong> built for content creators archiving their

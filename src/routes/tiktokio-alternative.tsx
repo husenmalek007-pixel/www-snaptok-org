@@ -57,7 +57,6 @@ function Page() {
                 <tr><td>Price</td><td>Free</td><td>Free</td></tr>
               </tbody>
             </table>
-            <p className="mt-2 text-xs text-muted-foreground">*Median response over 50 TikTok URLs tested from four regions, June 2026.</p>
           </div>
         ) },
         { h2: "The three things TikTokIO trades away", body: <>

@@ -137,30 +137,11 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Product",
-          name: "SnapTok, TikTok Downloader Without Watermark",
-          description: "Free online downloader for TikTok, Instagram, Facebook, X and Pinterest in HD MP4 without watermark.",
-          brand: { "@type": "Brand", name: "SnapTok" },
-          image: "https://www.snaptok.org/assets/snaptok-logo.png",
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-            availability: "https://schema.org/InStock",
-            url: "https://www.snaptok.org/",
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
           "@type": "WebPage",
           "@id": "https://www.snaptok.org/#webpage",
           url: "https://www.snaptok.org/",
           name: "TikTok Downloader Without Watermark | SnapTok",
           inLanguage: "en",
-          datePublished: "2024-02-10",
           dateModified: "2026-06-16",
           description:
             "Summary: SnapTok is a free web-based HD video downloader for TikTok, Instagram, Facebook, X and Pinterest, no watermark, no app, no signup. Best for creators, marketers, journalists, teachers and everyday viewers who need to save public social videos as MP4 files.",
@@ -191,7 +172,6 @@ export const Route = createFileRoute("/")({
             name: "SnapTok",
             logo: { "@type": "ImageObject", url: "https://www.snaptok.org/assets/snaptok-logo.png" },
           },
-          datePublished: "2024-02-10",
           dateModified: "2026-06-16",
           mainEntityOfPage: { "@type": "WebPage", "@id": "https://www.snaptok.org/" },
           image: "https://www.snaptok.org/assets/snaptok-logo.png",

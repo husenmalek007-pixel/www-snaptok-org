@@ -53,7 +53,7 @@ export default function SeoToolsPanel() {
         <TabsContent value="forum" className="mt-6"><ForumTool /></TabsContent>
       </Tabs>
     </main>
-}
+  );
 }
 
 /* ---------------- Anchor Text Tool ---------------- */

@@ -123,6 +123,9 @@ const results = await mapLimit(paths, 6, async (p) => {
   try {
     const res = await fetch(url, { headers: { "user-agent": "snaptok-seo-verifier" } });
     if (!res.ok) return { p, issues: [`HTTP ${res.status}`], warns: [] };
+    // Non-HTML sitemap entries (feeds, .md, JSON catalogs) carry no head tags.
+    const ct = res.headers.get("content-type") || "";
+    if (!ct.includes("text/html")) return { p, issues: [], warns: [], skipped: true };
     return { p, ...audit(p, await res.text()) };
   } catch (e) {
     return { p, issues: [`fetch failed: ${String(e?.message || e)}`], warns: [] };
@@ -130,11 +133,13 @@ const results = await mapLimit(paths, 6, async (p) => {
 });
 
 let clean = 0;
-for (const { p, issues, warns } of results) {
+let skipped = 0;
+for (const { p, issues, warns, skipped: sk } of results) {
+  if (sk) { skipped++; continue; }
   (warns ?? []).forEach((w) => r.warn(`${p} — ${w}`));
   if (issues.length === 0) { clean++; continue; }
   r.fail(`${p}`);
   issues.forEach((i) => console.error(`     - ${i}`));
 }
-r.pass(`${clean}/${results.length} pages have complete, consistent SEO tags`);
+r.pass(`${clean}/${results.length - skipped} HTML pages have complete, consistent SEO tags${skipped ? ` (${skipped} non-HTML entries skipped)` : ""}`);
 r.finish();

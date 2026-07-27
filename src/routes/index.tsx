@@ -81,13 +81,6 @@ export const Route = createFileRoute("/")({
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
           },
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.8",
-            ratingCount: "18742",
-            bestRating: "5",
-            worstRating: "1",
-          },
         }),
       },
       {
@@ -156,58 +149,6 @@ export const Route = createFileRoute("/")({
             availability: "https://schema.org/InStock",
             url: "https://www.snaptok.org/",
           },
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.8",
-            bestRating: "5",
-            worstRating: "1",
-            ratingCount: "18742",
-            reviewCount: "18742",
-          },
-          review: [
-            {
-              "@type": "Review",
-              author: { "@type": "Person", name: "Maria T." },
-              itemReviewed: { "@type": "SoftwareApplication", name: "SnapTok" },
-              reviewRating: {
-                "@type": "Rating",
-                ratingValue: "5",
-                bestRating: "5",
-                worstRating: "1",
-              },
-              name: "5",
-              reviewBody:
-                "Fastest TikTok downloader I've found, saved 50 clips for my media class in 10 minutes.",
-            },
-            {
-              "@type": "Review",
-              author: { "@type": "Person", name: "Daniel R." },
-              itemReviewed: { "@type": "SoftwareApplication", name: "SnapTok" },
-              reviewRating: {
-                "@type": "Rating",
-                ratingValue: "5",
-                bestRating: "5",
-                worstRating: "1",
-              },
-              name: "5",
-              reviewBody:
-                "Clean MP4s, no watermark, works on my phone. I use it weekly to archive reference videos.",
-            },
-            {
-              "@type": "Review",
-              author: { "@type": "Person", name: "Aisha K." },
-              itemReviewed: { "@type": "SoftwareApplication", name: "SnapTok" },
-              reviewRating: {
-                "@type": "Rating",
-                ratingValue: "5",
-                bestRating: "5",
-                worstRating: "1",
-              },
-              name: "5",
-              reviewBody:
-                "No signup, no app, just paste and download. Easiest TikTok saver I've tried.",
-            },
-          ],
         }),
       },
       {

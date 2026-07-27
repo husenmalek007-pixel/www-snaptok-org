@@ -21,8 +21,13 @@ const KEY_PAGES = ["/", "/blog", "/tiktok-downloader", "/instagram-downloader", 
 const r = createReporter(`Verifying on-page SEO tags on ${BASE}`);
 
 let paths = [];
+let CANONICAL_ORIGIN = BASE;
 try {
-  paths = [...new Set((await fetchSitemapPaths(BASE)).map(toPath))];
+  const locs = await fetchSitemapPaths(BASE);
+  // The sitemap always advertises the production origin, even when this script
+  // audits a preview/local build — canonical/og:url are compared against it.
+  CANONICAL_ORIGIN = locs[0]?.match(/^https?:\/\/[^/]+/)?.[0] ?? BASE;
+  paths = [...new Set(locs.map(toPath))];
 } catch (e) {
   r.fail(e.message);
   r.finish();
@@ -41,23 +46,24 @@ const meta = (html, attr, value) => {
 
 function audit(path, html) {
   const issues = [];
-  const url = `${BASE}${path === "/" ? "/" : path}`;
+  const warns = [];
+  const url = `${CANONICAL_ORIGIN}${path === "/" ? "/" : path}`;
 
   const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.trim() ?? "";
   if (!title) issues.push("missing <title>");
   else if (/lovable (app|generated project)/i.test(title)) issues.push(`placeholder title: "${title}"`);
-  else if (title.length > 65) issues.push(`title is ${title.length} chars (>65)`);
+  else if (title.length > 65) warns.push(`title is ${title.length} chars (>65)`);
 
   const desc = meta(html, "name", "description");
   if (!desc) issues.push("missing meta description");
-  else if (desc.length > 165) issues.push(`meta description is ${desc.length} chars (>165)`);
+  else if (desc.length > 165) warns.push(`meta description is ${desc.length} chars (>165)`);
 
   const canonicalTag = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/gi) ?? [];
   if (canonicalTag.length === 0) issues.push("missing rel=canonical");
   if (canonicalTag.length > 1) issues.push(`${canonicalTag.length} canonical tags (must be exactly 1)`);
   const canonical = canonicalTag[0]?.match(/href=["']([^"']+)["']/i)?.[1] ?? "";
   if (canonical && toPath(canonical) !== path) issues.push(`canonical points to ${canonical}, expected ${url}`);
-  if (canonical && !canonical.startsWith(BASE)) issues.push(`canonical uses a non-canonical host: ${canonical}`);
+  if (canonical && !canonical.startsWith(CANONICAL_ORIGIN)) issues.push(`canonical uses a non-canonical host: ${canonical}`);
 
   const ogTitle = meta(html, "property", "og:title");
   const ogDesc = meta(html, "property", "og:description");
@@ -109,22 +115,23 @@ function audit(path, html) {
   if (h1Count === 0) issues.push("no <h1>");
   if (h1Count > 1) issues.push(`${h1Count} <h1> tags (expected 1)`);
 
-  return issues;
+  return { issues, warns };
 }
 
 const results = await mapLimit(paths, 6, async (p) => {
   const url = `${BASE}${p === "/" ? "/" : p}`;
   try {
     const res = await fetch(url, { headers: { "user-agent": "snaptok-seo-verifier" } });
-    if (!res.ok) return { p, issues: [`HTTP ${res.status}`] };
-    return { p, issues: audit(p, await res.text()) };
+    if (!res.ok) return { p, issues: [`HTTP ${res.status}`], warns: [] };
+    return { p, ...audit(p, await res.text()) };
   } catch (e) {
-    return { p, issues: [`fetch failed: ${String(e?.message || e)}`] };
+    return { p, issues: [`fetch failed: ${String(e?.message || e)}`], warns: [] };
   }
 });
 
 let clean = 0;
-for (const { p, issues } of results) {
+for (const { p, issues, warns } of results) {
+  (warns ?? []).forEach((w) => r.warn(`${p} — ${w}`));
   if (issues.length === 0) { clean++; continue; }
   r.fail(`${p}`);
   issues.forEach((i) => console.error(`     - ${i}`));

@@ -212,13 +212,13 @@ function Index() {
         />
         <div className="mx-auto max-w-4xl px-4 py-20 text-center md:py-28 min-h-[640px] md:min-h-[680px]">
           <p className="inline-flex items-center rounded-full border border-border/60 bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            Trusted by 10M+ downloads · Tested June 2026 · 1.8s median speed
+            Free · No signup · No watermark · No files stored
           </p>
           <h1 className="mt-5 text-5xl font-bold tracking-tight md:text-6xl min-h-[120px] md:min-h-[144px]">
             Snap TikTok Downloader, Free HD MP4, No Watermark
           </h1>
           <p className="speakable mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            SnapTok lets you download any public TikTok video as an HD MP4 without a watermark in about 1.8 seconds — no app, no signup, no login. Paste the TikTok link, choose HD MP4, HD with watermark, or MP3-only, and the file saves directly to your device. SnapTok also supports Instagram Reels, Facebook, X (Twitter) and Pinterest links. The tool doesn't store your videos or links, and it never re-encodes files, so quality matches the original upload.
+            SnapTok lets you download any public TikTok video as an HD MP4 without a watermark — no app, no signup, no login. Paste the TikTok link, choose HD MP4, HD with watermark, or MP3-only, and the file saves directly to your device. SnapTok also supports Instagram Reels, Facebook, X (Twitter) and Pinterest links. The tool doesn't store your videos or links, and it never re-encodes files, so quality matches the original upload.
           </p>
           <div className="mt-8 min-h-[88px]">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
@@ -264,9 +264,9 @@ function Index() {
           SnapTok is a free online tool that lets you save TikTok videos, Instagram Reels,
           Facebook clips, X (Twitter) videos and Pinterest pins in their original HD quality.
           Launched in February 2023, SnapTok returns the exact MP4 the platform serves to its
-          own app, minus the watermark, without any install, signup, or queue. Independent
-          speed tests in June 2026 measured a 1.8-second median response across 24 edge regions
-          on 50 TikTok URLs (iOS 18, Android 14, macOS 14).
+          own app, minus the watermark, without any install, signup, or queue. Because the file
+          is streamed straight through instead of re-encoded, how long a download takes depends
+          on the video size and your own connection rather than on server-side processing.
         </p>
         <p className="mt-4 text-muted-foreground">
           Unlike screen recorders, SnapTok does not re-encode the file. The MP4 you receive is
@@ -297,9 +297,9 @@ function Index() {
             Designed for Safari on iPhone, Chrome on Android, and every desktop browser. No app
             install, no APK side-loading, no browser extension.
           </FeatureCard>
-          <FeatureCard icon={<Zap className="h-5 w-5" />} title="Sub-2-second downloads">
-            Served from 24 edge regions. Median end-to-end response time is under 1.8 seconds,
-            even on mobile networks.
+          <FeatureCard icon={<Zap className="h-5 w-5" />} title="No processing queue">
+            Requests are served from a global edge network and files are never re-encoded, so
+            there is no conversion queue to wait in.
           </FeatureCard>
           <FeatureCard icon={<Lock className="h-5 w-5" />} title="Private by design">
             We never store the videos you download or the links you paste. No account, no email,
@@ -372,7 +372,6 @@ function Index() {
               <Row feature="No app or extension required" snaptok={true} snaptik={true} ssstik={true} />
               <Row feature="Native Spanish / Portuguese / Indonesian UI" snaptok={true} snaptik="partial" ssstik="partial" />
               <Row feature="Stores your downloaded files" snaptok={false} snaptik={false} ssstik={false} />
-              <Row feature="Median response time" snaptok="1.8s" snaptik="3.4s" ssstik="2.9s" />
             </tbody>
           </table>
         </div>

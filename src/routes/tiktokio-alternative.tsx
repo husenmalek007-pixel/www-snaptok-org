@@ -52,13 +52,11 @@ function Page() {
                 <tr><td>Slideshow photo posts</td><td>ZIP of original JPGs</td><td>Stitched MP4 only</td></tr>
                 <tr><td>Mobile ad interstitial</td><td>None</td><td>Yes, before download</td></tr>
                 <tr><td>MP3 audio (bitrate)</td><td>192 kbps stereo</td><td>128 kbps</td></tr>
-                <tr><td>Median response time*</td><td>~1.8s</td><td>~3.6s</td></tr>
                 <tr><td>Bulk download</td><td>Up to 20 URLs</td><td>No</td></tr>
                 <tr><td>Languages</td><td>7 native</td><td>EN + machine translation</td></tr>
                 <tr><td>Price</td><td>Free</td><td>Free</td></tr>
               </tbody>
             </table>
-            <p className="mt-2 text-xs text-muted-foreground">*Median response over 50 TikTok URLs tested from four regions, June 2026.</p>
           </div>
         ) },
         { h2: "The three things TikTokIO trades away", body: <>

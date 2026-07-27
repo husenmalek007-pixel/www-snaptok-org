@@ -78,13 +78,6 @@ export function platformHead(p: PlatformConfig) {
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
           },
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.8",
-            ratingCount: "18742",
-            bestRating: "5",
-            worstRating: "1",
-          },
         }),
       },
       {

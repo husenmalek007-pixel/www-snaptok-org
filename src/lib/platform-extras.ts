@@ -18,7 +18,7 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       },
       {
         title: "Paste it into snaptok.org",
-        body: "Return to this page and paste the URL in the download box above. SnapTok reaches TikTok's public CDN, strips the visible TikTok logo watermark, and returns the original HD MP4 — usually 720p or 1080p depending on how the creator uploaded the clip. The whole round-trip finishes in around 1.8 seconds on median connections.",
+        body: "Return to this page and paste the URL in the download box above. SnapTok reaches TikTok's public CDN, strips the visible TikTok logo watermark, and returns the original HD MP4 — usually 720p or 1080p depending on how the creator uploaded the clip. Nothing is re-encoded, so the round-trip is limited mainly by your own connection speed.",
       },
       {
         title: "Save HD MP4 or MP3 audio",
@@ -38,7 +38,7 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       { q: "Does it work with TikTok Live replays?", a: "Only once the Live has ended and the replay is saved to the creator's public profile as a normal video. Ongoing Live streams cannot be downloaded." },
       { q: "What TikTok URL formats are supported?", a: "Full desktop URLs (tiktok.com/@handle/video/id), mobile share links (vm.tiktok.com/…), TikTok Shorts, Photo Mode posts and TikTok Stories from public creators." },
       { q: "Is there a daily download limit?", a: "SnapTok is free with no hard daily cap for normal personal use. Automated scraping is rate-limited to keep the service fast for everyone." },
-      { q: "Which countries is SnapTok available in?", a: "SnapTok works globally wherever TikTok itself is reachable, including the US, UK, EU, India (via web), Southeast Asia and LATAM. All processing runs on 24 edge regions for low latency." },
+      { q: "Which countries is SnapTok available in?", a: "SnapTok works globally wherever TikTok itself is reachable, including the US, UK, EU, India (via web), Southeast Asia and LATAM. Requests are served from a global edge network, so latency stays low wherever you are." },
     ],
   },
   "tiktok-mp3": {
@@ -144,7 +144,7 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       },
       {
         title: "Paste it into snaptok.org",
-        body: "Drop the URL into the box above. SnapTok pulls the underlying MP4 straight from X's video CDN (video.twimg.com), automatically converting tweet GIFs to true MP4 (X stores GIFs as silent MP4 internally). Median processing time is around 1.8 seconds.",
+        body: "Drop the URL into the box above. SnapTok pulls the underlying MP4 straight from X's video CDN (video.twimg.com), automatically converting tweet GIFs to true MP4 (X stores GIFs as silent MP4 internally). The file is passed through without re-encoding.",
       },
       {
         title: "Save HD MP4 or MP3 audio",
@@ -356,7 +356,7 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       },
       {
         title: "Paste it into snaptok.org",
-        body: "Drop the link into the box above. SnapTok auto-detects whether it's a standard video, a Short, a Music video or an unlisted upload, and fetches the highest-quality stream from YouTube's public CDN in about 1.8 seconds median.",
+        body: "Drop the link into the box above. SnapTok auto-detects whether it's a standard video, a Short, a Music video or an unlisted upload, and fetches the highest-quality stream from YouTube's public CDN without re-encoding it.",
       },
       {
         title: "Pick MP4 video or MP3 audio",

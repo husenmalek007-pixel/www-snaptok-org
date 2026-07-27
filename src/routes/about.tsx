@@ -141,7 +141,7 @@ function AboutPage() {
 
       <section className="mt-12 grid gap-4 sm:grid-cols-2">
         <Pillar icon={<Zap className="h-5 w-5" />} title="Fast by default">
-          Median response time under 1.8 seconds, served from edge nodes in 24 regions. No queues,
+          Served from a global edge network with no conversion queue. No queues,
           no waiting room, no "premium" tier that unlocks normal speed.
         </Pillar>
         <Pillar icon={<Shield className="h-5 w-5" />} title="Private by design">

@@ -3,9 +3,9 @@ import { LocaleLanding } from "@/components/site/LocaleLanding";
 import { LOCALES } from "@/lib/locales";
 import { localeHead } from "@/lib/locale-head";
 
-const content = LOCALES.es;
+const content = LOCALES.de;
 
-export const Route = createFileRoute("/es")({
+export const Route = createFileRoute("/de/")({
   head: () => localeHead(content),
   component: () => <LocaleLanding content={content} />,
 });

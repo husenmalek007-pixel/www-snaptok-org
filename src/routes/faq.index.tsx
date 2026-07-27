@@ -16,7 +16,7 @@ const QUESTIONS: { to: string; q: string; a: string }[] = [
   { to: "/faq/how-to-download-tiktok-slideshow", q: "How do I download a TikTok photo slideshow?", a: "Paste the slideshow link — SnapTok saves each image as a JPG plus the audio." },
 ];
 
-export const Route = createFileRoute("/faq")({
+export const Route = createFileRoute("/faq/")({
   head: () => ({
     meta: [
       { title: TITLE },

@@ -12,7 +12,12 @@
     "format": "prettier --write .",
     "verify:sitemap": "node scripts/verify-sitemap.mjs",
     "verify:sitemap:preview": "node scripts/verify-sitemap.mjs https://www-snaptok-org.lovable.app",
-    "prepublish:gate": "bun run verify:sitemap:preview"
+    "prepublish:gate": "bun run verify:sitemap:preview && node scripts/verify-urls.mjs https://www-snaptok-org.lovable.app && node scripts/verify-seo-tags.mjs https://www-snaptok-org.lovable.app",
+    "verify:urls": "node scripts/verify-urls.mjs",
+    "verify:urls:preview": "node scripts/verify-urls.mjs https://www-snaptok-org.lovable.app",
+    "verify:seo": "node scripts/verify-seo-tags.mjs",
+    "verify:seo:preview": "node scripts/verify-seo-tags.mjs https://www-snaptok-org.lovable.app",
+    "verify:deploy": "node scripts/verify-sitemap.mjs && node scripts/verify-urls.mjs && node scripts/verify-seo-tags.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

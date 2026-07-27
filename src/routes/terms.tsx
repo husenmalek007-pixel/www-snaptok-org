@@ -6,9 +6,25 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms of Service — SnapTok" },
       { name: "description", content: "SnapTok terms of service: acceptable use, disclaimers, and user responsibilities." },
       { property: "og:title", content: "Terms of Service — SnapTok" },
+      { property: "og:type", content: "website" },
+      { property: "og:description", content: "SnapTok terms of service: acceptable use, disclaimers, and user responsibilities." },
       { property: "og:url", content: "https://www.snaptok.org/terms" },
     ],
+    
     links: [{ rel: "canonical", href: "https://www.snaptok.org/terms" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Terms of Service — SnapTok",
+          description: "SnapTok terms of service: acceptable use, disclaimers, and user responsibilities.",
+          url: "https://www.snaptok.org/terms",
+          isPartOf: { "@type": "WebSite", name: "SnapTok", url: "https://www.snaptok.org/" },
+        }),
+      },
+    ],
   }),
   component: TermsPage,
 });

@@ -117,8 +117,14 @@ export const Route = createFileRoute("/blog/category/$slug")({
         ? { category: offTopicCategoryName, count: 0 }
         : undefined);
     if (!match) throw notFound();
+    // Clamp out-of-range pages (?page=999) to the last existing page — asking
+    // the DB for a range past the row count throws "Requested range not
+    // satisfiable" and rendered a 500 on these noindex pages.
+    const pageSize = 12;
+    const maxPage = Math.max(1, Math.ceil((match.count || 0) / pageSize));
+    const page = Math.min(deps.page ?? 1, maxPage);
     const result = await listPostsByCategory({
-      data: { category: match.category, page: deps.page ?? 1, pageSize: 12 },
+      data: { category: match.category, page, pageSize },
     });
     return { result, categories: cats, offTopic: offTopicCategoryName !== null };
   },

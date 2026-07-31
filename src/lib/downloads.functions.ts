@@ -1,9 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 
-const InputSchema = z.object({
-  url: z.string().trim().min(8).max(2048).url("Please paste a valid URL."),
-});
+import { validateDownloadInput } from "./downloads-validate";
+
 
 const RATE_LIMIT_MAX = 20; // per window
 const RATE_LIMIT_WINDOW_MIN = 10;
@@ -27,7 +25,7 @@ function getClientIp(req: Request): string {
 }
 
 export const submitDownload = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => InputSchema.parse(data))
+  .inputValidator(validateDownloadInput)
   .handler(async ({ data }) => {
     const { getRequest } = await import("@tanstack/react-start/server");
     const req = getRequest();

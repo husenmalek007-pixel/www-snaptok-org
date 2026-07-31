@@ -53,7 +53,7 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/tiktok-downloader", label: "TikTok downloader (no watermark)" },
-        { to: "/tiktok-video-downloader-hd", label: "HD TikTok downloader" },
+        { to: "/tiktok-downloader", label: "HD TikTok downloader" },
         { to: "/snaptik-alternative", label: "SnapTik alternative" },
         { to: "/blog/remove-tiktok-watermark", label: "How to remove the TikTok watermark" },
       ]}

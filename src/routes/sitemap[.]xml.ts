@@ -166,7 +166,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           // sitemap stays valid even if DB read fails
         }
 
-        const urls = entries.map((e) =>
         const seen = new Set<string>();
         const uniqueEntries = entries.filter((e) => {
           if (seen.has(e.path)) return false;

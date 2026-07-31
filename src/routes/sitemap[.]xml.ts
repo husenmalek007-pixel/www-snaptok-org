@@ -141,6 +141,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/contact", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.4" },
           { path: "/privacy", lastmod: STATIC_LASTMOD, changefreq: "yearly", priority: "0.3" },
           { path: "/about", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
+          // Static (file-route) blog articles that have no blog_posts row
+          { path: "/blog/how-to-download-tiktok-video", changefreq: "monthly", priority: "0.8" },
+          { path: "/blog/ultimate-guide-tiktok-instagram-youtube-downloaders", changefreq: "monthly", priority: "0.8" },
         ];
 
         try {
@@ -164,6 +167,14 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
 
         const urls = entries.map((e) =>
+        const seen = new Set<string>();
+        const uniqueEntries = entries.filter((e) => {
+          if (seen.has(e.path)) return false;
+          seen.add(e.path);
+          return true;
+        });
+
+        const urls = uniqueEntries.map((e) =>
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,

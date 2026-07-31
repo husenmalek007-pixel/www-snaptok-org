@@ -173,7 +173,7 @@ function CategoryPage() {
   };
   const { slug } = Route.useParams();
   const { page: pageRaw } = Route.useSearch();
-  const page = pageRaw ?? 1;
+  const page = toPage(pageRaw) ?? 1;
   const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));
 
   const intro = getCategoryIntro(result.category);

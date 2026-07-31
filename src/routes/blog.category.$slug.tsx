@@ -83,6 +83,7 @@ function getCategoryIntro(category: string): string[] {
 // library in the initial bundle of every page on the site.
 // Invalid input (e.g. `?page=abc`) is swallowed to `undefined` instead of 500'ing.
 function validatePageSearch(search: Record<string, unknown>): { page?: number } {
+  console.log("[validateSearch]", JSON.stringify(search));
   const raw = search.page;
   if (raw === undefined || raw === null || raw === "") return {};
   const n = Number(raw);

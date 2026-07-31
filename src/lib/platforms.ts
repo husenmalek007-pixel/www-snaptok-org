@@ -944,3 +944,13 @@ export const PLATFORMS: PlatformConfig[] = [
 export const PLATFORMS_BY_SLUG: Record<PlatformSlug, PlatformConfig> = Object.fromEntries(
   PLATFORMS.map((p) => [p.slug, p]),
 ) as Record<PlatformSlug, PlatformConfig>;
+
+// Paths whose routes now 301-redirect to a canonical page. Their configs stay
+// for metadata reuse, but internal links must point at the canonical URL so
+// crawl budget is not spent on redirect hops.
+const REDIRECTING_PLATFORM_PATHS = new Set<string>(["/tiktok-video-downloader-hd"]);
+
+/** Platforms safe to link to directly (no redirect hop). */
+export const LINKABLE_PLATFORMS = PLATFORMS.filter(
+  (p) => !REDIRECTING_PLATFORM_PATHS.has(p.path),
+);

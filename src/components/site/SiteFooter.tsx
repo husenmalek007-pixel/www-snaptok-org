@@ -113,6 +113,9 @@ export function SiteFooter() {
               <Link to="/blog" className="hover:text-foreground">Blog</Link>
             </li>
             <li>
+              <Link to="/faq" className="hover:text-foreground">FAQ</Link>
+            </li>
+            <li>
               <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
             </li>
             <li>

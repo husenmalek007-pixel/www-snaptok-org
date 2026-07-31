@@ -58,7 +58,7 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/tiktok-downloader", label: "TikTok Video Downloader" },
-        { to: "/tiktok-video-downloader-hd", label: "TikTok HD Downloader" },
+        { to: "/tiktok-downloader", label: "TikTok HD Downloader" },
         { to: "/tiktok-to-mp3", label: "TikTok to MP3" },
         { to: "/blog/snaptik-alternative", label: "SnapTik Alternative" },
         { to: "/blog/snaptok-vs-snaptik", label: "SnapTok vs SnapTik" },

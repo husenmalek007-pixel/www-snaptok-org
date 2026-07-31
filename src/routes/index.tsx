@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { DownloaderForm } from "@/components/site/DownloaderForm";
-import { PLATFORMS } from "@/lib/platforms";
+import { LINKABLE_PLATFORMS } from "@/lib/platforms";
 import { LazyAdSlot, LAZY_AD_SLOTS } from "@/components/site/LazyAdSlot";
 import { hreflangLinks } from "@/lib/hreflang";
 import { ShieldCheck, Zap, Music2, Smartphone, Lock, Globe2, Check, X } from "lucide-react";
@@ -220,7 +220,7 @@ function Index() {
           Choose a platform
         </h2>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {PLATFORMS.map((p) => (
+          {LINKABLE_PLATFORMS.map((p) => (
             <Link
               key={p.slug}
               to={p.path}

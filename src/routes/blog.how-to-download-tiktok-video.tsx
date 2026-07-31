@@ -96,7 +96,7 @@ function Page() {
           body: (
             <ul className="list-disc space-y-2 pl-6">
               <li><a href="/tiktok-downloader" className="text-primary underline">TikTok Downloader</a> — main HD, no-watermark tool</li>
-              <li><a href="/tiktok-video-downloader-hd" className="text-primary underline">TikTok Video Downloader HD</a> — force 1080p output</li>
+              <li><a href="/tiktok-downloader" className="text-primary underline">TikTok Video Downloader HD</a> — force 1080p output</li>
               <li><a href="/tiktok-to-mp3" className="text-primary underline">TikTok to MP3</a> — extract audio only</li>
               <li><a href="/tiktok-slideshow-downloader" className="text-primary underline">TikTok Slideshow Downloader</a> — photo carousels</li>
               <li><a href="/tiktok-caption-downloader" className="text-primary underline">TikTok Caption Downloader</a> — copy captions</li>
@@ -120,7 +120,7 @@ function Page() {
         { to: "/tiktok-downloader-iphone", label: "TikTok Downloader for iPhone" },
         { to: "/tiktok-downloader-android", label: "TikTok Downloader for Android" },
         { to: "/tiktok-to-mp3", label: "TikTok to MP3 Converter" },
-        { to: "/tiktok-video-downloader-hd", label: "TikTok Video Downloader HD (1080p)" },
+        { to: "/tiktok-downloader", label: "TikTok Video Downloader (1080p HD)" },
         { to: "/bulk-video-downloader", label: "Bulk TikTok Video Downloader" },
       ]}
     />

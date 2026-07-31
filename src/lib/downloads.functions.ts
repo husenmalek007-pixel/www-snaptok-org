@@ -1,27 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
-// Hand-rolled validator instead of zod: this module is imported by
-// DownloaderForm, which is above the fold on the homepage. Importing zod here
-// pulled the whole schema library into the initial client bundle even though
-// the validator only ever runs on the server.
-function validateInput(data: unknown): { url: string } {
-  const url = (data as { url?: unknown } | null)?.url;
-  if (typeof url !== "string") throw new Error("Please paste a valid URL.");
-  const trimmed = url.trim();
-  if (trimmed.length < 8 || trimmed.length > 2048) {
-    throw new Error("Please paste a valid URL.");
-  }
-  let parsed: URL;
-  try {
-    parsed = new URL(trimmed);
-  } catch {
-    throw new Error("Please paste a valid URL.");
-  }
-  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-    throw new Error("Please paste a valid URL.");
-  }
-  return { url: trimmed };
-}
+import { validateDownloadInput } from "./downloads-validate";
+
 
 const RATE_LIMIT_MAX = 20; // per window
 const RATE_LIMIT_WINDOW_MIN = 10;
@@ -45,7 +25,7 @@ function getClientIp(req: Request): string {
 }
 
 export const submitDownload = createServerFn({ method: "POST" })
-  .inputValidator(validateInput)
+  .inputValidator(validateDownloadInput)
   .handler(async ({ data }) => {
     const { getRequest } = await import("@tanstack/react-start/server");
     const req = getRequest();

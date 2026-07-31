@@ -1,6 +1,4 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { zodValidator } from "@tanstack/zod-adapter";
-import { z } from "zod";
 import {
   listCategories,
   listPostsByCategory,
@@ -80,16 +78,20 @@ function getCategoryIntro(category: string): string[] {
   );
 }
 
-// Coerce string query params to numbers; `.catch` swallows invalid input
-// (e.g. `?page=abc`) instead of 500'ing. In Zod v4, `fallback(...optional(), undefined)`
-// paradoxically rejects missing keys with "expected nonoptional", which broke
-// every category page — this pattern accepts missing, undefined, or bad values.
-const searchSchema = z.object({
-  page: z.coerce.number().int().min(1).max(1000).optional().catch(undefined),
-});
+// Plain validator rather than zod: `validateSearch` is critical route config, so
+// it is never code-split — a single zod import here shipped the whole schema
+// library in the initial bundle of every page on the site.
+// Invalid input (e.g. `?page=abc`) is swallowed to `undefined` instead of 500'ing.
+function validatePageSearch(search: Record<string, unknown>): { page?: number } {
+  const raw = search.page;
+  if (raw === undefined || raw === null || raw === "") return {};
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1 || n > 1000) return {};
+  return { page: n };
+}
 
 export const Route = createFileRoute("/blog/category/$slug")({
-  validateSearch: zodValidator(searchSchema),
+  validateSearch: validatePageSearch,
   loaderDeps: ({ search }) => ({ page: search.page }),
   loader: async ({ params, deps }) => {
     // Off-topic football categories (Edits, Hot Takes, Reactions, etc.) are

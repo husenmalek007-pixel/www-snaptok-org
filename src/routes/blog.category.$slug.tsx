@@ -78,22 +78,27 @@ function getCategoryIntro(category: string): string[] {
   );
 }
 
-// Plain validator rather than zod: `validateSearch` is critical route config, so
-// it is never code-split — a single zod import here shipped the whole schema
-// library in the initial bundle of every page on the site.
-// Invalid input (e.g. `?page=abc`) is swallowed to `undefined` instead of 500'ing.
-function validatePageSearch(search: Record<string, unknown>): { page?: number } {
-  console.log("[validateSearch]", JSON.stringify(search));
-  const raw = search.page;
-  if (raw === undefined || raw === null || raw === "") return {};
+// Plain coercion instead of zod: `validateSearch` is critical route config, so it
+// is never code-split — a single zod import here shipped the whole schema library
+// in the initial bundle of every page on the site.
+// Invalid input (e.g. `?page=abc`) collapses to `undefined` instead of 500'ing.
+// Coercion is applied again in `loaderDeps` and in the component because the
+// router hands the raw (string) query value to those callbacks.
+function toPage(raw: unknown): number | undefined {
+  if (raw === undefined || raw === null || raw === "") return undefined;
   const n = Number(raw);
-  if (!Number.isInteger(n) || n < 1 || n > 1000) return {};
-  return { page: n };
+  if (!Number.isInteger(n) || n < 1 || n > 1000) return undefined;
+  return n;
+}
+
+function validatePageSearch(search: Record<string, unknown>): { page?: number } {
+  const page = toPage(search.page);
+  return page === undefined ? {} : { page };
 }
 
 export const Route = createFileRoute("/blog/category/$slug")({
   validateSearch: validatePageSearch,
-  loaderDeps: ({ search }) => { console.log("[deps]", JSON.stringify(search)); return { page: search.page }; },
+  loaderDeps: ({ search }) => ({ page: toPage(search.page) }),
   loader: async ({ params, deps }) => {
     // Off-topic football categories (Edits, Hot Takes, Reactions, etc.) are
     // hidden from listCategories(), but a direct hit on /blog/category/hot-takes

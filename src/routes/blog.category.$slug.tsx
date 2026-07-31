@@ -93,7 +93,7 @@ function validatePageSearch(search: Record<string, unknown>): { page?: number } 
 
 export const Route = createFileRoute("/blog/category/$slug")({
   validateSearch: validatePageSearch,
-  loaderDeps: ({ search }) => ({ page: search.page }),
+  loaderDeps: ({ search }) => { console.log("[deps]", JSON.stringify(search)); return { page: search.page }; },
   loader: async ({ params, deps }) => {
     // Off-topic football categories (Edits, Hot Takes, Reactions, etc.) are
     // hidden from listCategories(), but a direct hit on /blog/category/hot-takes

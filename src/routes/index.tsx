@@ -195,10 +195,10 @@ function Index() {
             Free · No signup · No watermark · No files stored
           </p>
           <h1 className="mt-5 text-5xl font-bold tracking-tight md:text-6xl min-h-[120px] md:min-h-[144px]">
-            Snap TikTok Downloader, Free HD MP4, No Watermark
+            Effortless TikTok Video Download Without Watermark
           </h1>
           <p className="speakable mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            SnapTok lets you download any public TikTok video as an HD MP4 without a watermark — no app, no signup, no login. Paste the TikTok link, choose HD MP4, HD with watermark, or MP3-only, and the file saves directly to your device. SnapTok also supports Instagram Reels, Facebook, X (Twitter) and Pinterest links. The tool doesn't store your videos or links, and it never re-encodes files, so quality matches the original upload.
+            SnapTok is a free online tool for a seamless <strong>TikTok video download</strong>. Get any public TikTok video as a high-definition MP4, completely free of watermarks — no app install, no registration, no login. Just paste the TikTok link and your file is ready to save straight to your device. This <strong>TikTok downloader</strong> lets you <strong>save TikTok video</strong> content with minimal effort.
           </p>
           <div className="mt-8 min-h-[88px]">
             <DownloaderForm placeholder="Paste TikTok, Instagram, Facebook, X or Pinterest link" />
@@ -234,6 +234,59 @@ function Index() {
         <div className="mt-12">
           <LazyAdSlot slot={LAZY_AD_SLOTS.inContent} />
         </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-4 pb-16">
+        <h2 className="text-3xl font-semibold tracking-tight">
+          Your all-in-one social media video downloader
+        </h2>
+        <p className="mt-4 text-muted-foreground">
+          SnapTok goes beyond a single network. It is a comprehensive <strong>video downloader online</strong> that
+          supports many popular sites. Whether you need an <strong>Instagram video downloader</strong>, a tool for a
+          fast <strong>reels download</strong>, or a reliable <strong>Facebook video downloader</strong>, SnapTok
+          handles it. A high-quality <strong>YouTube video downloader</strong> function is included too, so you can
+          pull content from several platforms in one place. Files are never re-encoded, so the original quality is
+          preserved — and we don't store your videos or link history.
+        </p>
+
+        <h3 className="mt-8 text-xl font-semibold tracking-tight">Key features and supported platforms</h3>
+        <p className="mt-3 text-muted-foreground">
+          Dedicated tools let you <strong>download TikTok video without watermark</strong> and convert{" "}
+          <strong>TikTok to MP4</strong> effortlessly.
+        </p>
+        <ul className="mt-4 space-y-3 text-muted-foreground">
+          <li>
+            <Link to="/tiktok-downloader" className="font-medium text-foreground underline hover:text-primary">TikTok Downloader</Link>{" "}
+            — TikTok videos and stories in HD, with or without watermark, or converted to MP3.
+          </li>
+          <li>
+            <Link to="/instagram-downloader" className="font-medium text-foreground underline hover:text-primary">Instagram Video Downloader</Link>{" "}
+            — save Instagram videos, photos, and run a fast <strong>reels download</strong>.
+          </li>
+          <li>
+            <Link to="/facebook-video-downloader" className="font-medium text-foreground underline hover:text-primary">Facebook Video Downloader</Link>{" "}
+            — grab Facebook videos and Reels in your preferred quality.
+          </li>
+          <li>
+            <Link to="/youtube-downloader" className="font-medium text-foreground underline hover:text-primary">YouTube Video Downloader</Link>{" "}
+            — YouTube videos and Shorts in HD MP4 or MP3.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">Multi-platform support</span> — X (Twitter), Pinterest,
+            Reddit, Twitch, LinkedIn and more, from the same paste box.
+          </li>
+        </ul>
+
+        <h3 className="mt-8 text-xl font-semibold tracking-tight">How to save TikTok video content</h3>
+        <p className="mt-3 text-muted-foreground">
+          A <strong>TikTok video download</strong> takes three steps. First, open the TikTok you want and copy its URL.
+          Second, paste the link into the input field above. Third, pick your format — such as{" "}
+          <strong>TikTok to MP4</strong> — and start the download. The file saves directly to your device for offline
+          viewing, which is the quickest way to{" "}
+          <Link to="/blog/how-to-download-tiktok-without-watermark" className="underline hover:text-foreground">
+            download TikTok video without watermark
+          </Link>.
+        </p>
       </section>
 
       <section className="mx-auto max-w-4xl px-4 pb-16">

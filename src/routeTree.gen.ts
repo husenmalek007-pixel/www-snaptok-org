@@ -65,6 +65,7 @@ import { Route as FacebookVideoDownloaderIphoneRouteImport } from './routes/face
 import { Route as FacebookVideoDownloaderAndroidRouteImport } from './routes/facebook-video-downloader-android'
 import { Route as FacebookVideoDownloaderRouteImport } from './routes/facebook-video-downloader'
 import { Route as DownloadRouteImport } from './routes/download'
+import { Route as DouyinDownloaderRouteImport } from './routes/douyin-downloader'
 import { Route as DmcaRouteImport } from './routes/dmca'
 import { Route as DailymotionDownloaderRouteImport } from './routes/dailymotion-downloader'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -474,6 +475,11 @@ const FacebookVideoDownloaderRoute = FacebookVideoDownloaderRouteImport.update({
 const DownloadRoute = DownloadRouteImport.update({
   id: '/download',
   path: '/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DouyinDownloaderRoute = DouyinDownloaderRouteImport.update({
+  id: '/douyin-downloader',
+  path: '/douyin-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DmcaRoute = DmcaRouteImport.update({
@@ -1147,6 +1153,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/dmca': typeof DmcaRoute
+  '/douyin-downloader': typeof DouyinDownloaderRoute
   '/download': typeof DownloadRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1322,6 +1329,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/dmca': typeof DmcaRoute
+  '/douyin-downloader': typeof DouyinDownloaderRoute
   '/download': typeof DownloadRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1499,6 +1507,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/dailymotion-downloader': typeof DailymotionDownloaderRoute
   '/dmca': typeof DmcaRoute
+  '/douyin-downloader': typeof DouyinDownloaderRoute
   '/download': typeof DownloadRoute
   '/facebook-video-downloader': typeof FacebookVideoDownloaderRoute
   '/facebook-video-downloader-android': typeof FacebookVideoDownloaderAndroidRoute
@@ -1677,6 +1686,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dailymotion-downloader'
     | '/dmca'
+    | '/douyin-downloader'
     | '/download'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -1852,6 +1862,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dailymotion-downloader'
     | '/dmca'
+    | '/douyin-downloader'
     | '/download'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -2028,6 +2039,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dailymotion-downloader'
     | '/dmca'
+    | '/douyin-downloader'
     | '/download'
     | '/facebook-video-downloader'
     | '/facebook-video-downloader-android'
@@ -2205,6 +2217,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DailymotionDownloaderRoute: typeof DailymotionDownloaderRoute
   DmcaRoute: typeof DmcaRoute
+  DouyinDownloaderRoute: typeof DouyinDownloaderRoute
   DownloadRoute: typeof DownloadRoute
   FacebookVideoDownloaderRoute: typeof FacebookVideoDownloaderRoute
   FacebookVideoDownloaderAndroidRoute: typeof FacebookVideoDownloaderAndroidRoute
@@ -2694,6 +2707,13 @@ declare module '@tanstack/react-router' {
       path: '/download'
       fullPath: '/download'
       preLoaderRoute: typeof DownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/douyin-downloader': {
+      id: '/douyin-downloader'
+      path: '/douyin-downloader'
+      fullPath: '/douyin-downloader'
+      preLoaderRoute: typeof DouyinDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dmca': {
@@ -3694,6 +3714,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DailymotionDownloaderRoute: DailymotionDownloaderRoute,
   DmcaRoute: DmcaRoute,
+  DouyinDownloaderRoute: DouyinDownloaderRoute,
   DownloadRoute: DownloadRoute,
   FacebookVideoDownloaderRoute: FacebookVideoDownloaderRoute,
   FacebookVideoDownloaderAndroidRoute: FacebookVideoDownloaderAndroidRoute,

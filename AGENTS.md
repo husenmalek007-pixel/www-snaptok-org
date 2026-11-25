@@ -1,0 +1,1 @@
+Platform-specific downloader pages should reuse `DownloaderForm` and provide route-level metadata; this keeps extraction behavior consistent while giving internal links and search engines a stable page URL.

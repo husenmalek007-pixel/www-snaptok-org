@@ -115,6 +115,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog/download-youtube-videos-free", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           { path: "/blog/download-videos-from-websites", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           // Batch 3 — watermark, audio, stories, comparisons, Douyin
+          { path: "/douyin-downloader", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.8" },
           { path: "/blog/tiktok-vs-instagram-reels", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.7" },
           { path: "/blog/what-is-douyin", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.6" },
           { path: "/blog/douyin-vs-tiktok", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.6" },

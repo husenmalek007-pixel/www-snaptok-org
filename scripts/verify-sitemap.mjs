@@ -50,6 +50,18 @@ const BLOG_REDIRECTS = {
 
 const ALL_REDIRECTS = { ...VARIANT_REDIRECTS, ...BLOG_REDIRECTS };
 const CANONICALS = [...new Set(Object.values(ALL_REDIRECTS))];
+const NON_HTML_PATHS = ["/feed.xml", "/auth.md", "/.well-known/api-catalog"];
+const HREFLANG_ALTERNATES = [
+  ["en", "/"],
+  ["es", "/es"],
+  ["id", "/id"],
+  ["pt", "/pt"],
+  ["vi", "/vn"],
+  ["th", "/th"],
+  ["de", "/de"],
+  ["x-default", "/"],
+];
+const LOCALIZED_HOMEPAGES = ["/", "/es", "/id", "/pt", "/vn", "/th", "/de"];
 
 let failed = 0;
 const fail = (msg) => { console.error("❌", msg); failed++; };
@@ -81,6 +93,40 @@ for (const p of CANONICALS) {
   urls.has(p) ? null : fail(`sitemap missing canonical URL: ${p}`);
 }
 if (failed === 0) pass(`all ${CANONICALS.length} canonical URLs present in sitemap`);
+
+for (const p of NON_HTML_PATHS) {
+  if (urls.has(p)) fail(`sitemap lists non-HTML endpoint: ${p}`);
+}
+if (!NON_HTML_PATHS.some((p) => urls.has(p))) {
+  pass(`non-HTML endpoints excluded from sitemap (${NON_HTML_PATHS.length} checked)`);
+}
+
+const hreflangFailuresBefore = failed;
+if (!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
+  fail("sitemap urlset is missing the xhtml namespace");
+}
+const urlBlocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+for (const path of LOCALIZED_HOMEPAGES) {
+  const block = urlBlocks.find((candidate) => {
+    const loc = candidate.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    return loc && toPath(loc) === path;
+  });
+  if (!block) {
+    fail(`sitemap missing localized homepage: ${path}`);
+    continue;
+  }
+  const expectedLinks = HREFLANG_ALTERNATES.map(
+    ([hreflang, hrefPath]) =>
+      `<xhtml:link rel="alternate" hreflang="${hreflang}" href="https://www.snaptok.org${hrefPath}" />`,
+  );
+  const actualCount = (block.match(/<xhtml:link\s/g) ?? []).length;
+  if (actualCount !== expectedLinks.length || expectedLinks.some((link) => !block.includes(link))) {
+    fail(`${path} does not contain the exact ${expectedLinks.length}-language hreflang set`);
+  }
+}
+if (failed === hreflangFailuresBefore) {
+  pass(`all ${LOCALIZED_HOMEPAGES.length} localized homepages include the complete hreflang set`);
+}
 
 // 3: redirects
 console.log(`\nChecking ${Object.keys(ALL_REDIRECTS).length} 301 redirects...`);

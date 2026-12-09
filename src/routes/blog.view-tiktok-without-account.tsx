@@ -53,7 +53,7 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/tiktok-downloader", label: "TikTok Downloader" },
-        { to: "/blog/download-tiktok-story-anonymously", label: "View TikTok stories anonymously" },
+        { to: "/blog/tiktok-story-downloader-guide", label: "View TikTok stories anonymously" },
       ]}
     />
   );

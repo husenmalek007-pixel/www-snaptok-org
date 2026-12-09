@@ -72,7 +72,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm">
             {PLATFORMS.slice(0, 5).map((p) => (
               <li key={p.slug}>
-                <Link to={p.path} className="text-muted-foreground hover:text-foreground">
+                <Link to={p.path === "/tiktok-video-downloader-hd" ? "/tiktok-downloader" : p.path} className="text-muted-foreground hover:text-foreground">
                   {p.shortName}
                 </Link>
               </li>
@@ -84,7 +84,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm">
             {PLATFORMS.slice(5).map((p) => (
               <li key={p.slug}>
-                <Link to={p.path} className="text-muted-foreground hover:text-foreground">
+                <Link to={p.path === "/tiktok-video-downloader-hd" ? "/tiktok-downloader" : p.path} className="text-muted-foreground hover:text-foreground">
                   {p.shortName}
                 </Link>
               </li>

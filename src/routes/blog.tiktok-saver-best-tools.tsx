@@ -63,7 +63,7 @@ function Page() {
       relatedLinks={[
         { to: "/tiktok-downloader", label: "Open TikTok Downloader" },
         { to: "/blog/snaptok-vs-snaptik", label: "SnapTok vs SnapTik" },
-        { to: "/blog/snaptok-vs-ssstik", label: "SnapTok vs SSSTik" },
+        { to: "/blog/ssstik-alternative-free-tiktok-downloader", label: "SnapTok vs SSSTik" },
       ]}
     />
   );

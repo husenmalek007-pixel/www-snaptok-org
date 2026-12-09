@@ -283,7 +283,7 @@ function Index() {
           Second, paste the link into the input field above. Third, pick your format — such as{" "}
           <strong>TikTok to MP4</strong> — and start the download. The file saves directly to your device for offline
           viewing, which is the quickest way to{" "}
-          <Link to="/blog/how-to-download-tiktok-without-watermark" className="underline hover:text-foreground">
+          <Link to="/blog/how-to-download-tiktok-videos-without-watermark-2026" className="underline hover:text-foreground">
             download TikTok video without watermark
           </Link>.
         </p>
@@ -510,8 +510,7 @@ function Index() {
           </Faq>
           <Faq q="Which platforms are supported besides TikTok?">
             SnapTok supports TikTok, Instagram (Reels, Stories, posts, IGTV), Facebook (videos
-            and Reels), X (Twitter) videos and GIFs, and Pinterest pins and videos. We're working
-            on YouTube Shorts and Threads support for Q3 2026.
+            and Reels), X (Twitter) videos and GIFs, and Pinterest pins and videos.
           </Faq>
           <Faq q="Do I need to install an app or sign up?">
             No. SnapTok is a fully online tool, no app, no account, no login. We deliberately

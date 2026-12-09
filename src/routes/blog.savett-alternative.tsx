@@ -44,7 +44,7 @@ function Page() {
       relatedLinks={[
         { to: "/tiktok-downloader", label: "TikTok Downloader" },
         { to: "/blog/snaptik-alternative", label: "SnapTik Alternative" },
-        { to: "/blog/ssstik-alternative", label: "SSSTik Alternative" },
+        { to: "/blog/ssstik-alternative-free-tiktok-downloader", label: "SSSTik Alternative" },
       ]}
     />
   );

@@ -51,7 +51,7 @@ function Page() {
         { to: "/douyin-downloader", label: "Douyin downloader" },
         { to: "/blog/douyin-vs-tiktok", label: "Douyin vs TikTok" },
         { to: "/blog/what-is-douyin", label: "What is Douyin?" },
-        { to: "/snaptik-alternative", label: "SnapTik alternative" },
+        { to: "/blog/snaptik-alternative", label: "SnapTik alternative" },
       ]}
     />
   );

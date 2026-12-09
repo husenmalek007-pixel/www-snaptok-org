@@ -47,8 +47,8 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/tiktok-downloader", label: "TikTok Downloader" },
-        { to: "/tiktok-downloader-iphone", label: "TikTok Downloader for iPhone" },
-        { to: "/tiktok-downloader-android", label: "TikTok Downloader for Android" },
+        { to: "/tiktok-downloader", label: "TikTok Downloader for iPhone" },
+        { to: "/tiktok-downloader", label: "TikTok Downloader for Android" },
         { to: "/tiktok-to-mp3", label: "TikTok to MP3" },
       ]}
     />

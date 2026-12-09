@@ -6,6 +6,9 @@ export const HREFLANG_ALTERNATES = [
   { hreflang: "es", path: "/es" },
   { hreflang: "id", path: "/id" },
   { hreflang: "pt", path: "/pt" },
+  { hreflang: "vi", path: "/vn" },
+  { hreflang: "th", path: "/th" },
+  { hreflang: "de", path: "/de" },
   { hreflang: "x-default", path: "/" },
 ] as const;
 

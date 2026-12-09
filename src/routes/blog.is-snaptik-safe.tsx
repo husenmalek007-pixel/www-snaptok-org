@@ -61,7 +61,7 @@ function Page() {
       ]}
       faqs={FAQS}
       relatedLinks={[
-        { to: "/snaptik-alternative", label: "SnapTik alternative comparison" },
+        { to: "/blog/snaptik-alternative", label: "SnapTik alternative comparison" },
         { to: "/is-snaptok-safe", label: "Is SnapTok safe?" },
         { to: "/blog/snaptik-apk-download", label: "SnapTik APK: risks explained" },
         { to: "/tiktok-downloader", label: "TikTok downloader" },

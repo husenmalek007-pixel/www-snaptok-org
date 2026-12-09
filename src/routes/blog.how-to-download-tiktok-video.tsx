@@ -61,7 +61,7 @@ function Page() {
           h2: "Download TikTok video on iPhone",
           body: (
             <p>
-              iPhone Safari does not trigger a file download from a tap, so SnapTok opens the clean MP4 on a new page. Tap and hold the video, choose <strong>Save to Photos</strong>, and the HD file lands in your camera roll instantly. For a full walkthrough see the dedicated <a href="/tiktok-downloader-iphone" className="text-primary underline">TikTok Downloader for iPhone</a> tool.
+              iPhone Safari does not trigger a file download from a tap, so SnapTok opens the clean MP4 on a new page. Tap and hold the video, choose <strong>Save to Photos</strong>, and the HD file lands in your camera roll instantly. For a full walkthrough see the dedicated <a href="/tiktok-downloader" className="text-primary underline">TikTok Downloader for iPhone</a> tool.
             </p>
           ),
         },
@@ -69,7 +69,7 @@ function Page() {
           h2: "Download TikTok video on Android",
           body: (
             <p>
-              On Android, Chrome downloads the MP4 directly — the file appears in your <strong>Downloads</strong> folder and most gallery apps pick it up automatically. Use the <a href="/tiktok-downloader-android" className="text-primary underline">TikTok Downloader for Android</a> page for a one-tap flow.
+              On Android, Chrome downloads the MP4 directly — the file appears in your <strong>Downloads</strong> folder and most gallery apps pick it up automatically. Use the <a href="/tiktok-downloader" className="text-primary underline">TikTok Downloader for Android</a> page for a one-tap flow.
             </p>
           ),
         },
@@ -117,8 +117,8 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/tiktok-downloader", label: "TikTok Downloader (HD, no watermark)" },
-        { to: "/tiktok-downloader-iphone", label: "TikTok Downloader for iPhone" },
-        { to: "/tiktok-downloader-android", label: "TikTok Downloader for Android" },
+        { to: "/tiktok-downloader", label: "TikTok Downloader for iPhone" },
+        { to: "/tiktok-downloader", label: "TikTok Downloader for Android" },
         { to: "/tiktok-to-mp3", label: "TikTok to MP3 Converter" },
         { to: "/tiktok-downloader", label: "TikTok Video Downloader (1080p HD)" },
         { to: "/bulk-video-downloader", label: "Bulk TikTok Video Downloader" },

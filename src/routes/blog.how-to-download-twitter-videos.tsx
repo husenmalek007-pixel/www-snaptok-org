@@ -47,8 +47,8 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/twitter-video-downloader", label: "X Video Downloader" },
-        { to: "/twitter-video-downloader-iphone", label: "X downloader for iPhone" },
-        { to: "/twitter-video-downloader-android", label: "X downloader for Android" },
+        { to: "/twitter-video-downloader", label: "X downloader for iPhone" },
+        { to: "/twitter-video-downloader", label: "X downloader for Android" },
       ]}
     />
   );

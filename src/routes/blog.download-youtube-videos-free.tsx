@@ -46,8 +46,8 @@ function Page() {
       relatedLinks={[
         { to: "/youtube-downloader", label: "YouTube Downloader" },
         { to: "/youtube-shorts-downloader", label: "YouTube Shorts Downloader" },
-        { to: "/blog/download-youtube-videos-iphone", label: "Download YouTube on iPhone" },
-        { to: "/blog/download-youtube-videos-android", label: "Download YouTube on Android" },
+        { to: "/blog/download-youtube-videos-free", label: "Download YouTube on iPhone" },
+        { to: "/blog/download-youtube-videos-free", label: "Download YouTube on Android" },
       ]}
     />
   );

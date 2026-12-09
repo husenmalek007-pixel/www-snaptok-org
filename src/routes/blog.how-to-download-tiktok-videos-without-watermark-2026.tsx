@@ -161,8 +161,8 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/tiktok-downloader", label: "Open the TikTok Downloader" },
-        { to: "/tiktok-downloader-iphone", label: "TikTok Downloader for iPhone" },
-        { to: "/tiktok-downloader-android", label: "TikTok Downloader for Android" },
+        { to: "/tiktok-downloader", label: "TikTok Downloader for iPhone" },
+        { to: "/tiktok-downloader", label: "TikTok Downloader for Android" },
         { to: "/bulk-video-downloader", label: "Bulk Video Downloader" },
         { to: "/tiktok-to-mp3", label: "TikTok to MP3 converter" },
         { to: "/blog/best-tiktok-downloader-2026", label: "Best TikTok downloader 2026 — full comparison" },

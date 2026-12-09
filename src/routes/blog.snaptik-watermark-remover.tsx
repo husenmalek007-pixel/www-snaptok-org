@@ -54,8 +54,8 @@ function Page() {
       relatedLinks={[
         { to: "/tiktok-downloader", label: "TikTok downloader (no watermark)" },
         { to: "/tiktok-downloader", label: "HD TikTok downloader" },
-        { to: "/snaptik-alternative", label: "SnapTik alternative" },
-        { to: "/blog/remove-tiktok-watermark", label: "How to remove the TikTok watermark" },
+        { to: "/blog/snaptik-alternative", label: "SnapTik alternative" },
+        { to: "/blog/how-to-download-tiktok-videos-without-watermark-2026", label: "How to remove the TikTok watermark" },
       ]}
     />
   );

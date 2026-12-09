@@ -90,8 +90,8 @@ function Page() {
       relatedLinks={[
         { to: "/tiktok-downloader", label: "TikTok Downloader Without Watermark" },
         { to: "/tiktok-slideshow-downloader", label: "TikTok Slideshow Downloader" },
-        { to: "/snaptik-alternative", label: "SnapTik Alternative" },
-        { to: "/ssstik-alternative", label: "SSSTik Alternative" },
+        { to: "/blog/snaptik-alternative", label: "SnapTik Alternative" },
+        { to: "/blog/ssstik-alternative-free-tiktok-downloader", label: "SSSTik Alternative" },
         { to: "/musicaldown-alternative", label: "MusicalDown Alternative" },
       ]}
     />

@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 import { SITE_URL } from "@/lib/site-url";
+import { HREFLANG_ALTERNATES } from "@/lib/hreflang";
 
 const BASE_URL = SITE_URL;
+const HREFLANG_PATHS = new Set<string>(HREFLANG_ALTERNATES.map((alternate) => alternate.path));
 const STATIC_LASTMOD = "2026-07-09";
 
 interface SitemapEntry {
@@ -61,10 +63,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/de/zu-mp3", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/de/story-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.7" },
           { path: "/blog", lastmod: STATIC_LASTMOD, changefreq: "daily", priority: "0.8" },
-          // Agent / machine-readable endpoints (advertised for AI crawlers)
-          { path: "/feed.xml", lastmod: STATIC_LASTMOD, changefreq: "daily", priority: "0.5" },
-          { path: "/auth.md", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
-          { path: "/.well-known/api-catalog", lastmod: STATIC_LASTMOD, changefreq: "monthly", priority: "0.3" },
           { path: "/tiktok-profile-picture-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-pfp-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
           { path: "/tiktok-thumbnail-downloader", lastmod: STATIC_LASTMOD, changefreq: "weekly", priority: "0.9" },
@@ -178,6 +176,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
+            HREFLANG_PATHS.has(e.path)
+              ? HREFLANG_ALTERNATES.map(
+                  (alternate) =>
+                    `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${BASE_URL}${alternate.path}" />`,
+                ).join("\n")
+              : null,
             e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
@@ -189,7 +193,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
           ...urls,
           `</urlset>`,
         ].join("\n");

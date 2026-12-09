@@ -126,8 +126,8 @@ function Page() {
         { to: "/tiktok-to-mp3", label: "Open TikTok to MP3" },
         { to: "/tiktok-downloader", label: "TikTok Video Downloader" },
         { to: "/bulk-video-downloader", label: "Bulk Video Downloader" },
-        { to: "/blog/download-tiktok-sound-as-mp3", label: "Download TikTok sound as MP3" },
-        { to: "/blog/tiktok-audio-downloader-guide", label: "TikTok audio downloader guide" },
+        { to: "/blog/tiktok-to-mp3-converter-free-2026", label: "Download TikTok sound as MP3" },
+        { to: "/blog/tiktok-to-mp3-converter-free-2026", label: "TikTok audio downloader guide" },
         { to: "/blog/best-tiktok-downloader-2026", label: "Best TikTok Downloader 2026" },
       ]}
     />

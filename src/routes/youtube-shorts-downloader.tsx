@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
 const URL = "https://www.snaptok.org/youtube-shorts-downloader";
-const TITLE = "YouTube Shorts Downloader — Coming Soon | SnapTok";
-const DESC = "SnapTok YouTube Shorts downloader — download YouTube Shorts in HD MP4. Launching Q3 2026. Join the waitlist.";
+const TITLE = "YouTube Shorts Downloader (Coming Soon) | SnapTok";
+const DESC = "SnapTok's YouTube Shorts downloader is in development. It will save public Shorts as HD MP4 or MP3, with no app or signup.";
 
 export const Route = createFileRoute("/youtube-shorts-downloader")({
   head: () =>
@@ -23,8 +23,8 @@ function Page() {
   return (
     <ContentPage
       breadcrumb={[{ label: "Home", to: "/" }, { label: "YouTube Shorts Downloader" }]}
-      h1="YouTube Shorts Downloader — Coming Q3 2026"
-      intro="SnapTok is building a free, no-watermark YouTube Shorts downloader. Save HD Shorts as MP4 or extract audio as MP3 — no app, no signup. Launching Q3 2026."
+      h1="YouTube Shorts Downloader — Coming Soon"
+      intro="SnapTok's free, no-watermark YouTube Shorts downloader is in development. It will save HD Shorts as MP4 or extract audio as MP3 — no app, no signup."
       sections={[
         {
           h2: "What you'll be able to do",
@@ -51,7 +51,7 @@ function Page() {
         },
       ]}
       faqs={[
-        { q: "When does the YouTube Shorts downloader launch?", a: "We are targeting Q3 2026 for the public release of the SnapTok YouTube Shorts downloader." },
+        { q: "When does the YouTube Shorts downloader launch?", a: "It is in development. We'll announce it on this page when it's live." },
         { q: "Will it be free?", a: "Yes. The YouTube Shorts downloader will be 100% free with no signup, no app and no daily limit — the same model as the rest of SnapTok." },
         { q: "Can I download private YouTube Shorts?", a: "No. SnapTok will only support publicly accessible Shorts. Private, age-gated and members-only videos will not be supported." },
         { q: "Will it work on iPhone and Android?", a: "Yes. SnapTok runs entirely in the browser, so any iPhone or Android phone with Safari or Chrome will be able to download YouTube Shorts at launch." },

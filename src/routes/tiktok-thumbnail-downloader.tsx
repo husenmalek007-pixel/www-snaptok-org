@@ -111,7 +111,7 @@ function Page() {
         <h2>Related tools</h2>
         <ul>
           <li><Link to="/tiktok-downloader">TikTok Video Downloader (with cover)</Link></li>
-          <li><Link to="/free-tiktok-downloader-mp4">Free TikTok Downloader MP4</Link></li>
+          <li><Link to="/tiktok-downloader">Free TikTok Downloader MP4</Link></li>
           <li><Link to="/photo-downloader">TikTok Photo Downloader</Link></li>
         </ul>
       </section>

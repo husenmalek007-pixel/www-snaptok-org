@@ -47,8 +47,8 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/facebook-video-downloader", label: "Facebook Video Downloader" },
-        { to: "/facebook-video-downloader-iphone", label: "Facebook downloader for iPhone" },
-        { to: "/facebook-video-downloader-android", label: "Facebook downloader for Android" },
+        { to: "/facebook-video-downloader", label: "Facebook downloader for iPhone" },
+        { to: "/facebook-video-downloader", label: "Facebook downloader for Android" },
       ]}
     />
   );

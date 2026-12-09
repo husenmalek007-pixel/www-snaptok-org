@@ -47,8 +47,8 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/pinterest-downloader", label: "Pinterest Downloader" },
-        { to: "/pinterest-video-downloader-iphone", label: "Pinterest for iPhone" },
-        { to: "/pinterest-video-downloader-android", label: "Pinterest for Android" },
+        { to: "/pinterest-downloader", label: "Pinterest for iPhone" },
+        { to: "/pinterest-downloader", label: "Pinterest for Android" },
       ]}
     />
   );

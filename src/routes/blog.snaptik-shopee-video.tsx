@@ -50,7 +50,7 @@ function Page() {
       ]}
       faqs={FAQS}
       relatedLinks={[
-        { to: "/snaptik-alternative", label: "Full SnapTik alternative comparison" },
+        { to: "/blog/snaptik-alternative", label: "Full SnapTik alternative comparison" },
         { to: "/tiktok-downloader", label: "TikTok downloader" },
         { to: "/douyin-downloader", label: "Douyin downloader" },
       ]}

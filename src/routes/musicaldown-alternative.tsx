@@ -89,8 +89,8 @@ function Page() {
       relatedLinks={[
         { to: "/tiktok-to-mp3", label: "TikTok to MP3 Converter" },
         { to: "/tiktok-downloader", label: "TikTok Downloader Without Watermark" },
-        { to: "/snaptik-alternative", label: "SnapTik Alternative" },
-        { to: "/ssstik-alternative", label: "SSSTik Alternative" },
+        { to: "/blog/snaptik-alternative", label: "SnapTik Alternative" },
+        { to: "/blog/ssstik-alternative-free-tiktok-downloader", label: "SSSTik Alternative" },
         { to: "/tiktokio-alternative", label: "TikTokIO Alternative" },
       ]}
     />

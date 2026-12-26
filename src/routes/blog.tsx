@@ -1,5 +1,5 @@
 import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
-import { PLATFORMS } from "@/lib/platforms";
+import { AVAILABLE_PLATFORMS } from "@/lib/platforms";
 
 export const Route = createFileRoute("/blog")({
   component: BlogLayout,
@@ -21,7 +21,7 @@ function BlogLayout() {
             Free HD, no watermark, no signup. Pick a platform:
           </p>
           <ul className="mt-5 grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {PLATFORMS.map((p) => (
+            {AVAILABLE_PLATFORMS.map((p) => (
               <li key={p.slug}>
                 <Link
                   to={p.path}

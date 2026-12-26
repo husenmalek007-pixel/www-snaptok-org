@@ -72,9 +72,8 @@ const articleJsonLd = {
   datePublished: PUBLISHED,
   dateModified: UPDATED,
   author: {
-    "@type": "Person",
-    name: "Priya Anand",
-    jobTitle: "Head of Content & SEO, SnapTok",
+    "@type": "Organization",
+    name: "SnapTok editorial team",
     url: "https://www.snaptok.org/about",
   },
   publisher: {
@@ -137,7 +136,7 @@ function ResearchStudyPage() {
             ads per session, and whether the watermark was removed.
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
-            By <a href="/about" className="underline">Priya Anand</a>, Head of Content & SEO, SnapTok ·
+            By the <a href="/about" className="underline">SnapTok editorial team</a> ·
             Published {PUBLISHED} · Data released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow noopener" className="underline">CC BY 4.0</a>
           </p>
         </div>
@@ -236,7 +235,7 @@ function ResearchStudyPage() {
             If you reference this study, please cite it as:
           </p>
           <blockquote className="mt-3 rounded-lg border border-border/60 bg-muted/30 p-4 text-sm">
-            Anand, P. (2026). <em>TikTok Downloader Speed &amp; Quality Test: 8 Tools Compared (June 2026)</em>. SnapTok Research. {URL}
+            SnapTok editorial team (2026). <em>TikTok Downloader Speed &amp; Quality Test: 8 Tools Compared (June 2026)</em>. SnapTok Research. {URL}
           </blockquote>
           <p className="mt-3 text-sm text-muted-foreground">
             Data is released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow noopener" className="underline">CC BY 4.0</a> — free to reuse with attribution.

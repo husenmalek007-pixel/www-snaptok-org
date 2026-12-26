@@ -15,39 +15,45 @@ export function LocaleSubPage({ content }: { content: LocaleSubPageContent }) {
         <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
           {content.subtitle}
         </p>
-        <div className="mt-8">
-          <DownloaderForm placeholder={content.placeholder} ctaLabel={content.ctaLabel} />
-        </div>
+        {!content.unsupported && (
+          <div className="mt-8">
+            <DownloaderForm placeholder={content.placeholder} ctaLabel={content.ctaLabel} />
+          </div>
+        )}
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-12">
         <p className="text-base leading-relaxed text-muted-foreground">{content.intro}</p>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-16">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {content.features.map((f) => (
-            <div key={f.title} className="rounded-xl border border-border/60 bg-card p-5">
-              <h2 className="text-lg font-semibold">{f.title}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{f.body}</p>
+      {!content.unsupported && (
+        <>
+          <section className="mx-auto max-w-5xl px-4 pb-16">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {content.features.map((f) => (
+                <div key={f.title} className="rounded-xl border border-border/60 bg-card p-5">
+                  <h2 className="text-lg font-semibold">{f.title}</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">{f.body}</p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
 
-      <section className="mx-auto max-w-3xl px-4 pb-16">
-        <h2 className="text-2xl font-semibold tracking-tight">3 steps</h2>
-        <ol className="mt-6 space-y-4">
-          {content.steps.map((s, i) => (
-            <li key={s.title} className="rounded-xl border border-border/60 bg-card p-5">
-              <h3 className="text-base font-semibold">
-                {i + 1}. {s.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+          <section className="mx-auto max-w-3xl px-4 pb-16">
+            <h2 className="text-2xl font-semibold tracking-tight">3 steps</h2>
+            <ol className="mt-6 space-y-4">
+              {content.steps.map((s, i) => (
+                <li key={s.title} className="rounded-xl border border-border/60 bg-card p-5">
+                  <h3 className="text-base font-semibold">
+                    {i + 1}. {s.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </>
+      )}
 
       <section className="mx-auto max-w-3xl px-4 pb-24">
         <h2 className="text-2xl font-semibold tracking-tight">FAQ</h2>

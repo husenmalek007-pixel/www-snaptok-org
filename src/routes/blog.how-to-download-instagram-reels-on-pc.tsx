@@ -48,7 +48,6 @@ function Page() {
       relatedLinks={[
         { to: "/reels-downloader", label: "Open the Reels Downloader" },
         { to: "/instagram-downloader", label: "Instagram Downloader" },
-        { to: "/story-downloader", label: "Instagram Story Downloader" },
       ]}
     />
   );

@@ -104,11 +104,11 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
     ],
   },
   instagram: {
-    howToTitle: "How to Download Instagram Videos, Reels & Stories",
+    howToTitle: "How to Download Instagram Videos & Reels",
     howToSteps: [
       {
         title: "Copy the Instagram link",
-        body: "Open instagram.com or the Instagram app, tap the paper-plane / share icon on any public Reel, feed video, IGTV post or Story, then choose Copy link. SnapTok supports instagram.com/reel/…, /p/…, /tv/… and /stories/… URLs from public accounts.",
+        body: "Open instagram.com or the Instagram app, tap the paper-plane / share icon on any public Reel, feed video or IGTV post, then choose Copy link. SnapTok supports instagram.com/reel/…, /p/… and /tv/… URLs from public accounts.",
       },
       {
         title: "Paste it into snaptok.org",
@@ -121,15 +121,15 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
     ],
     whyTitle: "Why Use SnapTok for Instagram?",
     whyBullets: [
-      { title: "Reels + feed + Stories + IGTV", body: "One tool handles every public Instagram video format, including 90-second Reels and longer IGTV uploads." },
+      { title: "Reels + feed + IGTV", body: "One tool handles public Reels, feed videos and IGTV, including 90-second Reels and longer IGTV uploads." },
       { title: "Original 1080p quality", body: "Instagram compresses on auto-play; SnapTok pulls the source MP4 before that compression so saved files look sharper than screen recordings." },
       { title: "Carousel-aware", body: "Paste a carousel post and each image or video slide can be saved individually at full resolution." },
-      { title: "No Instagram login needed", body: "Save public Reels and Stories without ever handing over your account credentials — safer than any Chrome extension." },
+      { title: "No Instagram login needed", body: "Save public Reels and posts without ever handing over your account credentials — safer than any Chrome extension." },
     ],
     extraFaqs: [
-      { q: "Can SnapTok download private Instagram accounts?", a: "No. Only publicly visible Instagram Reels, posts and Stories can be downloaded. Private accounts require a follow approval and stay private." },
-      { q: "Will the Instagram user know I saved their Reel or Story?", a: "No. Instagram only notifies for screenshots of disappearing DMs — not for downloads of public Reels, feed posts or public Stories saved through snaptok.org." },
-      { q: "How long are Instagram Stories available to download?", a: "Public Stories are downloadable for their normal 24-hour window. After that, only Story Highlights pinned to the profile remain accessible." },
+      { q: "Can SnapTok download private Instagram accounts?", a: "No. Only publicly visible Instagram Reels and posts can be downloaded. Private accounts require a follow approval and stay private." },
+      { q: "Will the Instagram user know I saved their Reel?", a: "No. Instagram only notifies for screenshots of disappearing DMs — not for downloads of public Reels or feed posts saved through snaptok.org." },
+      { q: "Can I download Instagram Stories?", a: "No. Instagram Stories are not supported yet." },
       { q: "Does it work with Instagram Photo carousels?", a: "Yes. Paste the carousel post URL and you can save each slide — photo or video — one at a time at full 1080p resolution." },
       { q: "Is downloading Reels legal?", a: "Instagram's Terms restrict republishing others' content without permission. Downloading for personal offline viewing, fair-use citation, or content you own is generally accepted; commercial reuse requires the creator's permission." },
       { q: "Which devices does the Instagram downloader support?", a: "Any device with a modern browser: iPhone (Safari), Android (Chrome), iPad, Windows, macOS, Linux and Chromebook. No app install required." },
@@ -165,34 +165,6 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       { q: "What video quality does SnapTok deliver?", a: "Whatever the tweet uploader published — usually 720p, often 1080p on newer posts. SnapTok never re-encodes downwards." },
       { q: "Does it work on iPhone Safari?", a: "Yes. On iOS, the download is delivered as a direct .mp4 that Safari opens and saves via Save to Files → Photos. Tested on iOS 17 and iOS 18." },
       { q: "Can I download Twitter Spaces or live broadcasts?", a: "No. SnapTok covers public tweet videos and GIFs only. Live Twitter Spaces audio and X Live broadcasts are not supported." },
-    ],
-  },
-  dailymotion: {
-    howToTitle: "How to Download Dailymotion Videos Free",
-    howToSteps: [
-      {
-        title: "Copy the Dailymotion link",
-        body: "Open the Dailymotion video on the web or in the mobile app, tap Share and copy the full URL (it should start with dailymotion.com/video/ or dai.ly).",
-      },
-      {
-        title: "Paste it into snaptok.org",
-        body: "Return to this page and paste the link in the download box above. SnapTok contacts Dailymotion's public CDN and extracts the highest available MP4 quality — usually 720p or 1080p depending on the upload.",
-      },
-      {
-        title: "Pick a quality and save",
-        body: "Choose between HD MP4, SD MP4 or audio-only MP3 and tap Download. The file saves directly to your phone gallery or computer downloads folder — no Dailymotion account, no installer, no watermark added by SnapTok.",
-      },
-    ],
-    whyTitle: "Why Use SnapTok for Dailymotion?",
-    whyBullets: [
-      { title: "Original Dailymotion quality", body: "We never re-encode the source — you get the exact MP4 the uploader published." },
-      { title: "Works on every device", body: "iPhone, Android, Windows, macOS and Chromebook — snaptok.org runs entirely in the browser." },
-      { title: "No ads on the download", body: "Skip the pre-roll and watch the clip offline on flights, in class or in a meeting." },
-    ],
-    extraFaqs: [
-      { q: "Can SnapTok download private Dailymotion videos?", a: "No. SnapTok only fetches publicly accessible Dailymotion videos. Private and password-protected uploads stay private." },
-      { q: "Is there a Dailymotion video length limit?", a: "SnapTok handles videos up to roughly 2 hours from Dailymotion. Live streams must be downloaded after they finish recording." },
-      { q: "Will the Dailymotion uploader know I downloaded their video?", a: "No. snaptok.org does not interact with the uploader's account and does not show up in their analytics as a download." },
     ],
   },
   linkedin: {
@@ -252,25 +224,6 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       { q: "Does it work on iPhone?", a: "Yes. Paste the Snapchat share link in Safari on iOS, tap Download, then Save to Photos." },
     ],
   },
-  soundcloud: {
-    howToTitle: "How to Download SoundCloud Tracks Free",
-    howToSteps: [
-      { title: "Copy the SoundCloud track URL", body: "On soundcloud.com or in the mobile app, tap Share on the track and choose Copy Link. Both soundcloud.com/artist/track and on.soundcloud.com short links are supported." },
-      { title: "Paste into snaptok.org", body: "Drop the link in the box above. SnapTok pulls the audio directly from SoundCloud's public CDN — no SoundCloud Pro or Go account needed." },
-      { title: "Save as MP3", body: "Download the track as a high-bitrate MP3 with original metadata (title, artist) preserved where SoundCloud exposes it." },
-    ],
-    whyTitle: "Why Use SnapTok for SoundCloud?",
-    whyBullets: [
-      { title: "Tagged MP3 output", body: "We keep the track title and artist metadata so the file plays cleanly in any music app." },
-      { title: "No SoundCloud Go account", body: "Standard SoundCloud blocks offline listening behind a paywall — SnapTok works on free public tracks." },
-      { title: "DJ-friendly", body: "Save sets and remixes for offline preview before adding them to a playlist or set." },
-    ],
-    extraFaqs: [
-      { q: "Does SnapTok work with SoundCloud Go+ tracks?", a: "No. Go+ tracks are protected by SoundCloud's paid catalog. Only freely streamable public tracks can be downloaded." },
-      { q: "What bitrate are the MP3 files?", a: "Up to 128 kbps for standard uploads — that is the bitrate SoundCloud serves publicly. Higher quality requires the artist to enable a free download on their own track." },
-      { q: "Can I download a full SoundCloud playlist?", a: "Paste individual track links one at a time. We do not currently batch-download entire SoundCloud playlists in a single click." },
-    ],
-  },
   spotify: {
     howToTitle: "How to Save Spotify Track Info Free",
     howToSteps: [
@@ -307,76 +260,6 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       { q: "Does SnapTok work with private Threads accounts?", a: "No. Only publicly visible Threads posts can be downloaded — private profiles require a follow approval." },
       { q: "Can I download Threads replies?", a: "Yes, as long as the reply contains media and is publicly accessible at a threads.net URL." },
       { q: "Will the original poster see my download?", a: "No. Meta does not notify Threads users when their posts are downloaded via snaptok.org." },
-    ],
-  },
-  twitch: {
-    howToTitle: "How to Download Twitch Clips & VODs Free",
-    howToSteps: [
-      { title: "Copy a Twitch clip or VOD URL", body: "From clips.twitch.tv (clips) or twitch.tv/videos/… (VODs), copy the page URL — both formats are supported." },
-      { title: "Paste it into snaptok.org", body: "Drop the link in the box above. SnapTok detects whether it's a 30-second clip or a multi-hour VOD and handles each automatically." },
-      { title: "Pick a resolution", body: "Choose between Source, 1080p60, 720p60 and 480p depending on what the streamer broadcast. Save as MP4." },
-    ],
-    whyTitle: "Why Use SnapTok for Twitch?",
-    whyBullets: [
-      { title: "VOD + clip support", body: "Most Twitch downloaders only handle clips. SnapTok also processes long VODs." },
-      { title: "Source-quality download", body: "Save the same resolution the streamer broadcasted — up to 1080p60." },
-      { title: "No Twitch subscription needed", body: "Public clips and unmuted VODs download without a Twitch Turbo or Prime account." },
-    ],
-    extraFaqs: [
-      { q: "Can I download Twitch sub-only VODs?", a: "No. Sub-only VODs are gated behind the streamer's subscription. SnapTok only handles publicly accessible Twitch content." },
-      { q: "What about DMCA-muted segments?", a: "Twitch mutes audio on copyrighted sections of VODs. SnapTok downloads the file exactly as Twitch serves it — muted segments remain muted." },
-      { q: "How long can a Twitch VOD be?", a: "SnapTok handles VODs up to roughly 12 hours. For longer streams, download in chunks using the clip URLs." },
-    ],
-  },
-  vimeo: {
-    howToTitle: "How to Download Vimeo Videos Free",
-    howToSteps: [
-      { title: "Copy the Vimeo URL", body: "From vimeo.com or the Vimeo iOS/Android app, copy the video page URL (e.g. vimeo.com/123456789)." },
-      { title: "Paste it into snaptok.org", body: "Drop the link into the box above. SnapTok fetches the public progressive MP4 file when the uploader has not disabled downloads." },
-      { title: "Save the MP4", body: "Download in the highest available resolution — Vimeo Pro/Plus uploads frequently include 1080p or 4K masters." },
-    ],
-    whyTitle: "Why Use SnapTok for Vimeo?",
-    whyBullets: [
-      { title: "Up to 4K", body: "When the uploader publishes a 4K master, SnapTok lets you save it at the same resolution." },
-      { title: "Respects creator settings", body: "If a Vimeo creator disables downloads on their video, SnapTok honours that and will not bypass it." },
-      { title: "Great for portfolio review", body: "Save reference cuts, color tests and edit reels for offline review without a Vimeo account." },
-    ],
-    extraFaqs: [
-      { q: "What if the Vimeo video says 'private' or 'password protected'?", a: "SnapTok only downloads publicly accessible Vimeo videos. Private and password-protected uploads cannot be fetched." },
-      { q: "Why does SnapTok offer Vimeo while some downloaders block it?", a: "Vimeo's public videos are served as plain MP4 over its CDN. We follow Vimeo's documented public stream — if a video is gated, we do not bypass that gate." },
-      { q: "Can I download Vimeo Showcase albums?", a: "Each video inside a public Showcase has its own URL — paste those one at a time." },
-    ],
-  },
-  youtube: {
-    howToTitle: "How to Download YouTube Videos, Shorts & MP3 Audio",
-    howToSteps: [
-      {
-        title: "Copy the YouTube video URL",
-        body: "From youtube.com, m.youtube.com or the YouTube mobile app, tap Share → Copy link. SnapTok supports every YouTube URL format: full watch URLs (youtube.com/watch?v=…), youtu.be short links, YouTube Shorts (youtube.com/shorts/…), embedded player URLs, and public unlisted video links.",
-      },
-      {
-        title: "Paste it into snaptok.org",
-        body: "Drop the link into the box above. SnapTok auto-detects whether it's a standard video, a Short, a Music video or an unlisted upload, and fetches the highest-quality stream from YouTube's public CDN without re-encoding it.",
-      },
-      {
-        title: "Pick MP4 video or MP3 audio",
-        body: "Choose your resolution — 360p, 720p HD or 1080p Full HD depending on the upload — or extract the audio as a clean 128–320 kbps MP3 for podcasts, lectures, interviews and music playlists. The file saves directly to iOS Photos/Files, Android Downloads, or your desktop Downloads folder without any watermark added by SnapTok.",
-      },
-    ],
-    whyTitle: "Why Use SnapTok for YouTube?",
-    whyBullets: [
-      { title: "Shorts + long-form + Live replays", body: "One tool handles YouTube Shorts, full long-form videos, Music uploads and finished Live-stream replays — no separate downloader per format." },
-      { title: "MP3 audio extraction up to 320 kbps", body: "Save lectures, podcasts and music as clean MP3s for offline listening — no YouTube Premium subscription needed." },
-      { title: "Subtitle & caption download", body: "When a video has public captions, SnapTok lets you grab them as a separate .srt file for translation, accessibility work, or content-repurposing." },
-      { title: "Works on iPhone Safari", body: "Direct .mp4 download opens in Safari on iOS 17 and iOS 18 — save to Photos in one tap, no shortcut app required." },
-    ],
-    extraFaqs: [
-      { q: "Can SnapTok download age-restricted or private YouTube videos?", a: "No. Age-restricted (18+), private, unlisted-without-link and members-only YouTube videos cannot be downloaded through SnapTok." },
-      { q: "Is downloading from YouTube against the terms of service?", a: "YouTube's ToS restrict downloading outside its own offline feature without permission. Use SnapTok only for content you own, content licensed for download (Creative Commons, public domain), fair-use citation, or personal offline viewing." },
-      { q: "Do I need YouTube Premium?", a: "No. SnapTok works without a YouTube account or Premium subscription. Premium gives you official offline playback inside YouTube's own apps; SnapTok gives you a portable MP4 or MP3 file you can play anywhere." },
-      { q: "What is the maximum video length SnapTok can handle?", a: "SnapTok reliably processes YouTube videos up to about 4 hours. Longer lectures and full-day live-stream replays may time out — split them into chapters using YouTube's chapter timestamps and download each segment." },
-      { q: "What resolutions are available?", a: "Whatever the uploader published — commonly 360p, 720p HD and 1080p Full HD. Some music videos also expose 1440p or 4K variants; SnapTok always lists every resolution YouTube publicly serves." },
-      { q: "Does the YouTube downloader work with YouTube Music?", a: "You can paste standard YouTube Music watch URLs and extract the audio as MP3. DRM-protected premium tracks and paid content are not supported." },
     ],
   },
 };

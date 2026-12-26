@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PLATFORMS } from "@/lib/platforms";
+import { AVAILABLE_PLATFORMS } from "@/lib/platforms";
 import {
   listPublishedPosts,
   OFF_TOPIC_CATEGORIES,
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/blog/")({
       {
         name: "description",
         content:
-          "Tutorials and tips for downloading videos, Reels, Stories and photos from TikTok, Instagram, Facebook, X and Pinterest in HD.",
+          "Tutorials and tips for downloading videos, Reels and photos from TikTok, Instagram, Facebook, X and Pinterest in HD.",
       },
       { property: "og:title", content: "SnapTok Blog — Download guides & tutorials" },
       {
@@ -84,7 +84,7 @@ export const Route = createFileRoute("/blog/")({
               url: siteUrl("/blog"),
               name: "SnapTok Blog",
               description:
-                "Tutorials and tips for downloading videos, Reels, Stories and photos from TikTok, Instagram, Facebook, X and Pinterest in HD.",
+                "Tutorials and tips for downloading videos, Reels and photos from TikTok, Instagram, Facebook, X and Pinterest in HD.",
               inLanguage: "en",
               isPartOf: { "@type": "WebSite", name: "SnapTok", url: siteUrl("/") },
               about: { "@type": "Thing", name: "Social media video downloading" },
@@ -115,7 +115,7 @@ function BlogIndex() {
           Guides for downloading social media
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Step-by-step tutorials for saving TikToks, Reels, Stories, football highlights and more.
+          Step-by-step tutorials for saving TikToks, Reels, football highlights and more.
         </p>
       </header>
 
@@ -140,7 +140,7 @@ function BlogIndex() {
           <Link to="/" className="text-xs text-primary hover:underline">See all tools →</Link>
         </div>
         <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {PLATFORMS.map((p) => (
+          {AVAILABLE_PLATFORMS.map((p) => (
             <li key={p.slug}>
               <Link
                 to={p.path}

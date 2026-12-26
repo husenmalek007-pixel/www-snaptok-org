@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { DownloaderForm } from "./DownloaderForm";
-import { PLATFORMS, type PlatformConfig } from "@/lib/platforms";
+import { AVAILABLE_PLATFORMS, type PlatformConfig } from "@/lib/platforms";
 import { PLATFORM_ANSWERS } from "@/lib/platform-answers";
 import { PLATFORM_EXTRAS } from "@/lib/platform-extras";
 import { AdSlot, AD_SLOTS } from "./AdSlot";
@@ -14,8 +14,61 @@ interface Props {
 }
 
 
+function UnsupportedPlatformPage({ platform }: Props) {
+  return (
+    <div className="bg-background">
+      <section className="mx-auto max-w-4xl px-4 py-16 text-center md:py-24">
+        <nav aria-label="Breadcrumb" className="mb-4 flex justify-center">
+          <ol className="flex items-center gap-2 text-xs text-muted-foreground">
+            <li>
+              <Link to="/" className="hover:text-foreground hover:underline">Home</Link>
+            </li>
+            <li aria-hidden>/</li>
+            <li aria-current="page" className="text-foreground">{platform.name}</li>
+          </ol>
+        </nav>
+        <h1 className="mt-5 text-balance text-4xl font-bold tracking-tight md:text-6xl">
+          {platform.name}: not supported yet
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
+          {platform.faqs[0].a} This page will be updated if that changes.
+        </p>
+      </section>
+      <section className="mx-auto max-w-3xl px-4 pb-16">
+        <h2 className="text-center text-3xl font-semibold tracking-tight">Frequently asked questions</h2>
+        <dl className="mt-8 divide-y divide-border/60 rounded-xl border border-border/60 bg-card">
+          {platform.faqs.map((f) => (
+            <div key={f.q} className="p-5">
+              <dt className="font-medium">{f.q}</dt>
+              <dd className="mt-2 text-sm text-muted-foreground">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="border-t border-border/60 bg-muted/30">
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <h2 className="text-center text-2xl font-semibold tracking-tight">Other downloaders</h2>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {AVAILABLE_PLATFORMS.map((p) => (
+              <Link
+                key={p.slug}
+                to={p.path}
+                className="rounded-xl border border-border/60 bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent"
+              >
+                <p className="font-medium">{p.shortName}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{p.tagline}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export function PlatformPage({ platform }: Props) {
-  const others = PLATFORMS.filter((p) => p.slug !== platform.slug);
+  if (platform.unsupported) return <UnsupportedPlatformPage platform={platform} />;
+  const others = AVAILABLE_PLATFORMS.filter((p) => p.slug !== platform.slug);
   const answer = PLATFORM_ANSWERS[platform.slug];
   const extra = PLATFORM_EXTRAS[platform.slug];
   const guides = RELATED_GUIDES_BY_PLATFORM[platform.slug] ?? [];

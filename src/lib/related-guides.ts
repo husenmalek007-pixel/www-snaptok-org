@@ -48,24 +48,19 @@ export const RELATED_GUIDES_BY_PLATFORM: Record<string, Guide[]> = {
   instagram: [
     {
       to: "/blog/download-videos-from-websites",
-      title: "How to download videos from any website",
-      desc: "The universal playbook — Reels, posts, Stories and more.",
+      title: "How to download videos from social media",
+      desc: "The playbook — Reels, posts and more.",
     },
     {
       to: "/blog/how-to-save-tiktok-videos",
       title: "Saving short-form video to your phone",
-      desc: "Works for Reels, TikToks and Shorts alike.",
-    },
-    {
-      to: "/blog/tiktok-story-downloader-guide",
-      title: "Story downloader guide",
-      desc: "Same technique works for Instagram Stories.",
+      desc: "Works for Reels and TikToks alike.",
     },
   ],
   facebook: [
     {
       to: "/blog/download-videos-from-websites",
-      title: "How to download videos from any website",
+      title: "How to download videos from social media",
       desc: "Covers Facebook videos, Reels and Watch clips.",
     },
     {
@@ -77,7 +72,7 @@ export const RELATED_GUIDES_BY_PLATFORM: Record<string, Guide[]> = {
   twitter: [
     {
       to: "/blog/download-videos-from-websites",
-      title: "How to download videos from any website",
+      title: "How to download videos from social media",
       desc: "X (Twitter) videos and GIFs included.",
     },
     {
@@ -89,30 +84,8 @@ export const RELATED_GUIDES_BY_PLATFORM: Record<string, Guide[]> = {
   pinterest: [
     {
       to: "/blog/download-videos-from-websites",
-      title: "How to download videos from any website",
+      title: "How to download videos from social media",
       desc: "Pinterest pins, idea pins and videos.",
-    },
-    {
-      to: "/blog/download-youtube-videos-free",
-      title: "How to download YouTube videos for free",
-      desc: "For the Pinterest → YouTube pipeline.",
-    },
-  ],
-  youtube: [
-    {
-      to: "/blog/download-youtube-videos-free",
-      title: "How to download YouTube videos for free",
-      desc: "The complete 2026 guide — Shorts, videos and playlists.",
-    },
-    {
-      to: "/blog/download-videos-from-websites",
-      title: "How to download videos from any website",
-      desc: "The universal method that also works on YouTube.",
-    },
-    {
-      to: "/blog/tiktok-to-mp3-converter-free-2026",
-      title: "Video to MP3 — free audio converter",
-      desc: "Same trick works for YouTube audio.",
     },
   ],
 };
@@ -150,14 +123,9 @@ export const HOME_FEATURED_GUIDES: Guide[] = [
     desc: "Faster, cleaner, no popups.",
   },
   {
-    to: "/blog/download-youtube-videos-free",
-    title: "YouTube video downloader guide",
-    desc: "Shorts, standard videos and audio.",
-  },
-  {
     to: "/blog/download-videos-from-websites",
-    title: "Download videos from any website",
-    desc: "The universal saver playbook.",
+    title: "Download videos from social media",
+    desc: "The social video saver playbook.",
   },
   {
     to: "/blog/tiktok-caption-copy-guide",

@@ -9,8 +9,8 @@ export default defineTool({
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async () => {
-    const { PLATFORMS } = await import("@/lib/platforms");
-    const items = PLATFORMS.map((p) => ({
+    const { AVAILABLE_PLATFORMS } = await import("@/lib/platforms");
+    const items = AVAILABLE_PLATFORMS.map((p) => ({
       slug: p.slug,
       brand: p.brand,
       name: p.name,

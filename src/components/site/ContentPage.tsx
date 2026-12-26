@@ -43,7 +43,7 @@ export function ContentPage(p: ContentPageProps) {
           <p className="speakable mt-4 max-w-2xl text-lg text-muted-foreground">{p.intro}</p>
           {p.showDownloader && (
             <div className="mt-8">
-              <DownloaderForm placeholder={p.downloaderPlaceholder ?? "Paste any video link"} />
+              <DownloaderForm placeholder={p.downloaderPlaceholder ?? "Paste a TikTok, Instagram, Facebook, X or Pinterest link"} />
             </div>
           )}
         </div>
@@ -160,7 +160,7 @@ export function buildContentHead(opts: {
         "@type": "Article",
         headline: opts.articleHeadline,
         description: opts.description,
-        author: { "@type": "Organization", name: "SnapTok" },
+        author: { "@type": "Organization", name: "SnapTok editorial team" },
         publisher: {
           "@type": "Organization",
           name: "SnapTok",

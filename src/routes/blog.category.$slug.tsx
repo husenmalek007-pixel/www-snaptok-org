@@ -29,7 +29,7 @@ function getCategoryIntro(category: string): string[] {
       `Every post links back to the matching tool on snaptok.org so you can read the guide, copy a TikTok link, and try it immediately.`,
     ],
     guides: [
-      `General social-media downloading guides — the cross-platform stuff that applies whether you're saving from TikTok, Instagram, Facebook, YouTube, Twitter / X, Pinterest or Reddit. Think setup explainers, format comparisons (MP4 vs MOV, MP3 vs M4A), and "which downloader to use when" decision trees.`,
+      `General social-media downloading guides — the cross-platform stuff that applies whether you're saving from TikTok, Instagram, Facebook, Twitter / X, Pinterest or Reddit. Think setup explainers, format comparisons (MP4 vs MOV, MP3 vs M4A), and "which downloader to use when" decision trees.`,
       `These ${name} are written for creators, students, marketers and journalists who need to archive social content reliably. We cover the fundamentals once so the platform-specific posts don't have to repeat them.`,
       `Start here if you're new to snaptok.org — then jump into the tutorials category for step-by-step walkthroughs.`,
     ],
@@ -44,7 +44,7 @@ function getCategoryIntro(category: string): string[] {
       `Bookmark this category and skim it weekly; new tips drop most weeks.`,
     ],
     tutorials: [
-      `Step-by-step ${name.toLowerCase()} for saving high-quality video from TikTok, Instagram Reels, YouTube Shorts, Facebook, Twitter / X and Pinterest. Every guide is written and screenshot-tested on the current version of each app so the steps you see actually match what's on your screen.`,
+      `Step-by-step ${name.toLowerCase()} for saving high-quality video from TikTok, Instagram Reels, Facebook, Twitter / X and Pinterest. Every guide is written and screenshot-tested on the current version of each app so the steps you see actually match what's on your screen.`,
       `If you're new to SnapTok, these tutorials are the fastest way in: how to grab a TikTok without the watermark, how to pull MP3 audio from a video, how to keep original HD quality when reposting between platforms, and how to do it all from an iPhone, Android phone or desktop browser without installing anything.`,
       `Browse the posts below or jump straight to the tool you need from the homepage on snaptok.org — every tutorial links back to the matching downloader so you can read, then immediately try.`,
     ],

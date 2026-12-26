@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { PLATFORMS } from "@/lib/platforms";
+import { AVAILABLE_PLATFORMS } from "@/lib/platforms";
 
 const LANGUAGES = [
   { label: "English", to: "/" },
@@ -70,7 +70,7 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-medium">Downloaders</p>
           <ul className="mt-3 space-y-2 text-sm">
-            {PLATFORMS.slice(0, 5).map((p) => (
+            {AVAILABLE_PLATFORMS.slice(0, 5).map((p) => (
               <li key={p.slug}>
                 <Link to={p.path === "/tiktok-video-downloader-hd" ? "/tiktok-downloader" : p.path} className="text-muted-foreground hover:text-foreground">
                   {p.shortName}
@@ -82,7 +82,7 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-medium">More</p>
           <ul className="mt-3 space-y-2 text-sm">
-            {PLATFORMS.slice(5).map((p) => (
+            {AVAILABLE_PLATFORMS.slice(5).map((p) => (
               <li key={p.slug}>
                 <Link to={p.path === "/tiktok-video-downloader-hd" ? "/tiktok-downloader" : p.path} className="text-muted-foreground hover:text-foreground">
                   {p.shortName}

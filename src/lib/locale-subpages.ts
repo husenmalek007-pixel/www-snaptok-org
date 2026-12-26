@@ -16,6 +16,8 @@ export interface LocaleSubPageContent {
   faqs: { q: string; a: string }[];
   backLabel: string;
   backTo: string;
+  /** True when the feature is not supported yet: the page hides the form. */
+  unsupported?: boolean;
 }
 
 const VN_TIKTOK: LocaleSubPageContent = {
@@ -91,33 +93,17 @@ const VN_STORY: LocaleSubPageContent = {
   locale: "vn",
   htmlLang: "vi",
   path: "/vn/story-downloader",
-  title: "Tải Story Instagram ẩn danh — Không cần đăng nhập | SnapTok",
-  description:
-    "Xem và tải Story Instagram ẩn danh, không cần đăng nhập, không cần app. Người đăng sẽ không biết bạn đã xem.",
-  h1: "Tải Story Instagram ẩn danh",
-  subtitle:
-    "Xem và lưu Story Instagram của bất kỳ tài khoản công khai nào mà không cần đăng nhập. Hoàn toàn ẩn danh.",
-  placeholder: "Nhập tên người dùng hoặc liên kết Instagram",
-  ctaLabel: "Xem Story",
-  intro:
-    "Công cụ tải Story Instagram ẩn danh của SnapTok giúp bạn xem và lưu story của tài khoản công khai mà chủ tài khoản không biết.",
-  features: [
-    { title: "Hoàn toàn ẩn danh", body: "Người đăng không thấy bạn trong danh sách xem." },
-    { title: "Không cần đăng nhập", body: "Không cần tài khoản Instagram." },
-    { title: "Tải HD", body: "Lưu story ở chất lượng gốc." },
-    { title: "Tài khoản công khai", body: "Chỉ hoạt động với tài khoản không khóa." },
-  ],
-  steps: [
-    { title: "Nhập tên người dùng", body: "Gõ @username Instagram vào ô." },
-    { title: "Xem story", body: "Tất cả story 24 giờ sẽ hiển thị." },
-    { title: "Tải về", body: "Nhấn vào story để lưu MP4 hoặc JPG." },
-  ],
-  faqs: [
-    { q: "Người đăng có biết tôi xem không?", a: "Không, hoàn toàn ẩn danh." },
-    { q: "Có thể xem tài khoản riêng tư?", a: "Không, chỉ hoạt động với tài khoản công khai." },
-    { q: "Có miễn phí không?", a: "Có, hoàn toàn miễn phí và không giới hạn." },
-    { q: "Có cần cài app không?", a: "Không, chỉ cần trình duyệt." },
-  ],
+  unsupported: true,
+  title: "Tải Story Instagram — Chưa hỗ trợ | SnapTok",
+  description: "SnapTok hiện chưa hỗ trợ Story Instagram.",
+  h1: "Tải Story Instagram: chưa được hỗ trợ",
+  subtitle: "SnapTok hiện chưa hỗ trợ Story Instagram.",
+  placeholder: "",
+  ctaLabel: "",
+  intro: "Trang này sẽ được cập nhật nếu điều đó thay đổi.",
+  features: [],
+  steps: [],
+  faqs: [{ q: "SnapTok có tải được Story Instagram không?", a: "Không. SnapTok hiện chưa hỗ trợ Story Instagram." }],
   backLabel: "← Trang chủ tiếng Việt",
   backTo: "/vn",
 };
@@ -194,32 +180,17 @@ const TH_STORY: LocaleSubPageContent = {
   locale: "th",
   htmlLang: "th",
   path: "/th/story-downloader",
-  title: "ดาวน์โหลด Story Instagram แบบไม่เปิดเผยตัว | SnapTok",
-  description:
-    "ดูและดาวน์โหลด Story Instagram แบบไม่เปิดเผยตัว ไม่ต้องล็อกอิน ไม่ต้องใช้แอป เจ้าของบัญชีจะไม่รู้ว่าคุณดู",
-  h1: "ดาวน์โหลด Story Instagram แบบนิรนาม",
-  subtitle: "ดูและบันทึก Story Instagram ของบัญชีสาธารณะใดๆ โดยไม่ต้องล็อกอิน",
-  placeholder: "ใส่ username หรือลิงก์ Instagram",
-  ctaLabel: "ดู Story",
-  intro:
-    "เครื่องมือดาวน์โหลด Story Instagram แบบนิรนามของ SnapTok ช่วยให้คุณดูและบันทึก story ของบัญชีสาธารณะโดยที่เจ้าของบัญชีไม่ทราบ",
-  features: [
-    { title: "นิรนามเต็มรูปแบบ", body: "เจ้าของบัญชีจะไม่เห็นคุณในรายการผู้ดู" },
-    { title: "ไม่ต้องล็อกอิน", body: "ไม่จำเป็นต้องมีบัญชี Instagram" },
-    { title: "โหลด HD", body: "บันทึก story ในคุณภาพต้นฉบับ" },
-    { title: "บัญชีสาธารณะ", body: "ใช้ได้กับบัญชีที่ไม่ตั้งค่าเป็นส่วนตัว" },
-  ],
-  steps: [
-    { title: "ใส่ username", body: "พิมพ์ @username Instagram ในช่อง" },
-    { title: "ดู story", body: "story 24 ชั่วโมงทั้งหมดจะแสดง" },
-    { title: "ดาวน์โหลด", body: "แตะ story เพื่อบันทึกเป็น MP4 หรือ JPG" },
-  ],
-  faqs: [
-    { q: "เจ้าของรู้ไหมว่าฉันดู?", a: "ไม่ นิรนามเต็มรูปแบบ" },
-    { q: "ดูบัญชีส่วนตัวได้ไหม?", a: "ไม่ ใช้ได้กับบัญชีสาธารณะเท่านั้น" },
-    { q: "ฟรีไหม?", a: "ฟรี 100% และไม่จำกัด" },
-    { q: "ต้องติดตั้งแอปไหม?", a: "ไม่ ใช้แค่เบราว์เซอร์" },
-  ],
+  unsupported: true,
+  title: "ดาวน์โหลด Story Instagram — ยังไม่รองรับ | SnapTok",
+  description: "ขณะนี้ SnapTok ยังไม่รองรับ Story Instagram",
+  h1: "ดาวน์โหลด Story Instagram: ยังไม่รองรับ",
+  subtitle: "ขณะนี้ SnapTok ยังไม่รองรับ Story Instagram",
+  placeholder: "",
+  ctaLabel: "",
+  intro: "หน้านี้จะอัปเดตหากมีการเปลี่ยนแปลง",
+  features: [],
+  steps: [],
+  faqs: [{ q: "SnapTok ดาวน์โหลด Story Instagram ได้ไหม?", a: "ไม่ได้ ขณะนี้ SnapTok ยังไม่รองรับ Story Instagram" }],
   backLabel: "← หน้าแรกภาษาไทย",
   backTo: "/th",
 };
@@ -297,32 +268,17 @@ const DE_STORY: LocaleSubPageContent = {
   locale: "de",
   htmlLang: "de",
   path: "/de/story-downloader",
-  title: "Instagram Stories anonym herunterladen — ohne Login | SnapTok",
-  description:
-    "Instagram Stories anonym ansehen und herunterladen — ohne Login, ohne App. Der Account-Besitzer erfährt nicht, dass du seine Story angesehen hast.",
-  h1: "Instagram Stories anonym herunterladen",
-  subtitle: "Sieh und speichere Instagram Stories jedes öffentlichen Accounts — komplett anonym, ohne Login.",
-  placeholder: "Instagram-Username oder Link eingeben",
-  ctaLabel: "Story anzeigen",
-  intro:
-    "Mit dem anonymen Story-Downloader von SnapTok kannst du Instagram Stories öffentlicher Accounts ansehen und speichern, ohne dass der Besitzer es bemerkt.",
-  features: [
-    { title: "Vollständig anonym", body: "Du erscheinst nicht in der Zuschauerliste." },
-    { title: "Kein Login nötig", body: "Kein Instagram-Konto erforderlich." },
-    { title: "HD-Download", body: "Stories in Originalqualität speichern." },
-    { title: "Öffentliche Accounts", body: "Funktioniert nur mit nicht-privaten Profilen." },
-  ],
-  steps: [
-    { title: "Username eingeben", body: "Gib den @username im Feld ein." },
-    { title: "Stories ansehen", body: "Alle 24-Stunden-Stories werden angezeigt." },
-    { title: "Herunterladen", body: "Tippe auf eine Story, um sie als MP4 oder JPG zu speichern." },
-  ],
-  faqs: [
-    { q: "Erfährt der Besitzer, dass ich seine Story gesehen habe?", a: "Nein, komplett anonym." },
-    { q: "Kann ich private Accounts sehen?", a: "Nein, nur öffentliche Accounts." },
-    { q: "Ist es kostenlos?", a: "Ja, 100% kostenlos und unbegrenzt." },
-    { q: "Muss ich eine App installieren?", a: "Nein, nur ein Browser ist nötig." },
-  ],
+  unsupported: true,
+  title: "Instagram Story Downloader — noch nicht unterstützt | SnapTok",
+  description: "SnapTok unterstützt Instagram Stories noch nicht.",
+  h1: "Instagram Stories: noch nicht unterstützt",
+  subtitle: "SnapTok unterstützt Instagram Stories noch nicht.",
+  placeholder: "",
+  ctaLabel: "",
+  intro: "Diese Seite wird aktualisiert, falls sich das ändert.",
+  features: [],
+  steps: [],
+  faqs: [{ q: "Kann SnapTok Instagram Stories herunterladen?", a: "Nein. SnapTok unterstützt Instagram Stories noch nicht." }],
   backLabel: "← Deutsche Startseite",
   backTo: "/de",
 };
@@ -400,33 +356,17 @@ const ES_STORY: LocaleSubPageContent = {
   locale: "es",
   htmlLang: "es",
   path: "/es/story-downloader",
-  title: "Descargar Stories de Instagram anónimamente | SnapTok",
-  description:
-    "Ve y descarga Stories de Instagram de forma anónima, sin iniciar sesión y sin app. El dueño de la cuenta no sabrá que las viste.",
-  h1: "Descargar Stories de Instagram anónimamente",
-  subtitle:
-    "Mira y guarda las Stories de cualquier cuenta pública de Instagram sin iniciar sesión, completamente anónimo.",
-  placeholder: "Introduce el @usuario o el enlace de Instagram",
-  ctaLabel: "Ver Stories",
-  intro:
-    "El descargador anónimo de Stories de SnapTok te permite ver y guardar las Stories de cualquier cuenta pública sin que el propietario se entere.",
-  features: [
-    { title: "Totalmente anónimo", body: "No apareces en la lista de espectadores." },
-    { title: "Sin iniciar sesión", body: "No necesitas cuenta de Instagram." },
-    { title: "Descarga HD", body: "Guarda las Stories en su calidad original." },
-    { title: "Cuentas públicas", body: "Solo funciona con perfiles no privados." },
-  ],
-  steps: [
-    { title: "Introduce el usuario", body: "Escribe el @usuario en el campo de arriba." },
-    { title: "Mira las Stories", body: "Se mostrarán todas las Stories de las últimas 24 horas." },
-    { title: "Descarga", body: "Toca una Story para guardarla como MP4 o JPG." },
-  ],
-  faqs: [
-    { q: "¿El dueño de la cuenta sabrá que vi su Story?", a: "No, es completamente anónimo." },
-    { q: "¿Puedo ver cuentas privadas?", a: "No, solo funciona con cuentas públicas." },
-    { q: "¿Es gratis?", a: "Sí, 100% gratis y sin límites." },
-    { q: "¿Necesito instalar una app?", a: "No, solo necesitas un navegador." },
-  ],
+  unsupported: true,
+  title: "Descargar Stories de Instagram — aún no disponible | SnapTok",
+  description: "SnapTok todavía no es compatible con las Stories de Instagram.",
+  h1: "Stories de Instagram: aún no disponible",
+  subtitle: "SnapTok todavía no es compatible con las Stories de Instagram.",
+  placeholder: "",
+  ctaLabel: "",
+  intro: "Actualizaremos esta página si eso cambia.",
+  features: [],
+  steps: [],
+  faqs: [{ q: "¿SnapTok puede descargar Stories de Instagram?", a: "No. SnapTok todavía no es compatible con las Stories de Instagram." }],
   backLabel: "← Inicio en español",
   backTo: "/es",
 };
@@ -504,32 +444,17 @@ const ID_STORY: LocaleSubPageContent = {
   locale: "id",
   htmlLang: "id",
   path: "/id/story-downloader",
-  title: "Download Story Instagram Anonim — Tanpa Login | SnapTok",
-  description:
-    "Lihat dan download Story Instagram secara anonim, tanpa login, tanpa aplikasi. Pemilik akun tidak akan tahu Anda melihatnya.",
-  h1: "Download Story Instagram anonim",
-  subtitle: "Lihat dan simpan Story Instagram dari akun publik mana saja tanpa login — sepenuhnya anonim.",
-  placeholder: "Masukkan @username atau link Instagram",
-  ctaLabel: "Lihat Story",
-  intro:
-    "Downloader Story Instagram anonim dari SnapTok memungkinkan Anda melihat dan menyimpan story dari akun publik tanpa pemiliknya mengetahuinya.",
-  features: [
-    { title: "Sepenuhnya anonim", body: "Anda tidak muncul di daftar penonton." },
-    { title: "Tanpa login", body: "Tidak perlu akun Instagram." },
-    { title: "Download HD", body: "Simpan story dalam kualitas asli." },
-    { title: "Akun publik", body: "Hanya berfungsi untuk akun tidak-privat." },
-  ],
-  steps: [
-    { title: "Masukkan username", body: "Ketik @username Instagram di kolom." },
-    { title: "Lihat story", body: "Semua story 24 jam akan ditampilkan." },
-    { title: "Download", body: "Tap sebuah story untuk menyimpan MP4 atau JPG." },
-  ],
-  faqs: [
-    { q: "Apakah pemilik tahu saya melihat?", a: "Tidak, sepenuhnya anonim." },
-    { q: "Bisakah melihat akun privat?", a: "Tidak, hanya berfungsi untuk akun publik." },
-    { q: "Apakah gratis?", a: "Ya, 100% gratis dan tanpa batas." },
-    { q: "Perlu instal aplikasi?", a: "Tidak, hanya perlu browser." },
-  ],
+  unsupported: true,
+  title: "Download Story Instagram — Belum Didukung | SnapTok",
+  description: "SnapTok belum mendukung Story Instagram.",
+  h1: "Story Instagram: belum didukung",
+  subtitle: "SnapTok belum mendukung Story Instagram.",
+  placeholder: "",
+  ctaLabel: "",
+  intro: "Halaman ini akan diperbarui jika hal itu berubah.",
+  features: [],
+  steps: [],
+  faqs: [{ q: "Apakah SnapTok bisa mengunduh Story Instagram?", a: "Tidak. SnapTok belum mendukung Story Instagram." }],
   backLabel: "← Beranda Bahasa Indonesia",
   backTo: "/id",
 };

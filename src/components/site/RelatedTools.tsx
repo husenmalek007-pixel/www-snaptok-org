@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { PLATFORMS, type PlatformConfig } from "@/lib/platforms";
+import { AVAILABLE_PLATFORMS, type PlatformConfig } from "@/lib/platforms";
 
 interface Props {
   /** Slugs to exclude (e.g. the current tool). */
@@ -21,12 +21,12 @@ export function RelatedTools({
   preferSlugs = [],
   limit = 6,
   title = "Related downloader tools",
-  description = "Free browser tools for every major platform — no signup, no watermark.",
+  description = "Free browser tools for social video — no signup, no watermark.",
 }: Props) {
   const excluded = new Set(excludeSlugs);
   const preferred: PlatformConfig[] = [];
   const rest: PlatformConfig[] = [];
-  for (const p of PLATFORMS) {
+  for (const p of AVAILABLE_PLATFORMS) {
     if (excluded.has(p.slug)) continue;
     (preferSlugs.includes(p.slug) ? preferred : rest).push(p);
   }

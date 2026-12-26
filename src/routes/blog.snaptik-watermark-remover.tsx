@@ -45,7 +45,7 @@ function Page() {
           "Popup ads and forced redirects on mobile",
         ] },
         { h2: "SnapTok covers the same job plus more platforms", list: [
-          "TikTok, Douyin, Instagram, YouTube, Facebook, Twitter, Reddit, Pinterest",
+          "TikTok, Douyin, Instagram, Facebook, Twitter, Reddit, Pinterest",
           "No ads, no popups, no signup",
           "Works on iPhone, Android, Mac, Windows",
         ] },

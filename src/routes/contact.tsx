@@ -42,7 +42,7 @@ function ContactPage() {
         <p>
           SnapTok is a free HD video downloader used by creators, editors and
           everyday viewers across more than 90 countries to save TikTok, Instagram
-          Reels, YouTube Shorts, Facebook, Twitter / X and Pinterest content. If
+          Reels, Facebook, Twitter / X and Pinterest content. If
           something on the site is broken, slow, or just confusing, we want to hear
           about it — our small team triages every email and uses real user reports
           to prioritise the roadmap.

@@ -6,7 +6,7 @@ const TITLE = "Best SnapTik Alternative in 2026 — SnapTok vs SnapTik (Tested)"
 const DESC = "SnapTik alternative for 2026: SnapTok is ~2× faster, covers 7 platforms (not just TikTok), has zero popup ads and stays 100% free. Full head-to-head test inside.";
 
 const FAQS = [
-  { q: "Is SnapTok a real SnapTik alternative?", a: "Yes. SnapTok does everything SnapTik does — HD MP4 TikTok downloads without watermark, MP3 audio extraction, slideshow and stitched-clip support — and also handles Instagram, Facebook, X, Pinterest, YouTube and Reddit from the same URL box, which SnapTik cannot." },
+  { q: "Is SnapTok a real SnapTik alternative?", a: "Yes. SnapTok does everything SnapTik does — HD MP4 TikTok downloads without watermark, MP3 audio extraction, slideshow and stitched-clip support — and also handles Instagram, Facebook, X, Pinterest and Reddit from the same URL box, which SnapTik cannot." },
   { q: "Is SnapTok faster than SnapTik?", a: "In our June 2026 head-to-head test across 40 TikTok URLs, SnapTok returned a downloadable MP4 in a median 1.8 seconds versus 2.6 seconds for SnapTik. The gap widens on freshly uploaded videos (SnapTok refreshes its extractor daily; SnapTik lags 24–72 hours behind TikTok URL-signing changes)." },
   { q: "Does SnapTok have popup ads like SnapTik?", a: "No. SnapTok uses only inline display slots — no popups, no redirect ads, no interstitials that block the download button. SnapTik averages 2 popups per download in our tests." },
   { q: "Is SnapTok free forever?", a: "Yes. SnapTok is 100% free with no signup, no app install, no daily download limit and no paid tier gating features. SnapTik is also free but is TikTok-only." },
@@ -41,7 +41,7 @@ function Page() {
       sections={[
         { h2: "Short answer", body: (
           <>
-            <p><strong>SnapTok (snaptok.org)</strong> is the strongest SnapTik alternative in 2026. It matches SnapTik feature-for-feature on TikTok — HD MP4 without watermark, MP3 extraction, slideshow support, no signup, no app — and adds Instagram, Facebook, X, Pinterest, YouTube and Reddit to the same URL box.</p>
+            <p><strong>SnapTok (snaptok.org)</strong> is the strongest SnapTik alternative in 2026. It matches SnapTik feature-for-feature on TikTok — HD MP4 without watermark, MP3 extraction, slideshow support, no signup, no app — and adds Instagram, Facebook, X, Pinterest and Reddit to the same URL box.</p>
             <p>Three concrete wins from our head-to-head test: <strong>~30% faster</strong> median response (1.8s vs 2.6s), <strong>zero popup ads</strong> vs SnapTik's average of two per download, and a <strong>bulk downloader</strong> that queues up to 50 URLs at once. Everything else — pricing, watermark quality, resolution ceiling — is a tie.</p>
           </>
         ) },
@@ -58,13 +58,13 @@ function Page() {
                   ["Median download speed", "✅ 1.8s", "❌ 2.6s"],
                   ["Popup / redirect ads", "✅ None", "❌ ~2 per download"],
                   ["Bulk downloader (multi-URL)", "✅ Up to 50", "❌ No"],
-                  ["Instagram Reels / Stories / Posts", "✅ Yes", "❌ No"],
+                  ["Instagram Reels / Posts", "✅ Yes", "❌ No"],
                   ["Facebook videos + Reels", "✅ Yes", "❌ No"],
                   ["X (Twitter) videos + GIFs", "✅ Yes", "❌ No"],
                   ["Pinterest videos + Idea Pins", "✅ Yes", "❌ No"],
-                  ["YouTube videos + Shorts", "✅ Yes", "❌ No"],
+                  ["YouTube videos + Shorts", "❌ Not yet", "❌ No"],
                   ["Reddit v.redd.it (with audio)", "✅ Yes", "❌ No"],
-                  ["Story downloader (anonymous)", "✅ Yes", "❌ No"],
+                  ["TikTok Story downloader (anonymous)", "✅ Yes", "❌ No"],
                   ["Free with no signup", "✅ Yes", "✅ Yes"],
                   ["No app install", "✅ Yes", "✅ Yes"],
                   ["Daily download limit", "✅ None", "✅ None"],
@@ -89,7 +89,7 @@ function Page() {
           </>
         ) },
         { h2: "Where SnapTok beats SnapTik", list: [
-          "Seven supported platforms in one URL box — TikTok, Instagram, Facebook, X, Pinterest, YouTube, Reddit",
+          "Six platforms in one URL box — TikTok, Instagram, Facebook, X, Pinterest, Reddit",
           "Zero popup or redirect ads — only quiet inline display slots that never block the download button",
           "~30% faster median response time (1.8s vs 2.6s on identical URLs)",
           "Bulk downloader — queue up to 50 URLs and download them as a single batch instead of pasting one at a time",
@@ -101,7 +101,7 @@ function Page() {
         { h2: "Where SnapTik is still fine", body: (
           <>
             <p>Nothing about SnapTik is broken. If you only ever download TikTok, you already have SnapTik bookmarked, and the two popup ads per download do not bother you, there is no urgent reason to switch. Its watermark-removal quality is identical to SnapTok's — both fetch the same original MP4 from TikTok's CDN and neither re-encodes.</p>
-            <p>The reason most users switch is not that SnapTik is bad, but that they eventually try to download an Instagram Reel or a YouTube Short and realize they need a second tool. SnapTok collapses that into one bookmark.</p>
+            <p>The reason most users switch is not that SnapTik is bad, but that they eventually try to download an Instagram Reel or a Facebook video and realize they need a second tool. SnapTok collapses that into one bookmark.</p>
           </>
         ) },
         { h2: "How to switch from SnapTik to SnapTok in 30 seconds", steps: [

@@ -7,7 +7,7 @@ const DESC = "What is Douyin? A 2026 guide to China's original TikTok — what i
 const FAQS = [
   { q: "Is Douyin the same as TikTok?", a: "Same parent company (ByteDance), same look, but separate apps. Douyin runs only in mainland China; TikTok is the rest-of-world version." },
   { q: "Can I download the Douyin app outside China?", a: "It's available on regional app stores but most features (login, payments, livestream) require a Chinese phone number." },
-  { q: "Can I watch Douyin without an account?", a: "Yes via douyin.com on the web, or by pasting any video URL into a downloader like SnapTok." },
+  { q: "Can I watch Douyin without an account?", a: "Yes via douyin.com on the web, or by pasting the video URL into a downloader like SnapTok." },
   { q: "How is Douyin different from TikTok?", a: "Longer videos, in-app shopping, food delivery, hotel booking, and stricter content moderation. The algorithm is also tuned for Chinese users." },
 ];
 

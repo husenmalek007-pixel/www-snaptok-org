@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 const URL = "https://www.snaptok.org/faq";
 const TITLE = "SnapTok FAQ — Answers to Common TikTok Downloader Questions";
-const DESC = "Answers to the most-asked questions about downloading TikTok, Instagram, Facebook and YouTube videos — free, without watermark, no app.";
+const DESC = "Answers to the most-asked questions about downloading TikTok, Instagram and Facebook videos — free, without watermark, no app.";
 
 const QUESTIONS: { to: string; q: string; a: string }[] = [
   { to: "/faq/how-to-save-tiktok-video", q: "How do I save a TikTok video?", a: "Copy the link, paste it into SnapTok, tap Download HD." },
@@ -56,7 +56,7 @@ function FAQHub() {
         SnapTok FAQ — answers to every TikTok downloader question
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-        Short, direct answers to the questions people ask most about downloading TikTok, Instagram, Facebook and YouTube videos without a watermark.
+        Short, direct answers to the questions people ask most about downloading TikTok, Instagram and Facebook videos without a watermark.
       </p>
 
       <div className="mt-10 grid gap-4">

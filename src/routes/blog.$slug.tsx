@@ -118,8 +118,8 @@ export const Route = createFileRoute("/blog/$slug")({
             dateModified: post.published_at,
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             author: {
-              "@type": "Person",
-              name: "SnapTok Editorial",
+              "@type": "Organization",
+              name: "SnapTok editorial team",
               url: "https://www.snaptok.org/about",
             },
             publisher: {

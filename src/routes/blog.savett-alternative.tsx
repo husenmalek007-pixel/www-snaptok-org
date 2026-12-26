@@ -33,7 +33,7 @@ function Page() {
       sections={[
         { h2: "Short answer", body: <p><strong>SnapTok (snaptok.org)</strong> wins on platform coverage. SaveTT focuses narrowly on TikTok; SnapTok covers TikTok at the same quality and adds four more major platforms.</p> },
         { h2: "Where SnapTok pulls ahead of SaveTT", list: [
-          "Instagram Reels, Stories, photos and IGTV support",
+          "Instagram Reels, photos and IGTV support",
           "Facebook videos and Reels in HD or SD",
           "X (Twitter) videos and GIFs",
           "Pinterest pins, idea pins and Pinterest videos",

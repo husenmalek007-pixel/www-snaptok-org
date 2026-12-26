@@ -10,9 +10,6 @@ import { setStaticEdgeCache } from "@/lib/edge-cache";
 
 const LAST_UPDATED = "June 16, 2026";
 
-const AUTHOR_NAME = "Priya Anand";
-const AUTHOR_ROLE = "Head of Content & SEO, SnapTok";
-
 export const Route = createFileRoute("/")({
   // Edge-cache the SSR HTML. Homepage has no per-request data, so serving
   // the same HTML from Cloudflare's cache eliminates the ~3s TTFB from
@@ -107,7 +104,7 @@ export const Route = createFileRoute("/")({
             {
               "@type": "Question",
               name: "Which platforms are supported besides TikTok?",
-              acceptedAnswer: { "@type": "Answer", text: "SnapTok supports TikTok, Instagram Reels & Stories, Facebook videos, X (Twitter) videos and Pinterest pins/videos." },
+              acceptedAnswer: { "@type": "Answer", text: "SnapTok supports TikTok, Instagram Reels, Facebook videos, X (Twitter) videos and Pinterest pins/videos. Instagram Stories and YouTube are not supported yet." },
             },
             {
               "@type": "Question",
@@ -161,11 +158,9 @@ export const Route = createFileRoute("/")({
           description:
             "How to download TikTok, Instagram, Facebook, X and Pinterest videos in HD without watermark using SnapTok, first-hand tested on iPhone, Android and desktop.",
           author: {
-            "@type": "Person",
-            name: "Priya Anand",
-            jobTitle: "Head of Content & SEO",
+            "@type": "Organization",
+            name: "SnapTok editorial team",
             url: "https://www.snaptok.org/about",
-            worksFor: { "@type": "Organization", name: "SnapTok", url: "https://www.snaptok.org/" },
           },
           publisher: {
             "@type": "Organization",
@@ -244,8 +239,7 @@ function Index() {
           SnapTok goes beyond a single network. It is a comprehensive <strong>video downloader online</strong> that
           supports many popular sites. Whether you need an <strong>Instagram video downloader</strong>, a tool for a
           fast <strong>reels download</strong>, or a reliable <strong>Facebook video downloader</strong>, SnapTok
-          handles it. A high-quality <strong>YouTube video downloader</strong> function is included too, so you can
-          pull content from several platforms in one place. Files are never re-encoded, so the original quality is
+          handles it. YouTube is not supported yet. Files are never re-encoded, so the original quality is
           preserved — and we don't store your videos or link history.
         </p>
 
@@ -268,12 +262,12 @@ function Index() {
             — grab Facebook videos and Reels in your preferred quality.
           </li>
           <li>
-            <Link to="/youtube-downloader" className="font-medium text-foreground underline hover:text-primary">YouTube Video Downloader</Link>{" "}
-            — YouTube videos and Shorts in HD MP4 or MP3.
+            <span className="font-medium text-foreground">Not supported yet</span> — YouTube, Twitch, Vimeo,
+            Dailymotion, SoundCloud and Instagram Stories.
           </li>
           <li>
             <span className="font-medium text-foreground">Multi-platform support</span> — X (Twitter), Pinterest,
-            Reddit, Twitch, LinkedIn and more, from the same paste box.
+            Reddit, LinkedIn and more, from the same paste box.
           </li>
         </ul>
 
@@ -451,7 +445,6 @@ function Index() {
           <FormatLink to="/tiktok-story-downloader" title="TikTok Story downloader" desc="Save 24-hour Stories before they expire." />
           <FormatLink to="/photo-downloader" title="Photo & carousel downloader" desc="Download TikTok and Instagram photo posts." />
           <FormatLink to="/reels-downloader" title="Instagram Reels" desc="Save Reels in HD without the IG watermark." />
-          <FormatLink to="/story-downloader" title="Instagram Stories" desc="Anonymous Story viewer + downloader." />
           <FormatLink to="/bulk-video-downloader" title="Bulk downloader" desc="Queue up to 50 URLs in one batch." />
         </ul>
       </section>
@@ -509,8 +502,9 @@ function Index() {
             it to Photos. On Android it lands in your gallery immediately.
           </Faq>
           <Faq q="Which platforms are supported besides TikTok?">
-            SnapTok supports TikTok, Instagram (Reels, Stories, posts, IGTV), Facebook (videos
-            and Reels), X (Twitter) videos and GIFs, and Pinterest pins and videos.
+            SnapTok supports TikTok, Instagram (Reels, posts, IGTV), Facebook (videos
+            and Reels), X (Twitter) videos and GIFs, and Pinterest pins and videos. Instagram
+            Stories and YouTube are not supported yet.
           </Faq>
           <Faq q="Do I need to install an app or sign up?">
             No. SnapTok is a fully online tool, no app, no account, no login. We deliberately

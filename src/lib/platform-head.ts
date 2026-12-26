@@ -5,12 +5,9 @@ import { PLATFORM_ANSWERS } from "./platform-answers";
 const BASE = SITE_URL;
 
 const AUTHOR = {
-  "@type": "Person",
-  name: "Priya Anand",
-  jobTitle: "Head of Content & SEO",
+  "@type": "Organization",
+  name: "SnapTok editorial team",
   url: `${BASE}/about`,
-  worksFor: { "@type": "Organization", name: "SnapTok", url: `${BASE}/` },
-  sameAs: [`${BASE}/about`],
 };
 
 const PUBLISHER = {
@@ -22,11 +19,44 @@ const PUBLISHER = {
 
 const TODAY = "2026-07-09";
 
+/** Head for platforms SnapTok cannot download from yet: no app or article schema. */
+function unsupportedHead(p: PlatformConfig, url: string) {
+  return {
+    meta: [
+      { title: p.title },
+      { name: "description", content: p.description },
+      { property: "og:title", content: p.title },
+      { property: "og:description", content: p.description },
+      { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: p.title },
+      { name: "twitter:description", content: p.description },
+    ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: p.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
+  };
+}
+
 export function platformHead(p: PlatformConfig) {
   const ogTitle = p.ogTitle ?? p.title;
   const ogDescription = p.ogDescription ?? p.description;
   const url = `${BASE}${p.path}`;
   const answer = PLATFORM_ANSWERS[p.slug];
+  if (p.unsupported) return unsupportedHead(p, url);
   return {
     meta: [
       { title: p.title },

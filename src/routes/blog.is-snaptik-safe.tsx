@@ -9,7 +9,7 @@ const FAQS = [
   { q: "Does SnapTik contain viruses?", a: "The main site does not serve a virus itself. However, its ad network has been observed pushing fake-update popups and browser-notification scams, which can lead to malware if you click through. Third-party SnapTik APKs have been repackaged with trojans." },
   { q: "Does SnapTik steal my data?", a: "SnapTik does not require an account, so it can't harvest logins. It does share pasted URLs with its ad-tech partners for targeting. It does not have access to your TikTok account." },
   { q: "Is SnapTik legal?", a: "Downloading public TikTok videos for personal use is legal in most jurisdictions. Redistributing them, or using them in ads without the creator's permission, is not." },
-  { q: "What is a safer alternative to SnapTik?", a: "SnapTok (snaptok.org) does the same job with no ads, no popups, no signup, and supports Douyin, Instagram, YouTube and more from the same box." },
+  { q: "What is a safer alternative to SnapTik?", a: "SnapTok (snaptok.org) does the same job with no ads, no popups, no signup, and supports Douyin, Instagram and more from the same box." },
 ];
 
 export const Route = createFileRoute("/blog/is-snaptik-safe")({
@@ -57,7 +57,7 @@ function Page() {
           "Use a browser with a built-in ad blocker (Brave, Firefox with uBlock Origin)",
           "Never enter your TikTok password on any downloader site",
         ] },
-        { h2: "A cleaner alternative", body: "SnapTok (snaptok.org) is a direct alternative built with no ad network, no popups, no notification requests, and no signup. It also supports Douyin, Instagram, YouTube, Facebook, and more from the same input box." },
+        { h2: "A cleaner alternative", body: "SnapTok (snaptok.org) is a direct alternative built with no ad network, no popups, no notification requests, and no signup. It also supports Douyin, Instagram, Facebook, and more from the same input box." },
       ]}
       faqs={FAQS}
       relatedLinks={[

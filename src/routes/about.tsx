@@ -1,58 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shield, Zap, Globe, Heart, Code2, Users } from "lucide-react";
-
-const TEAM = [
-  {
-    name: "Daniel Reyes",
-    role: "Founder & Lead Engineer",
-    bio: "Daniel has been building media-processing tools for the open web since 2016. Before SnapTok he led the video pipeline team at a Y Combinator-backed creator-tools startup, where he shipped a TikTok-to-MP4 system that processed 12M+ videos per month. He holds a B.Sc. in Computer Science from Universidad de los Andes and writes about video codecs, HLS muxing and CDN economics.",
-    expertise: ["Video pipelines", "FFmpeg / HLS", "Edge computing"],
-    sameAs: [
-      "https://github.com/snaptokorg",
-      "https://www.linkedin.com/company/snaptok/",
-    ],
-  },
-  {
-    name: "Priya Anand",
-    role: "Head of Content & SEO",
-    bio: "Priya is a 9-year content strategist focused on creator-economy SaaS. She previously ran organic growth at two TikTok-adjacent tools that grew from 0 to 4M monthly visits. Priya writes our editorial guidelines, fact-checks every tutorial, and personally tests each download flow on iPhone, Android and desktop before it ships.",
-    expertise: ["Creator-economy SEO", "Editorial standards", "User research"],
-    sameAs: ["https://www.linkedin.com/in/priyaanand-content/"],
-  },
-  {
-    name: "Marc Lefèvre",
-    role: "Trust & Safety Lead",
-    bio: "Marc handles DMCA, privacy and platform-policy compliance at SnapTok. He's a former trust-and-safety operations lead at a major European video platform and works directly with creators and rights-holders on takedown requests. Marc reviews every product change for copyright and privacy implications before launch.",
-    expertise: ["DMCA & copyright", "GDPR / CCPA", "Platform policy"],
-    sameAs: ["https://www.linkedin.com/in/marclefevre-ts/"],
-  },
-];
-
-const PERSON_SCHEMAS = TEAM.map((m) => ({
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: m.name,
-  jobTitle: m.role,
-  description: m.bio,
-  knowsAbout: m.expertise,
-  worksFor: { "@type": "Organization", name: "SnapTok", url: "https://www.snaptok.org/" },
-  sameAs: m.sameAs,
-}));
+import { Shield, Zap, Globe, Heart, Code2 } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About SnapTok — Team, Mission & Editorial Standards" },
+      { title: "About SnapTok — Mission & Editorial Standards" },
       {
         name: "description",
         content:
-          "Meet the SnapTok team behind the free TikTok downloader. Our mission, editorial standards, privacy stance and copyright policy.",
+          "About SnapTok, the free TikTok downloader. Our mission, editorial standards, privacy stance and copyright policy.",
       },
-      { property: "og:title", content: "About SnapTok — Team, Mission & Editorial Standards" },
+      { property: "og:title", content: "About SnapTok — Mission & Editorial Standards" },
       {
         property: "og:description",
         content:
-          "Meet the engineers, editors and trust-and-safety leads building SnapTok — the free HD downloader for TikTok, Instagram, Facebook, X and Pinterest.",
+          "About SnapTok — the free HD downloader for TikTok, Instagram, Facebook, X and Pinterest.",
       },
       { property: "og:url", content: "https://www.snaptok.org/about" },
       { property: "og:type", content: "website" },
@@ -83,14 +45,9 @@ export const Route = createFileRoute("/about")({
               { "@type": "ContactPoint", contactType: "DMCA / copyright", email: "dmca@snaptok.org" },
               { "@type": "ContactPoint", contactType: "privacy", email: "privacy@snaptok.org" },
             ],
-            employee: PERSON_SCHEMAS,
           },
         }),
       },
-      ...PERSON_SCHEMAS.map((p) => ({
-        type: "application/ld+json",
-        children: JSON.stringify(p),
-      })),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -118,8 +75,7 @@ function AboutPage() {
         About SnapTok
       </h1>
       <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-        SnapTok is a small, independent team building the fastest free video downloader on the web.
-        We help creators, journalists, educators and everyday viewers save TikTok, Instagram, Facebook,
+        SnapTok is a free online video downloader. It helps creators, journalists, educators and everyday viewers save TikTok, Instagram, Facebook,
         X (Twitter) and Pinterest content in original HD quality — without watermarks, apps or sign-ups.
       </p>
 
@@ -159,41 +115,10 @@ function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">The team</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Who writes this site</h2>
         <p className="mt-3 text-muted-foreground">
-          Every article, tutorial and product change ships with a named author. We believe E-E-A-T
-          (Experience, Expertise, Authoritativeness, Trust) starts with telling you who we are.
+          Articles, tutorials and tool pages on this site are published by the SnapTok editorial team.
         </p>
-
-        <div className="mt-8 space-y-6">
-          {TEAM.map((m) => (
-            <article key={m.name} className="rounded-xl border border-border/60 bg-card p-6">
-              <div className="flex items-start gap-4">
-                <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <Users className="h-6 w-6" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold">{m.name}</h3>
-                  <p className="text-sm text-primary">{m.role}</p>
-                  <p className="mt-3 text-sm text-muted-foreground">{m.bio}</p>
-                  <p className="mt-3 text-xs uppercase tracking-wide text-muted-foreground">
-                    Areas of expertise
-                  </p>
-                  <ul className="mt-1 flex flex-wrap gap-2">
-                    {m.expertise.map((e) => (
-                      <li
-                        key={e}
-                        className="rounded-full border border-border/60 bg-muted/30 px-2.5 py-0.5 text-xs"
-                      >
-                        {e}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
       </section>
 
       <section className="mt-12">
@@ -209,8 +134,8 @@ function AboutPage() {
             never from a press release or a competitor's documentation.
           </li>
           <li>
-            <strong className="text-foreground">Named authorship.</strong> Every article ships with
-            an author byline, role, expertise tags and a publication date.
+            <strong className="text-foreground">Authorship.</strong> Articles are published under the
+            name "SnapTok editorial team".
           </li>
           <li>
             <strong className="text-foreground">Sources and disclosure.</strong> We link to primary
@@ -241,8 +166,7 @@ function AboutPage() {
         </p>
         <p className="mt-3 text-muted-foreground">
           Rights-holders can file a takedown via our{" "}
-          <Link to="/dmca" className="underline">DMCA policy</Link>. Our trust-and-safety lead reviews
-          every request personally and we typically respond within 24 hours.
+          <Link to="/dmca" className="underline">DMCA policy</Link>.
         </p>
       </section>
 

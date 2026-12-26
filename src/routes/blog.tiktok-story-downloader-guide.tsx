@@ -57,7 +57,6 @@ function Page() {
       faqs={FAQS}
       relatedLinks={[
         { to: "/tiktok-story-downloader", label: "Open TikTok Story Downloader" },
-        { to: "/story-downloader", label: "Universal Story Downloader" },
         { to: "/tiktok-downloader", label: "TikTok Video Downloader" },
       ]}
     />

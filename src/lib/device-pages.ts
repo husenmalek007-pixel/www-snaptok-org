@@ -83,25 +83,24 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "iPhone",
     toolPath: "/instagram-downloader",
     title: "Instagram Reels Downloader for iPhone — HD No Watermark | SnapTok",
-    description: "Save Instagram Reels, Stories, posts and carousels to your iPhone in HD — no app, no signup. Works in Safari on iOS 16, 17 and 18.",
+    description: "Save Instagram Reels, posts and carousels to your iPhone in HD — no app, no signup. Works in Safari on iOS 16, 17 and 18.",
     intro:
       "Instagram for iPhone deliberately removes a Save button on most public content. The paper-plane share menu only exposes Copy Link, and even that is missing on some Stories and on accounts that opted out of public sharing. SnapTok takes the link you can copy and downloads the underlying HD MP4 or full-resolution JPEG straight into Safari — no app install, no Instagram login, no Camera Roll permission prompt.",
     quirks:
-      "Reels, posts and Stories each behave differently on iOS. A Reel exposes Copy Link inside its three-dot menu; a regular post hides Copy Link inside the same menu but only when the account is public; a Story exposes Copy Link only when the poster has enabled link sharing. Multi-image carousels are a special case — Instagram serves them as separate CDN URLs, so SnapTok unpacks them and offers each slide as its own download instead of a zip you'd have to extract in Files. For video posts, iOS 17 and 18 will try to AirPlay the file when you tap it from the Downloads list; long-press the file and choose Save Video to push it into the Camera Roll instead. If you're saving a 4:5 portrait post intended for re-upload, keep the original aspect ratio: Photos auto-rotates 9:16 Reels but leaves 4:5 untouched.",
+      "Reels and posts behave differently on iOS. A Reel exposes Copy Link inside its three-dot menu; a regular post hides Copy Link inside the same menu but only when the account is public. Multi-image carousels are a special case — Instagram serves them as separate CDN URLs, so SnapTok unpacks them and offers each slide as its own download instead of a zip you'd have to extract in Files. For video posts, iOS 17 and 18 will try to AirPlay the file when you tap it from the Downloads list; long-press the file and choose Save Video to push it into the Camera Roll instead. If you're saving a 4:5 portrait post intended for re-upload, keep the original aspect ratio: Photos auto-rotates 9:16 Reels but leaves 4:5 untouched.",
     troubleshooting: [
       { issue: "Copy Link is missing on the Reel", fix: "The account is private or the creator disabled sharing. SnapTok cannot bypass this — only public content is supported." },
       { issue: "Carousel only saves the first image", fix: "SnapTok lists every slide as a separate download. Scroll the SnapTok result list and tap Download on each." },
       { issue: "Reel saves as .mov instead of .mp4 on iPhone", fix: "Instagram occasionally returns QuickTime-flagged streams. Use Save to Files instead of Save to Photos — iOS will keep the original extension and play it natively." },
-      { issue: "Story link 404s a few hours later", fix: "Instagram Stories expire in 24h and the underlying CDN URL dies with them. Download as soon as you copy the link." },
     ],
     steps: [
-      { title: "Copy the Instagram link", body: "In the Instagram app, tap the three-dot menu or paper-plane icon on a Reel, post or Story and choose Copy Link." },
+      { title: "Copy the Instagram link", body: "In the Instagram app, tap the three-dot menu or paper-plane icon on a Reel or post and choose Copy Link." },
       { title: "Open snaptok.org/instagram-downloader in Safari", body: "Switch to Safari and open the SnapTok Instagram downloader." },
       { title: "Paste and save to Photos", body: "Paste the link, tap Download, then tap Save to Photos to push the HD MP4 or image into your Camera Roll." },
     ],
     faqs: [
       { q: "How do I save an Instagram Reel to my iPhone camera roll?", a: "Copy the Reel link, paste it into snaptok.org/instagram-downloader in Safari, tap Download, then tap Save to Photos." },
-      { q: "Does it work for Instagram Stories on iPhone?", a: "Yes — public Stories only. Open snaptok.org/story-downloader for the Stories-specific flow." },
+      { q: "Does it work for Instagram Stories on iPhone?", a: "No. Instagram Stories are not supported yet." },
       { q: "Can I download Instagram photos and carousels?", a: "Yes. Single photos and multi-image carousels both download at full resolution." },
       { q: "Do I need to be logged into Instagram on iPhone?", a: "No. SnapTok only works on public Instagram content and does not need your Instagram login." },
       { q: "Does it preserve the original Reel quality?", a: "Yes. SnapTok returns the same HD MP4 Instagram serves to its app — typically 1080p H.264 with original audio." },
@@ -114,7 +113,7 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
     device: "Android",
     toolPath: "/instagram-downloader",
     title: "Instagram Reels Downloader for Android — HD No Watermark | SnapTok",
-    description: "Download Instagram Reels, Stories, posts and carousels on Android in HD using Chrome — no app, no signup, no watermark.",
+    description: "Download Instagram Reels, posts and carousels on Android in HD using Chrome — no app, no signup, no watermark.",
     intro:
       "On Android, Instagram links open the Instagram app by default thanks to Intent filters — even when you paste them into another app. SnapTok works around that with a browser-resident downloader: paste the URL into Chrome and the underlying HD MP4 or JPEG comes down through the Android Download Manager, then your Gallery picks it up automatically via the MediaStore index.",
     quirks:
@@ -131,10 +130,10 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { title: "Paste and download HD", body: "Paste the URL, tap Download. The HD MP4 or photo saves to Downloads and your Gallery." },
     ],
     faqs: [
-      { q: "Best Instagram downloader for Android in 2026?", a: "SnapTok — free, no app, no signup, HD MP4 without watermark, and supports Reels, Stories, photos and IGTV." },
+      { q: "Best Instagram downloader for Android in 2026?", a: "SnapTok — free, no app, no signup, HD MP4 without watermark, and supports Reels, photos and IGTV." },
       { q: "Where do downloaded Reels save on Android?", a: "To the Downloads folder, then your Gallery indexes them automatically." },
       { q: "Does it work on Samsung Galaxy and Xiaomi?", a: "Yes. SnapTok works in any Android browser on Android 9 and newer." },
-      { q: "Can I download Instagram Stories anonymously on Android?", a: "Yes. SnapTok fetches public Stories without notifying the account owner. Use snaptok.org/story-downloader." },
+      { q: "Can I download Instagram Stories on Android?", a: "No. Instagram Stories are not supported yet." },
       { q: "Why does the link always reopen Instagram?", a: "Android Intent filters route instagram.com URLs to the app. Long-press > Copy, then paste into SnapTok in Chrome." },
       { q: "Does it need any Android permission?", a: "No. Chrome's Downloads folder is sandboxed and the MediaStore indexer surfaces new files to the Gallery automatically." },
     ],

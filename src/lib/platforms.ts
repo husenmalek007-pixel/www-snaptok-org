@@ -44,6 +44,8 @@ export interface PlatformConfig {
   features: { title: string; body: string }[];
   steps: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
+  /** True when SnapTok cannot download from this platform yet (see facts.md). */
+  unsupported?: boolean;
 }
 
 export const PLATFORMS: PlatformConfig[] = [
@@ -109,7 +111,7 @@ export const PLATFORMS: PlatformConfig[] = [
     title: "Instagram Downloader — HD Videos & Reels | SnapTok",
     ogTitle: "Instagram Downloader — Download Instagram Videos Free",
     description:
-      "Free Instagram downloader — save Instagram videos, Reels, IGTV, photos & Stories in HD. No login, no app — works on iPhone, Android & PC.",
+      "Free Instagram downloader — save Instagram videos, Reels, IGTV & photos in HD. No login, no app — works on iPhone, Android & PC.",
     urlExample: "https://www.instagram.com/p/AbCdEfGhIj/",
     extraKeywords: [
       "instagram downloader",
@@ -123,7 +125,6 @@ export const PLATFORMS: PlatformConfig[] = [
       "download instagram reels",
       "instagram photo downloader",
       "download instagram photos",
-      "instagram story downloader",
       "instagram igtv downloader",
       "instagram video downloader hd",
       "online instagram downloader",
@@ -134,9 +135,6 @@ export const PLATFORMS: PlatformConfig[] = [
       "fastdl.app",
       "fastdl alternative",
       "instagram to mp4",
-      "instagram story viewer",
-      "anonymous instagram story viewer",
-      "ig story viewer",
       "instagram reels",
       "reels downloader",
       "download reels",
@@ -156,7 +154,7 @@ export const PLATFORMS: PlatformConfig[] = [
     faqs: [
       { q: "Can I download Instagram Reels?", a: "Yes. Paste any public Reel URL to download it as HD MP4." },
       { q: "Do I need to log in to Instagram?", a: "No. We only support public posts, so no login is ever required." },
-      { q: "Can I download Stories?", a: "Yes — use our dedicated Story Downloader for Instagram Stories." },
+      { q: "Can I download Stories?", a: "No. Instagram Stories are not supported yet." },
       { q: "Is there a download limit?", a: "No. The Instagram downloader is free and unlimited." },
     ],
   },
@@ -322,42 +320,20 @@ export const PLATFORMS: PlatformConfig[] = [
   },
   {
     slug: "story",
+    unsupported: true,
     path: "/story-downloader",
     brand: "Stories",
     name: "Story Downloader",
     shortName: "Stories",
-    tagline: "Download Instagram and Facebook Stories anonymously.",
-    title: "Story Downloader for Instagram & Facebook | SnapTok",
-    description:
-      "Anonymous Instagram Story downloader & viewer — save Instagram Stories, Highlights and Facebook Stories as MP4 or JPG. No login required.",
+    tagline: "Not supported yet.",
+    title: "Instagram Story Downloader — Not Supported Yet | SnapTok",
+    description: "SnapTok does not support Instagram Stories yet. See which downloaders are available.",
     urlExample: "https://www.instagram.com/stories/username/",
-    extraKeywords: [
-      "instagram story downloader",
-      "instagram story viewer",
-      "anonymous instagram story viewer",
-      "ig story viewer",
-      "instagram stories download",
-      "view instagram stories anonymously",
-      "download instagram stories",
-      "facebook story downloader",
-      "instagram highlights downloader",
-    ],
-    features: [
-      { title: "Anonymous viewing", body: "Save Stories without the account owner seeing you in the viewer list." },
-      { title: "Stories & Highlights", body: "Works with both 24-hour Stories and saved Highlights." },
-      { title: "Video or image", body: "Picks the right format automatically — MP4 for video, JPG for photos." },
-      { title: "No login", body: "We never ask for your Instagram or Facebook credentials." },
-    ],
-    steps: [
-      { title: "Find the public profile", body: "Open the public profile whose Stories you want to save." },
-      { title: "Copy the profile or Story link", body: "Use the profile URL or a direct Story link." },
-      { title: "Paste & download", body: "Paste the link above and save each Story to your device." },
-    ],
+    features: [],
+    steps: [],
     faqs: [
-      { q: "Can the account owner see I viewed their Story?", a: "No. SnapTok pulls Stories anonymously without registering a view." },
-      { q: "Do private accounts work?", a: "No. Only Stories from public accounts can be downloaded." },
-      { q: "Can I download Highlights?", a: "Yes. Saved Highlights are supported alongside 24-hour Stories." },
-      { q: "Is signup required?", a: "No login, no signup, no email — ever." },
+      { q: "Does SnapTok support Instagram Stories?", a: "No. SnapTok does not support Instagram Stories yet." },
+      { q: "Are Facebook Stories supported?", a: "We have not verified Facebook Stories downloads, so we do not list them as supported." },
     ],
   },
   {
@@ -507,42 +483,20 @@ export const PLATFORMS: PlatformConfig[] = [
   },
   {
     slug: "youtube",
+    unsupported: true,
     path: "/youtube-downloader",
     brand: "YouTube",
     name: "YouTube Video Downloader",
     shortName: "YouTube",
-    tagline: "Download YouTube videos and Shorts in HD MP4 or MP3. Free, no app.",
-    title: "YouTube Video Downloader — HD MP4 & MP3 Free | SnapTok",
-    ogTitle: "YouTube Downloader — HD MP4 + MP3, No App",
-    description:
-      "Free YouTube video downloader — save YouTube videos and Shorts in HD MP4 or extract MP3 audio. No app, no signup, works on any device.",
+    tagline: "Not supported yet.",
+    title: "YouTube Video Downloader — Not Supported Yet | SnapTok",
+    description: "SnapTok does not support YouTube yet. See which downloaders are available.",
     urlExample: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    extraKeywords: [
-      "youtube downloader",
-      "youtube video downloader",
-      "youtube to mp4",
-      "youtube to mp3",
-      "youtube shorts downloader",
-      "download youtube videos",
-      "youtu.be downloader",
-      "youtube hd download",
-    ],
-    features: [
-      { title: "HD MP4 & Shorts", body: "Save regular YouTube videos and vertical Shorts at the highest quality available." },
-      { title: "MP3 audio", body: "Extract just the soundtrack as a clean MP3 — perfect for music and podcasts." },
-      { title: "All URL formats", body: "youtube.com, youtu.be, m.youtube.com and /shorts/ links are all detected automatically." },
-      { title: "No app or extension", body: "Pure browser tool — nothing to install on iPhone, Android or desktop." },
-    ],
-    steps: [
-      { title: "Copy the YouTube link", body: "Tap Share on the video or Short and choose Copy link." },
-      { title: "Paste it here", body: "Drop the URL into the input at the top of the page." },
-      { title: "Pick MP4 or MP3", body: "Choose your format and quality, then save the file to your device." },
-    ],
+    features: [],
+    steps: [],
     faqs: [
-      { q: "Can I download YouTube Shorts?", a: "Yes. Paste any /shorts/ link and the vertical MP4 is saved at original resolution." },
-      { q: "Does it work on iPhone?", a: "Yes — use Safari, paste the link and save the MP4 or MP3 to Files." },
-      { q: "Can I extract just the audio?", a: "Yes. After the video loads, choose the MP3 option to save the audio track only." },
-      { q: "Is there a download limit?", a: "No. The YouTube downloader is free and unlimited with no signup." },
+      { q: "Does SnapTok support YouTube?", a: "No. SnapTok does not support YouTube yet." },
+      { q: "Are YouTube Shorts supported?", a: "No. YouTube Shorts are not supported yet either." },
     ],
   },
   {
@@ -586,31 +540,19 @@ export const PLATFORMS: PlatformConfig[] = [
   },
   {
     slug: "soundcloud",
+    unsupported: true,
     path: "/soundcloud-downloader",
     brand: "SoundCloud",
     name: "SoundCloud Downloader",
     shortName: "SoundCloud",
-    tagline: "Download SoundCloud tracks as MP3 — free, no signup.",
-    title: "SoundCloud Downloader MP3 | SnapTok",
-    description:
-      "Free SoundCloud to MP3 downloader. Save SoundCloud tracks, mixes and podcasts as high-quality MP3 files. Paste any soundcloud.com link — no app, no signup.",
+    tagline: "Not supported yet.",
+    title: "SoundCloud Downloader — Not Supported Yet | SnapTok",
+    description: "SnapTok does not support SoundCloud yet. See which downloaders are available.",
     urlExample: "https://soundcloud.com/artist/track-name",
-    features: [
-      { title: "High-quality MP3", body: "Audio is downloaded at the bitrate the uploader provided." },
-      { title: "Tracks, mixes & podcasts", body: "Single tracks, long DJ mixes and podcast episodes all supported." },
-      { title: "No SoundCloud Go needed", body: "No paid subscription required to save publicly streamable tracks." },
-      { title: "Cross-device", body: "Works in any browser on iPhone, Android, Mac and Windows." },
-    ],
-    steps: [
-      { title: "Open the SoundCloud track", body: "Find the track or mix on soundcloud.com or in the app." },
-      { title: "Copy the link", body: "Tap Share → Copy link to track." },
-      { title: "Paste & download", body: "Paste it above to save the MP3 to your device." },
-    ],
+    features: [],
+    steps: [],
     faqs: [
-      { q: "What quality is the MP3?", a: "We pull the highest-quality stream SoundCloud exposes for that track." },
-      { q: "Can I download private tracks?", a: "Only tracks that are publicly streamable can be downloaded." },
-      { q: "Are SoundCloud Go+ tracks supported?", a: "No. Tracks that require a Go+ subscription to play are not downloadable." },
-      { q: "Is it free?", a: "Yes — completely free with no daily limit." },
+      { q: "Does SnapTok support SoundCloud?", a: "No. SnapTok does not support SoundCloud yet." },
     ],
   },
   {
@@ -644,31 +586,20 @@ export const PLATFORMS: PlatformConfig[] = [
   },
   {
     slug: "twitch",
+    unsupported: true,
     path: "/twitch-downloader",
     brand: "Twitch",
     name: "Twitch Clip & VOD Downloader",
     shortName: "Twitch",
-    tagline: "Download Twitch clips and VODs in HD — free, no app.",
-    title: "Twitch Clip Downloader — VODs & Highlights | SnapTok",
-    description:
-      "Free Twitch downloader for clips, highlights and VODs. Save Twitch videos as HD MP4 — paste any clips.twitch.tv or twitch.tv/videos link, no signup.",
+    tagline: "Not supported yet.",
+    title: "Twitch Downloader — Not Supported Yet | SnapTok",
+    description: "SnapTok does not support Twitch yet. See which downloaders are available.",
     urlExample: "https://clips.twitch.tv/AwesomeClipName",
-    features: [
-      { title: "Clips & VODs", body: "Save both short Twitch clips and longer VOD/highlight videos." },
-      { title: "HD MP4", body: "Downloads come through at the highest resolution Twitch offers." },
-      { title: "No Twitch login", body: "We never ask for your Twitch account credentials." },
-      { title: "Works on mobile", body: "Save clips directly to iPhone or Android storage." },
-    ],
-    steps: [
-      { title: "Open the clip or VOD", body: "Find it on twitch.tv or clips.twitch.tv." },
-      { title: "Copy the link", body: "Use the Share button and copy the URL." },
-      { title: "Paste & download", body: "Drop it above and save the MP4 file." },
-    ],
+    features: [],
+    steps: [],
     faqs: [
-      { q: "Can I download whole streams?", a: "Yes — VOD links from twitch.tv/videos/ are supported." },
-      { q: "Are subscriber-only VODs supported?", a: "No. Only publicly accessible Twitch content can be downloaded." },
-      { q: "Is it free?", a: "Yes — fully free, no signup or download limit." },
-      { q: "Does it work for past broadcasts?", a: "Yes, as long as Twitch still hosts the VOD." },
+      { q: "Does SnapTok support Twitch?", a: "No. SnapTok does not support Twitch yet." },
+      { q: "Are both clips and VODs unsupported?", a: "Yes. Neither Twitch clips nor VODs are supported yet." },
     ],
   },
   {
@@ -731,31 +662,19 @@ export const PLATFORMS: PlatformConfig[] = [
   },
   {
     slug: "vimeo",
+    unsupported: true,
     path: "/vimeo-downloader",
     brand: "Vimeo",
     name: "Vimeo Video Downloader",
     shortName: "Vimeo",
-    tagline: "Download Vimeo videos in HD — 4K, 1080p, 720p MP4.",
-    title: "Vimeo Video Downloader HD | SnapTok",
-    description:
-      "Free Vimeo video downloader. Save Vimeo videos in 4K, 1080p HD or 720p MP4. Paste any vimeo.com link — no signup, no app, works on every device.",
+    tagline: "Not supported yet.",
+    title: "Vimeo Video Downloader — Not Supported Yet | SnapTok",
+    description: "SnapTok does not support Vimeo yet. See which downloaders are available.",
     urlExample: "https://vimeo.com/123456789",
-    features: [
-      { title: "4K & 1080p HD", body: "Downloads in the highest resolution the uploader made available." },
-      { title: "Public Vimeo links", body: "Any publicly viewable vimeo.com video works." },
-      { title: "MP4 output", body: "Universally compatible MP4 — no special codec needed." },
-      { title: "No watermark", body: "Files are clean copies — no overlay added." },
-    ],
-    steps: [
-      { title: "Open the Vimeo video", body: "Find the video on vimeo.com." },
-      { title: "Copy the URL", body: "Copy the link straight from the address bar." },
-      { title: "Paste & download", body: "Drop it above and choose your resolution." },
-    ],
+    features: [],
+    steps: [],
     faqs: [
-      { q: "Can I download password-protected Vimeo videos?", a: "No. Only publicly viewable Vimeo videos are supported." },
-      { q: "What resolutions are available?", a: "We surface every resolution Vimeo offers — typically 360p up to 4K." },
-      { q: "Is signup required?", a: "No — the Vimeo downloader is free with no account needed." },
-      { q: "Does it work on iPhone?", a: "Yes. Paste in Safari and the MP4 saves to your Files app." },
+      { q: "Does SnapTok support Vimeo?", a: "No. SnapTok does not support Vimeo yet." },
     ],
   },
   {
@@ -789,31 +708,19 @@ export const PLATFORMS: PlatformConfig[] = [
   },
   {
     slug: "dailymotion",
+    unsupported: true,
     path: "/dailymotion-downloader",
     brand: "Dailymotion",
     name: "Dailymotion Video Downloader",
     shortName: "Dailymotion",
-    tagline: "Download Dailymotion videos in HD MP4 — free, no signup.",
-    title: "Dailymotion Video Downloader HD | SnapTok",
-    description:
-      "Free Dailymotion video downloader. Save Dailymotion videos in HD MP4 — paste any dailymotion.com or dai.ly link. No app, no signup, works on every device.",
+    tagline: "Not supported yet.",
+    title: "Dailymotion Downloader — Not Supported Yet | SnapTok",
+    description: "SnapTok does not support Dailymotion yet. See which downloaders are available.",
     urlExample: "https://www.dailymotion.com/video/xabcdef",
-    features: [
-      { title: "HD MP4", body: "Downloads at the highest resolution Dailymotion offers, up to 1080p." },
-      { title: "Long videos", body: "Works with full-length Dailymotion uploads, not just short clips." },
-      { title: "All URL formats", body: "dailymotion.com and dai.ly short links are detected automatically." },
-      { title: "No Dailymotion account", body: "Public videos work without signing in." },
-    ],
-    steps: [
-      { title: "Open the Dailymotion video", body: "Find the video on dailymotion.com." },
-      { title: "Copy the URL", body: "Copy the link from the share menu or address bar." },
-      { title: "Paste & download", body: "Paste it above and save the MP4." },
-    ],
+    features: [],
+    steps: [],
     faqs: [
-      { q: "What resolutions are supported?", a: "We surface every resolution Dailymotion offers — typically up to 1080p HD." },
-      { q: "Are private videos supported?", a: "No — only publicly viewable Dailymotion videos can be downloaded." },
-      { q: "Does it work on mobile?", a: "Yes — iPhone Safari and Android Chrome both supported, no app needed." },
-      { q: "Is signup required?", a: "No. Completely free with no account or daily limit." },
+      { q: "Does SnapTok support Dailymotion?", a: "No. SnapTok does not support Dailymotion yet." },
     ],
   },
   {
@@ -954,3 +861,6 @@ const REDIRECTING_PLATFORM_PATHS = new Set<string>(["/tiktok-video-downloader-hd
 export const LINKABLE_PLATFORMS = PLATFORMS.filter(
   (p) => !REDIRECTING_PLATFORM_PATHS.has(p.path),
 );
+
+/** Platforms SnapTok does not mark as unsupported. Use for "pick a downloader" lists. */
+export const AVAILABLE_PLATFORMS = PLATFORMS.filter((p) => !p.unsupported);

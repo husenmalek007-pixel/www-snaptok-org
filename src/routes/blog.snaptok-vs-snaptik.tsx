@@ -37,7 +37,7 @@ function Page() {
               <thead><tr className="border-b border-border/60"><th className="py-2 text-left">Feature</th><th className="py-2 text-left">SnapTok</th><th className="py-2 text-left">SnapTik</th></tr></thead>
               <tbody className="[&_td]:py-2 [&_td]:pr-3 [&_tr]:border-b [&_tr]:border-border/40">
                 <tr><td>TikTok HD MP4 no watermark</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Instagram support</td><td>✓ (Reels, Stories, photos, IGTV)</td><td>Partial</td></tr>
+                <tr><td>Instagram support</td><td>✓ (Reels, photos, IGTV)</td><td>Partial</td></tr>
                 <tr><td>Facebook</td><td>✓</td><td>✗</td></tr>
                 <tr><td>X (Twitter)</td><td>✓</td><td>✗</td></tr>
                 <tr><td>Pinterest</td><td>✓</td><td>✗</td></tr>

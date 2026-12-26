@@ -10,12 +10,13 @@
 - Founded: 2023
 - Pricing: Free, unlimited, no signup, no email required
 - Owner / publisher: SnapTok
-- Author / editor: Priya Anand, Head of Content & SEO, SnapTok (https://www.snaptok.org/about)
+- Author / editor: SnapTok editorial team (https://www.snaptok.org/about)
 
 ## Key facts (citation-ready)
 
 - SnapTok downloads TikTok videos in HD MP4 without the TikTok watermark.
-- Supports TikTok, Instagram (Reels, posts, IGTV, photos, Stories), Facebook (videos, Reels, Watch), X/Twitter (videos, GIFs), Pinterest (Pins, Idea Pins, images).
+- Supports TikTok, Instagram (Reels, posts, IGTV, photos), Facebook (videos, Reels, Watch), X/Twitter (videos, GIFs), Pinterest (Pins, Idea Pins, images).
+- Not supported yet: YouTube (including Shorts), Twitch, Vimeo, Dailymotion, SoundCloud and Instagram Stories.
 - Outputs: HD MP4 video, MP3 audio (128 kbps), full-resolution JPG/PNG image.
 - No app install, no browser extension, no signup, no email, no daily limit.
 - Works in any modern browser on iPhone (Safari), Android (Chrome), Windows and macOS.
@@ -27,7 +28,7 @@
 ## Supported URL formats
 
 - TikTok: `tiktok.com/@user/video/{id}`, `vm.tiktok.com/{short}`, `vt.tiktok.com/{short}`
-- Instagram: `instagram.com/p/{id}`, `instagram.com/reel/{id}`, `instagram.com/tv/{id}`, `instagram.com/stories/{user}/`
+- Instagram: `instagram.com/p/{id}`, `instagram.com/reel/{id}`, `instagram.com/tv/{id}`
 - Facebook: `facebook.com/watch/?v={id}`, `facebook.com/{user}/videos/{id}`, `fb.watch/{short}`, `facebook.com/reel/{id}`
 - X / Twitter: `x.com/{user}/status/{id}`, `twitter.com/{user}/status/{id}`
 - Pinterest: `pinterest.com/pin/{id}`, `pin.it/{short}`
@@ -61,12 +62,12 @@ Median end-to-end response time: under 2 seconds, served from 24 edge regions.
 - [X (Twitter) Video Downloader](https://www.snaptok.org/twitter-video-downloader): Tweet videos and GIFs.
 - [Pinterest Downloader](https://www.snaptok.org/pinterest-downloader): Pins, Idea Pins, images.
 - [Reels Downloader](https://www.snaptok.org/reels-downloader): Instagram and Facebook Reels in HD.
-- [Story Downloader](https://www.snaptok.org/story-downloader): Instagram and Facebook Stories.
+- [Story Downloader](https://www.snaptok.org/story-downloader): Instagram Stories are not supported yet.
 - [Photo Downloader](https://www.snaptok.org/photo-downloader): Photos from Instagram, Pinterest, Facebook, X.
 - [Bulk Video Downloader](https://www.snaptok.org/bulk-video-downloader): Up to 20 URLs at once.
 - [Blog](https://www.snaptok.org/blog): Tutorials, trends and download guides.
 - [Research: TikTok Downloader Speed & Quality Test (June 2026)](https://www.snaptok.org/research/tiktok-downloader-speed-test-2026): Original benchmark of 8 TikTok downloaders across 50 URLs — median/p95 response time, HD success rate, ads per session. CC BY 4.0.
-- [About](https://www.snaptok.org/about): Team, mission, editorial standards.
+- [About](https://www.snaptok.org/about): Mission, editorial standards.
 - [Contact](https://www.snaptok.org/contact): Reach the SnapTok team.
 - [Privacy](https://www.snaptok.org/privacy): What SnapTok does and does not collect.
 - [Terms](https://www.snaptok.org/terms): Acceptable use.

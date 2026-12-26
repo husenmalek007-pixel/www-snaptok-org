@@ -5,7 +5,7 @@ export default defineTool({
   name: "extract_media",
   title: "Extract downloadable media from a URL",
   description:
-    "Given a public social media URL (TikTok, Instagram, Facebook, X/Twitter, Pinterest, YouTube, Reddit, and more), returns direct downloadable video/audio/image links plus title, author, thumbnail, and duration.",
+    "Given a public social media URL (TikTok, Instagram, Facebook, X/Twitter, Pinterest, Reddit, and more), returns direct downloadable video/audio/image links plus title, author, thumbnail, and duration. YouTube, Twitch, Vimeo, Dailymotion, SoundCloud and Instagram Stories are not supported yet.",
   inputSchema: {
     url: z
       .string()

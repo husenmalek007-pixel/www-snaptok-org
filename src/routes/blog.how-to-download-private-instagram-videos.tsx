@@ -8,7 +8,7 @@ const FAQS = [
   { q: "Can SnapTok download private Instagram videos?", a: "No. SnapTok and every reputable downloader only supports public Instagram content. Private profiles require account access by design." },
   { q: "Are there tools that claim to download private Instagram videos?", a: "Yes, but most either ask for your Instagram password (account theft risk), serve malware, or simply do not work. We strongly advise against using them." },
   { q: "What's the safe way to save a private Instagram video?", a: "Ask the account owner to share the post publicly, send you the file directly, or use Instagram's built-in Save (bookmark) feature inside the app." },
-  { q: "Can I download public Reels and Stories then?", a: "Yes — that is exactly what snaptok.org/instagram-downloader is for. Public Reels, posts, photos and Stories all work." },
+  { q: "Can I download public Reels then?", a: "Yes — that is exactly what snaptok.org/instagram-downloader is for. Public Reels, posts and photos work. Instagram Stories are not supported yet." },
 ];
 
 export const Route = createFileRoute("/blog/how-to-download-private-instagram-videos")({

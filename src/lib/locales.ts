@@ -32,7 +32,7 @@ export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleCont
       "Descargar videos de TikTok sin marca de agua gratis. Bajar videos de TikTok en HD MP4, quitar marca de agua, convertidor de TikTok a MP3 — mejor alternativa a ssstiktok y snaptik. Sin app, sin registro.",
     h1: "Descargar videos de TikTok sin marca de agua — HD MP4",
     subtitle:
-      "Descargador online gratis para TikTok, Instagram Reels, Facebook, X (Twitter) y Pinterest. Pega cualquier enlace y guarda vídeos MP4 o fotos en segundos.",
+      "Descargador online gratis para TikTok, Instagram Reels, Facebook, X (Twitter) y Pinterest. Pega un enlace compatible y guarda vídeos MP4 o fotos en segundos.",
     placeholder: "Pega el enlace de TikTok, Instagram, Facebook, X o Pinterest",
     ctaLabel: "Descargar",
     trustHeading: "Gratis, sin registro y sin instalar nada.",
@@ -54,7 +54,7 @@ export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleCont
     featuresHeading: "¿Por qué usar SnapTok?",
     features: [
       { title: "HD sin marca de agua", body: "Guarda vídeos de TikTok en MP4 HD sin el logo de TikTok." },
-      { title: "Audio MP3", body: "Extrae solo el audio de cualquier vídeo como MP3 limpio." },
+      { title: "Audio MP3", body: "Extrae solo el audio de vídeos de TikTok como MP3 limpio." },
       { title: "Cualquier dispositivo", body: "Funciona en iPhone, Android, Mac y Windows — sin app." },
       { title: "Gratis e ilimitado", body: "Sin límites diarios, sin cuenta, sin email." },
       { title: "Privacidad total", body: "No guardamos archivos ni registramos lo que pegas." },
@@ -148,7 +148,7 @@ export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleCont
       "Baixar vídeo do TikTok sem marca d'água grátis. Baixar vídeo tik tok em HD MP4, converter TikTok em MP3 — melhor alternativa a ssstiktok e snaptik. Sem app, sem cadastro.",
     h1: "Baixar TikTok — Vídeo HD sem marca d'água",
     subtitle:
-      "Downloader online grátis para TikTok, Instagram Reels, Facebook, X (Twitter) e Pinterest. Cole qualquer link e salve vídeos MP4 ou fotos em segundos.",
+      "Downloader online grátis para TikTok, Instagram Reels, Facebook, X (Twitter) e Pinterest. Cole um link compatível e salve vídeos MP4 ou fotos em segundos.",
     placeholder: "Cole o link de TikTok, Instagram, Facebook, X ou Pinterest",
     ctaLabel: "Baixar",
     trustHeading: "Grátis, sem cadastro e sem instalar nada.",
@@ -170,7 +170,7 @@ export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleCont
     featuresHeading: "Por que usar SnapTok?",
     features: [
       { title: "HD sem marca d'água", body: "Salve vídeos do TikTok em MP4 HD sem o logo do TikTok." },
-      { title: "Áudio MP3", body: "Extraia apenas o áudio de qualquer vídeo como MP3 limpo." },
+      { title: "Áudio MP3", body: "Extraia apenas o áudio de vídeos do TikTok como MP3 limpo." },
       { title: "Qualquer dispositivo", body: "Funciona em iPhone, Android, Mac e Windows — sem app." },
       { title: "Grátis e ilimitado", body: "Sem limite diário, sem conta, sem email." },
       { title: "Privacidade total", body: "Não guardamos arquivos nem registramos os links que você cola." },
@@ -257,7 +257,7 @@ export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleCont
       { q: "Tôi có cần TikTok account không?", a: "Không cần. Chỉ cần link đến video TikTok công khai." },
       { q: "Có thể tải từ private account không?", a: "Không, chỉ từ các account công khai." },
       { q: "Tôi có thể tải stories TikTok không?", a: "Có, bạn có thể tải stories TikTok trước khi chúng biến mất sau 24 giờ." },
-      { q: "Có thể tải Instagram Reels không?", a: "Có, SnapTok hỗ trợ Reels, Stories, Posts, Facebook Reels, X videos và Pinterest pins." },
+      { q: "Có thể tải Instagram Reels không?", a: "Có, SnapTok hỗ trợ Reels, Posts, Facebook Reels, X videos và Pinterest pins." },
       { q: "Video có bị nén không?", a: "Không, chúng tôi trả về file gốc từ nền tảng mà không nén hay xử lý lại." },
     ],
   },
@@ -353,7 +353,7 @@ export const LOCALES: Record<"es" | "id" | "pt" | "vn" | "th" | "de", LocaleCont
     featuresHeading: "Warum SnapTok?",
     features: [
       { title: "HD ohne Wasserzeichen", body: "TikTok-Videos in MP4 HD ohne TikTok-Logo speichern." },
-      { title: "MP3-Audio", body: "Tonspur jedes Videos als sauberes MP3 extrahieren." },
+      { title: "MP3-Audio", body: "Tonspur von TikTok-Videos als sauberes MP3 extrahieren." },
       { title: "Jedes Gerät", body: "Funktioniert auf iPhone, Android, Mac und Windows — ohne App." },
       { title: "Kostenlos und unbegrenzt", body: "Kein Tageslimit, kein Konto, keine E-Mail." },
       { title: "Volle Privatsphäre", body: "Wir speichern keine Dateien und protokollieren keine Links." },

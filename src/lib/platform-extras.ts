@@ -37,7 +37,7 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       { q: "Can SnapTok remove the watermark from someone else's TikTok?", a: "Technically yes for any public video — but you should only republish content you have rights to. Use watermark-free downloads for personal archives, allowed remix workflows, journalistic citation, or your own uploads." },
       { q: "Does it work with TikTok Live replays?", a: "Only once the Live has ended and the replay is saved to the creator's public profile as a normal video. Ongoing Live streams cannot be downloaded." },
       { q: "What TikTok URL formats are supported?", a: "Full desktop URLs (tiktok.com/@handle/video/id), mobile share links (vm.tiktok.com/…), TikTok Shorts, Photo Mode posts and TikTok Stories from public creators." },
-      { q: "Is there a daily download limit?", a: "SnapTok is free with no hard daily cap for normal personal use. Automated scraping is rate-limited to keep the service fast for everyone." },
+      { q: "Is there a daily download limit?", a: "SnapTok is free. You can process up to 20 links per 10 minutes." },
       { q: "Which countries is SnapTok available in?", a: "SnapTok works globally wherever TikTok itself is reachable, including the US, UK, EU, India (via web), Southeast Asia and LATAM. Requests are served from a global edge network, so latency stays low wherever you are." },
     ],
   },
@@ -73,7 +73,7 @@ export const PLATFORM_EXTRAS: Partial<Record<PlatformSlug, PlatformExtra>> = {
       },
       {
         title: "Privacy-conscious conversion",
-        body: "SnapTok does not require a TikTok login and does not publish, store, or display the links you paste. Only public TikTok videos can be converted.",
+        body: "SnapTok does not require a TikTok login and does not store the videos you download. Only public TikTok videos can be converted.",
       },
     ],
     extraFaqs: [

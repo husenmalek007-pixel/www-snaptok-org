@@ -11,7 +11,7 @@ const STEPS = [
 ];
 const FAQS = [
   { q: "How do I download a TikTok sound as MP3?", a: "Copy the video link, paste it into snaptok.org/tiktok-to-mp3, tap Convert. The MP3 downloads in under 3 seconds at up to 320 kbps." },
-  { q: "Is downloading TikTok sounds free?", a: "Yes. SnapTok's MP3 converter is 100% free with no signup and no download limit." },
+  { q: "Is downloading TikTok sounds free?", a: "Yes. SnapTok's MP3 converter is 100% free with no signup." },
   { q: "What quality is the MP3?", a: "Up to 320 kbps stereo, matching TikTok's source audio quality." },
   { q: "Can I use TikTok sounds in my own videos?", a: "For personal use, yes. For commercial reposting, you need the rights from the original creator or artist." },
   { q: "Does the creator get notified?", a: "No. TikTok does not notify creators when their sound is downloaded or used." },
@@ -43,7 +43,7 @@ function Page() {
           "320 kbps stereo output — no re-encoding loss",
           "Works with original sounds and full commercial tracks",
           "iPhone, Android, Mac, Windows — all in the browser",
-          "No signup, no daily limit",
+          "No signup",
         ] },
       ]}
       faqs={FAQS}

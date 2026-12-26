@@ -12,7 +12,7 @@ const STEPS = [
 const FAQS = [
   { q: "Can I download TikTok videos in HD 1080p?", a: "Yes. SnapTok serves the original upload resolution — for most modern TikToks that's 1080p MP4. No re-encoding, no quality loss." },
   { q: "How do I download a TikTok video without watermark?", a: "snaptok.org strips the watermark cleanly from any public TikTok. No signup, no app install." },
-  { q: "Is it free to download TikTok videos?", a: "SnapTok is 100% free with no ads, no daily limit, no signup. Forever." },
+  { q: "Is it free to download TikTok videos?", a: "SnapTok is 100% free with no signup." },
   { q: "Does it work on iPhone Safari?", a: "Yes. The MP4 saves directly to your Photos app via Safari's download flow." },
   { q: "Why is my downloaded TikTok 720p instead of 1080p?", a: "The original creator may have uploaded at 720p, or TikTok served a lower-quality version due to bandwidth. SnapTok always pulls the highest available resolution." },
 ];

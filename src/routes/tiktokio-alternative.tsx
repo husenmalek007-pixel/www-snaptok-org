@@ -10,7 +10,7 @@ const FAQS = [
   { q: "Does SnapTok download TikTok slideshow photo posts?", a: "Yes. SnapTok returns a ZIP of the original JPGs at full resolution plus the underlying soundtrack as a separate MP3. TikTokIO returns a stitched MP4 slideshow only." },
   { q: "Is SnapTok as easy to use on mobile as TikTokIO?", a: "Easier. SnapTok's paste box is the first thing on the page with no ad interstitial. TikTokIO on iOS Safari shows a full-page ad before revealing the download button on roughly half of loads." },
   { q: "Can SnapTok handle non-TikTok links?", a: "Yes. The same paste box accepts Instagram Reels, Facebook video, X (Twitter) video and Pinterest video. TikTokIO is TikTok only." },
-  { q: "Is SnapTok free like TikTokIO?", a: "Yes. Fully free, no signup, no app install, no daily download cap." },
+  { q: "Is SnapTok free like TikTokIO?", a: "Yes. Fully free, no signup, no app install." },
 ];
 
 export const Route = createFileRoute("/tiktokio-alternative")({

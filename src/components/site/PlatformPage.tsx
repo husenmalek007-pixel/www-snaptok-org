@@ -140,9 +140,8 @@ export function PlatformPage({ platform }: Props) {
             <div className="mt-4 flex items-start gap-2 border-t border-border/60 pt-4 text-xs text-muted-foreground">
               <ShieldCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
               <span>
-                <strong className="text-foreground">Editorial standards:</strong> SnapTok tests
-                every downloader against the live platform before publishing. We do not download
-                private content, store user files, or track what you paste. Read our{" "}
+                <strong className="text-foreground">Editorial standards:</strong> we do not
+                download private content or store the videos you download. Read our{" "}
                 <Link to="/about" className="underline">editorial process</Link> and{" "}
                 <Link to="/privacy" className="underline">privacy policy</Link>.
               </span>
@@ -196,7 +195,7 @@ export function PlatformPage({ platform }: Props) {
             { v: "Free", l: "no account required" },
             { v: "HD", l: `original ${platform.shortName} MP4` },
             { v: "MP3", l: "audio-only option" },
-            { v: "0", l: "files stored on our servers" },
+            { v: "0", l: "videos stored on our servers" },
           ].map((s) => (
             <div key={s.l} className="rounded-xl border border-border/60 bg-card p-4 text-center">
               <strong className="block text-2xl font-bold tracking-tight text-foreground">{s.v}</strong>

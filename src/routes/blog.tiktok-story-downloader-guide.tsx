@@ -13,7 +13,7 @@ const STEPS = [
 const FAQS = [
   { q: "What is a TikTok Story downloader?", a: "A web tool that saves TikTok Stories (which auto-expire after 24 hours) as MP4 video or JPG image files to your device." },
   { q: "Can I download someone else's TikTok Story without them knowing?", a: "Yes — third-party downloaders like SnapTok don't notify the original poster. TikTok itself never sends 'someone downloaded your story' alerts." },
-  { q: "Does it work for private accounts?", a: "No. If you can't view the story in the TikTok app, no downloader can fetch it. You need to be a follower of a private account first." },
+  { q: "Does it work for private accounts?", a: "No. SnapTok only supports Stories from public accounts, even if you follow the private account." },
   { q: "How long do TikTok Stories stay available?", a: "TikTok Stories disappear 24 hours after posting. Download them within that window or they're gone forever." },
   { q: "What quality do downloaded stories come in?", a: "SnapTok saves stories at TikTok's original upload resolution — usually 1080p MP4 for video, full-res JPG for image stories." },
 ];
@@ -48,9 +48,9 @@ function Page() {
           "Your own stories for archiving",
         ] },
         { h2: "What you cannot download", list: [
-          "Stories from accounts you don't follow (if private)",
+          "Stories from private accounts",
           "Stories older than 24 hours (already deleted)",
-          "Live streams (use SnapTok live downloader instead)",
+          "Live streams",
         ] },
         { h2: "Privacy and legal considerations", body: <p>Downloading public stories for personal viewing is fine. Re-uploading someone else's story to your own account, or using it commercially without permission, can violate copyright and TikTok's terms. Always credit the creator if you share.</p> },
       ]}

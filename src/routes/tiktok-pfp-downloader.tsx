@@ -53,7 +53,7 @@ export const Route = createFileRoute("/tiktok-pfp-downloader")({
               name: "Is the SnapTok PFP downloader free?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Yes — 100% free, unlimited downloads, no signup, no app.",
+                text: "Yes — 100% free, no signup, no app.",
               },
             },
           ],
@@ -82,7 +82,7 @@ function Page() {
       <section className="grid gap-6 sm:grid-cols-3 mb-12">
         <Feature title="Original Resolution" body="Full-size avatar from TikTok's servers — not a blurry app thumbnail." />
         <Feature title="No Login Needed" body="Skip the TikTok app entirely. Works in any browser." />
-        <Feature title="Free Forever" body="Unlimited downloads, no signup, no watermark." />
+        <Feature title="Free" body="No signup, no watermark." />
       </section>
 
       <section className="prose prose-neutral dark:prose-invert max-w-none mb-12">

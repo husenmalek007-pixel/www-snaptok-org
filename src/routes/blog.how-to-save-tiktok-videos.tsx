@@ -15,7 +15,7 @@ const STEPS = [
 const FAQS = [
   { q: "How do I save a TikTok video to my camera roll?", a: "Copy the TikTok link, paste it into snaptok.org, tap Download, select HD MP4 without watermark, then tap Save to Photos (iPhone) or Save to Gallery (Android)." },
   { q: "Can I save TikTok videos without the watermark?", a: "Yes. snaptok.org removes the TikTok watermark by default and returns the clean 1080p MP4." },
-  { q: "Is it free to save TikTok videos?", a: "Yes. SnapTok is 100% free with no signup, no app install and no daily limit." },
+  { q: "Is it free to save TikTok videos?", a: "Yes. SnapTok is 100% free with no signup and no app install." },
   { q: "Does saving a TikTok notify the creator?", a: "No. Downloading a TikTok with SnapTok is anonymous — the creator is not notified." },
   { q: "Can I save TikTok videos on iPhone?", a: "Yes. Use Safari on iPhone, paste the link into snaptok.org, tap Download, then tap and hold the video → Save to Photos." },
   { q: "Can I save TikTok videos on Android?", a: "Yes. Open snaptok.org in Chrome, paste the link, tap Download — the MP4 saves to your Downloads or Gallery automatically." },

@@ -82,7 +82,7 @@ function Page() {
       <section className="grid gap-6 sm:grid-cols-3 mb-12">
         <Feature title="HD Cover Image" body="Vertical 720×1280+ JPG — the same file TikTok serves the app." />
         <Feature title="One-Click Save" body="No screenshots, no cropping. Just the clean cover frame." />
-        <Feature title="Free & Unlimited" body="No signup, no watermark, no daily cap." />
+        <Feature title="Free" body="No signup, no watermark." />
       </section>
 
       <section className="prose prose-neutral dark:prose-invert max-w-none mb-12">

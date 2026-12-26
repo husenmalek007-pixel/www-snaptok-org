@@ -41,11 +41,10 @@ function ContactPage() {
       <section className="mt-6 space-y-4 text-sm text-muted-foreground leading-relaxed">
         <p>
           SnapTok is a free HD video downloader used by creators, editors and
-          everyday viewers across more than 90 countries to save TikTok, Instagram
+          everyday viewers to save TikTok, Instagram
           Reels, Facebook, Twitter / X and Pinterest content. If
           something on the site is broken, slow, or just confusing, we want to hear
-          about it — our small team triages every email and uses real user reports
-          to prioritise the roadmap.
+          about it — please send us an email.
         </p>
         <p>
           For the fastest help, include the page URL you were on, the social
@@ -96,7 +95,7 @@ function ContactPage() {
       </div>
 
       <p className="mt-8 text-sm text-muted-foreground">
-        We aim to respond within 24–72 hours on business days.
+        We read every message.
       </p>
     </main>
   );

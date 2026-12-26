@@ -94,9 +94,9 @@ function DmcaPage() {
         accounts or access of users who repeatedly infringe copyrights.
       </p>
 
-      <h2>Response Time</h2>
+      <h2>Review</h2>
       <p>
-        Valid DMCA notices are typically processed within 24–72 hours. We reserve the right to require additional
+        We review each valid DMCA notice. We reserve the right to require additional
         information before acting on a notice.
       </p>
 

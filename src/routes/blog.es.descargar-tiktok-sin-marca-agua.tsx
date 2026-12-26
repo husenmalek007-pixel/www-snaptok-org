@@ -12,7 +12,7 @@ const STEPS = [
 const FAQS = [
   { q: "¿Por qué TikTok añade marca de agua?", a: "Para atribución y promoción. Por eso necesitas una herramienta externa para obtener el archivo limpio." },
   { q: "¿Se nota la diferencia de calidad?", a: "No. Es el mismo MP4 original que sirve TikTok, solo sin el overlay." },
-  { q: "¿Es seguro?", a: "Sí. SnapTok no requiere login, no guarda tu IP y no instala nada en tu dispositivo." },
+  { q: "¿Es seguro?", a: "Sí. SnapTok no requiere login, no guarda los vídeos que descargas y no instala nada en tu dispositivo." },
   { q: "¿Funciona con videos privados?", a: "No. Solo videos públicos — los privados requieren autenticación de TikTok." },
 ];
 

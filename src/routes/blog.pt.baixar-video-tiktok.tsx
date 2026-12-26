@@ -10,9 +10,9 @@ const STEPS = [
   { title: "Cole e baixe em HD", body: "Cole o link, escolha HD MP4 sem marca, e salve o arquivo limpo." },
 ];
 const FAQS = [
-  { q: "É grátis?", a: "Sim. 100% gratuito, sem limite e sem cadastro." },
+  { q: "É grátis?", a: "Sim. 100% gratuito e sem cadastro." },
   { q: "Funciona sem marca d'água?", a: "Sim. Você recebe o MP4 original do CDN do TikTok, sem logo nem @ do criador." },
-  { q: "É seguro?", a: "Sim. SnapTok não requer login, não salva seu IP e não instala nada." },
+  { q: "É seguro?", a: "Sim. SnapTok não requer login, não guarda os vídeos que você baixa e não instala nada." },
   { q: "Funciona no iPhone?", a: "Sim. O Safari salva o vídeo em Fotos ou Arquivos." },
 ];
 

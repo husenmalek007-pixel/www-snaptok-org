@@ -31,7 +31,7 @@ export const Route = createFileRoute("/blog/ultimate-guide-tiktok-instagram-yout
         },
         {
           q: "Is it free to download Instagram Reels?",
-          a: "Yes — SnapTok is 100% free with no sign-up, no watermark and no daily limit.",
+          a: "Yes — SnapTok is 100% free with no sign-up and no watermark.",
         },
       ],
     });
@@ -130,7 +130,7 @@ function Page() {
         },
         {
           q: "Is it free to download Instagram Reels?",
-          a: "Yes — SnapTok is 100% free with no sign-up, no watermark and no daily limit.",
+          a: "Yes — SnapTok is 100% free with no sign-up and no watermark.",
         },
       ]}
       relatedLinks={[

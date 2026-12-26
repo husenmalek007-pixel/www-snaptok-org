@@ -89,7 +89,7 @@ export const Route = createFileRoute("/")({
             {
               "@type": "Question",
               name: "Is SnapTok really free to download TikTok videos without watermark?",
-              acceptedAnswer: { "@type": "Answer", text: "Yes. SnapTok is 100% free with unlimited downloads, no signup, no app install, no hidden fees. Just paste the TikTok link and download the HD MP4." },
+              acceptedAnswer: { "@type": "Answer", text: "Yes. SnapTok is 100% free, with no signup, no app install and no hidden fees. Just paste the TikTok link and download the HD MP4." },
             },
             {
               "@type": "Question",
@@ -240,7 +240,7 @@ function Index() {
           supports many popular sites. Whether you need an <strong>Instagram video downloader</strong>, a tool for a
           fast <strong>reels download</strong>, or a reliable <strong>Facebook video downloader</strong>, SnapTok
           handles it. YouTube is not supported yet. Files are never re-encoded, so the original quality is
-          preserved — and we don't store your videos or link history.
+          preserved — and we don't store the videos you download.
         </p>
 
         <h3 className="mt-8 text-xl font-semibold tracking-tight">Key features and supported platforms</h3>
@@ -329,8 +329,8 @@ function Index() {
             there is no conversion queue to wait in.
           </FeatureCard>
           <FeatureCard icon={<Lock className="h-5 w-5" />} title="Private by design">
-            We never store the videos you download or the links you paste. No account, no email,
-            no tracking pixel that follows you off-site.
+            We do not store the videos you download. No account and no email needed. Our privacy
+            policy lists what we do record.
           </FeatureCard>
           <FeatureCard icon={<Globe2 className="h-5 w-5" />} title="Multilingual">
             Native interfaces in <Link to="/es" className="underline">Español</Link>,{" "}
@@ -429,7 +429,7 @@ function Index() {
           <UseCase title="Social-media managers">
             Bulk-download competitor content for inspiration boards and trend reports. Pair with
             our <Link to="/bulk-video-downloader" className="underline">bulk downloader</Link> to
-            queue up to 50 URLs at once.
+            process up to 20 links at once.
           </UseCase>
         </div>
       </section>
@@ -445,7 +445,7 @@ function Index() {
           <FormatLink to="/tiktok-story-downloader" title="TikTok Story downloader" desc="Save 24-hour Stories before they expire." />
           <FormatLink to="/photo-downloader" title="Photo & carousel downloader" desc="Download TikTok and Instagram photo posts." />
           <FormatLink to="/reels-downloader" title="Instagram Reels" desc="Save Reels in HD without the IG watermark." />
-          <FormatLink to="/bulk-video-downloader" title="Bulk downloader" desc="Queue up to 50 URLs in one batch." />
+          <FormatLink to="/bulk-video-downloader" title="Bulk downloader" desc="Up to 20 links at once." />
         </ul>
       </section>
 
@@ -458,7 +458,7 @@ function Index() {
           your own content, or content covered by fair use / fair dealing in your jurisdiction.
           If you're a rights-holder, our{" "}
           <Link to="/dmca" className="underline">DMCA policy</Link> explains how to file a
-          takedown, we typically respond within 24 hours.
+          takedown.
         </p>
       </section>
 
@@ -487,9 +487,8 @@ function Index() {
         <h2 className="text-3xl font-semibold tracking-tight">Frequently asked questions</h2>
         <div className="mt-6 space-y-3">
           <Faq q="Is SnapTok really free to download TikTok videos without watermark?">
-            Yes. SnapTok is 100% free with unlimited downloads, no signup, no app install, no
-            hidden fees and no premium tier. The display ads on the page cover our edge bandwidth
-            and salaries.
+            Yes. SnapTok is 100% free, with no signup, no app install, no hidden fees
+            and no premium tier. You can process up to 20 links per 10 minutes.
           </Faq>
           <Faq q="Can I download TikTok videos in HD MP4 without the watermark?">
             Yes. SnapTok returns the original HD MP4 file (usually 1080p) without the TikTok logo
@@ -512,8 +511,7 @@ function Index() {
             permissions you don't need.
           </Faq>
           <Faq q="Is it safe and legal to use SnapTok?">
-            SnapTok itself is safe to use and does not store your videos or your IP address
-            beyond the few seconds needed to process the request. Whether downloading a specific
+            SnapTok itself is safe to use and does not store the videos you download. Whether downloading a specific
             video is legal depends on the video, the creator's terms and your local copyright
             law. Please respect the original creator and only download content for personal use
             or with permission.

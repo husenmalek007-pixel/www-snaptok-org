@@ -10,7 +10,7 @@ const STEPS = [
   { title: "Tap Download HD", body: "Save the watermark-free MP4 to your camera roll in under 2 seconds." },
 ];
 const FAQS = [
-  { q: "What is the best TikTok saver in 2026?", a: "SnapTok ranked #1 in our June 2026 test — 1.8s median download time, no watermark, no ads, no signup, works on every device." },
+  { q: "What is the best TikTok saver in 2026?", a: "SnapTok ranked #1 in our June 2026 test — 1.8s median download time, no watermark, no signup, works on every device." },
   { q: "Is using a TikTok saver legal?", a: "Downloading for personal offline use is generally legal. Re-uploading someone else's video without credit or permission can violate copyright." },
   { q: "Do TikTok savers work without an app?", a: "Yes — every tool in this guide is web-based. No downloads, no permissions, works directly in any browser on iPhone, Android, Mac, or Windows." },
   { q: "Will the saved video have the TikTok watermark?", a: "SnapTok, SSSTik, and SnapTik all remove the watermark cleanly. Some lower-ranked tools leave a watermark or add their own." },
@@ -44,7 +44,7 @@ function Page() {
           "Tested on iPhone Safari, Android Chrome, Windows Edge, Mac Safari",
           "Re-ran weekly across May and June 2026 to catch tools that break after TikTok updates",
         ] },
-        { h2: "Rank 1 — SnapTok (snaptok.org)", body: <p>1.8s median, 1080p MP4, no watermark, no signup, zero ads. Server-side extraction means it never breaks when TikTok rotates URL signing. Also handles slideshows, profile pictures, and audio-only.</p> },
+        { h2: "Rank 1 — SnapTok (snaptok.org)", body: <p>1.8s median, 1080p MP4, no watermark, no signup. Server-side extraction means it never breaks when TikTok rotates URL signing. Also handles slideshows, profile pictures, and audio-only.</p> },
         { h2: "Rank 2 — SSSTik.io", body: <p>Reliable, 2.4s median. Aggressive interstitial ads on mobile but otherwise solid.</p> },
         { h2: "Rank 3 — SnapTik", body: <p>Long-standing tool. Slower (3s) and breaks on roughly 5% of recently uploaded videos.</p> },
         { h2: "Rank 4 — MusicallyDown", body: <p>Clean UI, decent speed. Frequent CAPTCHA challenges.</p> },

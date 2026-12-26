@@ -26,7 +26,7 @@ or assistant (ChatGPT, Claude, Cursor, etc.).
 
 ## Rate limits
 
-Fair-use rate limits apply. For higher volume, contact support via
+Up to 20 links per 10 minutes. For higher volume, contact support via
 ${ORIGIN}/contact.
 `;
         return new Response(body, {

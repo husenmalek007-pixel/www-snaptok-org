@@ -257,7 +257,7 @@ export const DEVICE_PAGES: Record<string, DevicePageData> = {
       { q: "Best Twitter video downloader for Android?", a: "SnapTok — works in any Android browser, no app, returns HD MP4 and supports GIFs." },
       { q: "Does it work on Samsung and Xiaomi phones?", a: "Yes. Any Android phone on Android 9 or newer with a modern browser is supported." },
       { q: "Can I save X GIFs as MP4 on Android?", a: "Yes. X delivers GIFs as MP4 streams; SnapTok grabs them in HD." },
-      { q: "Is it free?", a: "Yes. Unlimited downloads, no signup, no ads paywall." },
+      { q: "Is it free?", a: "Yes. No signup and no paywall." },
       { q: "Why does the X app keep opening when I tap the link?", a: "Android Intent filters route x.com to the X app. Long-press > Copy first, then paste into SnapTok in Chrome." },
       { q: "Does it support twitter.com legacy URLs?", a: "Yes. Both x.com and twitter.com resolve to the same tweet and SnapTok handles either." },
     ],

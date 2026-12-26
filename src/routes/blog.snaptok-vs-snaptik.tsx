@@ -8,7 +8,7 @@ const DESC = "Honest SnapTok vs SnapTik comparison: speed, supported platforms, 
 const FAQS = [
   { q: "Which is better, SnapTok or SnapTik?", a: "SnapTok is better for users who need more than TikTok — it supports five platforms, has no popup ads, and is faster in head-to-head tests. SnapTik is fine if you only ever need TikTok." },
   { q: "Is SnapTok safer than SnapTik?", a: "Both tools only download public content. SnapTok publishes its privacy policy, does not require accounts, and avoids interstitial ads that redirect to third-party domains." },
-  { q: "Is SnapTok free like SnapTik?", a: "Yes. Both are free. Neither requires payment, and SnapTok additionally has no daily download limit and no signup wall." },
+  { q: "Is SnapTok free like SnapTik?", a: "Yes. Both are free. Neither requires payment, and SnapTok has no signup wall." },
 ];
 
 export const Route = createFileRoute("/blog/snaptok-vs-snaptik")({

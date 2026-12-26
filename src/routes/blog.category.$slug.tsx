@@ -49,7 +49,7 @@ function getCategoryIntro(category: string): string[] {
       `Browse the posts below or jump straight to the tool you need from the homepage on snaptok.org — every tutorial links back to the matching downloader so you can read, then immediately try.`,
     ],
     twitter: [
-      `Guides for downloading videos from X (formerly Twitter) — single-video tweets, threaded videos, Spaces audio replays and quoted-tweet media. Each post walks through the share-link flow on the X app for iPhone, Android and desktop web, plus the workarounds for "this post is unavailable" errors.`,
+      `Guides for downloading videos from X (formerly Twitter) — single-video tweets, threaded videos and quoted-tweet media. Each post walks through the share-link flow on the X app for iPhone, Android and desktop web, plus the workarounds for "this post is unavailable" errors.`,
       `These ${name} also cover the trickier cases: long-form X video uploads, Community posts, and how to grab the highest available bitrate when X auto-serves a compressed mobile stream.`,
       `Use these tutorials alongside the SnapTok X / Twitter downloader for one-click MP4 saves with no X account required.`,
     ],

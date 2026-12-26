@@ -43,7 +43,7 @@ function Page() {
           "Each slide as a separate JPG at original resolution",
           "Background sound as a 320 kbps MP3",
           "No TikTok watermark or logo overlay",
-          "Zero signup, zero limit, works in-browser",
+          "No signup, works in-browser",
         ] },
       ]}
       faqs={FAQS}

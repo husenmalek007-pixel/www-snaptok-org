@@ -14,7 +14,7 @@ const FAQS = [
   { q: "How do I download OLD TikTok videos by username?", a: "Sort the results by 'Oldest first' in the bulk downloader. Every public post — even from 2019 — is still reachable through TikTok's public API as long as the creator has not deleted it." },
   { q: "What if the creator deleted the video?", a: "Deleted videos are gone from TikTok's servers. No third-party tool can recover them. Archive.org sometimes has a cached preview if the URL was submitted." },
   { q: "Can I download videos from a private TikTok account?", a: "No. Private accounts require follower approval; their videos are never served publicly, so no downloader can access them." },
-  { q: "Is there a limit to how many videos I can download?", a: "SnapTok caps a single bulk job at 200 videos to protect TikTok's rate limits. For larger archives, run the job in batches sorted by date." },
+  { q: "Is there a limit to how many videos I can download?", a: "Yes. Up to 20 links at once, and up to 20 links per 10 minutes. For larger archives, work in batches." },
   { q: "Will videos come with the TikTok watermark?", a: "No — SnapTok pulls the clean master file, so each video is watermark-free HD MP4." },
 ];
 

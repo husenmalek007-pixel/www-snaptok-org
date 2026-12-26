@@ -18,7 +18,7 @@ const FAQS = [
   { q: "Can I download private or group-only Facebook videos?", a: "No. SnapTok only downloads videos that are publicly accessible." },
   { q: "Does Facebook notify the creator if I download their video?", a: "No. Downloads are anonymous." },
   { q: "Can I download Facebook Live videos?", a: "Yes — once a Live ends and the recording is saved to the page, paste the link into snaptok.org." },
-  { q: "Is it free?", a: "Yes. No signup, no app, no daily limit." },
+  { q: "Is it free?", a: "Yes. No signup, no app." },
 ];
 
 export const Route = createFileRoute("/blog/download-facebook-videos")({

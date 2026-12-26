@@ -33,7 +33,7 @@ function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 prose prose-neutral dark:prose-invert">
       <h1>Privacy Policy</h1>
-      <p>Last updated: June 16, 2026</p>
+      <p>Last updated: December 26, 2026</p>
 
       <p>
         SnapTok ("we", "us") respects your privacy. This policy explains what data we collect when you use snaptok.org
@@ -42,7 +42,8 @@ function PrivacyPage() {
 
       <h2>1. What we collect</h2>
       <ul>
-        <li><strong>URLs you submit</strong> — the video link you paste is sent to our server to fetch metadata. We do not store the link permanently.</li>
+        <li><strong>URLs you submit</strong> — the video link you paste is sent to our server to fetch the media. We keep a log of submitted links with the platform, title, thumbnail link and result.</li>
+        <li><strong>Hashed IP address</strong> — we store a hash of your IP address, not the address itself. We use it to apply the limit of 20 links per 10 minutes, and it is saved with the link log.</li>
         <li><strong>Anonymous analytics</strong> — page views, country, device type, referrer. No personal identifiers.</li>
         <li><strong>Cookies</strong> — only essential cookies for site functionality and (if you consent) advertising via Google AdSense.</li>
       </ul>
@@ -56,7 +57,7 @@ function PrivacyPage() {
 
       <h2>3. Third-party services</h2>
       <p>
-        We use Google AdSense for advertising and a privacy-respecting analytics provider. These services may set
+        We use Google AdSense and Google Ads for advertising, and Google Analytics and Google Tag Manager for site analytics. These services may set
         cookies governed by their own privacy policies.
       </p>
 

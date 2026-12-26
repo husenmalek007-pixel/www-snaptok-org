@@ -10,7 +10,7 @@ const FAQS = [
   { q: "Is SnapTok's MP3 export really higher quality?", a: "Yes. SnapTok encodes at 192 kbps stereo using LAME. MusicalDown encodes at 128 kbps. On any decent headphones the difference is audible in the highs and in stereo separation." },
   { q: "Does SnapTok save the video and audio separately?", a: "Yes. From the same paste you can save the video as HD MP4, the audio as MP3, or both. MusicalDown makes you re-run the URL through a separate MP3 flow." },
   { q: "Can I use SnapTok for platforms other than TikTok?", a: "Yes. The same paste box handles Instagram Reels, Facebook, X (Twitter) and Pinterest video. MusicalDown is TikTok only." },
-  { q: "Is SnapTok free like MusicalDown?", a: "Yes. Fully free, no signup, no app install, no daily cap." },
+  { q: "Is SnapTok free like MusicalDown?", a: "Yes. Fully free, no signup, no app install." },
 ];
 
 export const Route = createFileRoute("/musicaldown-alternative")({

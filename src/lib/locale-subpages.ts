@@ -36,8 +36,8 @@ const VN_TIKTOK: LocaleSubPageContent = {
     "SnapTok là công cụ tải video TikTok nhanh, miễn phí và an toàn nhất năm 2026. Chúng tôi loại bỏ logo TikTok và lưu video gốc MP4 HD trực tiếp về điện thoại hoặc máy tính của bạn.",
   features: [
     { title: "Không có logo TikTok", body: "Video được lưu sạch, không có hình mờ ở góc." },
-    { title: "Chất lượng HD", body: "Hỗ trợ độ phân giải gốc lên đến 1080p và 4K khi có." },
-    { title: "Miễn phí mãi mãi", body: "Không giới hạn lượt tải, không cần đăng ký tài khoản." },
+    { title: "Chất lượng HD", body: "Giữ độ phân giải gốc mà TikTok cung cấp." },
+    { title: "Miễn phí mãi mãi", body: "Không cần đăng ký tài khoản." },
     { title: "Tương thích mọi thiết bị", body: "Hoạt động trên iPhone, Android, Windows và macOS." },
   ],
   steps: [
@@ -46,7 +46,7 @@ const VN_TIKTOK: LocaleSubPageContent = {
     { title: "Tải MP4", body: "Nhấn nút Tải về và lưu file MP4 chất lượng cao." },
   ],
   faqs: [
-    { q: "Tải video TikTok không logo có miễn phí không?", a: "Có, SnapTok hoàn toàn miễn phí và không giới hạn." },
+    { q: "Tải video TikTok không logo có miễn phí không?", a: "Có, SnapTok hoàn toàn miễn phí. Tối đa 20 liên kết mỗi 10 phút." },
     { q: "Tôi có cần cài ứng dụng không?", a: "Không, SnapTok hoạt động trực tiếp trên trình duyệt." },
     { q: "Chất lượng video có giảm không?", a: "Không, chúng tôi giữ nguyên độ phân giải gốc của TikTok." },
     { q: "TikTok có thông báo cho người đăng không?", a: "Không, người đăng không nhận được thông báo khi bạn tải." },
@@ -71,8 +71,8 @@ const VN_MP3: LocaleSubPageContent = {
   features: [
     { title: "Âm thanh 320 kbps", body: "Chất lượng MP3 tối đa, không bị nén." },
     { title: "Trích xuất tức thì", body: "Chuyển đổi chỉ trong vài giây." },
-    { title: "Miễn phí", body: "Không giới hạn số lượt chuyển." },
-    { title: "Bảo mật", body: "Liên kết không được lưu trên máy chủ." },
+    { title: "Miễn phí", body: "Không cần tài khoản. Tối đa 20 liên kết mỗi 10 phút." },
+    { title: "Bảo mật", body: "Chúng tôi không lưu tệp bạn tải xuống." },
   ],
   steps: [
     { title: "Sao chép liên kết TikTok", body: "Nhấn Chia sẻ > Sao chép liên kết trên video." },
@@ -81,7 +81,7 @@ const VN_MP3: LocaleSubPageContent = {
   ],
   faqs: [
     { q: "Chất lượng MP3 là bao nhiêu?", a: "Lên đến 320 kbps tùy nguồn TikTok." },
-    { q: "Có giới hạn không?", a: "Không có giới hạn lượt chuyển đổi." },
+    { q: "Có giới hạn không?", a: "Có. Tối đa 20 liên kết mỗi 10 phút." },
     { q: "Có hợp pháp không?", a: "Chỉ sử dụng cho mục đích cá nhân, tôn trọng bản quyền." },
     { q: "Hoạt động trên iPhone?", a: "Có, hoạt động trên Safari iOS và mọi trình duyệt." },
   ],
@@ -123,8 +123,8 @@ const TH_TIKTOK: LocaleSubPageContent = {
     "SnapTok เป็นเครื่องมือดาวน์โหลดวิดีโอ TikTok ที่เร็วและฟรีที่สุดในปี 2026 เราลบลายน้ำ TikTok และบันทึกไฟล์ MP4 HD ต้นฉบับลงในอุปกรณ์ของคุณโดยตรง",
   features: [
     { title: "ไม่มีลายน้ำ TikTok", body: "วิดีโอที่บันทึกไม่มีโลโก้หรือลายน้ำใดๆ" },
-    { title: "คุณภาพ HD", body: "รองรับความละเอียดต้นฉบับสูงสุดถึง 1080p และ 4K" },
-    { title: "ฟรีตลอดไป", body: "ไม่จำกัดจำนวนครั้ง ไม่ต้องสมัครสมาชิก" },
+    { title: "คุณภาพ HD", body: "รักษาความละเอียดต้นฉบับที่ TikTok ให้มา" },
+    { title: "ฟรีตลอดไป", body: "ไม่ต้องสมัครสมาชิก" },
     { title: "ใช้ได้ทุกอุปกรณ์", body: "iPhone, Android, Windows และ macOS" },
   ],
   steps: [
@@ -133,7 +133,7 @@ const TH_TIKTOK: LocaleSubPageContent = {
     { title: "ดาวน์โหลด MP4", body: "กดปุ่มดาวน์โหลดและบันทึกไฟล์ MP4" },
   ],
   faqs: [
-    { q: "ดาวน์โหลดฟรีไหม?", a: "ฟรี 100% และไม่จำกัดจำนวนครั้ง" },
+    { q: "ดาวน์โหลดฟรีไหม?", a: "ฟรี 100% สูงสุด 20 ลิงก์ต่อ 10 นาที" },
     { q: "ต้องติดตั้งแอปไหม?", a: "ไม่ต้อง SnapTok ทำงานบนเบราว์เซอร์" },
     { q: "คุณภาพลดลงไหม?", a: "ไม่ เราเก็บความละเอียดต้นฉบับไว้" },
     { q: "เจ้าของวิดีโอรู้ไหม?", a: "ไม่ ไม่มีการแจ้งเตือนถึงเจ้าของวิดีโอ" },
@@ -158,8 +158,8 @@ const TH_MP3: LocaleSubPageContent = {
   features: [
     { title: "เสียง 320 kbps", body: "คุณภาพ MP3 สูงสุด ไม่บีบอัด" },
     { title: "แปลงทันที", body: "ใช้เวลาไม่กี่วินาที" },
-    { title: "ฟรี", body: "ไม่จำกัดจำนวนการแปลง" },
-    { title: "ปลอดภัย", body: "ลิงก์ไม่ถูกเก็บไว้บนเซิร์ฟเวอร์" },
+    { title: "ฟรี", body: "ไม่ต้องสมัครสมาชิก สูงสุด 20 ลิงก์ต่อ 10 นาที" },
+    { title: "ปลอดภัย", body: "เราไม่เก็บไฟล์ที่คุณดาวน์โหลด" },
   ],
   steps: [
     { title: "คัดลอกลิงก์ TikTok", body: "กดแชร์ > คัดลอกลิงก์บนวิดีโอ" },
@@ -168,7 +168,7 @@ const TH_MP3: LocaleSubPageContent = {
   ],
   faqs: [
     { q: "คุณภาพ MP3 เท่าไหร่?", a: "สูงสุด 320 kbps ตามต้นฉบับ TikTok" },
-    { q: "มีข้อจำกัดไหม?", a: "ไม่ ใช้ได้ไม่จำกัด" },
+    { q: "มีข้อจำกัดไหม?", a: "มี สูงสุด 20 ลิงก์ต่อ 10 นาที" },
     { q: "ถูกกฎหมายไหม?", a: "ใช้เพื่อส่วนตัวเท่านั้น เคารพลิขสิทธิ์" },
     { q: "ใช้บน iPhone ได้ไหม?", a: "ได้ ใช้ได้บน Safari iOS และเบราว์เซอร์ทุกตัว" },
   ],
@@ -211,8 +211,8 @@ const DE_TIKTOK: LocaleSubPageContent = {
     "SnapTok ist der schnellste und sicherste TikTok-Downloader 2026. Wir entfernen das TikTok-Wasserzeichen und speichern die Original-MP4-Datei direkt auf dein Gerät.",
   features: [
     { title: "Kein TikTok-Logo", body: "Videos werden sauber ohne Wasserzeichen gespeichert." },
-    { title: "HD-Qualität", body: "Originalauflösung bis 1080p und 4K wenn verfügbar." },
-    { title: "Für immer kostenlos", body: "Unbegrenzte Downloads, keine Registrierung." },
+    { title: "HD-Qualität", body: "Originalauflösung, wie TikTok sie bereitstellt." },
+    { title: "Für immer kostenlos", body: "Keine Registrierung nötig." },
     { title: "Alle Geräte", body: "Funktioniert auf iPhone, Android, Windows und macOS." },
   ],
   steps: [
@@ -221,7 +221,7 @@ const DE_TIKTOK: LocaleSubPageContent = {
     { title: "MP4 herunterladen", body: "Klick auf Herunterladen und speichere die MP4-Datei." },
   ],
   faqs: [
-    { q: "Ist der TikTok-Downloader kostenlos?", a: "Ja, SnapTok ist 100% kostenlos und unbegrenzt." },
+    { q: "Ist der TikTok-Downloader kostenlos?", a: "Ja, SnapTok ist 100% kostenlos. Bis zu 20 Links pro 10 Minuten." },
     { q: "Muss ich eine App installieren?", a: "Nein, SnapTok läuft direkt im Browser." },
     { q: "Wird die Qualität reduziert?", a: "Nein, wir behalten die Originalauflösung von TikTok bei." },
     { q: "Wird der Ersteller benachrichtigt?", a: "Nein, niemand wird über deinen Download informiert." },
@@ -246,8 +246,8 @@ const DE_MP3: LocaleSubPageContent = {
   features: [
     { title: "320 kbps Audio", body: "Maximale MP3-Qualität ohne Kompressionsverlust." },
     { title: "Sofortige Umwandlung", body: "Konvertierung in wenigen Sekunden." },
-    { title: "Kostenlos", body: "Keine Begrenzung der Umwandlungen." },
-    { title: "Sicher", body: "Links werden nicht auf Servern gespeichert." },
+    { title: "Kostenlos", body: "Keine Registrierung. Bis zu 20 Links pro 10 Minuten." },
+    { title: "Sicher", body: "Wir speichern keine heruntergeladenen Dateien." },
   ],
   steps: [
     { title: "TikTok-Link kopieren", body: "Tippe auf Teilen > Link kopieren." },
@@ -256,7 +256,7 @@ const DE_MP3: LocaleSubPageContent = {
   ],
   faqs: [
     { q: "Welche MP3-Qualität wird unterstützt?", a: "Bis zu 320 kbps abhängig vom TikTok-Original." },
-    { q: "Gibt es ein Limit?", a: "Nein, unbegrenzte Umwandlungen." },
+    { q: "Gibt es ein Limit?", a: "Ja, bis zu 20 Links pro 10 Minuten." },
     { q: "Ist das legal?", a: "Nur für privaten Gebrauch — respektiere Urheberrechte." },
     { q: "Funktioniert es auf iPhone?", a: "Ja, auf Safari iOS und allen Browsern." },
   ],
@@ -299,8 +299,8 @@ const ES_TIKTOK: LocaleSubPageContent = {
     "SnapTok es el descargador de TikTok más rápido y seguro de 2026. Eliminamos la marca de agua y guardamos el MP4 original en HD directamente en tu dispositivo, sin apps ni registro.",
   features: [
     { title: "Sin marca de agua", body: "El vídeo se guarda limpio, sin el logo de TikTok." },
-    { title: "Calidad HD", body: "Resolución original hasta 1080p y 4K cuando está disponible." },
-    { title: "Gratis para siempre", body: "Descargas ilimitadas sin registro ni suscripción." },
+    { title: "Calidad HD", body: "Resolución original que ofrece TikTok." },
+    { title: "Gratis para siempre", body: "Sin registro ni suscripción." },
     { title: "Todos los dispositivos", body: "Funciona en iPhone, Android, Windows y macOS." },
   ],
   steps: [
@@ -309,7 +309,7 @@ const ES_TIKTOK: LocaleSubPageContent = {
     { title: "Descarga el MP4", body: "Pulsa Descargar y guarda el archivo en tu dispositivo." },
   ],
   faqs: [
-    { q: "¿Es gratis descargar TikTok sin marca de agua?", a: "Sí, SnapTok es 100% gratis y sin límites." },
+    { q: "¿Es gratis descargar TikTok sin marca de agua?", a: "Sí, SnapTok es 100% gratis. Hasta 20 enlaces cada 10 minutos." },
     { q: "¿Necesito instalar una app?", a: "No, SnapTok funciona directamente en el navegador." },
     { q: "¿Se pierde calidad al descargar?", a: "No, mantenemos la resolución original del vídeo de TikTok." },
     { q: "¿El creador recibe una notificación?", a: "No, TikTok no notifica a nadie cuando descargas un vídeo." },
@@ -334,8 +334,8 @@ const ES_MP3: LocaleSubPageContent = {
   features: [
     { title: "Audio 320 kbps", body: "La máxima calidad MP3 sin compresión adicional." },
     { title: "Conversión instantánea", body: "Menos de 3 segundos por archivo." },
-    { title: "Gratis y sin límites", body: "Convierte todos los vídeos que quieras." },
-    { title: "Seguro", body: "Los enlaces no se guardan en nuestros servidores." },
+    { title: "Gratis", body: "Sin registro. Hasta 20 enlaces cada 10 minutos." },
+    { title: "Seguro", body: "No guardamos los archivos que descargas." },
   ],
   steps: [
     { title: "Copia el enlace de TikTok", body: "Pulsa Compartir > Copiar enlace en el vídeo." },
@@ -344,7 +344,7 @@ const ES_MP3: LocaleSubPageContent = {
   ],
   faqs: [
     { q: "¿Qué calidad tiene el MP3?", a: "Hasta 320 kbps según la fuente original de TikTok." },
-    { q: "¿Hay algún límite?", a: "No, puedes convertir sin límite." },
+    { q: "¿Hay algún límite?", a: "Sí, hasta 20 enlaces cada 10 minutos." },
     { q: "¿Es legal descargar audio de TikTok?", a: "Para uso personal está permitido; respeta los derechos de autor si lo reutilizas." },
     { q: "¿Funciona en iPhone?", a: "Sí, funciona en Safari iOS y en cualquier navegador." },
   ],
@@ -387,8 +387,8 @@ const ID_TIKTOK: LocaleSubPageContent = {
     "SnapTok adalah downloader TikTok tercepat dan teraman di 2026. Kami menghapus watermark TikTok dan menyimpan file MP4 HD asli langsung ke perangkat Anda, tanpa aplikasi atau pendaftaran.",
   features: [
     { title: "Tanpa watermark TikTok", body: "Video tersimpan bersih tanpa logo TikTok." },
-    { title: "Kualitas HD", body: "Resolusi asli hingga 1080p dan 4K bila tersedia." },
-    { title: "Gratis selamanya", body: "Download tanpa batas, tanpa pendaftaran." },
+    { title: "Kualitas HD", body: "Resolusi asli yang disediakan TikTok." },
+    { title: "Gratis selamanya", body: "Tanpa pendaftaran." },
     { title: "Semua perangkat", body: "Berfungsi di iPhone, Android, Windows, dan macOS." },
   ],
   steps: [
@@ -397,7 +397,7 @@ const ID_TIKTOK: LocaleSubPageContent = {
     { title: "Download MP4", body: "Tap tombol Download dan simpan file MP4 ke perangkat." },
   ],
   faqs: [
-    { q: "Apakah download TikTok tanpa watermark gratis?", a: "Ya, SnapTok 100% gratis dan tanpa batas." },
+    { q: "Apakah download TikTok tanpa watermark gratis?", a: "Ya, SnapTok 100% gratis. Hingga 20 link per 10 menit." },
     { q: "Apakah saya perlu menginstal aplikasi?", a: "Tidak, SnapTok berjalan langsung di browser." },
     { q: "Apakah kualitas berkurang?", a: "Tidak, kami menyimpan resolusi asli TikTok." },
     { q: "Apakah pembuat video mendapat notifikasi?", a: "Tidak, TikTok tidak memberi tahu siapa pun saat video di-download." },
@@ -422,8 +422,8 @@ const ID_MP3: LocaleSubPageContent = {
   features: [
     { title: "Audio 320 kbps", body: "Kualitas MP3 maksimum tanpa kompresi tambahan." },
     { title: "Konversi instan", body: "Selesai dalam beberapa detik." },
-    { title: "Gratis tanpa batas", body: "Konversi sebanyak yang Anda mau." },
-    { title: "Aman", body: "Link tidak disimpan di server kami." },
+    { title: "Gratis", body: "Tanpa pendaftaran. Hingga 20 link per 10 menit." },
+    { title: "Aman", body: "Kami tidak menyimpan file yang Anda unduh." },
   ],
   steps: [
     { title: "Salin link TikTok", body: "Tap Bagikan > Salin Link pada video." },
@@ -432,7 +432,7 @@ const ID_MP3: LocaleSubPageContent = {
   ],
   faqs: [
     { q: "Berapa kualitas MP3?", a: "Hingga 320 kbps tergantung sumber TikTok asli." },
-    { q: "Apakah ada batas?", a: "Tidak, gunakan tanpa batas." },
+    { q: "Apakah ada batas?", a: "Ya, hingga 20 link per 10 menit." },
     { q: "Apakah legal?", a: "Untuk penggunaan pribadi diperbolehkan, hormati hak cipta." },
     { q: "Berfungsi di iPhone?", a: "Ya, berfungsi di Safari iOS dan semua browser." },
   ],

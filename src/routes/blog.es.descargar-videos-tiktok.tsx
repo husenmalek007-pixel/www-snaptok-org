@@ -10,7 +10,7 @@ const STEPS = [
   { title: "Pega y descarga en HD", body: "Pega el enlace, elige HD MP4 sin marca de agua y guarda el archivo limpio." },
 ];
 const FAQS = [
-  { q: "¿Es gratis?", a: "Sí. SnapTok es 100% gratuito, sin límite diario y sin necesidad de registro." },
+  { q: "¿Es gratis?", a: "Sí. SnapTok es 100% gratuito y sin necesidad de registro." },
   { q: "¿Funciona sin marca de agua?", a: "Sí. Obtienes el archivo MP4 original desde el CDN de TikTok, sin el logo ni el @ del creador." },
   { q: "¿Es legal descargar videos de TikTok?", a: "Sí para uso personal. Reutilizar sin crédito puede violar los derechos del creador." },
   { q: "¿Funciona en iPhone?", a: "Sí. Safari guarda el video en Fotos o Archivos." },

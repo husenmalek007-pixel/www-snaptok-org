@@ -16,7 +16,7 @@ const FAQS = [
   { q: "How do I save an Instagram Reel without the app?", a: "Copy the Reel link, paste it into snaptok.org/reels-downloader, and tap Download. No app or login needed." },
   { q: "Can I save Reels in HD?", a: "Yes. SnapTok returns the highest quality Instagram stores — usually 1080p MP4." },
   { q: "Does Instagram notify when you save a Reel?", a: "No. Downloading a Reel via SnapTok is fully anonymous." },
-  { q: "Can I save Reels from private accounts?", a: "Only if you follow the account and can view the Reel — SnapTok cannot bypass Instagram's private-account protection." },
+  { q: "Can I save Reels from private accounts?", a: "No. SnapTok only supports public Reels, even if you follow the private account." },
   { q: "Can I save Reels with sound?", a: "Yes. All Reel downloads include the original audio track." },
   { q: "Can I save Reels on iPhone?", a: "Yes. Use Safari to open snaptok.org/reels-downloader, paste the link, tap Download, then tap and hold the video → Save to Photos." },
 ];

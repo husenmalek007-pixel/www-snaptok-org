@@ -33,7 +33,7 @@ export const Route = createFileRoute("/about")({
             name: "SnapTok",
             url: "https://www.snaptok.org/",
             logo: "https://www.snaptok.org/assets/snaptok-logo.png",
-            foundingDate: "2023-09-01",
+            foundingDate: "2023-02",
             description:
               "SnapTok is a free online video downloader for TikTok, Instagram, Facebook, X (Twitter) and Pinterest, focused on HD MP4 output without watermark.",
             sameAs: [
@@ -84,12 +84,12 @@ function AboutPage() {
         <p className="mt-3 text-muted-foreground">
           Short-form video has become the dominant medium of the 2020s, but the tools to <em>save</em>{" "}
           it lag behind. Most downloaders bury you in pop-ups, force apps onto your phone, or quietly
-          re-encode videos into watermarked, low-bitrate MP4s. We started SnapTok in 2023 because we
+          re-encode videos into watermarked, low-bitrate MP4s. We started SnapTok in February 2023 because we
           believed creators and viewers deserved a tool that simply returns the original file — no
-          quality loss, no surveillance, no friction.
+          quality loss, no friction.
         </p>
         <p className="mt-3 text-muted-foreground">
-          Three years and tens of millions of downloads later, our mission hasn't changed: keep
+          Our mission hasn't changed: keep
           SnapTok free, keep it fast, and keep it honest about what's possible (and what isn't) when
           you download social-media content.
         </p>
@@ -101,7 +101,7 @@ function AboutPage() {
           no waiting room, no "premium" tier that unlocks normal speed.
         </Pillar>
         <Pillar icon={<Shield className="h-5 w-5" />} title="Private by design">
-          We don't store the videos you download or the links you paste. No account is ever required.
+          We don't store the videos you download. No account is ever required.
           Read our <Link to="/privacy" className="underline">privacy policy</Link> for the full picture.
         </Pillar>
         <Pillar icon={<Globe className="h-5 w-5" />} title="Built for every device">
@@ -150,7 +150,7 @@ function AboutPage() {
           <li>
             <strong className="text-foreground">Corrections.</strong> If we get something wrong,
             email <a href="mailto:support@snaptok.org" className="underline">support@snaptok.org</a>{" "}
-            and we'll post a correction within 72 hours.
+            and we'll correct it.
           </li>
         </ol>
       </section>
@@ -159,7 +159,7 @@ function AboutPage() {
         <h2 className="text-2xl font-semibold tracking-tight">How we handle copyright</h2>
         <p className="mt-3 text-muted-foreground">
           SnapTok is a tool, not a content host. We do not store, index or redistribute the videos
-          you download — every request is processed and discarded. That said, the videos themselves
+          you download. That said, the videos themselves
           are copyrighted by their original creators. Please only download content you have
           permission to use, your own content, or content covered by fair use / fair dealing in your
           jurisdiction.
@@ -171,20 +171,16 @@ function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">How SnapTok pays the bills</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">What SnapTok costs</h2>
         <p className="mt-3 text-muted-foreground">
-          SnapTok is free for end users. We cover edge bandwidth, infrastructure and salaries through
-          a small number of clearly-labelled display ads (served via Google AdSense) and affiliate
-          relationships with creator-tool vendors we genuinely use. We never sell your data, and we
-          never bid on personally-identifiable signals.
+          SnapTok is free to use, with no signup and no premium tier.
         </p>
       </section>
 
       <section className="mt-12">
         <h2 className="text-2xl font-semibold tracking-tight">Get in touch</h2>
         <p className="mt-3 text-muted-foreground">
-          The fastest way to reach us is by email. We read every message and aim to reply within
-          24–72 hours on business days.
+          The fastest way to reach us is by email. We read every message.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           <ContactLink icon={<Code2 className="h-4 w-4" />} label="Support" email="support@snaptok.org" />

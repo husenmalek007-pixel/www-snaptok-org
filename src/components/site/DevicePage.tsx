@@ -40,7 +40,7 @@ export function DevicePageView({ d }: { d: DevicePageData }) {
         { h2: `Why use SnapTok on ${d.device}`, list: [
           `No app install required — works in your default ${d.device} browser`,
           `HD MP4 without the ${d.platform} watermark`,
-          `No signup, no daily limit, free forever`,
+          `No signup, free to use`,
           `Saves directly to your ${d.device === "iPhone" ? "Files app or Camera Roll" : d.device === "Android" ? "Downloads folder and Gallery" : "Downloads folder"}`,
         ] },
         {

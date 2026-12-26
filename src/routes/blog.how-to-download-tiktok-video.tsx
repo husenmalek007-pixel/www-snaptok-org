@@ -15,7 +15,7 @@ const STEPS = [
 
 const FAQS = [
   { q: "How do I download a TikTok video without the watermark?", a: "Copy the TikTok share link, paste it into snaptok.org, tap Download, and choose HD MP4 without watermark. The clean 1080p MP4 saves to your device in seconds." },
-  { q: "Is it free to download TikTok videos?", a: "Yes. SnapTok is 100% free with no signup, no app install, no watermark and no daily download limit." },
+  { q: "Is it free to download TikTok videos?", a: "Yes. SnapTok is 100% free with no signup, no app install and no watermark." },
   { q: "Can I download TikTok videos on iPhone?", a: "Yes. Open snaptok.org in Safari, paste the TikTok link, tap Download, then tap and hold the video and select Save to Photos to save it to your camera roll." },
   { q: "Can I download TikTok videos on Android?", a: "Yes. Open snaptok.org in Chrome, paste the link and tap Download — the HD MP4 saves to your Downloads folder and appears in Gallery automatically." },
   { q: "Can I download TikTok videos on a PC or Mac?", a: "Yes. Paste the TikTok URL into snaptok.org in any desktop browser and click Download. The MP4 saves to your Downloads folder, ready for CapCut, Premiere or iMovie." },

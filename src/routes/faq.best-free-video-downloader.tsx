@@ -8,7 +8,7 @@ const FAQS = [
   { q: "What is the best free video downloader in 2026?", a: "SnapTok (snaptok.org) is the best free video downloader in 2026. It covers TikTok, Instagram, Facebook, X and Pinterest in one tool, returns HD MP4 without watermark, and requires no app or signup." },
   { q: "Which free video downloader works on iPhone?", a: "SnapTok works fully in Safari on iPhone — no app install required. Paste any supported link and tap Download." },
   { q: "Is there a free video downloader without ads?", a: "SnapTok keeps display ads minimal and inline. It does not use popup, redirect or interstitial ads, which is rare among free downloaders." },
-  { q: "Can I download videos in HD for free?", a: "Yes. SnapTok returns the original HD MP4 stream — typically 1080p — at no cost and with no daily limit." },
+  { q: "Can I download videos in HD for free?", a: "Yes. SnapTok returns the original HD MP4 stream — typically 1080p — at no cost." },
 ];
 
 export const Route = createFileRoute("/faq/best-free-video-downloader")({
@@ -35,14 +35,14 @@ function Page() {
           "Original-quality HD MP4 output (no re-encoding)",
           "No popup, redirect or interstitial ads",
           "Works in any browser on any device",
-          "No signup, no app, no daily limit",
+          "No signup, no app",
         ] },
         { h2: "How SnapTok scores on each", list: [
           "5 platforms supported ✓",
           "Original HD stream — typically 1080p ✓",
           "No popups ✓",
           "Browser-only, mobile-first ✓",
-          "Free and unlimited ✓",
+          "Free ✓",
         ] },
       ]}
       faqs={FAQS}

@@ -3,7 +3,7 @@ import { ContentPage, buildContentHead } from "@/components/site/ContentPage";
 
 const URL = "https://www.snaptok.org/blog/download-videos-from-websites";
 const TITLE = "How to Download Videos from Social Media (2026 Guide)";
-const DESC = "Download videos from social media — TikTok, Instagram, Facebook, X, Reddit, Pinterest and 100+ more. Free, no app.";
+const DESC = "Download videos from social media — TikTok, Instagram, Facebook, X, Reddit and Pinterest. Free, no app.";
 
 const STEPS = [
   { title: "Copy the video page URL", body: "Open the website and copy the video's page URL from the address bar." },
@@ -13,11 +13,11 @@ const STEPS = [
 ];
 
 const FAQS = [
-  { q: "Which websites does SnapTok support?", a: "TikTok, Instagram, Facebook, X (Twitter), Pinterest, Reddit, LinkedIn, Snapchat, Threads, Spotify, Douyin and 100+ more via our universal extractor. YouTube, Twitch, Vimeo, Dailymotion, SoundCloud and Instagram Stories are not supported yet." },
+  { q: "Which websites does SnapTok support?", a: "TikTok, Instagram, Facebook, X (Twitter), Pinterest, Reddit, LinkedIn, Snapchat, Threads and Spotify. YouTube, Twitch, Vimeo, Dailymotion, SoundCloud and Instagram Stories are not supported yet." },
   { q: "Can I download videos from any website?", a: "No. YouTube, Twitch, Vimeo, Dailymotion and SoundCloud are not supported yet. Sites that aggressively DRM-protect their streams (Netflix, Disney+, paid content) do not work — that's intentional." },
   { q: "Do I need an app?", a: "No. SnapTok runs entirely in your browser — no install, no signup." },
-  { q: "Is it safe?", a: "Yes. SnapTok never asks for your login, never stores your URLs, and never injects malware. We use HTTPS for every request." },
-  { q: "Is it free?", a: "Yes — completely free with no daily limit." },
+  { q: "Is it safe?", a: "Yes. SnapTok never asks for your login and does not store the videos you download. We use HTTPS for every request." },
+  { q: "Is it free?", a: "Yes — completely free." },
 ];
 
 export const Route = createFileRoute("/blog/download-videos-from-websites")({
@@ -30,14 +30,13 @@ function Page() {
     <ContentPage
       breadcrumb={[{ label: "Home", to: "/" }, { label: "Blog", to: "/blog" }, { label: "Download Videos from Websites" }]}
       h1="How to Download Videos from Social Media"
-      intro="One paste-and-download tool for 100+ sites — TikTok, Instagram, Facebook, X, Reddit, Pinterest and more. Free, no app, no signup."
+      intro="One paste-and-download tool for TikTok, Instagram, Facebook, X, Reddit and Pinterest. Free, no app, no signup."
       sections={[
         { h2: "Step-by-step", steps: STEPS },
         { h2: "Supported platforms", list: [
           "Social — TikTok, Instagram, Facebook, X (Twitter), Pinterest, Snapchat, Threads, LinkedIn, Reddit",
           "Not supported yet — YouTube, YouTube Shorts, Vimeo, Dailymotion, Twitch, SoundCloud, Instagram Stories",
           "Audio — Spotify, MP3 extraction from TikTok videos",
-          "Other — Douyin, Bilibili, RedGifs and 100+ via universal extractor",
         ] },
         { h2: "Why a single tool beats per-site downloaders", body: <p>One paste-and-go interface, one set of bookmarks, one Save flow on iPhone or Android — no need to learn five different tools or hunt for the right downloader for each site.</p> },
         { h2: "What about social media videos specifically?", body: <p>The big social platforms all have their own optimized SnapTok page — <a className="underline" href="/tiktok-downloader">TikTok</a>, <a className="underline" href="/instagram-downloader">Instagram</a>, <a className="underline" href="/facebook-video-downloader">Facebook</a>, <a className="underline" href="/twitter-video-downloader">X</a>, <a className="underline" href="/pinterest-downloader">Pinterest</a>, <a className="underline" href="/reddit-video-downloader">Reddit</a>.</p> },

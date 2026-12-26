@@ -6,7 +6,7 @@ const TITLE = "Douyin Downloader — How to Download Douyin Videos Free (2026)";
 const DESC = "Download Douyin videos in HD without an account. This 2026 guide explains the easiest way to save Douyin (Chinese TikTok) videos from outside China.";
 const STEPS = [
   { title: "Get the Douyin video link", body: "In the Douyin app tap Share → 复制链接 (Copy Link), or open the video on douyin.com in a browser and copy the URL." },
-  { title: "Open snaptok.org", body: "SnapTok's universal extractor accepts Douyin (douyin.com / v.douyin.com) links." },
+  { title: "Open snaptok.org", body: "SnapTok accepts Douyin (douyin.com / v.douyin.com) links." },
   { title: "Paste and tap Download HD", body: "The video saves in MP4 format at original resolution — usually 1080p — without watermark." },
 ];
 const FAQS = [
@@ -37,7 +37,7 @@ function Page() {
       h1="Douyin downloader — save Douyin videos free in HD"
       intro="Douyin (抖音) is the original Chinese TikTok with a totally separate content library. This guide shows the fastest way to download Douyin videos worldwide — no app, no VPN, no account."
       sections={[
-        { h2: "Douyin vs TikTok — what's the difference?", body: <p>Douyin and TikTok are both owned by ByteDance, but they're separate apps with separate libraries. Douyin operates inside mainland China, has its own creators, e-commerce integrations, and longer video format. Most TikTok downloaders don't support Douyin URLs — SnapTok's universal extractor does.</p> },
+        { h2: "Douyin vs TikTok — what's the difference?", body: <p>Douyin and TikTok are both owned by ByteDance, but they're separate apps with separate libraries. Douyin operates inside mainland China, has its own creators, e-commerce integrations, and longer video format. Most TikTok downloaders don't support Douyin URLs — SnapTok does.</p> },
         { h2: "Step by step guide", steps: STEPS },
         { h2: "Supported Douyin URL formats", list: [
           "https://www.douyin.com/video/xxxxxxxx",

@@ -17,7 +17,7 @@ const FAQS = [
   { q: "Is SnapTok the same as SnapTik?", a: "No. SnapTok (snaptok.org) and SnapTik are two different services. Many users search 'snap tiktok', 'snaptik hd', or 'snaptiktokdownloader' looking for the same thing — a free TikTok saver. SnapTok is watermark-free and has no popup ads." },
   { q: "Can I snap TikTok videos in HD?", a: "Yes. SnapTok pulls the original 1080p MP4 whenever the creator uploaded in HD — no re-encoding, no quality drop, no 'snaptik hd' watermark overlay." },
   { q: "Does the snap tik tok video download work on iPhone?", a: "Yes. In Safari the MP4 saves to your Files app; open it and tap Share → Save Video to move it to Photos. No app required." },
-  { q: "Is it free?", a: "100% free. No signup, no daily limit, no watermark, no premium tier." },
+  { q: "Is it free?", a: "100% free. No signup, no watermark, no premium tier." },
   { q: "Does it work with any 'snap link' format?", a: "Yes — vm.tiktok.com short links, full desktop URLs, and mobile share links all work. Just paste whatever TikTok's Share menu copies." },
 ];
 
@@ -46,7 +46,7 @@ function Page() {
         { h2: "What people mean by 'snap tiktok'", body: <p>Searches like <em>snap tiktok</em>, <em>snaplink</em>, <em>snaptiktokdownloader</em>, <em>snap tik tok video download</em>, and <em>snaptik hd</em> all point to the same need: grab a TikTok video quickly, in HD, without the watermark. SnapTok is that tool — a free browser-based snap TikTok video downloader with no app to install.</p> },
         { h2: "How to snap a TikTok video", steps: STEPS },
         { h2: "SnapTok vs other 'snap' tools", list: [
-          "SnapTok: 1080p MP4, no watermark, no ads, no signup",
+          "SnapTok: 1080p MP4, no watermark, no signup",
           "SnapTik / snaptik hd: works but heavy popup ads and redirect chains",
           "snaptiktokdownloader clones: often 720p only, watermark sometimes remains",
           "In-app 'Save video': 720p max with a visible TikTok watermark",

@@ -87,7 +87,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { title: "HD, no watermark", body: "Save TikTok videos in original HD MP4 quality without the TikTok logo." },
       { title: "MP3 audio", body: "Extract just the audio from any TikTok clip as a clean MP3 file." },
       { title: "Any device", body: "Works on iPhone, Android, Mac, Windows — no app, no extension." },
-      { title: "Unlimited & free", body: "No daily caps, no account, no email required. Always free." },
+      { title: "Free", body: "No account and no email required. Up to 20 links per 10 minutes." },
     ],
     steps: [
       { title: "Copy the TikTok link", body: "Open TikTok, tap Share on any video and choose Copy Link." },
@@ -95,7 +95,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { title: "Download", body: "Pick HD video or MP3 audio and save to your device." },
     ],
     faqs: [
-      { q: "Is the TikTok downloader free?", a: "Yes. SnapTok is 100% free, with no signup or download limit." },
+      { q: "Is the TikTok downloader free?", a: "Yes. SnapTok is 100% free, with no signup. You can process up to 20 links per 10 minutes." },
       { q: "Will videos have the TikTok watermark?", a: "No. Downloads are saved in clean HD MP4 without the watermark overlay." },
       { q: "Can I download private TikTok videos?", a: "No. Only public videos you have the right to download are supported." },
       { q: "Does it work on iPhone?", a: "Yes. Use Safari, paste the link and save the file to Files or Photos." },
@@ -155,7 +155,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { q: "Can I download Instagram Reels?", a: "Yes. Paste any public Reel URL to download it as HD MP4." },
       { q: "Do I need to log in to Instagram?", a: "No. We only support public posts, so no login is ever required." },
       { q: "Can I download Stories?", a: "No. Instagram Stories are not supported yet." },
-      { q: "Is there a download limit?", a: "No. The Instagram downloader is free and unlimited." },
+      { q: "Is there a download limit?", a: "Yes, up to 20 links per 10 minutes. The Instagram downloader is free." },
     ],
   },
   {
@@ -373,7 +373,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { q: "Which platforms are supported?", a: "Instagram, Pinterest, Facebook and X (Twitter) public photo posts." },
       { q: "Are carousel posts supported?", a: "Yes — every image in a multi-photo post is extracted." },
       { q: "Does it work with private accounts?", a: "No. Only photos from public posts can be downloaded." },
-      { q: "Is there a daily limit?", a: "No. The photo downloader is free and unlimited." },
+      { q: "Is there a daily limit?", a: "You can process up to 20 links per 10 minutes. The photo downloader is free." },
     ],
   },
   {
@@ -415,7 +415,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { title: "Download MP3", body: "Choose the MP3 option and save the audio file to your device." },
     ],
     faqs: [
-      { q: "Is TikTok to MP3 free?", a: "Yes — unlimited free conversions with no signup or watermark." },
+      { q: "Is TikTok to MP3 free?", a: "Yes — conversions are free, with no signup or watermark." },
       { q: "What quality is the MP3?", a: "We extract audio at the highest bitrate TikTok serves for that video." },
       { q: "Can I use it on iPhone?", a: "Yes. Use Safari, paste the link and save the MP3 to Files." },
       { q: "Is it legal to convert TikTok to MP3?", a: "Only convert audio you have the right to use. Respect the creator's copyright." },
@@ -475,9 +475,9 @@ export const PLATFORMS: PlatformConfig[] = [
       { title: "Download all", body: "Click Download and save each MP4 to your device." },
     ],
     faqs: [
-      { q: "How many videos can I download at once?", a: "Up to 20 URLs per batch for stable performance — repeat as needed." },
+      { q: "How many videos can I download at once?", a: "Up to 20 links at once, and up to 20 links per 10 minutes." },
       { q: "Which platforms work in bulk?", a: "TikTok, Instagram, Facebook, X (Twitter) and Pinterest public videos." },
-      { q: "Is there a fee for bulk?", a: "No. Bulk downloads are completely free with no daily limit." },
+      { q: "Is there a fee for bulk?", a: "No. Bulk downloads are free. You can process up to 20 links per 10 minutes." },
       { q: "Will the files be HD?", a: "Yes — every video is saved at the highest available quality." },
     ],
   },
@@ -611,7 +611,7 @@ export const PLATFORMS: PlatformConfig[] = [
     tagline: "Download LinkedIn videos in HD — free, no LinkedIn account needed.",
     title: "LinkedIn Video Downloader HD | SnapTok",
     description:
-      "Free LinkedIn video downloader. Save LinkedIn post videos and LinkedIn Learning previews in HD MP4. Paste the post URL — no signup, no app.",
+      "Free LinkedIn video downloader. Save public LinkedIn post videos in HD MP4. Paste the post URL — no signup, no app.",
     urlExample: "https://www.linkedin.com/posts/username_activity-1234567890",
     features: [
       { title: "Post videos", body: "Save videos from LinkedIn feed posts in HD MP4." },
@@ -628,7 +628,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { q: "Do I need a LinkedIn account?", a: "No — only the post URL is needed, no login is required." },
       { q: "Are private posts supported?", a: "No. Only publicly visible LinkedIn posts can be downloaded." },
       { q: "What format are downloads in?", a: "All downloads are standard MP4 files." },
-      { q: "Is it free?", a: "Yes — completely free with no signup or daily limit." },
+      { q: "Is it free?", a: "Yes — completely free with no signup." },
     ],
   },
   {
@@ -703,7 +703,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { q: "Are private Threads posts supported?", a: "No — only public Threads posts can be downloaded." },
       { q: "Can I download all photos in a carousel?", a: "Yes, every image in a multi-photo Threads post is extracted." },
       { q: "Do I need an Instagram account?", a: "No login needed for public posts." },
-      { q: "Is it free?", a: "Yes — fully free, no signup or daily limit." },
+      { q: "Is it free?", a: "Yes — fully free, no signup." },
     ],
   },
   {
@@ -751,7 +751,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { title: "HD MP4 output", body: "Convert TikTok to MP4 at the highest resolution TikTok serves — typically 1080p." },
       { title: "No watermark", body: "Clean MP4 file with the TikTok logo overlay removed." },
       { title: "Universal format", body: "MP4 plays on every device, editor and media player — perfect for reposts." },
-      { title: "Free & unlimited", body: "No daily cap, no signup, no email required." },
+      { title: "Free", body: "No signup and no email required." },
     ],
     steps: [
       { title: "Copy the TikTok link", body: "Open TikTok, tap Share on the video and choose Copy Link." },
@@ -759,7 +759,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { title: "Convert & download MP4", body: "Pick HD MP4 and save the converted file to your device." },
     ],
     faqs: [
-      { q: "Is the TikTok to MP4 converter free?", a: "Yes — unlimited free TikTok to MP4 conversions with no signup or watermark." },
+      { q: "Is the TikTok to MP4 converter free?", a: "Yes — TikTok to MP4 conversions are free, with no signup or watermark." },
       { q: "What resolution is the MP4?", a: "We export at the highest resolution TikTok provides for that video, usually 1080p HD." },
       { q: "Does the MP4 have the TikTok watermark?", a: "No. Converted MP4 files are saved without the TikTok logo overlay." },
       { q: "Can I convert TikTok to MP4 on iPhone?", a: "Yes. Use Safari, paste the link and save the MP4 to your Files app." },
@@ -771,7 +771,7 @@ export const PLATFORMS: PlatformConfig[] = [
     brand: "TikTok HD",
     name: "TikTok Video Downloader HD",
     shortName: "TikTok HD",
-    tagline: "Download TikTok videos in true HD — 1080p MP4 without watermark.",
+    tagline: "Download TikTok videos in HD MP4 without watermark, at source quality.",
     title: "TikTok Video Downloader HD — 1080p MP4 No Watermark | SnapTok",
     ogTitle: "TikTok HD Downloader — 1080p MP4 Without Watermark",
     description:
@@ -803,7 +803,7 @@ export const PLATFORMS: PlatformConfig[] = [
       { q: "What does HD mean here?", a: "HD means the highest resolution TikTok serves for that video — usually 1080p, sometimes 720p if the upload was lower." },
       { q: "Will the HD video have a watermark?", a: "No. The HD MP4 is saved without the TikTok logo overlay." },
       { q: "Why is some TikTok video not 1080p?", a: "TikTok only stores the resolution the creator uploaded. If they posted in 720p, that's the highest available." },
-      { q: "Is the HD downloader free?", a: "Yes — 100% free, no signup, no daily limit, no watermark." },
+      { q: "Is the HD downloader free?", a: "Yes — 100% free, no signup, no watermark." },
     ],
   },
   {
@@ -842,7 +842,7 @@ export const PLATFORMS: PlatformConfig[] = [
     faqs: [
       { q: "What does the caption downloader copy?", a: "The full caption text, every hashtag, the @ mentions and any auto-caption / subtitle track the video exposes." },
       { q: "Do subtitles always work?", a: "Only TikToks with auto-captions enabled or creator-added subtitles will expose subtitle text. Otherwise just the caption and hashtags are returned." },
-      { q: "Is it free?", a: "Yes — 100% free with no signup or daily limit." },
+      { q: "Is it free?", a: "Yes — 100% free with no signup." },
       { q: "Does it work on iPhone?", a: "Yes. Use Safari, paste the link and tap Copy to send the caption to your clipboard." },
     ],
   },
